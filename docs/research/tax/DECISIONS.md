@@ -580,3 +580,12 @@ Default = what is built now.
 - **P-06 · Self-approval off.** Built: blocks the creator, the submitter and the last person who changed the money
   (stricter than SP0 §7.6 wording).
 - **P-07 · Approval amount.** Built: what the company pays out = settled total + WHT the company bears (gross-up).
+
+## P (cont.) · Interim rulings made during SP1c group 04 finance (2026-10-16)
+
+- **P-08 · Settling a bill with WHT-typed lines.** Built: prepayment, netting and write-off of a PB with WHT-typed lines are
+  refused; the bill must be paid by a PV (WHT is withheld at payment). Cost: the last satang of a WHT bill cannot be written off.
+- **P-09 · Bank-fee tolerance.** Built: 100.00 per document (same as a small write-off; rounding 1.00). Each role has its own
+  cumulative cap per document — one combined cap per document is the alternative.
+- **P-10 · Deposit output VAT.** Built: no output VAT posted on a customer deposit (screen note). Tax point for deposits is open.
+- **P-11 · WHT on a vendor prepayment.** Built: none posted on the prepayment PV.
