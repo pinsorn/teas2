@@ -563,3 +563,20 @@ Settled by source:
 - Rec: A (Weak) — consistent with a CN reversing the original supply; needs its own source.
 - Impact: CN/DN engine SP0 §6.2 I9 / §6.6.
 
+
+## P · Interim rulings made during SP1c group 03 purchases (2026-10-16)
+
+The orchestrator made these during implementation; they are built and tagged `[SP-R]`. Ham answers them with this list.
+Default = what is built now.
+
+- **P-01 · Input VAT claim window.** Built: the claim period is not before the month we record the bill, and not later
+  than the vendor tax-invoice month + 6 (ม.82/3). Source to confirm: ม.82/3 paragraph on late claims.
+- **P-02 · Expired window.** Built: the bill is still recorded at the gross (AP = what the vendor billed); its VAT is
+  cost (5170), never 1170.
+- **P-03 · Vendor credit note.** Built: reduces input VAT in the month it is received, no deferral. Debit notes keep the window.
+- **P-04 · Unclaimable VAT on an asset.** Built: capitalised into the asset cost (TAS 16), not expensed.
+- **P-05 · Expense claim VAT.** Built: claimable only on a line carrying a full tax invoice in the company's name
+  (vendor name, TIN, number, date + confirmation, ม.86/4); otherwise cost.
+- **P-06 · Self-approval off.** Built: blocks the creator, the submitter and the last person who changed the money
+  (stricter than SP0 §7.6 wording).
+- **P-07 · Approval amount.** Built: what the company pays out = settled total + WHT the company bears (gross-up).
