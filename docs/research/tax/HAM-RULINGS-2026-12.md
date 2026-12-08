@@ -47,7 +47,7 @@ After the rulings of 2026-12-08: conflicts 0 · payer-bears-tax ruled · product
 
 ## 2. Payer bears the tax: R-06 / D-06-1 "once" vs item 47 "in full" (ruled 2026-12-08)
 
-Question: when the payer bears the WHT, is the amount added to the base "in full" (iterated) or "once" (a fixed amount added once)? Items 17 (D-06-1, product choice) and 47 (settled — mock differs) use two different formulas. Research lists both and picks neither (HB §3: "Do not pick between 'once' and 'in full'"); there is no Sana recommendation.
+Question: when the payer bears the WHT, is the amount added to the base "in full" (iterated) or "once" (a fixed amount added once)? Items 17 (D-06-1; product choice at mapping) and 47 (settled — mock differs at mapping; both `Ham ruling` since 2026-12-08) use two different formulas. Research lists both and picks neither (HB §3: "Do not pick between 'once' and 'in full'"); there is no Sana recommendation.
 
 | Formula | Case | Base | WHT | Payee nets | ภ.พ.36 VAT 7% |
 |---|---|---|---|---|---|
@@ -336,5 +336,5 @@ Research reverses an interim P-default (the built default changes):
 
 Research confirms an interim P-default: P-03 (14) — input VAT reduced in the month the vendor credit note is received.
 
-Not candidates (partial, an open part remains): D-04-3, D-04-4, D-08-2, D-11-1, D-16-2, D-17-1, D-18-3. Items 57, 65 and 67 reverse
+Not candidates (partial, an open part remains): D-04-3, D-04-4, D-08-2, D-11-1, D-16-2, D-17-1. Items 57, 65 and 67 reverse
 interim group 06 / 07 defaults but carry no D- or P-id (§5).

@@ -13,7 +13,7 @@ scenario S-01…S-18 from the plan text, or to a **proposed** new one (S-19…S-
 `fixtures/golden/` was created: no TEAS 1 capture exists (Tasks 8–9 not run).
 
 **Status** uses the crosswalk values. A vector whose item is `pending evidence` or `conflicts with a Ham ruling` must
-not be frozen into a golden fixture until that point closes.
+not be frozen into a golden fixture until that point closes. Statuses updated for Ham's rulings of 2026-12-08.
 
 ## Summary
 
@@ -21,16 +21,16 @@ not be frozen into a golden fixture until that point closes.
 |---|---|---|---|---|
 | V-01 | 65 | Donation cap, one group (2/102) | settled — mock differs | proposed S-19 |
 | V-02 | 65 | Donation cap, both groups (2/104) | settled — mock differs | proposed S-19 (variant) |
-| V-03 | 47 | ภ.พ.36 base when the payer bears 15% WHT in full | settled — mock differs; formula on Ham's list (R-06) | planned S-11 → proposed S-20 |
-| V-04 | 55 | SSO contribution rounding per insured person | settled — mock differs | engine unit vectors; feeds planned S-15 |
+| V-03 | 47 | ภ.พ.36 base when the payer bears 15% WHT in full | Ham ruling (2026-12-08: in full only for foreign payments); mock differs | planned S-11 → proposed S-20 |
+| V-04 | 55 | SSO contribution rounding per insured person | Ham ruling (2026-12-08); mock differs | engine unit vectors; feeds planned S-15 |
 | V-05 | 58 | SSO wage floor 1,650 | pending evidence (mid-month joiner) | proposed S-21 |
 | V-06 | 56 | SSO wage-base ceiling by year | settled — mock differs | planned S-15 |
 | V-07 | 56 | 9-province SSO relief | settled — mock differs | proposed S-22 |
 | V-08 | 75 | Tax depreciation, full year in a 366-day year | settled core of a pending item | proposed S-23 |
 | V-09 | 75 | Tax depreciation, December purchase (31 days) | settled core of a pending item | proposed S-23 |
 | V-10 | 75 | Tax depreciation, short period (90 days) | settled core of a pending item | proposed S-23 |
-| V-11 | 60 | Late wage across a month end | conflicts with a Ham ruling | proposed S-24 |
-| V-12 | 60 | On-time wage due in the next month | conflicts with a Ham ruling (same answer either way) | proposed S-24 (variant) |
+| V-11 | 60 | Late wage across a month end | pending evidence (months ruled 2026-12-08; สปส.1-10 month field open) | proposed S-24 |
+| V-12 | 60 | On-time wage due in the next month | pending evidence (months ruled 2026-12-08; same answer either way) | proposed S-24 (variant) |
 | V-13 | 45 | Filing deadline table (base / online) | settled — mock differs; 1ก online 2570 pending (53) | planned S-17 |
 
 ## V-01 — Donation cap, one group (item 65)
@@ -65,9 +65,9 @@ not be frozen into a golden fixture until that point closes.
   (ป.104/2544 ข้อ 4; DECISIONS S-07-3, S-19-3).
 - **Check:** 100,000 / 0.85 = 117,647.0588… → 117,647.06; × 15% = 17,647.06; 117,647.06 − 17,647.06 = 100,000.00;
   117,647.06 × 7% = 8,235.2942 → 8,235.29.
-- **Caveat (HB §3):** the vector assumes the payer bears the tax in full. Whether a "once" absorption is allowed on a
-  foreign payment (D-19-2) and what "once" means (D-06-1, "gross-up-once formula R-06" in STATUS) are on Ham's list with
-  both formulas — see [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md). The income-type classification of the payment
+- **Caveat (HB §3):** the vector assumes the payer bears the tax in full. Ham ruled on 2026-12-08 that a foreign payment
+  (ภ.ง.ด.54 / ภ.พ.36) is "in full" only (D-19-2 Rec B), and that for domestic WHT the mode is chosen per contract with no
+  default (D-06-1) — see [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md) §2. The income-type classification of the payment
   itself is item 52 (per contract, pending).
 - **Sources:** [ป.104/2544](https://www.rd.go.th/3549.html) (DECISIONS D-07-1; RC ผ.51–52 ยืนยัน).
 - **Mock today:** `frontend/src/mocks/engine/filings/pp36.ts` — base = line net.
@@ -151,9 +151,10 @@ not be frozen into a golden fixture until that point closes.
 - **Rule:** ภ.ง.ด.1 uses the month of the actual transfer (ม.50(1), 52); SSO uses the month the wage fell due —
   late pay is deemed paid on the due date (SSA ม.47 วรรคสาม; on-time pay ม.47 วรรคหนึ่ง–สอง). Store work month, wage
   due date and actual pay date as three fields.
-- **Status:** `conflicts with a Ham ruling` — Ham 2026-10-18 "work period = pay-date month (keep)". The mock uses the
-  scheduled pay date for both forms: V-12 already comes out the same; V-11 puts ภ.ง.ด.1 in ก.ย. today. Freeze only after
-  Ham re-rules. The month field of the สปส.1-10 file stays `pending evidence`.
+- **Status:** `pending evidence` — Ham ruled on 2026-12-08 (superseding 2026-10-18 "work period = pay-date month"): the
+  rule above, with the three fields (ADR-0009). The mock uses the scheduled pay date for both forms: V-12 already comes out
+  the same; V-11 puts ภ.ง.ด.1 in ก.ย. today. The month field of the สปส.1-10 file stays `pending evidence`, so the vector is not
+  frozen yet.
 - **Not in the base date:** the SSO e-Payment extension of 7 working days (wage months ม.ค. 2568 – ธ.ค. 2572) is a
   separate parameter, and holidays shift the date.
 - **Sources:** [ม.50(1) และ 52](https://www.rd.go.th/5937.html) · [ประกาศ 24 ก.ค. 2544 ข้อ 2](https://www.rd.go.th/2625.html) ·
