@@ -82,6 +82,12 @@ Opened 2026-10-14; law stated as of 2026-10-14. gemini.md URLs unwrapped from `g
 - D-08-1 (item 27): A, cumulative CN cap as a soft block with override and reason, a design rule. Reason: ป.80/2542 states no cap.
 - D-08-3 (item 29): A, warn and require a necessity reason. Reason: ม.86/9–10 "ในกรณีจำเป็น".
 
+Still open after round 1: D-08-2 / item 28, items 30, 31 and S-08-2 / ผ.28 (pending evidence).
+
+**Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed):**
+
+- D-08-1 (item 27), amending round 1: a hard block per tax code with no override; the cumulative credit notes against an invoice never exceed its value and VAT per tax code; if the original is wrong, fix the invoice reference. Reason: a CN reduces the value of the original supply (ม.82/10, 86/10), so it cannot reduce output VAT beyond what was charged; an override would reopen the defect ADR-0002 closed. ADR-0011.
+
 Still open in this note: D-08-2 / item 28, items 30, 31 and S-08-2 / ผ.28 (pending evidence).
 
 ## Implementation consequences
@@ -118,8 +124,8 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 #### 27 — Cumulative CN cap vs original invoice
 - Finding: ป.80/2542 states no monetary cap. ม.86/10 lets the note cite original value, correct value and difference, so a total above the original is illogical by nature. A cumulative cap and residual handling across several notes is a program consistency rule: soft block with override and reason, labelled a design rule. Built: per-line credit cap G3 (ADR-0002 context).
 - Primary sources: ป.80/2542 https://www.rd.go.th/3574.html · ม.85–86 https://www.rd.go.th/5208.html
-- Status: Ham ruling (2026-12-08; research status was product choice)
-- Ham: ruled 2026-12-08 (Sana's ruling pack) — D-08-1 A: soft block with override and reason, labelled a design rule. Earlier: D-08-1 answered: matches Rec A (soft block, design rule). No recorded Ham outcome on the cap itself.
+- Status: Ham ruling (2026-12-08, amended in round 2; research status was product choice)
+- Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — D-08-1 amended: a hard block per tax code, no override; if the original is wrong, fix the invoice reference (ADR-0011). Round 1 (2026-12-08, Sana's ruling pack): D-08-1 A: soft block with override and reason, labelled a design rule. Earlier: D-08-1 answered: matches Rec A (soft block, design rule). No recorded Ham outcome on the cap itself.
 
 #### 28 — Cancel a wrong paper receipt
 - Finding: ป.86/2542 ข้อ 25 is a tax-invoice rule; receipts (ใบรับ) have separate provisions (ม.105 ทวิ ff.) that RC says must be read. No primary rule found for a paper receipt. Mirroring the invoice procedure (recall, ยกเลิก mark, new number, reference) is a control practice. Checked against Ham 2026-10-16 (D-13 settlements are records without a legal series): unrelated.

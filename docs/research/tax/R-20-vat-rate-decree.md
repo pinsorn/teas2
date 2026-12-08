@@ -80,6 +80,12 @@ does not yield either model's "10%";
 (b) whether to adopt Gemini's (unsourced but plausible) rule that CN/DN inherit the original invoice's rate — this
 belongs with R-08 and needs its own source.
 
+**Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed):**
+
+- D-20-2 (item 42): A, a CN or DN uses the VAT rate of the original invoice; check the transitional clause of any rate-changing decree. Reason: ม.82/9–82/10, 86/9–86/10.
+
+Still open in this note: D-20-1 / item 41 and S-20-3 / ผ.46 (pending evidence).
+
 ## Implementation consequences
 - Effective-dated rate table: `national_rate 6.3`, `local_share 1/9`, `combined 7.00`, `from 2017-10-01`, `to 2027-09-30`
   (inclusive), source `พ.ร.ฎ. 646 ม.4 as replaced by 807, ราชกิจจาฯ 143/50ก/20, 2026-08-23`; keep one row per amending
@@ -96,13 +102,13 @@ Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 202
 RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
 MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
 Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
-Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+Ham rulings of 2026-12-08 (round 2) are recorded in the Outcome and the item blocks; other recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
 "D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
 
 | Item | Maps to | Status |
 |---|---|---|
 | 41 | D-20-1 · R-20 | pending evidence |
-| 42 | D-20-2 · R-20 | settled |
+| 42 | D-20-2 · R-20 | Ham ruling |
 | ผ.44 | S-20-1 · R-20 | settled — mock differs |
 | ผ.45 | S-20-2 · R-20 | settled |
 | ผ.46 | S-20-3 · R-20 | pending evidence |
@@ -116,8 +122,8 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### 42 — CN/DN: original invoice rate or own date
 - Finding: FR §1: an adjustment of the original transaction takes the rate of that transaction and refers to the original invoice; if the rate changes, check the transitional clause of the instrument. CS group 8: keep answer A and cite ม.82/9–82/10 and ม.86/9–86/10. MASTER 42 is stale and not used. RC grades 42 จำกัด; FR §1 ข้อ 42 settles it.
 - Primary sources: ม.82/9–82/10 https://www.rd.go.th/5206.html · ม.86/9–86/10 https://www.rd.go.th/5208.html
-- Status: settled
-- Ham: D-20-2 answered: matches Rec A (inherit the original rate); Rec was Weak, now backed by FR and CS.
+- Status: Ham ruling (2026-12-08 round 2; research status was settled)
+- Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — D-20-2 A: a CN or DN uses the original invoice's VAT rate. Earlier: D-20-2 answered: matches Rec A (inherit the original rate); Rec was Weak, now backed by FR and CS.
 
 #### ผ.44 — VAT rate 7% to 30 Sep 2570
 - Finding: 7% (6.3% under ม.80 as reduced plus 1/9 local) for liability arising 1 Oct 2560 to 30 Sep 2570, พ.ร.ฎ. 807 (Gazette เล่ม 143 ตอนที่ 50 ก, 23 Aug 2569, effective 1 Oct 2569).

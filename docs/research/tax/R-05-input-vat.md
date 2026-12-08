@@ -82,7 +82,14 @@ or the refund clock of ม.84/1 (Codex) — recommend showing both and blocking 
 - D-05-1 (item 10): research replaces the Rec; two separate rights, no "earlier-of" deadline, never into a current return: deferral into a later ภ.พ.30 up to 6 months counted from the month after the invoice month; beyond that, an additional return of the original month and a refund within 3 years (ม.84/1). Reason: ม.82/3 ว.4 with ประกาศ 4/76; ม.84/1(1).
 - P-01 (item 12): keep as built (claim not before the month recorded, not after invoice month + 6). Reason: the ceiling is law (ม.82/3, ประกาศ 4); the floor is a system limit.
 
-Still open in this note: D-05-2 (item 11, Round 2 candidate); P-02, P-04, P-05 (items 13, 15, 16, pending evidence).
+Still open after round 1: D-05-2 (item 11, Round 2 candidate); P-02, P-04, P-05 (items 13, 15, 16, pending evidence).
+
+**Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed):**
+
+- D-05-2 (item 11): B, no hard warning at invoice month + 5; the window runs 6 months from the month after the invoice month (January invoice accepted in July, rejected in August). Reason: ประกาศ VAT 76; ruling 941.
+- P-03 (item 14): confirmed, keep as built; the buyer reduces input VAT in the month the credit note is received; debit notes keep the window. Reason: ม.82/10.
+
+Still open in this note: P-02, P-04, P-05 (items 13, 15, 16, pending evidence).
 
 ## Implementation consequences
 - Purchase document fields: invoice date, invoice month, received date, claim month, late-claim reason (ประกาศ 4 ข้อ 1),
@@ -107,10 +114,10 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 | Item | Maps to | Status |
 |---|---|---|
 | 10 | D-05-1 · R-05 | Ham ruling |
-| 11 | D-05-2 · R-05 | settled |
+| 11 | D-05-2 · R-05 | Ham ruling |
 | 12 | P-01 · R-05 | Ham ruling |
 | 13 | P-02 · R-05 | pending evidence |
-| 14 | P-03 · R-05 | settled |
+| 14 | P-03 · R-05 | Ham ruling |
 | 15 | P-04 · R-05 | pending evidence |
 | 16 | P-05 · R-05 | pending evidence |
 | ผ.18 | S-05-1 · R-05 | settled — mock differs |
@@ -126,8 +133,8 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 #### 11 — Input VAT claim through which month
 - Finding: Claim window = invoice month, then up to 6 months counted from the month after issue (January invoice: accepted in July, rejected in August), only for a ประกาศ 4 ข้อ 1 reason with the endorsement. No source for a hard warning at month 5.
 - Primary sources: ประกาศ VAT 76 https://www.rd.go.th/3386.html · กค 0811(กม.06)/พ.941 https://www.rd.go.th/23990.html
-- Status: settled
-- Ham: D-05-2 answered: matches Rec B (reject the M+5 warning). MASTER cites PEAK for the count; not design evidence, not used.
+- Status: Ham ruling (2026-12-08 round 2; research status was settled)
+- Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — D-05-2 B: no warning at invoice month + 5; the window runs 6 months from the month after the invoice month. Earlier: D-05-2 answered: matches Rec B (reject the M+5 warning). MASTER cites PEAK for the count; not design evidence, not used.
 
 #### 12 — Late-recorded invoice: which claim month
 - Finding: Legal frame is invoice month to invoice month + 6 with a necessary reason (ประกาศ 4 ข้อ 1) and the endorsement. The lower bound (not before the month the bill is recorded, not into a closed period) is a program limit, not law; RC asks to store the date the document was received and the reason. RC grade จำกัด, so not settled.
@@ -144,8 +151,8 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 #### 14 — Vendor credit note reduces input VAT when
 - Finding: Buyer reduces input VAT in the month the credit note is received (ม.82/10); seller reports in the issue month. Keep ม.82/9 (debit note) and 82/10 (credit note) apart; vendor debit notes stay inside the six-month window.
 - Primary sources: ม.82/3-82/10 https://www.rd.go.th/5206.html · ป.80/2542 https://www.rd.go.th/3574.html
-- Status: settled
-- Ham: interim item answered (P-03): matches the built default.
+- Status: Ham ruling (2026-12-08 round 2; research status was settled)
+- Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — P-03 confirmed: keep as built. Earlier: interim item answered (P-03): matches the built default.
 
 #### 15 — Unclaimable VAT on assets: capitalise
 - Finding: Accounting: unclaimable VAT is part of the asset cost (TAS 16 / TFRS for NPAEs). Tax: base and tax depreciation must be checked by the cause of non-claimability; ม.82/5(2) differs from the (4) and (6) exceptions. RC grade จำกัด.

@@ -134,7 +134,16 @@ Ham must rule on:
 - P-09 (item 26): keep as built. Reason: the law sets no tolerance.
 - Item 77: opening VAT / WHT payables are cleared by direct payment with evidence; no back-filing inside the program. Reason: no statute prescribes a program step (RC / MA ข้อ 77).
 
-Still open in this note: D-06-2 (item 18) and D-06-3 (item 19), Round 2 candidates; P-08 and P-11 (items 24, 25, Round 2 candidates); items 23 and ผ.26 (pending evidence).
+Still open after round 1: D-06-2 (item 18) and D-06-3 (item 19), Round 2 candidates; P-08 and P-11 (items 24, 25, Round 2 candidates); items 23 and ผ.26 (pending evidence).
+
+**Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed):**
+
+- D-06-2 (item 18): A without the "order pending" note; 1% for payments 1 ม.ค. 2569 to 31 ธ.ค. 2570 remitted through the ม.3 ปัณรส bank channel only, as effective-dated rows with an e-WHT flag. Reason: กฎกระทรวง 402; ท.ป.371/2569 is in force.
+- D-06-3 (item 19): the flag-only Rec; no automatic recalculation; keep the amounts withheld and remitted and flag candidates; the payee credits under ม.60 or claims a refund under ม.63; the payer's correction of an over-remittance is kept apart. Reason: no RD guidance prescribes a correction (กค 0811/07926).
+- P-08 (item 24): the interim refusal is reversed; an offset counts as a payment, so WHT applies; netting is allowed together with WHT. Reason: ม.50; ป.73/2541. ADR-0012.
+- P-11 (item 25): the interim default is reversed; an advance to a vendor that is consideration is withheld at payment; a refundable deposit is not. Reason: ป.73/2541 ข้อ 1. ADR-0012.
+
+Still open in this note: items 23 and ผ.26 (pending evidence).
 
 ## Implementation consequences
 - Rate table keyed by (income type, payee class, payer class, payment date, e-WHT flag) with effective_from/to; MR 402 rows
@@ -159,14 +168,14 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 | Item | Maps to | Status |
 |---|---|---|
 | 17 | D-06-1 · R-06 | Ham ruling |
-| 18 | D-06-2 · R-06 | settled — mock differs |
-| 19 | D-06-3 · R-06 | settled |
+| 18 | D-06-2 · R-06 | Ham ruling |
+| 19 | D-06-3 · R-06 | Ham ruling |
 | 20 | D-06-4 · R-06 | Ham ruling |
 | 21 | D-06-5 · R-06 | Ham ruling |
 | 22 | none · R-06 | settled — mock differs |
 | 23 | none · R-06 | pending evidence |
-| 24 | P-08 · R-06 | settled — mock differs |
-| 25 | P-11 · R-06 | settled — mock differs |
+| 24 | P-08 · R-06 | Ham ruling |
+| 25 | P-11 · R-06 | Ham ruling |
 | 26 | P-09 · R-06 | Ham ruling |
 | ผ.21 | S-06-1 · R-06 | settled |
 | ผ.22 | S-06-2 · R-06 | settled |
@@ -186,16 +195,16 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 #### 18 — ใช้ 1% ผ่านธนาคารทันทีหรือไม่
 - Finding: กฎกระทรวง 402 ให้หัก 1% กับการจ่าย 1 ม.ค. 2569 ถึง 31 ธ.ค. 2570 ผ่านช่องทางธนาคาร ม.3 ปัณรส เท่านั้น; ท.ป.371/2569 แก้ ท.ป.4/2528 (เปิดอ่านแล้ว 2026-12-08: สั่ง 17 พ.ย. 2569 ใช้บังคับ 1 ม.ค. 2569 อัตรา 1.0% เมื่อนำส่งด้วยวิธีตาม ม.3 ปัณรส สำหรับเงินได้ที่จ่ายถึง 31 ธ.ค. 2570; ดู DECISIONS D-06-2). ต้องมีแฟลก e-WHT + ขอบเขตประเภทเงินได้.
 - Primary sources: https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mr402.pdf; https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/tp371A.pdf; https://www.rd.go.th/5951.html (ม.3 ปัณรส); https://www.rd.go.th/3479.html
-- Status: settled — mock differs
+- Status: Ham ruling (2026-12-08 round 2; research status was settled — mock differs)
 - Mock: frontend/src/mocks/fixtures/wht-types.ts — today ไม่มีแฟลก e-WHT, ไม่มี 1% → research: อัตรา 1% เมื่อจ่ายผ่านช่องทางธนาคาร ภายในช่วงวันที่
-- Ham: D-06-2 answered: matches Rec A
+- Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — D-06-2 A without the "order pending" note: 1% to 31 ธ.ค. 2570 through the ม.3 ปัณรส bank channel only (ท.ป.371/2569). Earlier: D-06-2 answered: matches Rec A
 
 #### 19 — แก้รายการ ม.ค.-ต.ค. 2569 ที่หักปกติ
 - Finding: ห้ามคำนวณใหม่อัตโนมัติ; เก็บยอดที่หักและนำส่งจริง; แสดงแฟลกรายการที่เข้าข่ายให้ตัดสินใจ. MA ล้าสมัยข้อนี้. ตัวเลขประกอบ: 100,000 หัก 3,000 vs 1,000 ต่างกัน 2,000.
 - Primary sources: https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mr402.pdf; https://www.rd.go.th/5937.html (ม.50, 52)
-- Status: settled
+- Status: Ham ruling (2026-12-08 round 2; research status was settled)
 - Mock: — (ไม่มีพฤติกรรมเทียบเท่า)
-- Ham: D-06-3 answered: matches Rec (flag only, no auto-recalculate button)
+- Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — D-06-3 flag-only Rec: no automatic recalculation; the payee credits under ม.60 or claims under ม.63; the payer's correction of an over-remittance is kept apart. Earlier: D-06-3 answered: matches Rec (flag only, no auto-recalculate button)
 
 #### 20 — หัก 1% ผ่านธนาคาร ยังลง ภ.ง.ด.3/53 และ 50 ทวิ
 - Finding: เมื่อนำส่งผ่าน e-WHT สำเร็จ ไม่ต้องลงบรรทัด ภ.ง.ด.3/53 และไม่ออก 50 ทวิ; การลงซ้ำ = ยื่นซ้ำ (duplicate filing ไม่ใช่ "ผิดกฎหมาย" แต่ต้องแก้). Only for a successful e-WHT remittance; an ordinary transfer or an unsuccessful item keeps the normal ภ.ง.ด.3/53 + 50 ทวิ flow (RC). กฎกระทรวง 402 scope per item 18.
@@ -228,16 +237,16 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 #### 24 — หักกลบหรือตัดเงินล่วงหน้ากับใบแจ้งหนี้
 - Finding: การหักกลบถือเป็นการจ่าย จึงต้องหัก ณ ที่จ่ายตามปกติ; P-08 ที่ปฏิเสธการหักกลบ/ตัดล่วงหน้าของบิลที่มี WHT ไม่ตรง.
 - Primary sources: https://www.rd.go.th/5937.html (ม.50); https://www.rd.go.th/3580.html (ป.73/2541)
-- Status: settled — mock differs
+- Status: Ham ruling (2026-12-08 round 2; research status was settled — mock differs)
 - Mock: frontend/src/mocks/engine/settlement-records.ts:160 — today refuses netting → research: อนุญาต พร้อมหัก WHT
-- Ham: interim item answered (P-08)
+- Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — P-08 reversed: an offset counts as a payment, so WHT applies; netting is allowed together with WHT (ADR-0012). Earlier: interim item answered (P-08)
 
 #### 25 — มัดจำ/เงินล่วงหน้าผู้ขายต้องหักหรือไม่
 - Finding: ป.73/2541 ข้อ 1: เงินล่วงหน้าที่เป็นค่าตอบแทน → หักตอนจ่าย (20,000 × 3% = 600); มัดจำที่คืนได้ → ไม่หัก; ตรวจตามสัญญา.
 - Primary sources: https://www.rd.go.th/3580.html; https://www.rd.go.th/5937.html
-- Status: settled — mock differs
+- Status: Ham ruling (2026-12-08 round 2; research status was settled — mock differs)
 - Mock: frontend/src/mocks/engine/settlement-records.ts — today prepayment PV ไม่ลง WHT → research: หักเมื่อเป็นค่าตอบแทน
-- Ham: interim item answered (P-11)
+- Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — P-11 reversed: an advance that is consideration is withheld at payment; a refundable deposit is not (ADR-0012). Earlier: interim item answered (P-11)
 
 #### 26 — วงเงินตัดส่วนต่างและค่าธรรมเนียมธนาคาร
 - Finding: กฎหมายไม่กำหนด; เป็นนโยบายระบบ. ค่าตั้งต้น 100.00 (ค่าธรรมเนียมธนาคาร) / 1.00 (ปัดเศษ) เป็นทางเลือกของ Ham.

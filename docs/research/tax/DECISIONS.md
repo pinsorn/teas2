@@ -409,7 +409,7 @@ Settled by source:
 - **S-09-1** (ผ.31): settled — tax points by sale type; store each trigger date.
 - **S-09-2** (ผ.32): Ham ruling (2026-12-08 round 2; research status was settled — mock differs) — deposits and advances tied to the price are taxable on receipt; retention taxed on the gross progress payment, none on release. **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed):** the deposit and advance part, as P-10. The retention part is research (settled), not ruled.
 - **S-09-3** (ผ.33): settled — same-day consolidated invoice, narrow profile.
-- **ข้อ 34** (P-10): settled — mock differs; see `## P`.
+- **ข้อ 34** (P-10): Ham ruling (2026-12-08 round 2; research status was settled — mock differs); see `## P`.
 - Detail: R-09 note, section "Accountant research 2026-12".
 
 ## R-10 · เกณฑ์จดทะเบียน VAT (SP0 §6.5 G1)

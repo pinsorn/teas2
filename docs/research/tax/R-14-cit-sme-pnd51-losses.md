@@ -118,7 +118,16 @@ Ham must rule on:
 - D-14-3 (item 63): A, oldest loss first (FIFO) with a separate BOI loss pool. Reason: ใบแนบ ภ.ง.ด.50 หน้า 2 ข้อ 3–4; FR §1 ข้อ 63.
 - Item 79: keep as built, calendar fiscal year for now. Reason: the law facts do not contradict the interim rule.
 
-Still open in this note: D-14-2 / item 62 (accountant); D-14-1 (item 61) and D-14-4 (item 64), Round 2 candidates; S-14-4 / ผ.65 (pending evidence).
+Still open after round 1: D-14-2 / item 62 (accountant); D-14-1 (item 61) and D-14-4 (item 64), Round 2 candidates; S-14-4 / ผ.65 (pending evidence).
+
+**Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed):**
+
+- D-14-1 (item 61): A, "ภาษีที่ชำระขาด" = ½ × actual annual tax − ภ.ง.ด.51 tax paid, before WHT; the 20% surcharge only when the estimate is short by more than 25% without reasonable cause. Reason: ม.67 ตรี; ภ.ง.ด.51 instructions 7.2.1.
+- D-14-4 (item 64): B, show the statutory 20% plus a hint; no automated reduction ladder. Reason: ข้อ 16 relief is discretionary (ท.ป.81/2542).
+- Item 65: deduct eligible losses first, then the ป.52/2537 cap (2/102 for one group; 2/104 for each group when both reach the cap); replaces the group 06 interim "[SP-R] donation base". Reason: ป.52/2537.
+- Item 67: ภ.ง.ด.51 is paid to prepaid CIT; at year end CIT expense is booked against prepaid CIT and WHT receivable (1180), the rest to CIT payable, cleared when ภ.ง.ด.50 is paid; account codes and timing are TEAS spec; replaces the group 06 interim "[SP-R] CIT journal". Reason: accepted accounting practice (TFRS for NPAEs). ADR-0013.
+
+Still open in this note: D-14-2 / item 62 (accountant); S-14-4 / ผ.65 (pending evidence).
 
 ## Implementation consequences
 - Effective-dated rate tables: general 20%; SME 0/15/20 with thresholds 300,000 / 3,000,000. Entity flags: `paid_up_capital_at_period_end`,
@@ -143,13 +152,13 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 
 | Item | Maps to | Status |
 |---|---|---|
-| ข้อ 61 surcharge base | D-14-1 | settled — mock differs |
+| ข้อ 61 surcharge base | D-14-1 | Ham ruling |
 | ข้อ 62 five years or periods | D-14-2 | pending evidence |
 | ข้อ 63 oldest loss first | D-14-3 | Ham ruling |
-| ข้อ 64 surcharge reduction | D-14-4 | settled |
-| ข้อ 65 donation 2% base | none | settled — mock differs |
+| ข้อ 64 surcharge reduction | D-14-4 | Ham ruling |
+| ข้อ 65 donation 2% base | none | Ham ruling |
 | ข้อ 66 entertainment cap | none | settled |
-| ข้อ 67 year-end CIT journal | none | settled — mock differs |
+| ข้อ 67 year-end CIT journal | none | Ham ruling |
 | ข้อ 79 non-calendar fiscal year | none | Ham ruling |
 | ผ.62 rate and SME test | S-14-1 | settled — mock differs |
 | ผ.63 ภ.ง.ด.51 base | S-14-2 | settled — mock differs |
@@ -159,8 +168,8 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 #### 61 — Surcharge base for ภ.ง.ด.51 shortfall
 - Finding: Surcharge (ม.67 ตรี) = 20% of "ภาษีที่ชำระขาด", read as ½ × actual annual tax − ภ.ง.ด.51 tax paid, before WHT credit. Example 400,000 → 200,000 − 120,000 = 80,000 → 16,000. Only when the estimate is short by more than 25% without reasonable cause. The statute and instruction 7.2.1 give no numeric definition. RC confirms with conditions: the example holds for the estimate-short case; non-filing and actual six-month profit are separate cases in the ภ.ง.ด.51 instructions.
 - Primary sources: https://www.rd.go.th/fileadmin/tax_pdf/cit/2567/Ins51_240467.pdf · https://www.rd.go.th/5939.html · https://www.rd.go.th/3597.html
-- Status: settled — mock differs
-- Ham: D-14-1 answered: matches Rec A (the Ham answer itself is still unrecorded).
+- Status: Ham ruling (2026-12-08 round 2; research status was settled — mock differs)
+- Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — D-14-1 A: ½ × actual annual tax − ภ.ง.ด.51 tax paid, before WHT; 20% only when the estimate is short by more than 25% without reasonable cause. Earlier: D-14-1 answered: matches Rec A (the Ham answer itself is still unrecorded).
 
 #### 62 — Loss carry-forward: five years or periods
 - Finding: ม.65 ตรี(12) says "ไม่เกินห้าปีก่อนรอบระยะเวลาบัญชีปีปัจจุบัน" (five years) and กค 0702/2531 repeats it. FR §1 ข้อ 63 says "5 รอบระยะเวลาบัญชี" (five accounting periods); CS group 5 and MA ข้อ 62 say the same and count a short period as one. RC: core confirmed, a short period needs its own ruling or example. No source rules on short periods.
@@ -178,14 +187,14 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 #### 64 — Surcharge reduction: compute or show only
 - Finding: ท.ป.81/2542 ข้อ 16 covers only the ม.67 ตรี surcharge of ภ.ง.ด.51 (0.10% within 2 days, 0.50% within 2-7 days, other cases 1.5% per month, cap 20%), with filing and payment together and no written warning. ท.ป.369/2569 (from 3 ก.ค. 2569) amends ข้อ 14, 15, 17. ม.27 and ม.89/1 have a separate 0.75% per month rule on an approved extension. CS: show the statutory rate plus a hint, no automatic reduction.
 - Primary sources: https://www.rd.go.th/3361.html · https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/tp369A.pdf · https://www.rd.go.th/5943.html · https://www.rd.go.th/5209.html
-- Status: settled
-- Ham: D-14-4 answered: matches Rec B.
+- Status: Ham ruling (2026-12-08 round 2; research status was settled)
+- Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — D-14-4 B: the statutory 20% plus a hint; no automated ladder. Earlier: D-14-4 answered: matches Rec B.
 
 #### 65 — Base for the 2% donation cap
 - Finding: Deduct eligible tax losses first, then apply ป.52/2537. Base 600,000, one qualifying group of 50,000 → 600,000 × 2/102 = 11,764.71, add back 38,235.29. Both groups at the cap → 600,000 × 2/104 = 11,538.46 per group. The flat 12,000 is wrong.
 - Primary sources: https://www.rd.go.th/3595.html · https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/attechfile_p52.pdf#page=2 · https://www.rd.go.th/fileadmin/tax_pdf/cit/2568/300169Ins50.pdf#page=7
-- Status: settled — mock differs
-- Ham: interim item answered (2026-10-17 group 06 "donation base / line 17").
+- Status: Ham ruling (2026-12-08 round 2; research status was settled — mock differs)
+- Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — losses first, then ป.52/2537 (2/102 for one group; 2/104 each when both groups reach the cap); replaces the group 06 interim "donation base". Earlier: interim item answered (2026-10-17 group 06 "donation base / line 17").
 
 #### 66 — Entertainment expense deduction cap
 - Finding: Cap = 0.3% of the larger of revenue (before expenses) and paid-up capital at period end, at most 10,000,000 (กฎกระทรวง 143 as amended by 222); gifts at most 2,000 per person per occasion. Example revenue 20M, capital 5M, spent 80,000 → deduct 60,000, add back 20,000 (ภ.ง.ด.50 line 8.2). The cap matches the mock; the 2,000 gift limit is not modelled.
@@ -196,8 +205,8 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 #### 67 — Year-end CIT journal entries
 - Finding: Accepted accounting practice (option ก of the question; no Ham decision): (1) ภ.ง.ด.51 paid 80,000: Dr prepaid CIT / Cr bank; (2) year end: Dr 5600 200,000 / Cr prepaid CIT 80,000, Cr 1180 30,000, Cr CIT payable 90,000; (3) ภ.ง.ด.50 paid: Dr CIT payable 90,000 / Cr bank. Credits above tax go to a refundable asset. Invariant: 200,000 = 80,000 + 30,000 + 90,000. Codes and timing are TEAS spec, not law.
 - Primary sources: https://acpro-std.tfac.or.th/standard/2/-NPAEs · https://www.rd.go.th/fileadmin/tax_pdf/cit/2568/300169Ins50.pdf
-- Status: settled — mock differs
-- Ham: interim item answered (2026-10-17 group 06 "CIT journal").
+- Status: Ham ruling (2026-12-08 round 2; research status was settled — mock differs)
+- Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — ภ.ง.ด.51 is paid to prepaid CIT; at year end CIT expense against prepaid CIT and WHT receivable (1180), the rest to CIT payable, cleared when ภ.ง.ด.50 is paid; account codes and timing are TEAS spec (ADR-0013). Earlier: interim item answered (2026-10-17 group 06 "CIT journal").
 
 #### 79 — Non-calendar fiscal year support
 - Finding: Product scope. CIT, DBD statements and the VAT 1,800,000 threshold follow the company's accounting period (ม.65, พ.ร.ฎ. 432 ม.5(2)); employee annual returns (ภ.ง.ด.1ก, 50 ทวิ) follow the calendar year. The "over 90%" claim is removed (no survey). The research does not contradict the interim "calendar only for now" rule.

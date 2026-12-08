@@ -113,7 +113,14 @@ Ham must rule on:
 - Item 60 (supersedes the 2026-10-18 group 07 approval "work period = pay-date month"): ภ.ง.ด.1 uses the month of the actual transfer; SSO uses the month the wage fell due; store work month, wage due date and actual pay date; on-time pay gives the same result as before. Reason: ม.50(1), 52; SSA ม.47 วรรคสาม.
 - Item 78: opening PIT (2153) and SSO (2160) payables are cleared by direct payment with evidence; no back-filing inside the program. Reason: no statute prescribes a program step (RC / MA ข้อ 78).
 
-Still open in this note: D-13-1 / item 53 and item 58 and the สปส.1-10 month field of item 60 (accountant); D-13-2 / item 54 and S-13-4 / ผ.61 (pending evidence); D-13-4 (item 56, Round 2 candidate).
+Still open after round 1: D-13-1 / item 53 and item 58 and the สปส.1-10 month field of item 60 (accountant); D-13-2 / item 54 and S-13-4 / ผ.61 (pending evidence); D-13-4 (item 56, Round 2 candidate).
+
+**Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed):**
+
+- D-13-4 (item 56): B, a dated reduced-rate period per employer from a dated SSO table: wage-base ceiling 17,500 (2569–2571), 20,000 (2572–2574), 23,000 (from 2575), floor 1,650; area relief for employers registered in the 9 provinces for wage months ธ.ค. 2568 to พ.ค. 2569: ม.33 3% each side, ม.39 283 บาท a month. How the floor applies to a part month stays open (item 58). S-13-3 / ผ.60 (the same table, settled — mock differs) is not ruled separately. Reason: กฎกระทรวง 2568 ข้อ 3–5; ประกาศกระทรวงแรงงาน (ราชกิจจานุเบกษา เล่ม 143 ตอนพิเศษ 6 ง หน้า 7).
+- Item 57: withholding method by pay type (regular salary by the annual estimate, a bonus by the incremental method), not by issue order; replaces the 2026-10-18 group 07 interim "[SP-R] withholding method by issue order". Reason: RC ข้อ 57; ป.96/2543.
+
+Still open in this note: D-13-1 / item 53 and item 58 and the สปส.1-10 month field of item 60 (accountant); D-13-2 / item 54 and S-13-4 / ผ.61 (pending evidence).
 
 ## Implementation consequences
 - Dated SSO table (floor, ceiling, rate per side) plus a per-employer reduced-rate period (province, months, rate); tests:
@@ -139,8 +146,8 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; the 2
 | 53 | D-13-1 · R-13 | pending evidence |
 | 54 | D-13-2 · R-13 | pending evidence |
 | 55 | D-13-3 · R-13 | Ham ruling |
-| 56 | D-13-4 · R-13 | settled — mock differs |
-| 57 | none · R-13 | settled — mock differs |
+| 56 | D-13-4 · R-13 | Ham ruling |
+| 57 | none · R-13 | Ham ruling |
 | 58 | none · R-13 | pending evidence |
 | 59 | none · R-13 | Ham ruling |
 | 60 | none · R-13 | pending evidence |
@@ -174,16 +181,16 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; the 2
 #### 56 — อัตราสมทบลดพื้นที่ประสบภัย
 - Finding: ตารางเพดานมีวันที่: 17,500 (2569–2571), 20,000 (2572–2574), 23,000 (จาก 2575), ขั้นต่ำ 1,650. ธ.ค. 2568–พ.ค. 2569 ฝ่ายละ 3% ใน 9 จังหวัด ตามจังหวัดที่จดทะเบียน, ม.39 = 283 บาท, ส่วนเกินขอคืนได้. ตัวอย่าง 20,000 ก.ค. 2569 → 875 ต่อฝ่าย; 20,000 ก.พ. 2569 สงขลา → 525 ต่อฝ่าย.
 - Primary sources: https://ratchakitcha.soc.go.th/documents/54509.pdf; https://ratchakitcha.soc.go.th/documents/98728.pdf; https://ratchakitcha.soc.go.th/documents/100888.pdf; https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/f2ebf7a94c878bdc9fa50ccca33d19f1.pdf
-- Status: settled — mock differs
+- Status: Ham ruling (2026-12-08 round 2; research status was settled — mock differs)
 - Mock: frontend/src/mocks/fixtures/payroll-tables.ts — today 5% / 17,500 ค่าเดียว → research: ตารางมีวันที่ + มาตรการ 9 จังหวัด
-- Ham: D-13-4 answered: matches Rec B
+- Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — D-13-4 B: a dated reduced-rate period per employer from a dated SSO table with the area relief; how the 1,650 floor applies to a part month stays open (item 58). Earlier: D-13-4 answered: matches Rec B
 
 #### 57 — จ่ายเงินเดือนสองรอบในเดือน
 - Finding: คิดตามประเภทจ่าย: เงินเดือนประจำวิธีประมาณปี, โบนัสแบบส่วนเพิ่ม; ไม่ตาม "ลำดับการออก". Check multiple special payments, the year-end adjustment and the remaining periods (RC ข้อ 57).
 - Primary sources: https://www.rd.go.th/5937.html (ประมวลรัษฎากร ม.38–64); https://www.rd.go.th/3558.html (ป.96/2543)
-- Status: settled — mock differs
+- Status: Ham ruling (2026-12-08 round 2; research status was settled — mock differs)
 - Mock: frontend/src/mocks/engine/payroll.ts:90 — today ตามลำดับการออก (m2) → research: ตามประเภทจ่าย
-- Ham: interim item answered (withholding method by issue order)
+- Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — withholding method by pay type (regular salary by the annual estimate, a bonus by the incremental method), not by issue order; replaces the 2026-10-18 group 07 interim. Earlier: interim item answered (withholding method by issue order)
 
 #### 58 — ฐานค่าจ้าง 1,650 ใช้กับเดือนที่จ่ายไม่เต็ม
 - Finding: ยังไม่มีหลักฐานว่าผู้เข้าใหม่กลางเดือนใช้ขั้นต่ำเต็ม. ถ้าใช้ ขั้นต่ำต่อเดือนต่อคน ไม่ใช่ต่อสลิป (1,650 × 5% = 82.50 → 83). (หมายเหตุจาก MA เท่านั้น)

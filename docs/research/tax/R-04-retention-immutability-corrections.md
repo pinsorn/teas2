@@ -116,7 +116,13 @@ Gemini's manual strike-through rule and penalty amounts are not adopted (unsuppo
 
 - D-04-1 / S-04-3 (ผ.16): A, the no-trace-free-edit standard applies to all tenants (accepted Rec of ผ.16, whose question is D-04-1). Reason: binding for the named regimes (ฉบับ 89 ข้อ 12; ป.121/2545 ข้อ 6(1)(ค)); no source forbids the wider scope.
 
-Still open in this note: D-04-2 (item 8, Round 2 candidate); D-04-3 with ผ.17 and D-04-4 / item 9 (pending evidence).
+Still open after round 1: D-04-2 (item 8, Round 2 candidate); D-04-3 with ผ.17 and D-04-4 / item 9 (pending evidence).
+
+**Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed):**
+
+- D-04-2 (item 8): A, the retention floor is the longest applicable legal clock with a legal-hold flag; 10 years is a selectable tenant policy, not law. Reason: no source makes 10 years a minimum (กค 0706/4151).
+
+Still open in this note: D-04-3 with ผ.17 and D-04-4 / item 9 (pending evidence).
 
 ## Implementation consequences
 - Retention engine as data: per record class store `closing_date`, `filing_date`/`report_date`, `issue_date`, `cessation_date`,
@@ -142,7 +148,7 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 
 | Item | Maps to | Status |
 |---|---|---|
-| 8 | D-04-2 | settled |
+| 8 | D-04-2 | Ham ruling |
 | 9 | D-04-4 | pending evidence |
 | ผ.14 | S-04-1 | settled |
 | ผ.15 | S-04-2 | settled |
@@ -152,8 +158,8 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 #### 8 — Default retention horizon
 - Finding: Accounts and vouchers at least 5 years from the closing date, max 7 if DBD orders (พ.ร.บ.การบัญชี ม.14). VAT reports, invoices, copies at least 5 years from filing or report date, +2 years after cessation, max 7 by RD order (ม.87/3). 10 years is not a legal minimum (กค 0706/4151); keep it as a tenant policy. Test: Dec 2569 invoice filed 15 Jan 2570 → keep until at least 15 Jan 2575; FY2569 ledger closed 31 Dec 2569 → at least 31 Dec 2574.
 - Primary sources: พ.ร.บ.การบัญชี https://www.dbd.go.th/storage/law/9718f7ee-dd9f-463e-aa79-c7157355cec5.pdf · ม.87–90 https://www.rd.go.th/5209.html · กค 0706/4151 https://www.rd.go.th/28312.html · ม.105 ทวิ–จัตวา https://www.rd.go.th/5203.html
-- Status: settled
-- Ham: D-04-2 answered: matches Rec A (floor plus legal hold; 10 years selectable as a policy option).
+- Status: Ham ruling (2026-12-08 round 2; research status was settled)
+- Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — D-04-2 A: legal floor plus legal hold; 10 years a selectable tenant policy. Earlier: D-04-2 answered: matches Rec A (floor plus legal hold; 10 years selectable as a policy option).
 
 #### 9 — ภ.อ.11 reminder for electronic-only storage
 - Finding: ป.121/2545 ข้อ 7–8 refer to filing ภ.อ.11 for electronic keeping. RC: separate that process from the RD 02-2566 electronic-document standard and DBD accounting storage before showing a single warning to every company.

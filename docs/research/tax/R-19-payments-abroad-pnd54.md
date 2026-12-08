@@ -104,6 +104,12 @@ Ham must rule on:
 - D-19-2: B, foreign payer-borne tax is "in full" only, no "once" for ภ.ง.ด.54; net 100,000 at 15% → base 117,647.06, tax 17,647.06, ภ.พ.36 VAT 8,235.29. Reason: ป.104/2544 ข้อ 4. Item 50 stays pending evidence for the accountant.
 - D-19-3 (interim): no automatic zero-amount ภ.ง.ด.54; prompt the user case by case. Reason: the instructions are silent on nil returns. The filing duty (item 51) stays pending (accountant).
 
+Still open after round 1: items 50 and 51 (duty) and D-19-4 / item 52 (accountant).
+
+**Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed):**
+
+- S-19-3 (ผ.56): the ภ.พ.36 base when the payer bears the tax is "in full" (full consideration + borne tax; net 100,000 at 15% → 117,647.06, VAT 8,235.29), as the round-1 D-19-2 ruling. Reason: ป.104/2544 ข้อ 4.
+
 Still open in this note: items 50 and 51 (duty) and D-19-4 / item 52 (accountant).
 
 ## Implementation consequences
@@ -132,7 +138,7 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 | 52 | D-19-4 · R-19 | pending evidence |
 | ผ.54 | S-19-1 · R-19 | settled — mock differs |
 | ผ.55 | S-19-2 · R-19 | settled |
-| ผ.56 | S-19-3 · R-19 | settled — mock differs |
+| ผ.56 | S-19-3 · R-19 | Ham ruling |
 | ผ.57 | S-19-4 · R-19 | settled — mock differs |
 
 #### 49 — อัตราตามอนุสัญญาภาษีซ้อน
@@ -180,9 +186,9 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 #### ผ.56 — ฐาน ภ.พ.36
 - Finding: ฐาน = ค่าตอบแทนเต็มก่อนหัก + ภาษีที่ออกให้ (ป.104/2544 ข้อ 4); สุทธิ 100,000 ที่ 15% → ฐาน 117,647.06 ภาษี 8,235.29; อนุสัญญา/0% ไม่ยกเว้น ภ.พ.36. (VAT 7,000 ที่ฐาน 100,000)
 - Primary sources: https://www.rd.go.th/3549.html; https://www.rd.go.th/fileadmin/tax_pdf/vat/2568/pp36_010968.pdf
-- Status: settled — mock differs
+- Status: Ham ruling (2026-12-08 round 2; research status was settled — mock differs)
 - Mock: frontend/src/mocks/engine/filings/pp36.ts — today base = line net under a gross-up (lines 18, 22) → research: base = full consideration + borne tax
-- Ham: interim item answered (ภ.พ.36 gross-up base)
+- Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — the ภ.พ.36 base when the payer bears the tax is "in full", as the round-1 D-19-2 ruling. Earlier: interim item answered (ภ.พ.36 gross-up base)
 
 #### ผ.57 — ไม่ออก 50 ทวิ ตาม ม.70
 - Finding: ม.50 ทวิ ไม่รวม ม.70 จึงไม่ออก 50 ทวิ; e-remittance กฎกระทรวง 364 ใช้ได้; 1% ตาม 402 ใช้ไม่ได้.

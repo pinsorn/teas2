@@ -2,7 +2,7 @@
 
 | Status | Spec refs | Effective date checked |
 |---|---|---|
-| Partial → Ham | SP0 §6.2 I8, §6.5 G2 | 2026-10-14 |
+| Ham ruling | SP0 §6.2 I8, §6.5 G2 | 2026-10-14 |
 
 ## Question
 When is VAT on services from abroad due under ม.83/6, how and by when is ภ.พ.36 filed, and whether and in which month the
@@ -74,7 +74,13 @@ Ham must rule on:
 
 - Items 47 and S-07-3 (ผ.52): foreign payer-borne tax uses "in full" only; net 100,000 at 15% → base 117,647.06, tax 17,647.06, ภ.พ.36 VAT 8,235.29. Reason: ป.104/2544 ข้อ 4 adds the borne tax iteratively.
 
-Still open in this note: D-07-1 (item 46, Round 2 candidate).
+Still open after round 1: D-07-1 (item 46, Round 2 candidate).
+
+**Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed):**
+
+- D-07-1 (item 46): A, the ภ.พ.36 VAT is claimed as input VAT in the month the ภ.พ.36 is filed and the tax remitted, with the RD receipt; no earlier or later month. Reason: ป.104/2544 ข้อ 5; ruling 868.
+
+Still open in this note: none; every point is ruled or settled by source, so the status is Ham ruling.
 
 ## Implementation consequences
 - Trigger the ภ.พ.36 item on payment date (not bill date); fields: service type (electronic / other), Thai use, payer VAT
@@ -97,7 +103,7 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 | Item | Maps to | Status |
 |---|---|---|
 | 45 | none · R-07 | settled — mock differs |
-| 46 | D-07-1 · R-07 | settled |
+| 46 | D-07-1 · R-07 | Ham ruling |
 | 47 | none · R-07 | Ham ruling |
 | 48 | none · R-07 | settled — mock differs |
 | ผ.50 | S-07-1 · R-07 | settled — mock differs |
@@ -114,8 +120,8 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 #### 46 — ภ.พ.36 input VAT credit month
 - Finding: The credit is claimed in the month the ภ.พ.36 is filed and the RD receipt obtained (ป.104 ข้อ 5); ruling กค 0706(กม.07)/พ./868 (not "0811/868") supports an additional ภ.พ.30 for the receipt month and says ค.10 alone is not an additional return; the receipt counts as a tax invoice (ม.86/14).
 - Primary sources: ป.104/2544 https://www.rd.go.th/3549.html · กค 0706(กม.07)/พ./868 https://www.rd.go.th/25561.html · ม.83-84 https://www.rd.go.th/5207.html
-- Status: settled
-- Ham: D-07-1 answered: matches Rec A (lock to the remittance month). Gemini's later-month option stays unsourced.
+- Status: Ham ruling (2026-12-08 round 2; research status was settled)
+- Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — D-07-1 A: the credit goes in the month the ภ.พ.36 is filed and the tax remitted, with the RD receipt. Earlier: D-07-1 answered: matches Rec A (lock to the remittance month). Gemini's later-month option stays unsourced.
 
 #### 47 — ภ.พ.36 base when payer bears WHT
 - Finding: Base = full fee before WHT; the tax the payer bears is added into the base (ป.104/2544 ข้อ 4; R-07 reads it as iterated to convergence). Vector (HB §7): net 100,000, payer bears 15% in full, base 117,647.06 (= 100,000 / 0.85), WHT 17,647.06, VAT 7% = 8,235.29 (RC ข้อ 47 same). The "once" wording of DECISIONS D-06-1 describes a different mode: tax added once, first-round tax only (DEC example: base 10,300, tax 309, payee nets 9,991). R-07 (b) and S-07-3 say the method belongs with R-06 / D-06-1. Not picked here.

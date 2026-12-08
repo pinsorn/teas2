@@ -75,7 +75,13 @@ Opened 2026-10-14; law stated as of 2026-10-14. gemini.md URLs unwrapped from `g
 
 - D-09-1 (item 32): B, special tax points deferred behind a manual tax-point override. Reason: ม.78–78/3 and กฎกระทรวง 189 vary by transaction type.
 
-Still open in this note: D-09-2 / item 33 (pending evidence); P-10 (item 34, Round 2 candidate).
+Still open after round 1: D-09-2 / item 33 (pending evidence); P-10 (item 34, Round 2 candidate).
+
+**Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed):**
+
+- P-10 (item 34) and the deposit part of S-09-2 (ผ.32): the interim default is reversed; a deposit or advance that forms part of the price creates output VAT when received; exceptions: returnable-container deposits and qualifying rent deposits. The retention part of ผ.32 is research (settled), not ruled. Reason: ป.73/2541 ข้อ 2; ม.78/1(1). ADR-0012.
+
+Still open in this note: D-09-2 / item 33 (pending evidence).
 
 ## Implementation consequences
 - Store delivery, title transfer, payment, invoice, instalment-due and use dates; tax point = earliest applicable per
@@ -101,9 +107,9 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 |---|---|---|
 | 32 | D-09-1 | Ham ruling |
 | 33 | D-09-2 | pending evidence |
-| 34 | P-10 | settled — mock differs |
+| 34 | P-10 | Ham ruling |
 | ผ.31 | S-09-1 | settled |
-| ผ.32 | S-09-2 | settled — mock differs |
+| ผ.32 | S-09-2 | Ham ruling |
 | ผ.33 | S-09-3 | settled |
 
 #### 32 — Special tax points: automatic or manual
@@ -121,8 +127,8 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 #### 34 — VAT on customer deposits and advances
 - Finding: Deposits, advances and booking money linked to the price are taxable when received (ป.73/2541 ข้อ 2; ม.78/1(1)), with an invoice at receipt and deduction at the final invoice. Exceptions: returnable containers, rent deposits meeting ป.74/2541 conditions. Retention money: VAT on the gross progress payment, none on release. Test: 30% deposit then delivery → VAT on 30% then on 70%. MA example: receipt 10,700 → output VAT 700.
 - Primary sources: ป.73/2541 https://www.rd.go.th/3580.html · ป.74/2541 https://rd.go.th/3578.html · ม.77–79 https://www.rd.go.th/5205.html
-- Status: settled — mock differs
-- Ham: interim item P-10 answered, REVERSED: the built default (no VAT on a deposit, tax point open) is wrong. Not a conflict with a recorded ruling.
+- Status: Ham ruling (2026-12-08 round 2; research status was settled — mock differs)
+- Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — P-10 reversed: a deposit or advance that forms part of the price creates output VAT when received; exceptions: returnable-container deposits, qualifying rent deposits (ADR-0012). Earlier: interim item P-10 answered, REVERSED: the built default (no VAT on a deposit, tax point open) is wrong. Not a conflict with a recorded ruling.
 
 #### ผ.31 — Tax points by sale type
 - Finding: Goods: delivery, or earlier title transfer, payment or invoice (ม.78(1)); hire-purchase: each due date or earlier payment or invoice (ม.78(2)); services: payment or earlier invoice or use (ม.78/1(1)), staged by part; invoice immediately (ม.86). Keep delivery, title, payment, invoice, due and use dates.
@@ -133,8 +139,8 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 #### ผ.32 — Deposits and retention money
 - Finding: Same rule as item 34 (ป.73/2541 ข้อ 2–3, ข้อ 1(2)(ข)). RC: confirm the business type and the retention conditions before applying exceptions.
 - Primary sources: ป.73/2541 https://www.rd.go.th/3580.html · ป.74/2541 https://rd.go.th/3578.html
-- Status: settled — mock differs
-- Ham: interim item P-10 answered (reversed).
+- Status: Ham ruling (2026-12-08 round 2; research status was settled — mock differs)
+- Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — the deposit and advance part, as P-10; the retention part is research (settled), not ruled. Earlier: interim item P-10 answered (reversed).
 
 #### ผ.33 — Same-day consolidated invoice
 - Finding: Repeat same-kind sales to one buyer may be covered by one same-day invoice (ป.86/2542 ข้อ 1 as amended by ป.155/2560). Test profile: same buyer, same kind, paid on the spot.

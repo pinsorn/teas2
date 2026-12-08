@@ -8,7 +8,7 @@
 | R-04 | Retention periods for accounting and tax documents (พ.ร.บ.การบัญชี, ประมวลรัษฎากร), immutability of electronic records, how recorded entries may be corrected | §6.2 I5, §7.12 | B4 | Partial → Ham |
 | R-05 | Input VAT: claim window and month, vendor not VAT-registered, forbidden input VAT (ม.82/5) and its treatment as cost, documents that qualify | §6.2 I6 | B2 | Partial → Ham |
 | R-06 | WHT: rates by income type for companies vs individuals, payer modes incl. gross-up once vs every time, routing to ภ.ง.ด.2/3/53, 50 ทวิ contents incl. the "ลำดับที่ ในแบบ" box, deadlines | §6.2 I7 | B3 | Partial → Ham |
-| R-07 | Reverse charge ม.83/6: when VAT on imported services is due, ภ.พ.36 filing, whether and in which month it is claimable as input VAT in ภ.พ.30 | §6.2 I8, §6.5 G2 | B2 | Partial → Ham |
+| R-07 | Reverse charge ม.83/6: when VAT on imported services is due, ภ.พ.36 filing, whether and in which month it is claimable as input VAT in ภ.พ.30 | §6.2 I8, §6.5 G2 | B2 | Ham ruling |
 | R-08 | Cancelling and reissuing a wrong tax invoice / receipt (what may change, date of the new one, reference wording); CN/DN conditions ม.86/9–86/10 (reasons, contents, caps vs the original, timing) | §6.2 I9, §6.5 G3 | B1 | Partial → Ham |
 | R-09 | Tax point (ม.78, ม.78/1) for goods and services, deposits and advance payments, instalments; when the tax invoice must be issued | §6.3, §5.11 | B1 | Partial → Ham |
 | R-10 | VAT registration threshold (ม.85/1): amount, which revenue counts, when to register; what a non-VAT company should monitor | §6.5 G1 | B2 | Partial → Ham |
