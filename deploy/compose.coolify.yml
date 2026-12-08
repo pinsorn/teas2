@@ -1,0 +1,81 @@
+# Test stack on Coolify: the SP3 staging topology (deploy/README.md, "API staging runbook") as ONE Coolify resource, for trying TEAS 2 out.
+# Coolify: Docker Compose build pack, repository pinsorn/teas2, base directory /deploy, Docker Compose location /compose.coolify.yml.
+# Domain: set on the `web` service only (https://<host>:3000). The API has no public route here: the BFF reaches it on the stack's own network,
+# so /api/v1, /mcp, /health and /version are not public in this stack (the four-resource runbook routes them).
+#
+# No secret is in this file. Every ${SERVICE_PASSWORD_*} is a Coolify magic variable: Coolify generates it on the first deploy, stores it, and
+# reuses it on every later deploy (the same name = the same value in every service that names it).
+#
+# Order of a deploy: postgres (first start of an empty volume: roles + database) -> migrator (migrate, then bootstrap-admin once) -> seed (two
+# test companies for the admin) and api -> web. The set-password link of the first admin is the migrator's stdout on the FIRST deploy (valid 24 h).
+services:
+  postgres:
+    build: { context: .., dockerfile: deploy/db/postgres.Dockerfile }
+    environment:
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_PGSUPER}
+      TEAS_MIGRATOR_PW: ${SERVICE_PASSWORD_TEASMIGRATOR}
+      TEAS_APP_PW: ${SERVICE_PASSWORD_TEASAPP}
+    volumes:
+      - pg-data:/var/lib/postgresql   # postgres 18 keeps PGDATA under /var/lib/postgresql/18
+    healthcheck:
+      # TCP, not the socket: during the init scripts the temporary server listens on the socket only, and the migrator connects over TCP
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U postgres -d teas']
+      interval: 5s
+      timeout: 3s
+      retries: 60
+
+  migrator:
+    build: { context: .., dockerfile: deploy/backend/Dockerfile, target: migrator }
+    restart: 'no'
+    entrypoint: ['sh', '-c']
+    # bootstrap-admin exits 1 once the admin exists (every later deploy): that is not a failed deploy
+    command:
+      - 'dotnet Teas.Migrator.dll migrate && { dotnet Teas.Migrator.dll bootstrap-admin --email "${TEAS_ADMIN_EMAIL:-admin@teas2.test}" --name "${TEAS_ADMIN_NAME:-TEAS admin}" || true; }'
+    environment:
+      TEAS_MIGRATOR_CS: Host=postgres;Database=teas;Username=teas_migrator;Password=${SERVICE_PASSWORD_TEASMIGRATOR}
+      TEAS_PUBLIC_URL: ${TEAS_PUBLIC_URL:-https://teas2.kazaki-rio.com}
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  seed:
+    build: { context: .., dockerfile: deploy/db/postgres.Dockerfile }
+    restart: 'no'
+    entrypoint: ['psql']
+    command: ['-h', 'postgres', '-U', 'postgres', '-d', 'teas', '-v', 'ON_ERROR_STOP=1', '-v', 'email=${TEAS_ADMIN_EMAIL:-admin@teas2.test}', '-f', '/seed/seed-staging.sql']
+    environment:
+      PGPASSWORD: ${SERVICE_PASSWORD_PGSUPER}
+    depends_on:
+      migrator: { condition: service_completed_successfully }
+
+  api:
+    build: { context: .., dockerfile: deploy/backend/Dockerfile, target: api }
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production   # never Development: the startup guards and the Secure session cookie are on
+      ConnectionStrings__Teas: Host=postgres;Database=teas;Username=teas_app;Password=${SERVICE_PASSWORD_TEASAPP}
+      TEAS_BFF_SECRET: ${SERVICE_PASSWORD_64_BFFSECRET}
+      TEAS_PUBLIC_URL: ${TEAS_PUBLIC_URL:-https://teas2.kazaki-rio.com}
+      TEAS_VERSION: ${TEAS_VERSION:-coolify-test}
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: 'true'   # the API port is reachable only on this stack's network (no domain, no host port)
+    volumes:
+      - api-files:/data/files       # TEAS_FILES_DIR (image default)
+      - api-dp-keys:/data/dp-keys   # TEAS_DP_KEYS_DIR: without the key ring a restart makes every stored TOTP secret unreadable
+    depends_on:
+      migrator: { condition: service_completed_successfully }
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/frontend/Dockerfile
+      args:
+        NEXT_PUBLIC_API_MOCKING: enabled   # the mock worker answers every route that is not live yet
+        NEXT_PUBLIC_API_MODE: hybrid       # live routes 1-33 go to the API through the BFF
+    environment:
+      TEAS_API_INTERNAL_URL: http://api:8080
+      TEAS_BFF_SECRET: ${SERVICE_PASSWORD_64_BFFSECRET}
+      TEAS_TRUSTED_PROXY_HOPS: ${TEAS_TRUSTED_PROXY_HOPS:-1}   # Traefik; Cloudflare in front: see deploy/README.md section 3 before raising it
+    depends_on: [api]
+
+volumes:
+  pg-data:
+  api-files:
+  api-dp-keys:
