@@ -271,8 +271,8 @@ Settled by source:
 - **D-06-3** (ข้อ 19): settled — no automatic recalculation; keep actual withheld / remitted amounts and flag candidates. vs Rec (flag only): matches. https://www.rd.go.th/5937.html
 - **D-06-4** (ข้อ 20): settled — mock differs — a successful e-WHT remittance means no ภ.ง.ด.3/53 line and no 50 ทวิ (a duplicate filing otherwise). Only for a successful e-WHT remittance; an ordinary transfer or unsuccessful item keeps the normal flow (RC). vs Rec B ("file as usual"): reverses. https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mr402.pdf · https://www.rd.go.th/5951.html
 - **D-06-5** (ข้อ 21): product choice — general 15% ภ.ง.ด.2 confirmed with conditions; v1 scope and exempt interest types open. vs Rec B: partial. https://www.rd.go.th/5937.html
-- **S-06-1** (ผ.21): confirmed — main WHT rates per กฎกระทรวง 144 and ท.ป.4/2528.
-- **S-06-2** (ผ.22): confirmed — payer-class limits; ม.40(2) to individuals uses ภ.ง.ด.1.
+- **S-06-1** (ผ.21): settled — main WHT rates per กฎกระทรวง 144 and ท.ป.4/2528.
+- **S-06-2** (ผ.22): settled — payer-class limits; ม.40(2) to individuals uses ภ.ง.ด.1.
 - **S-06-3** (ผ.23): settled — mock differs — ภ.ง.ด.3 / 53 monthly; 1ก / 1ก พิเศษ Feb; 2ก / 3ก Jan; not one deadline.
 - **S-06-4** (ผ.24): settled — mock differs — "in full" iterates, "once" adds a fixed amount once.
 - **S-06-5** (ผ.25): settled — mock differs — กฎกระทรวง 402 scope (bank channel, 1 Jan 2569 to 31 Dec 2570).
@@ -501,8 +501,8 @@ Settled by source:
 - **D-13-2** (ข้อ 54): pending evidence — ม.47 core amounts confirmed; other caps unverified. vs Rec A: matches. https://www.rd.go.th/5937.html
 - **D-13-3** (ข้อ 55): settled — mock differs — round per insured person, 50 satang up (ม.46 วรรคห้า): 82.50 → 83, 500.525 → 501, 500.49 → 500. Resolves the "more" Rec. https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/44f803b3b47fc4ff34da59410ae8680c.pdf#page=14
 - **D-13-4** (ข้อ 56): settled — mock differs — dated wage-base table (17,500 for 2569-2571; 20,000 for 2572-2574; 23,000 from 2575; floor 1,650) plus 9-province relief at 3% each side Dec 2568 to May 2569 by registration province. vs Rec B: matches. https://ratchakitcha.soc.go.th/documents/54509.pdf · https://ratchakitcha.soc.go.th/documents/98728.pdf
-- **S-13-1** (ผ.58): confirmed — salary WHT by ป.96/2543 annual-estimate method.
-- **S-13-2** (ผ.59): confirmed — ม.47 main allowances.
+- **S-13-1** (ผ.58): settled — salary WHT by ป.96/2543 annual-estimate method.
+- **S-13-2** (ผ.59): settled — ม.47 main allowances.
 - **S-13-3** (ผ.60): settled — mock differs — 5% each side with the dated base table; mock has a single value.
 - **S-13-4** (ผ.61): pending evidence — online due date and 1ก tick details unconfirmed (tie to 45 / 53).
 - **ข้อ 57** (no D-id): settled — mock differs — method by pay type (salary regular, bonus marginal), not issue order; check multiple special payments, the year-end adjustment and the remaining periods (RC ข้อ 57).
@@ -716,8 +716,8 @@ Settled by source:
 - **D-18-2** (ข้อ 81): pending evidence — two channels; RD publishes no ภ.พ.30 import layout. vs Rec A: matches. https://efiling.rd.go.th/rd-cms/ask
 - **D-18-3** (ข้อ 82): pending evidence — 135-char (2010) vs e-Service .xlsx unconfirmed. vs Rec B: partial. https://www.sso.go.th/eservices/web/UserManual.pdf
 - **D-18-4** (ข้อ 83): pending evidence — form dates settled (สปส.1-10 ฉบับ 2 พ.ศ. 2568 from 1 Jan 2569; new ภ.พ.30 from 1 Mar 2569); open: RD Prep minimum version 1.3.2+ has no release note or official notice. vs Rec A: matches on dates; version open. https://www.rd.go.th/7049.html
-- **S-18-1** (ผ.74): confirmed — central format V2.0 text file (updated 16 Jun 2568); it is the SWC / SWC-UI format, separate from the RD Prep import; the ภ.ง.ด.3 spec has "record ไม่เกิน 3 รายการ" and the 3 and 53 columns are read separately.
-- **S-18-2** (ผ.75): confirmed — RD Prep imports delimited files by mapping and produces .rdx.
+- **S-18-1** (ผ.74): settled — central format V2.0 text file (updated 16 Jun 2568); it is the SWC / SWC-UI format, separate from the RD Prep import; the ภ.ง.ด.3 spec has "record ไม่เกิน 3 รายการ" and the 3 and 53 columns are read separately.
+- **S-18-2** (ผ.75): settled — RD Prep imports delimited files by mapping and produces .rdx.
 - **S-18-3** (ผ.76): pending evidence — no RD-published ภ.พ.30 import layout.
 - **S-18-4** (ผ.77): pending evidence — 135-char sample is from 2010; current acceptance unconfirmed.
 - Detail: R-18 note, section "Accountant research 2026-12".
@@ -762,7 +762,7 @@ Settled by source:
 - **D-19-3** (ข้อ 51): pending evidence — case by case, no automatic zero filing; COR-attachment policy open. vs Rec B: partial (consistent only as an optional prompt). https://www.rd.go.th/5939.html
 - **D-19-4** (ข้อ 52): pending evidence — classify per contract (กค 0702/1626: A cloud/SaaS, B and C custom programming); default FOR-SVC 40(8) 15% is unsafe. vs Rec C: matches. https://www.rd.go.th/67737.html · https://www.rd.go.th/28754.html
 - **S-19-1** (ผ.54): settled — mock differs — ม.70 scope and rates (15%; dividends 10%; treaty).
-- **S-19-2** (ผ.55): confirmed — in-full gross-up N/(1−r); the form records only borne or deducted.
+- **S-19-2** (ผ.55): settled — in-full gross-up N/(1−r); the form records only borne or deducted.
 - **S-19-3** (ผ.56): settled — mock differs — ภ.พ.36 base = full consideration + borne tax (117,647.06 / 8,235.29 for net 100,000 at 15%).
 - **S-19-4** (ผ.57): settled — mock differs — no 50 ทวิ for ม.70; MR 364 applies, MR 402 does not.
 - Detail: R-19 note, section "Accountant research 2026-12".

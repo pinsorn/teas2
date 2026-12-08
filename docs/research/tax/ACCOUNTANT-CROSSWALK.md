@@ -39,11 +39,16 @@ DEC = [DECISIONS.md](DECISIONS.md).
 A row with several facets takes the strictest status, in this order: conflict > pending evidence > product choice >
 settled — mock differs > settled. The outcome names the other facets.
 
-Status notes. These rows are `settled` although part of their evidence is unopened or was corrected, for the reason given:
+Status notes. These settled-type rows keep their status although part of their evidence is unopened or was corrected, for
+the reason given:
 18 (กฎกระทรวง 402 checked by Sana, HB §3; the ท.ป.371/2569 text was not opened) · 45 (HB §4 lists it settled; the
 8 มี.ค. 2570 date belongs to item 53) · 46 (RC confirms the main result; the outcome corrects the ruling number) ·
 ผ.45 (RC grades it แก้; the outcome states the correction) · ผ.60 (ceilings confirmed; the nine-province relief verified by
 Sana, HB §3).
+These `settled` rows name a mock that agrees with the rule today: 42 (the mock has one 7% rate, so a CN / DN takes the
+same rate as its invoice; reading the rate from the referenced invoice matters once a dated table exists) · ผ.45 (the mock
+has no 9% + 1% formula and one rate for every tax point; the dated table and the expiry block are recorded under ผ.44) ·
+64 (the mock does not compute the reduction, as the rule says; the missing 20% amount and hint are recorded under ผ.64).
 
 Columns: id · topic · maps to (D-xx / S-xx / P-xx and the R-NN note; "none" = no D-point) · outcome (one line) ·
 source (the files that grade it) · status · mock file (`frontend/src/mocks/…`; "—" = none named).
@@ -76,7 +81,7 @@ kept as built").
 - 57 — `frontend/src/mocks/engine/payroll.ts` withholds by issue order; the rule is by payment type.
 - ผ.56 — `frontend/src/mocks/engine/filings/pp36.ts` keeps the line net as the ภ.พ.36 base under a gross-up; the base is the
   full consideration plus the borne tax.
-- ผ.57 — `syncWts` issues a 50 ทวิ for every WHT line, ภ.ง.ด.54 included; none is issued for a ม.70 payment.
+- ผ.57 — `frontend/src/mocks/engine/wht-certificates.ts` (`syncWts`) issues a 50 ทวิ for every WHT line, ภ.ง.ด.54 included; none is issued for a ม.70 payment.
 - 56 — `frontend/src/mocks/fixtures/payroll-tables.ts` has one 5% rate and one 17,500 ceiling; the rule has dated ceilings
   (17,500 / 20,000 / 23,000) and the nine-province relief.
 
