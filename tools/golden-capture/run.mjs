@@ -8,8 +8,9 @@
 //                  S-17 is only meaningful in a full run: its month returns take in every document of S-01..S-12.
 //   --onboard      first boot of an empty TEAS 1: create the super-admin (BootstrapAdminEndpoints) and the instance
 //                  keys (InstanceSetupEndpoints), then continue into the normal run in this same process. Credentials
-//                  come from TEAS1_ADMIN_USER / TEAS1_ADMIN_PASSWORD, which the operator sets in the shell beforehand (both required,
-//                  checked before any HTTP call). The AES instance key is generated in memory per call. Nothing is printed,
+//                  come from tools/golden-capture/.env.local (gitignored, never committed) or the shell env; the shell wins (both
+//                  required, checked before any HTTP call). --onboard creates the super-admin with that pair, so every later
+//                  run (Task 8 Step 5, Task 9) logs in with the same one. The AES instance key is generated in memory per call. Nothing is printed,
 //                  logged or written.
 //   --out <dir>    output folder (default fixtures/golden/teas1).
 //
@@ -20,7 +21,7 @@
 //
 // Env (never printed): TEAS1_ADMIN_USER, TEAS1_ADMIN_PASSWORD.
 // Status of every TEAS 1 route and body in this tool: unverified until Task 8 Step 5 / Task 9 run it live.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -272,6 +273,9 @@ async function capture(item, scn, results, client, ctx) {
 
 export async function main(argv) {
   const args = parseArgs(argv);
+  // loadEnvFile never overrides a variable already set in the shell (checked on Node 24); keys and values are never logged.
+  const envFile = join(dirname(fileURLToPath(import.meta.url)), '.env.local');
+  if (existsSync(envFile)) process.loadEnvFile(envFile);
   const user = need('TEAS1_ADMIN_USER'); // fail before any HTTP call
   const password = need('TEAS1_ADMIN_PASSWORD');
   if (args.onboard) await onboard(args.base);
