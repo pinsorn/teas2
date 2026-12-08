@@ -43,7 +43,7 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
 | S-12 | Non-VAT vendor + forbidden input VAT (entertainment) | R-05 | no | — |
 | S-13 | Invoice (accrual) + receipt | R-11 | no | — |
 | S-14 | Standalone receipt (TEAS 1 cash-basis path, G1 delta) | R-11, G1 | yes | — |
-| S-15 | Payroll month: full month + mid-month hire | R-13, V-04 (not reached since 2026-12-09: E-002 is hired on day 2, and both wages are above the 17,500 ceiling, so each SSO line is 875), V-06, ADR-0009 | yes | — |
+| S-15 | Payroll month: full month + mid-month hire | R-13, V-04 (since 2026-12-09 E-002 is hired on day 2 at 15,000: a fraction in a 31-day month or February; December 14,516.13 → SSO 726, TEAS 1 725.81), V-06, ADR-0009 | yes | — |
 | S-16 | Fixed asset: buy, depreciate 2 months, dispose | R-16, G4 | yes | — |
 | S-17 | Month returns over S-01..S-12 | R-07, R-12, G2, V-13, D-07-1, ADR-0014, D-01-1 | yes | item 52 (via S-11) |
 | S-18 | Expense claim with forbidden input VAT | R-05 | no | — |
@@ -96,7 +96,7 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
   own series (`run.mjs`), so a file does not depend on which scenarios ran before it.
 - Capture day (2026-12-09): TEAS 1 refuses a payment voucher not dated Bangkok today
   (`PaymentVoucherDtos.cs:102-104`), so a back-dated November 2026 capture is not possible. The capture runs on day 10
-  or later of the run month (Bangkok): the runner hires E-002 on day 2 (S-15, amended 2026-12-09 from day 16) and
+  or later of the run month (Bangkok): the runner hires E-002 on day 2 (S-15, amended 2026-12-09 from day 16; salary 15,000 from 30,000) and
   acquires S-16's asset on day 10, and runs the payroll and the disposal on the run day. The Task 9 commit records the
   capture date. Both runs of Task 9 Step 4 run on the same Bangkok day and neither crosses Bangkok midnight: the
   normaliser writes dates as offsets from the run day, so month-anchored dates (due dates, month ends, hire day 2,

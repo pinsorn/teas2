@@ -22,7 +22,7 @@ Dated note 2026-12-08 round 3 (recorded 2026-12-09): V-14 was added after Ham's 
 | V-01 | 65 | Donation cap, one group (2/102) | Ham ruling (2026-12-08 round 2); mock differs | S-19 |
 | V-02 | 65 | Donation cap, both groups (2/104) | Ham ruling (2026-12-08 round 2); mock differs | S-19b |
 | V-03 | 47 | ภ.พ.36 base when the payer bears 15% WHT in full | Ham ruling (2026-12-08: in full only for foreign payments); mock differs | S-11 → S-20 |
-| V-04 | 55 | SSO contribution rounding per insured person | Ham ruling (2026-12-08); mock differs | engine unit vectors; S-21; feeds S-15 (no fraction since 2026-12-09) |
+| V-04 | 55 | SSO contribution rounding per insured person | Ham ruling (2026-12-08); mock differs | engine unit vectors; S-21; feeds S-15 (a fraction in a 31-day month or February) |
 | V-05 | 58 | SSO wage floor 1,650 | settled — mock differs (2026-12-09) | S-21 (full month); S-21b (part month) |
 | V-06 | 56 | SSO wage-base ceiling by year | Ham ruling (2026-12-08 round 2, D-13-4 B); mock differs | S-15 |
 | V-07 | 56 | 9-province SSO relief | Ham ruling (2026-12-08 round 2, D-13-4 B); mock differs | S-22 |
@@ -84,9 +84,10 @@ Dated note 2026-12-08 round 3 (recorded 2026-12-09): V-14 was added after Ham's 
 - **Sources:** [พ.ร.บ.ประกันสังคม ม.46](https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/44f803b3b47fc4ff34da59410ae8680c.pdf#page=14) (FR §1 ข้อ 55).
 - **Mock today:** `frontend/src/mocks/engine/payroll.ts` (`ssoOf`) — 5% in satang, no baht rounding.
 - **Scenario:** engine-level unit vectors; also changes the SSO lines of **S-15**. Whether the SSO portal accepts
-  the exported file is a separate open point (items 80–82). Dated note 2026-12-09: S-15 now hires E-002 on day 2, so
-  both S-15 wages are above the 17,500 ceiling and each SSO line is 875 with no fraction; S-15 no longer exercises this
-  rounding, which S-21 (82.50 → 83) and the engine unit vectors still do.
+  the exported file is a separate open point (items 80–82). Dated note 2026-12-09: S-15 now hires E-002 on day 2 at a
+  salary of 15,000, so the part-month wage stays below the 17,500 ceiling. With calendar-day proration a December run
+  gives 30/31 × 15,000 = 14,516.13 → SSO 725.8065 → 726 (725.81 to the satang); February also leaves a fraction, a
+  30-day month does not (29/30 × 15,000 = 14,500.00 → 725). S-21 (82.50 → 83) also exercises this rounding.
 
 ## V-05 — SSO wage floor (item 58)
 
@@ -101,7 +102,7 @@ Dated note 2026-12-08 round 3 (recorded 2026-12-09): V-14 was added after Ham's 
   [พ.ร.บ.ประกันสังคม ม.46](https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/44f803b3b47fc4ff34da59410ae8680c.pdf#page=14).
 - **Mock today:** `payroll.ts` + `mocks/fixtures/payroll-tables.ts` — floor per slip, monthly cap 875 (interim, Ham
   2026-10-18 "kept for now as [SP-R]").
-- **Scenario:** S-15's mid-month hire earns about 15,000 (about 29,000 since 2026-12-09, hired on day 2), above the floor → **S-21** "Full-month wage below the SSO
+- **Scenario:** S-15's mid-month hire earns about 15,000 (about 14,500 since 2026-12-09: salary 15,000, hired on day 2), above the floor → **S-21** "Full-month wage below the SSO
   floor"; **S-21b** "Part-month joiner below the SSO floor".
 
 ## V-06 — SSO wage-base ceiling by year (item 56)

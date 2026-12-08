@@ -235,7 +235,7 @@ git commit -m "docs(research): record Ham rulings on disputed tax rules"
     "V-004": { "kind": "vendor", "name": "CloudNine Software Inc.", "foreign": true, "vatRegistered": false, "type": "juristic", "country": "US" },
     "V-005": { "kind": "vendor", "name": "ร้านป้าแดงอาหาร", "taxId": "3601000555665", "vatRegistered": false, "type": "individual" },
     "E-001": { "kind": "employee", "name": "นายวีระ ทองดี", "taxId": "1100500222336", "monthlySalary": "45000.00", "hiredDay": 1 },
-    "E-002": { "kind": "employee", "name": "นางสาวพิมพ์ใจ แสงทอง", "taxId": "1201100778892", "monthlySalary": "30000.00", "hiredDay": 2 }
+    "E-002": { "kind": "employee", "name": "นางสาวพิมพ์ใจ แสงทอง", "taxId": "1201100778892", "monthlySalary": "15000.00", "hiredDay": 2 }
   },
   "scenarios": [
     { "id": "S-01", "company": "vat", "title": "TI, 1 line, standard 7%, exclusive",
@@ -535,7 +535,7 @@ Expected: no differences (Review Focus 4). Any difference = a normaliser gap →
 
 Capture day (2026-12-09): TEAS 1 refuses a payment voucher not dated Bangkok today
 (`PaymentVoucherDtos.cs:102-104`), so a back-dated November 2026 capture is not possible. Run on day 10 or later of
-the run month (Bangkok): E-002 is hired on day 2 (S-15, amended 2026-12-09 from day 16) and S-16's asset is acquired
+the run month (Bangkok): E-002 is hired on day 2 at a salary of 15,000 (S-15, amended 2026-12-09 from day 16 and 30,000) and S-16's asset is acquired
 on day 10, while the payroll and the disposal fall on the run day. Both runs on the same Bangkok day without
 crossing midnight (dates are normalised as offsets from the run day); record the capture date in the Step 5 commit
 message.
