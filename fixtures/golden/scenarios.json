@@ -74,7 +74,7 @@
     { "id": "S-15", "company": "vat", "title": "Payroll month: full month + mid-month hire",
       "steps": [{ "op": "payroll-run", "employees": ["E-001", "E-002"] }],
       "capture": ["journal", "pnd1", "sso"],
-      "teas2Delta": "D-13-3 (R-13, V-04, Ham 2026-12-08): SSO rounded to whole baht per insured person, 50 satang up (TEAS 1 rounds to satang). D-13-4 B (R-13, V-06, Ham 2026-12-08 round 2): dated wage-base table, 17,500 for 2569–2571. ADR-0009: ภ.ง.ด.1 by the month of the actual transfer, SSO by the month the wage fell due (the same month here)" },
+      "teas2Delta": "D-13-3 (R-13, V-04, Ham 2026-12-08): SSO rounded to whole baht per insured person, 50 satang up (TEAS 1 rounds to satang). D-13-4 B (R-13, V-06, Ham 2026-12-08 round 2): dated wage-base table, 17,500 for 2569–2571. ADR-0009: ภ.ง.ด.1 by the month of the actual transfer, SSO by the month the wage fell due (the same month here). Dated note 2026-12-09: E-002 is hired on day 2, so both wages are above the 17,500 ceiling and each SSO line is 875 with no fraction; D-13-3 gives no delta here (S-21 and V-04 cover it)" },
     { "id": "S-16", "company": "vat", "title": "Fixed asset: buy, depreciate 2 months, dispose",
       "steps": [{ "op": "asset-acquire", "party": "V-001", "desc": "เครื่องพิมพ์ดิจิทัล", "cost": "180000.00", "lifeYears": 5, "acquireDay": 10 },
                 { "op": "depreciation-run", "months": 2 },

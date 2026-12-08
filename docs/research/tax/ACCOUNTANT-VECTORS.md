@@ -22,7 +22,7 @@ Dated note 2026-12-08 round 3 (recorded 2026-12-09): V-14 was added after Ham's 
 | V-01 | 65 | Donation cap, one group (2/102) | Ham ruling (2026-12-08 round 2); mock differs | S-19 |
 | V-02 | 65 | Donation cap, both groups (2/104) | Ham ruling (2026-12-08 round 2); mock differs | S-19b |
 | V-03 | 47 | ภ.พ.36 base when the payer bears 15% WHT in full | Ham ruling (2026-12-08: in full only for foreign payments); mock differs | S-11 → S-20 |
-| V-04 | 55 | SSO contribution rounding per insured person | Ham ruling (2026-12-08); mock differs | engine unit vectors; feeds S-15 |
+| V-04 | 55 | SSO contribution rounding per insured person | Ham ruling (2026-12-08); mock differs | engine unit vectors; S-21; feeds S-15 (no fraction since 2026-12-09) |
 | V-05 | 58 | SSO wage floor 1,650 | settled — mock differs (2026-12-09) | S-21 (full month); S-21b (part month) |
 | V-06 | 56 | SSO wage-base ceiling by year | Ham ruling (2026-12-08 round 2, D-13-4 B); mock differs | S-15 |
 | V-07 | 56 | 9-province SSO relief | Ham ruling (2026-12-08 round 2, D-13-4 B); mock differs | S-22 |
