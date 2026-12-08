@@ -1,0 +1,76 @@
+# Golden fixtures
+
+`scenarios.json` defines the scenarios; `teas1/S-NN.json` holds TEAS 1 v2.5.0 outputs captured by
+`tools/golden-capture`. TEAS 2 tests must reproduce them exactly, except where a scenario carries `teas2Delta` or a
+research note (`docs/research/tax/R-NN-*.md`) changes the expected value — those expectations live in
+`teas2-expected/S-NN.json`. Dates are relative (`D+0` = the run day) and document numbers are series placeholders
+(`{TI}#1`), so re-runs produce identical files.
+
+## Conventions
+
+- A letter suffix (`S-19b`) is a variant of the same scenario.
+- The plan's scenarios are relative to the run day. A scenario that exercises a dated rule pins its dates with ISO
+  strings in the step (`"payDate": "2026-06-15"`, `"wageMonth": "2026-01"`, `"periodStart"`); Gregorian ISO.
+- `"step-N"` in a step parameter names the document created by step N of the same scenario; `"previous"` is the step
+  before; `"S-NN"` is the document of another scenario.
+- S-19 onward are TEAS 2 only: each carries a `teas2Delta` that starts with `TEAS 2 only (no TEAS 1 capture): `.
+  Tasks 8–9 capture S-01…S-18 only.
+- Citations inside `teas2Delta` are rule, ADR, decision, item and vector ids plus the date of Ham's ruling — no URLs.
+- Party kind `customer-vendor` is one party that is both a customer and a vendor.
+- A step with `"expect": "refused"` must be refused and leave no posting.
+
+## Scenario map
+
+| Scenario | Title | Rules exercised | teas2Delta | Do not freeze until |
+|---|---|---|---|---|
+| S-01 | TI, 1 line, standard 7%, exclusive | R-01 | no | — |
+| S-02 | TI, mixed standard / zero-rated / exempt lines | R-01 | no | — |
+| S-03 | TI rounding edges: half-satang, thirds, line discount | R-01, R-02 | no | D-01-1 (VAT once on the total or per line, Ham's choice) |
+| S-04 | TI, VAT-inclusive pricing | R-01, R-02 | no | — |
+| S-05 | Receipt for S-01 with customer WHT 3% | R-06 | no | — |
+| S-06 | Cancel and reissue a TI (same total) | R-08 (I9) | no | — |
+| S-07 | Credit note against S-02 (partial) | R-08 (D-08-1 cap not reached, D-20-2, D-01-2) | no | — |
+| S-08 | Vendor invoice (recoverable VAT) + PV, WHT 1% deduct | R-05, R-06 (ordinary transfer, ADR-0010 decision 1) | no | — |
+| S-09 | PV to an individual, WHT 3%, gross-up once | R-06 (D-06-1 once: A added once) | no | — |
+| S-10 | PV to an individual, WHT 3%, gross-up every time | R-06 (D-06-1 in full) | no | — |
+| S-11 | Foreign software service: ภ.ง.ด.54 + ภ.พ.36 | R-07, R-19, ADR-0010 | yes | item 52 |
+| S-12 | Non-VAT vendor + forbidden input VAT (entertainment) | R-05 | no | — |
+| S-13 | Invoice (accrual) + receipt | R-11 | no | — |
+| S-14 | Standalone receipt (TEAS 1 cash-basis path, G1 delta) | R-11, G1 | yes | — |
+| S-15 | Payroll month: full month + mid-month hire | R-13, V-04 (a fraction only in a 31-day month or February), V-06, ADR-0009 | yes | — |
+| S-16 | Fixed asset: buy, depreciate 2 months, dispose | R-16, G4 | yes | — |
+| S-17 | Month returns over S-01..S-12 | R-07, R-12, G2, V-13, D-07-1 | yes | D-01-1 (via S-03); item 52 (via S-11) |
+| S-18 | Expense claim with forbidden input VAT | R-05 | no | — |
+| S-19 | CIT year with qualifying donations, one group | R-14, item 65, V-01 | yes | — |
+| S-19b | CIT year with qualifying donations, both groups at the cap | R-14, item 65, V-02 | yes | — |
+| S-20 | S-11 with the payer bearing 15% in full | R-07, R-19, ADR-0010 (decision 3), D-19-2, S-19-3, V-03 | yes | item 52 |
+| S-21 | Full-month wage below the SSO floor | R-13, D-13-4, D-13-3, V-04, V-05 | yes | — |
+| S-21b | Part-month joiner below the SSO floor | R-13, item 58, V-05, V-04 | yes | — |
+| S-22 | Payroll month for an employer in an SSO relief province | R-13, D-13-4, V-07 | yes | — |
+| S-23 | Tax depreciation day count (ภ.ง.ด.50) | R-16, item 75, V-08, V-09, V-10 | yes | — |
+| S-24 | Wage paid late across a month end | R-13, ADR-0009, V-11 | yes | item 60 (สปส.1-10 month field only) |
+| S-24b | Wage due early next month, paid on time | R-13, ADR-0009, V-12 | yes | item 60 (สปส.1-10 month field only) |
+| S-25 | Two runs in a month: salary, then a bonus | R-13, item 57 | yes | — |
+| S-25b | Two runs in a month: the bonus run issued first | R-13, item 57 | yes | — |
+| S-26 | Credit notes against one TI up to the cap per tax code | R-08, ADR-0011 (decision 1), D-08-1, ADR-0002 | yes | — |
+| S-27 | Service billed by ใบแจ้งหนี้, VAT at payment | R-11, R-09, ADR-0011 (decision 2), D-11-3 | yes | the SP4.3 spec (IV leg) |
+| S-28 | Customer deposit that forms part of the price | R-09, ADR-0012 (decision 1), P-10 | yes | the SP4.3 / SP4.5 spec (deposit tax-invoice document only) |
+| S-28b | Returnable-container deposit (no VAT) | R-09, ADR-0012 (decision 1 exception), P-10 | yes | — |
+| S-29 | Vendor advance that is consideration, with WHT | R-06, ADR-0012 (decision 2), P-11 | yes | — |
+| S-29b | Refundable deposit to a vendor (no WHT) | R-06, ADR-0012 (decision 2), P-11 | yes | the SP4.5 spec (any extension) |
+| S-30 | AR / AP netting with WHT on the payable side | R-06, ADR-0012 (decision 3), P-08 | yes | the SP4.4 / SP4.5 spec (WT document only) |
+| S-31 | CIT year: ภ.ง.ด.51, year-end CIT journal, estimate met | R-14, ADR-0013, item 67 | yes | the ledger spec (who posts the CIT entry) |
+| S-31b | CIT year: estimate short by more than 25% | R-14, ADR-0013, D-14-1, D-14-4 | yes | the ledger spec (who posts the CIT entry); surcharge posting (no ruling; ADR-0013 covers only the CIT legs) |
+| S-32 | PV remitted through e-WHT (1%) | R-06, ADR-0010 (decisions 1, 5), D-06-4, D-06-2 | yes | — |
+| S-32b | Same PV by ordinary transfer | R-06, ADR-0010 (decisions 1, 5), D-06-4, D-06-2 | yes | — |
+| S-33 | Foreign payment at a user-entered treaty rate | R-19, S-19-3, ADR-0010 (decision 4), D-19-1 | yes | — |
+| S-33b | Foreign payment without treaty evidence | R-19, S-19-3, ADR-0010 (decision 4), D-19-1 | yes | — |
+| S-34 | CIT year using earlier tax losses | R-14, D-14-3, item 63 | yes | — |
+
+## Notes for Tasks 8–9
+
+- TEAS 1 forces a self-withhold in-full gross-up for a foreign vendor without Thai VAT-D
+  (`docs/discovery/01-ui-feature-inventory.md` line 1087), so S-11 in deduct mode may not be capturable from TEAS 1;
+  record what TEAS 1 does and leave the TEAS 2 expectation to Task 10.
+- S-17 inherits the holds of S-03 (D-01-1) and S-11 (item 52). Its D-07-1 leg shows only when the run also files and remits the ภ.พ.36 (the claim falls on the ภ.พ.30 of the month it is filed and remitted, often the next month), and its V-13 online-date leg only for a legal due date on or before 31 ม.ค. 2570, the end of the confirmed online extension.
+- `wageMonth` (S-22) is the สปส.1-10 wage month of the area relief; `workMonth` (S-24, S-24b) is ADR-0009's work month. A runner maps both.

@@ -8,9 +8,8 @@ mapping is in [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md); open points fo
 
 **Scenario ids.** `S-NN` here is a golden **scenario** of the SP-R plan Task 7
 (`docs/plans/2026-10-14-sp-r-tax-research.md`), not a "settled by source" line `S-NN-n` of `DECISIONS.md`. The scenario
-catalogue `fixtures/golden/scenarios.json` does not exist yet (Task 7 has not run), so each vector maps to a **planned**
-scenario S-01…S-18 from the plan text, or to a **proposed** new one (S-19…S-24) to add when Task 7 runs. No file under
-`fixtures/golden/` was created: no TEAS 1 capture exists (Tasks 8–9 not run).
+catalogue `fixtures/golden/scenarios.json` now exists (SP-R Task 7, 2026-12-09); each vector names its scenario id there.
+No TEAS 1 capture exists yet (Tasks 8–9 not run).
 
 **Status** uses the crosswalk values. A vector whose item is `pending evidence` or `conflicts with a Ham ruling` must
 not be frozen into a golden fixture until that point closes. Statuses updated for Ham's rulings of 2026-12-08, rounds 1 and 2.
@@ -19,19 +18,19 @@ not be frozen into a golden fixture until that point closes. Statuses updated fo
 
 | Vector | Item | Subject | Status | Scenario |
 |---|---|---|---|---|
-| V-01 | 65 | Donation cap, one group (2/102) | Ham ruling (2026-12-08 round 2); mock differs | proposed S-19 |
-| V-02 | 65 | Donation cap, both groups (2/104) | Ham ruling (2026-12-08 round 2); mock differs | proposed S-19 (variant) |
-| V-03 | 47 | ภ.พ.36 base when the payer bears 15% WHT in full | Ham ruling (2026-12-08: in full only for foreign payments); mock differs | planned S-11 → proposed S-20 |
-| V-04 | 55 | SSO contribution rounding per insured person | Ham ruling (2026-12-08); mock differs | engine unit vectors; feeds planned S-15 |
-| V-05 | 58 | SSO wage floor 1,650 | pending evidence (mid-month joiner) | proposed S-21 |
-| V-06 | 56 | SSO wage-base ceiling by year | Ham ruling (2026-12-08 round 2, D-13-4 B); mock differs | planned S-15 |
-| V-07 | 56 | 9-province SSO relief | Ham ruling (2026-12-08 round 2, D-13-4 B); mock differs | proposed S-22 |
-| V-08 | 75 | Tax depreciation, full year in a 366-day year | settled core of a pending item | proposed S-23 |
-| V-09 | 75 | Tax depreciation, December purchase (31 days) | settled core of a pending item | proposed S-23 |
-| V-10 | 75 | Tax depreciation, short period (90 days) | settled core of a pending item | proposed S-23 |
-| V-11 | 60 | Late wage across a month end | pending evidence (months ruled 2026-12-08; สปส.1-10 month field open) | proposed S-24 |
-| V-12 | 60 | On-time wage due in the next month | pending evidence (months ruled 2026-12-08; same answer either way) | proposed S-24 (variant) |
-| V-13 | 45 | Filing deadline table (base / online) | settled — mock differs; 1ก online 2570 pending (53) | planned S-17 |
+| V-01 | 65 | Donation cap, one group (2/102) | Ham ruling (2026-12-08 round 2); mock differs | S-19 |
+| V-02 | 65 | Donation cap, both groups (2/104) | Ham ruling (2026-12-08 round 2); mock differs | S-19b |
+| V-03 | 47 | ภ.พ.36 base when the payer bears 15% WHT in full | Ham ruling (2026-12-08: in full only for foreign payments); mock differs | S-11 → S-20 |
+| V-04 | 55 | SSO contribution rounding per insured person | Ham ruling (2026-12-08); mock differs | engine unit vectors; feeds S-15 |
+| V-05 | 58 | SSO wage floor 1,650 | settled — mock differs (2026-12-09) | S-21 (full month); S-21b (part month) |
+| V-06 | 56 | SSO wage-base ceiling by year | Ham ruling (2026-12-08 round 2, D-13-4 B); mock differs | S-15 |
+| V-07 | 56 | 9-province SSO relief | Ham ruling (2026-12-08 round 2, D-13-4 B); mock differs | S-22 |
+| V-08 | 75 | Tax depreciation, full year in a 366-day year | settled core of a pending item | S-23 |
+| V-09 | 75 | Tax depreciation, December purchase (31 days) | settled core of a pending item | S-23 |
+| V-10 | 75 | Tax depreciation, short period (90 days) | settled core of a pending item | S-23 |
+| V-11 | 60 | Late wage across a month end | pending evidence (months ruled 2026-12-08; สปส.1-10 month field open) | S-24 |
+| V-12 | 60 | On-time wage due in the next month | pending evidence (months ruled 2026-12-08; same answer either way) | S-24b |
+| V-13 | 45 | Filing deadline table (base / online) | settled — mock differs; 1ก online 2570 pending (53) | S-17 |
 
 ## V-01 — Donation cap, one group (item 65)
 
@@ -45,7 +44,7 @@ not be frozen into a golden fixture until that point closes. Statuses updated fo
   [ตัวอย่างแนบท้าย หน้า 2](https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/attechfile_p52.pdf#page=2) ·
   [คำชี้แจง ภ.ง.ด.50 ข้อย่อย 15–20](https://www.rd.go.th/fileadmin/tax_pdf/cit/2568/300169Ins50.pdf#page=7) (FR §1 ข้อ 65; CR ข้อ 65).
 - **Mock today:** `frontend/src/mocks/engine/filings/cit.ts` — `donationExcess = spent − 2% × l16`.
-- **Scenario:** none of S-01…S-18 covers a CIT year → **proposed S-19** "CIT year with qualifying donations".
+- **Scenario:** **S-19** "CIT year with qualifying donations, one group".
 
 ## V-02 — Donation cap, both groups (item 65)
 
@@ -54,7 +53,7 @@ not be frozen into a golden fixture until that point closes. Statuses updated fo
 - **Rule:** ป.52/2537 (FR §1 ข้อ 65: "หากทั้งสองกลุ่มจ่ายถึงเกณฑ์ ใช้ 2/104 ของฐานเดิมต่อกลุ่ม").
 - **Check:** 600,000 × 2 / 104 = 11,538.4615… → 11,538.46.
 - **Sources:** as V-01.
-- **Mock today / scenario:** as V-01; proposed S-19, variant b.
+- **Mock today / scenario:** as V-01; **S-19b**.
 
 ## V-03 — ภ.พ.36 base when the payer bears 15% WHT in full (item 47)
 
@@ -71,8 +70,8 @@ not be frozen into a golden fixture until that point closes. Statuses updated fo
   itself is item 52 (per contract, pending).
 - **Sources:** [ป.104/2544](https://www.rd.go.th/3549.html) (DECISIONS D-07-1; RC ผ.51–52 ยืนยัน).
 - **Mock today:** `frontend/src/mocks/engine/filings/pp36.ts` — base = line net.
-- **Scenario:** **planned S-11** is the same transaction with mode `deduct` (the payee bears the tax) →
-  **proposed S-20** "S-11 with the payer bearing 15% in full".
+- **Scenario:** **S-11** is the same transaction with mode `deduct` (the payee bears the tax) →
+  **S-20** "S-11 with the payer bearing 15% in full".
 
 ## V-04 — SSO contribution rounding (item 55)
 
@@ -82,7 +81,7 @@ not be frozen into a golden fixture until that point closes. Statuses updated fo
 - **Check:** half-up to whole baht: 82.50 → 83, 500.525 → 501, 500.49 → 500.
 - **Sources:** [พ.ร.บ.ประกันสังคม ม.46](https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/44f803b3b47fc4ff34da59410ae8680c.pdf#page=14) (FR §1 ข้อ 55).
 - **Mock today:** `frontend/src/mocks/engine/payroll.ts` (`ssoOf`) — 5% in satang, no baht rounding.
-- **Scenario:** engine-level unit vectors; also changes the SSO lines of **planned S-15**. Whether the SSO portal accepts
+- **Scenario:** engine-level unit vectors; also changes the SSO lines of **S-15**. Whether the SSO portal accepts
   the exported file is a separate open point (items 80–82).
 
 ## V-05 — SSO wage floor (item 58)
@@ -91,14 +90,15 @@ not be frozen into a golden fixture until that point closes. Statuses updated fo
 - **Expected:** base 1,650 × 5% = 82.50 → 83.
 - **Rule:** SSA ม.46 + the wage-base floor of 1,650 (กฎกระทรวง พ.ศ. 2568 ข้อ 3–5).
 - **Check:** 1,650 × 0.05 = 82.50 → 83 (V-04 rounding).
-- **Status:** `pending evidence` — the floor for a **mid-month joiner** (a part-month wage below 1,650) is not settled.
-  Do not freeze this vector for a part-month case.
+- **Status:** `settled — mock differs` (2026-12-09, crosswalk row 58: กฎกระทรวง พ.ศ. 2568 ข้อ 3 and สปส.1-10 ฉบับ 2
+  คำชี้แจง ข้อ 1, 4, 6): anyone paid below 1,650 is computed on 1,650, with no part-month exception, per month per insured
+  person. The part-month case may now be frozen.
 - **Sources:** [กฎกระทรวง พ.ศ. 2568 ข้อ 3–5](https://ratchakitcha.soc.go.th/documents/98728.pdf) ·
   [พ.ร.บ.ประกันสังคม ม.46](https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/44f803b3b47fc4ff34da59410ae8680c.pdf#page=14).
 - **Mock today:** `payroll.ts` + `mocks/fixtures/payroll-tables.ts` — floor per slip, monthly cap 875 (interim, Ham
   2026-10-18 "kept for now as [SP-R]").
-- **Scenario:** planned S-15's mid-month hire earns about 15,000, above the floor → **proposed S-21** "low-wage /
-  part-month employee below 1,650" (add only after the point closes).
+- **Scenario:** S-15's mid-month hire earns about 15,000, above the floor → **S-21** "Full-month wage below the SSO
+  floor"; **S-21b** "Part-month joiner below the SSO floor".
 
 ## V-06 — SSO wage-base ceiling by year (item 56)
 
@@ -109,7 +109,7 @@ not be frozen into a golden fixture until that point closes. Statuses updated fo
 - **Check:** 17,500 × 0.05 = 875.
 - **Sources:** [กฎกระทรวง พ.ศ. 2568 ข้อ 3–5](https://ratchakitcha.soc.go.th/documents/98728.pdf).
 - **Mock today:** `mocks/fixtures/payroll-tables.ts` — a single 5% rate, no dated table.
-- **Scenario:** **planned S-15** (E-001, salary 45,000 → base capped at 17,500 → 875 in 2569).
+- **Scenario:** **S-15** (E-001, salary 45,000 → base capped at 17,500 → 875 in 2569).
 
 ## V-07 — 9-province SSO relief (item 56 / ผ.60)
 
@@ -120,7 +120,7 @@ not be frozen into a golden fixture until that point closes. Statuses updated fo
   area, by period and insured-person type.
 - **Sources:** [ประกาศกระทรวงแรงงาน ราชกิจจาฯ เล่ม 143 ตอนพิเศษ 6 ง หน้า 7 ข้อ 1–3](https://ratchakitcha.soc.go.th/documents/100888.pdf) (FR §1 ข้อ 56).
 - **Mock today:** `payroll-tables.ts` — no area or dated rate. Automatic vs manual application was D-13-4, open when this vector was written; ruled 2026-12-08 round 2: B, a dated reduced-rate period per employer.
-- **Scenario:** **proposed S-22** "payroll month for a company registered in a relief province".
+- **Scenario:** **S-22** "Payroll month for an employer in an SSO relief province".
 
 ## V-08 / V-09 / V-10 — Tax depreciation day count (item 75)
 
@@ -138,8 +138,7 @@ not be frozen into a golden fixture until that point closes. Statuses updated fo
   [ตัวอย่างกรมสรรพากร ม.65 ทวิ (2) ข้อ 3](https://www.rd.go.th/828.html) · [พ.ร.ฎ. 145 ม.3–4](https://www.rd.go.th/2369.html)
   (FR §1 ข้อ 75; CR ข้อ 75).
 - **Mock today:** `frontend/src/mocks/engine/assets.ts` — book depreciation monthly (days / days-in-month). Not urgent.
-- **Scenario:** **planned S-16** is book depreciation over two months → **proposed S-23** "tax depreciation day count
-  (ภ.ง.ด.50 add-back)".
+- **Scenario:** **S-16** is book depreciation over two months → **S-23** "Tax depreciation day count (ภ.ง.ด.50)".
 
 ## V-11 / V-12 — Wage paid across a month end (item 60)
 
@@ -162,8 +161,8 @@ not be frozen into a golden fixture until that point closes. Statuses updated fo
   [ประกาศ e-Payment ข้อ 2](https://ratchakitcha.soc.go.th/documents/54509.pdf) (FR §2 ข้อ 60).
 - **Mock today:** `frontend/src/mocks/engine/filings/pnd1.ts` (`runsOf`) — run month = its pay date
   (`header.documentDate`), paid or not.
-- **Scenario:** planned S-15 is one on-time month → **proposed S-24** "late wage payment across a month end"
-  (V-11; V-12 as its control variant).
+- **Scenario:** S-15 is one on-time month → **S-24** "Wage paid late across a month end"
+  (V-11); **S-24b** (V-12, its control variant).
 
 ## V-13 — Filing deadline table (item 45 / ผ.23)
 
@@ -190,4 +189,4 @@ legal due date falls inside the window the online notice covers (FR §2):
   [ประกาศออนไลน์ฉบับรวม](https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mofexpandfornet7A.pdf) ·
   [กรมสรรพากรเรื่องวันสุดท้ายตรงวันหยุด](https://www.rd.go.th/39808.html) (FR §1 ข้อ 45 / ผ.23 and §2).
 - **Mock today:** `filings/pp30.ts`, `filings/pnd-wht.ts`, `filings/pnd1a.ts` — paper dates only (15th, 7th, end of Feb).
-- **Scenario:** **planned S-17** (month returns) — the due-date column of each return; plus a unit table per form.
+- **Scenario:** **S-17** (month returns) — the due-date column of each return; plus a unit table per form.
