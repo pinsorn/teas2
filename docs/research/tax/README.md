@@ -13,7 +13,7 @@
 | R-09 | Tax point (ม.78, ม.78/1) for goods and services, deposits and advance payments, instalments; when the tax invoice must be issued | §6.3, §5.11 | B1 | Partial → Ham |
 | R-10 | VAT registration threshold (ม.85/1): amount, which revenue counts, when to register; what a non-VAT company should monitor | §6.5 G1 | B2 | Partial → Ham |
 | R-11 | Must a juristic person recognise revenue and expenses on an accrual basis (ม.65 and related rules)? Consequences for invoice-time revenue | §6.5 G1, §5.12 | B4 | Partial → Ham |
-| R-12 | Excess input VAT in ภ.พ.30: carry forward vs cash refund, how the next month's return shows it | §6.5 G2 | B2 | Partial → Ham |
+| R-12 | Excess input VAT in ภ.พ.30: carry forward vs cash refund, how the next month's return shows it | §6.5 G2 | B2 | Ham ruling |
 | R-13 | Payroll: PIT withholding method under ม.50(1), 2026 personal allowances, SSO contribution rate and wage ceiling in 2026, ภ.ง.ด.1/1ก deadlines, 50 ทวิ for employees | §6.2 I11 | B3 | Partial → Ham |
 | R-14 | CIT: rates, SME criteria and brackets, ภ.ง.ด.51 half-year estimate and the under-estimate penalty, 5-year loss carry-forward | §6.2 I11 | B4 | Partial → Ham |
 | R-15 | DBD prescribed financial-statement format for NPAEs (line items) and its relation to the ภ.ง.ด.50 schedules; account classes needed | §5.4 | B4 | Partial → Ham |

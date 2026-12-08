@@ -85,6 +85,12 @@ of an invoice bearing its actual late date, not an endorsement of that practice;
 (b) whether TEAS 2 shows any penalty-relief estimate before the 2024-2026 orders (ป.163/2567, ท.ป.369/2569,
 ท.ป.370/2569) are researched — recommend no relief logic until then.
 
+**Ham ruling 2026-12-08 (Sana's ruling pack, research-backed):**
+
+- D-17-2 (item 36): B, show statutory penalty and surcharge rates only, no relief estimate. Reason: relief depends on tax type, conditions and effective date (ท.ป.81/2542 as amended by ท.ป.369/2569).
+
+Still open in this note: D-17-1 / item 35 and S-17-3 / ผ.36 (pending evidence).
+
 ## Implementation consequences
 - Separate immutable fields: tax-point date, printed document date, creation timestamp, reporting period.
 - Default document date = today; earlier date only via cancel-reissue (paper) or a Ham-approved late-issue path.
@@ -100,13 +106,13 @@ Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 202
 RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
 MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
 Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
-Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
 "D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
 
 | Item | Maps to | Status |
 |---|---|---|
 | 35 | D-17-1 | pending evidence |
-| 36 | D-17-2 | product choice |
+| 36 | D-17-2 | Ham ruling |
 | ผ.34 | S-17-1 | settled |
 | ผ.35 | S-17-2 | settled |
 | ผ.36 | S-17-3 | pending evidence |
@@ -121,8 +127,8 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### 36 — Penalty-relief estimate on late invoice
 - Finding: ม.89 and 89/1 separate penalty and surcharge. ท.ป.369/2569 amends parts of ท.ป.81/2542 (VAT penalty tiers unchanged per MA; adds ข้อ 5/1 for unregistered operators) and ท.ป.370/2569 concerns delegation. RC: check tax type, conditions and effective date before computing relief. Show statutory rates, no estimate.
 - Primary sources: ม.87–90 https://www.rd.go.th/5209.html · ท.ป.81/2542 https://www.rd.go.th/3361.html · ท.ป.369/2569 https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/tp369A.pdf
-- Status: product choice
-- Ham: D-17-2 answered: matches Rec B (no estimate). MA has now read the 2024-2026 orders; RC still limits the use.
+- Status: Ham ruling (2026-12-08; research status was product choice)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — D-17-2 B: statutory penalty and surcharge rates only, no relief estimate. Earlier: D-17-2 answered: matches Rec B (no estimate). MA has now read the 2024-2026 orders; RC still limits the use.
 
 #### ผ.34 — Invoice immediately; VAT in tax-point month
 - Finding: ม.86 and 86/4(7): invoice immediately at the tax point showing its issue date; output VAT belongs to the tax-point month whenever produced. RC: duty, actual issue date and penalty are separate facts.

@@ -98,6 +98,13 @@ Ham must rule on:
 (c) day-count denominator: always 365 (RD examples) or actual days in the period/year;
 (d) whether the SME accelerated allowances (ม.4 จัตวา-4 ทศ, test: fixed assets ≤ 200M and ≤ 200 employees) are in scope.
 
+**Ham ruling 2026-12-08 (Sana's ruling pack, research-backed):**
+
+- D-16-1 (item 73): A, straight line only in v1. Reason: scope; the decree allows other methods (พ.ร.ฎ. 145 ม.4).
+- D-16-4 (item 76): B, the SME 40% allowance is not automated; manual ภ.ง.ด.50 adjustment. Reason: a tax-only allowance with its own test (พ.ร.ฎ. 145 ม.4 จัตวา).
+
+Still open in this note: D-16-2 / item 74 and S-16-1 / ผ.70, S-16-2 / ผ.71 (pending evidence); D-16-3 / item 75 (accountant).
+
 ## Implementation consequences
 - Asset register: tax class + cap, book method/rate, `tax_rate = min(cap, book_rate)`, `depreciable_base` (car: min(cost,
   1,000,000)), acquisition/ready date, disposal date, exempt-only-use flag, HP instalment schedule.
@@ -115,15 +122,15 @@ Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 202
 RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
 MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
 Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
-Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
 "D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
 
 | Item | Maps to | Status |
 |---|---|---|
-| ข้อ 73 accelerated methods in v1 | D-16-1 | product choice |
+| ข้อ 73 accelerated methods in v1 | D-16-1 | Ham ruling |
 | ข้อ 74 depreciation in the year of sale | D-16-2 | pending evidence |
 | ข้อ 75 divisor 365 or 366 | D-16-3 | pending evidence |
-| ข้อ 76 SME 40% allowance | D-16-4 | product choice |
+| ข้อ 76 SME 40% allowance | D-16-4 | Ham ruling |
 | ผ.70 VAT on sale of used asset | S-16-1 | pending evidence |
 | ผ.71 tax depreciation cap, proration | S-16-2 | pending evidence |
 | ผ.72 passenger-car cap | S-16-3 | settled |
@@ -132,8 +139,8 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### 73 — Accelerated depreciation methods in v1
 - Finding: พ.ร.ฎ. 145 ม.4 วรรคสอง-สาม also allows uneven-rate GAAP methods and double-declining for ม.4(5) non-car assets; the method is fixed unless approved. Starting with straight line is a product-scope proposal; the "over 95%" claim is removed (no survey).
 - Primary sources: https://www.rd.go.th/2369.html
-- Status: product choice
-- Ham: product choice; D-16-1 answered: matches Rec A.
+- Status: Ham ruling (2026-12-08; research status was product choice)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — D-16-1 A: straight line only in v1. Earlier: product choice; D-16-1 answered: matches Rec A.
 
 #### 74 — Depreciation in the year of sale
 - Finding: ป.3/2527 ข้อ 3 prorates by days held in the period; there is no explicit disposal text. The 151-day example needs the purchase date, sale date and a stated start / end day rule. Proration to the sale date does not conflict with the catch-up rule for late registration (Ham 2026-10-17).
@@ -150,8 +157,8 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### 76 — SME accelerated wear allowance (40%)
 - Finding: ม.4 จัตวา-ฉ give a tax-only initial allowance (40% for machinery, equipment and computers, 25% for factory buildings, per MA ข้อ 76; RC confirms 40% / 25% by asset class) to taxpayers with fixed assets (excluding land) up to 200M and up to 200 employees (thresholds fixed assets ≤ 200M / employees ≤ 200 per MA and the question text; RC asks to verify eligibility); the test differs from the CIT SME test. Book depreciation stays straight line; the allowance is an ภ.ง.ด.50 adjustment. Whether TEAS 2 automates it is scope.
 - Primary sources: https://www.rd.go.th/2369.html
-- Status: product choice
-- Ham: D-16-4 answered: partial. Matches Rec B (manual adjustment); the own source pass the Rec asked for is now done by RC / MA.
+- Status: Ham ruling (2026-12-08; research status was product choice)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — D-16-4 B: not automated in v1; manual ภ.ง.ด.50 adjustment. Earlier: D-16-4 answered: partial. Matches Rec B (manual adjustment); the own source pass the Rec asked for is now done by RC / MA.
 
 #### ผ.70 — VAT on sale of a registrant's used asset
 - Finding: Taxable sale at 7% on the price (market value if unreasonably low, ม.79/3) with a full tax invoice; no VAT for assets used solely in an exempt activity (กค 0702/พ./4939); assets held at deregistration are a deemed sale (กค 0706/5270). Exempt or mixed-use assets need a case check.

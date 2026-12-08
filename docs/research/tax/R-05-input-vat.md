@@ -77,6 +77,13 @@ Ham must rule on:
 or the refund clock of ม.84/1 (Codex) — recommend showing both and blocking only at the earlier;
 (b) Gemini's M+5 hard warning — recommend rejecting (no source; contradicts ประกาศ 4 and ruling 941).
 
+**Ham ruling 2026-12-08 (Sana's ruling pack, research-backed):**
+
+- D-05-1 (item 10): research replaces the Rec; two separate rights, no "earlier-of" deadline, never into a current return: deferral into a later ภ.พ.30 up to 6 months counted from the month after the invoice month; beyond that, an additional return of the original month and a refund within 3 years (ม.84/1). Reason: ม.82/3 ว.4 with ประกาศ 4/76; ม.84/1(1).
+- P-01 (item 12): keep as built (claim not before the month recorded, not after invoice month + 6). Reason: the ceiling is law (ม.82/3, ประกาศ 4); the floor is a system limit.
+
+Still open in this note: D-05-2 (item 11, Round 2 candidate); P-02, P-04, P-05 (items 13, 15, 16, pending evidence).
+
 ## Implementation consequences
 - Purchase document fields: invoice date, invoice month, received date, claim month, late-claim reason (ประกาศ 4 ข้อ 1),
   vendor VAT status at invoice date, document type, original/copy, ม.86/4 completeness.
@@ -94,14 +101,14 @@ Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 202
 RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
 MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
 Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
-Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
 "D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
 
 | Item | Maps to | Status |
 |---|---|---|
-| 10 | D-05-1 · R-05 | settled — mock differs |
+| 10 | D-05-1 · R-05 | Ham ruling |
 | 11 | D-05-2 · R-05 | settled |
-| 12 | P-01 · R-05 | product choice |
+| 12 | P-01 · R-05 | Ham ruling |
 | 13 | P-02 · R-05 | pending evidence |
 | 14 | P-03 · R-05 | settled |
 | 15 | P-04 · R-05 | pending evidence |
@@ -113,8 +120,8 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### 10 — Input VAT beyond M+6: which clock
 - Finding: Two separate rights. (1) Deferral of input VAT into a later ภ.พ.30 for a necessary reason: capped at 6 months counted from the month after the invoice month (ม.82/3 ว.4, ประกาศ 4 as amended by 76); ม.82/3 ว.4 also carries a 3-year-from-invoice-date outer ceiling. (2) Past that: additional return of the original month and refund (ค.10) within 3 years of that month's filing deadline (ม.84/1(1); ruling 941). Closure group 3: show two statuses (deferral expired / refund-additional-return frame) and do NOT make the earlier of the two a single legal deadline. Never into a current ภ.พ.30.
 - Primary sources: ม.82/3 https://www.rd.go.th/5206.html · ม.83/4 and 84/1 https://www.rd.go.th/5207.html · ประกาศ VAT 76 https://www.rd.go.th/3386.html · ประกาศ VAT 4 https://www.rd.go.th/3417.html · กค 0811(กม.06)/พ.941 https://www.rd.go.th/23990.html
-- Status: settled — mock differs
-- Ham: D-05-1 answered: partial. Matches Rec on "show both" and "never into a current ภ.พ.30"; reverses Rec on "block at the earlier" (FR §1 ข้อ 10 and CS group 3 say the two rights keep separate deadlines, so the earlier-of date is not a legal deadline). RC grades 10 แก้ (FR §1 ข้อ 10 settles it). Option A (3 years from invoice date) is only the ม.82/3 ceiling for deferral, not the refund clock.
+- Status: Ham ruling (2026-12-08; research status was settled — mock differs)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — D-05-1: two separate rights — deferral into a later ภ.พ.30 up to 6 months from the month after the invoice month; beyond that, an additional return of the original month and a refund within 3 years (ม.84/1); no earlier-of deadline; never into a current return. Earlier: D-05-1 answered: partial. Matches Rec on "show both" and "never into a current ภ.พ.30"; reverses Rec on "block at the earlier" (FR §1 ข้อ 10 and CS group 3 say the two rights keep separate deadlines, so the earlier-of date is not a legal deadline). RC grades 10 แก้ (FR §1 ข้อ 10 settles it). Option A (3 years from invoice date) is only the ม.82/3 ceiling for deferral, not the refund clock.
 
 #### 11 — Input VAT claim through which month
 - Finding: Claim window = invoice month, then up to 6 months counted from the month after issue (January invoice: accepted in July, rejected in August), only for a ประกาศ 4 ข้อ 1 reason with the endorsement. No source for a hard warning at month 5.
@@ -125,8 +132,8 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### 12 — Late-recorded invoice: which claim month
 - Finding: Legal frame is invoice month to invoice month + 6 with a necessary reason (ประกาศ 4 ข้อ 1) and the endorsement. The lower bound (not before the month the bill is recorded, not into a closed period) is a program limit, not law; RC asks to store the date the document was received and the reason. RC grade จำกัด, so not settled.
 - Primary sources: ม.82/3 https://www.rd.go.th/5206.html · ประกาศ VAT 76 https://www.rd.go.th/3386.html
-- Status: product choice
-- Ham: interim item answered (P-01): upper bound V+6 matches; the floor D is a design rule Ham keeps or drops (product choice).
+- Status: Ham ruling (2026-12-08; research status was product choice)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — P-01 keep as built. Earlier: interim item answered (P-01): upper bound V+6 matches; the floor D is a design rule Ham keeps or drops (product choice).
 
 #### 13 — Expired input VAT: expense and CIT deduction
 - Finding: RC (ยืนยันในหลักการ): expiry of the deferral window affects VAT and the bookkeeping write-off separately from CIT. Check the original-month refund route (ข้อ 10) before writing the VAT off to 5170. CIT: if the VAT falls in a forbidden-expense class, add it back (ม.65 ตรี (6 ทวิ)); พ.ร.ฎ. 243 sets exceptions by type. No research file puts expired-window VAT into either class, so CIT deductibility stays open. MASTER's blanket add-back answer is not used (RC limits it by type).

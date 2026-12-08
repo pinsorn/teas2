@@ -84,6 +84,13 @@ Ham to rule: (a) accept Codex/Gemini on English (recommended, source-confirmed);
 registrants are in scope for TEAS 2 at all; (c) whether to adopt Gemini's unverified "no rubber stamp for document-set
 legends" rule.
 
+**Ham ruling 2026-12-08 (Sana's ruling pack, research-backed):**
+
+- D-02-1 (item 4): B, ม.82/16 gross-turnover registrants out of scope. Reason: a scoping choice; ม.82/16 bars them from issuing tax invoices (ม.80–82).
+- D-02-2 (item 5): research replaces Rec B; the rubber-stamp ban applies only in the ประกาศ 39 / 182 case (two legends, tax invoice not the first document); legends are system-printed. Reason: ประกาศ 182 and ประกาศ 39 as opened.
+
+Still open in this note: S-02-3 / ผ.7 (pending evidence).
+
 ## Implementation consequences
 - Seller establishment field mandatory; accepted renderings per ฉบับ 39 ข้อ 8.
 - Buyer record: VAT-registered yes/no/unknown. Yes → require 13-digit TIN (checksum) and branch code; unknown must not
@@ -102,13 +109,13 @@ Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 202
 RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
 MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
 Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
-Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
 "D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
 
 | Item | Maps to | Status |
 |---|---|---|
-| 4 | D-02-1 | product choice |
-| 5 | D-02-2 | settled |
+| 4 | D-02-1 | Ham ruling |
+| 5 | D-02-2 | Ham ruling |
 | ผ.5 | S-02-1 | settled |
 | ผ.6 | S-02-2 | settled |
 | ผ.7 | S-02-3 | pending evidence |
@@ -118,14 +125,14 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### 4 — ม.82/16 gross-turnover registrants in scope
 - Finding: ม.82/16 exists and bars such registrants from charging VAT or issuing tax invoices; whether they are TEAS 2 customers is a scoping decision (RC: นโยบาย). MA claims the 1.5% regime was repealed by พ.ร.ฎ. 354 and the threshold raised by พ.ร.ฎ. 432; RC did not verify this.
 - Primary sources: ม.80–82 https://www.rd.go.th/5206.html · ม.85–86 https://www.rd.go.th/5208.html · พ.ร.ฎ. 432 https://www.rd.go.th/22646.html
-- Status: product choice
-- Ham: D-02-1 answered in direction of Rec B (out of scope): matches Rec B; it remains a scope decision.
+- Status: Ham ruling (2026-12-08; research status was product choice)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — D-02-1 B: ม.82/16 gross-turnover registrants out of TEAS 2 scope. Earlier: D-02-1 answered in direction of Rec B (out of scope): matches Rec B; it remains a scope decision.
 
 #### 5 — Original/copy legends and rubber stamp
 - Finding: ประกาศ VAT 39 as amended by 182 bars rubber stamps for two legends ("เอกสารออกเป็นชุด" and the copy legend) in a document set where the tax invoice is not the first document. RC: do not extend the ban automatically to the word "ต้นฉบับ" on every document type. System-printed legends are fine.
 - Primary sources: ประกาศ VAT 182 https://rd.go.th/44941.html · ประกาศ VAT 39 https://www.rd.go.th/3400.html · ม.85–86 https://www.rd.go.th/5208.html
-- Status: settled
-- Ham: D-02-2 partial: a narrow legal rule exists, so the "do not state as law" part of Rec B does not hold for those two legends in a document set; Rec B holds for generic "ต้นฉบับ" and for system-printed legends (partly reverses Rec B).
+- Status: Ham ruling (2026-12-08; research status was settled)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — D-02-2: the rubber-stamp ban is stated as law only for the ประกาศ 39 / 182 case; legends are system-printed. Earlier: D-02-2 partial: a narrow legal rule exists, so the "do not state as law" part of Rec B does not hold for those two legends in a document set; Rec B holds for generic "ต้นฉบับ" and for system-printed legends (partly reverses Rec B).
 
 #### ผ.5 — Full tax invoice: 8 items, branch
 - Finding: Eight ม.86/4 items, "ใบกำกับภาษี" prominent, seller shown as สำนักงานใหญ่/สนญ/HO/HQ/00000 or สาขาที่ NNNNN (ประกาศ 39 ข้อ 8). RC grades ผ.5–6 together: confirmed when the conditions apply (registered buyer).

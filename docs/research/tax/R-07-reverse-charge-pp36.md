@@ -70,6 +70,12 @@ Ham must rule on:
 (Claude, Codex; the only primary texts found) — recommend lock, pending a ruling that says otherwise;
 (b) the WHT gross-up method for "ออกให้ตลอดไป" (iterative to convergence per ข้อ 4) — belongs with R-06/R-19.
 
+**Ham ruling 2026-12-08 (Sana's ruling pack, research-backed):**
+
+- Items 47 and S-07-3 (ผ.52): foreign payer-borne tax uses "in full" only; net 100,000 at 15% → base 117,647.06, tax 17,647.06, ภ.พ.36 VAT 8,235.29. Reason: ป.104/2544 ข้อ 4 adds the borne tax iteratively.
+
+Still open in this note: D-07-1 (item 46, Round 2 candidate).
+
 ## Implementation consequences
 - Trigger the ภ.พ.36 item on payment date (not bill date); fields: service type (electronic / other), Thai use, payer VAT
   status at payment, amount paid in THB, WHT absorbed, filing channel.
@@ -85,18 +91,18 @@ Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 202
 RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
 MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
 Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
-Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
 "D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
 
 | Item | Maps to | Status |
 |---|---|---|
 | 45 | none · R-07 | settled — mock differs |
 | 46 | D-07-1 · R-07 | settled |
-| 47 | none · R-07 | settled — mock differs |
+| 47 | none · R-07 | Ham ruling |
 | 48 | none · R-07 | settled — mock differs |
 | ผ.50 | S-07-1 · R-07 | settled — mock differs |
 | ผ.51 | S-07-2 · R-07 | settled — mock differs |
-| ผ.52 | S-07-3 · R-07 | settled — mock differs |
+| ผ.52 | S-07-3 · R-07 | Ham ruling |
 | ผ.53 | S-07-4 · R-07 | settled |
 
 #### 45 — Filing deadlines shown (paper and online) [cross-cutting: all returns]
@@ -114,8 +120,8 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### 47 — ภ.พ.36 base when payer bears WHT
 - Finding: Base = full fee before WHT; the tax the payer bears is added into the base (ป.104/2544 ข้อ 4; R-07 reads it as iterated to convergence). Vector (HB §7): net 100,000, payer bears 15% in full, base 117,647.06 (= 100,000 / 0.85), WHT 17,647.06, VAT 7% = 8,235.29 (RC ข้อ 47 same). The "once" wording of DECISIONS D-06-1 describes a different mode: tax added once, first-round tax only (DEC example: base 10,300, tax 309, payee nets 9,991). R-07 (b) and S-07-3 say the method belongs with R-06 / D-06-1. Not picked here.
 - Primary sources: ป.104/2544 ข้อ 4 https://www.rd.go.th/3549.html · ป.7/2528 (D-06-1 evidence) https://www.rd.go.th/3616.html · ป.96/2543 (D-06-1 evidence) https://www.rd.go.th/3558.html
-- Status: settled — mock differs
-- Ham: interim item answered (2026-10-17 group 06 "Still [SP-R]": ภ.พ.36 gross-up base): base is the gross-up, not the line net. Ham to choose: how R-06 / D-06-1 "once" (first-round tax added once, 10,300 / 309 / 9,991 in the DEC example) and the in-full formula (100,000 / 0.85 = 117,647.06) relate to the ภ.พ.36 base; both formulas listed, none chosen.
+- Status: Ham ruling (2026-12-08; research status was settled — mock differs)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — foreign payer-borne tax is "in full" only: net 100,000 at 15% → base 117,647.06, tax 17,647.06, VAT 8,235.29. Earlier: interim item answered (2026-10-17 group 06 "Still [SP-R]": ภ.พ.36 gross-up base): base is the gross-up, not the line net. Ham to choose: how R-06 / D-06-1 "once" (first-round tax added once, 10,300 / 309 / 9,991 in the DEC example) and the in-full formula (100,000 / 0.85 = 117,647.06) relate to the ภ.พ.36 base; both formulas listed, none chosen.
 
 #### 48 — VES-registered provider: ภ.พ.36 still due
 - Finding: RC: a payer registered for VAT in Thailand still remits ภ.พ.36 on a foreign e-service where the provider is registered under VES; check the VES status apart from an ordinary Thai-registered seller. MASTER adds that a seller with a Thai VAT registration issuing a full tax invoice removes the ภ.พ.36 duty (MASTER only; RC says to check separately).
@@ -136,10 +142,10 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 - Ham: none.
 
 #### ผ.52 — ภ.พ.36 base: absorbed WHT added
-- Finding: Base is the full fee before WHT; WHT the payer absorbs is added by iteration (ป.104/2544 ข้อ 4). See item 47 for the vector and the open once / in-full question.
+- Finding: Base is the full fee before WHT; WHT the payer absorbs is added by iteration (ป.104/2544 ข้อ 4). See item 47 for the vector; the once / in-full question is ruled 2026-12-08 ("in full" only for foreign payments).
 - Primary sources: ป.104/2544 https://www.rd.go.th/3549.html
-- Status: settled — mock differs
-- Ham: interim item answered (2026-10-17 group 06 "Still [SP-R]": ภ.พ.36 gross-up base) — same as item 47.
+- Status: Ham ruling (2026-12-08; research status was settled — mock differs)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — foreign payer-borne tax is "in full" only: net 100,000 at 15% → base 117,647.06, tax 17,647.06, VAT 8,235.29. Earlier: interim item answered (2026-10-17 group 06 "Still [SP-R]": ภ.พ.36 gross-up base) — same as item 47.
 
 #### ผ.53 — Penalties not input VAT; unregistered payer cost
 - Finding: Penalties and surcharges are not input VAT; a payer that is not VAT-registered bears the ภ.พ.36 VAT as cost.
@@ -150,5 +156,5 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 **Implementation consequences (mock not changed in this session):**
 - `frontend/src/mocks/engine/filings/pp36.ts` — today `dueDate` reuses the ภ.พ.30 `dueDateOf`, so the ภ.พ.36 shows the 15th instead of the 7th (paper); no online column → research: 7th paper / 15th online as dated parameters, holiday shift applied after (items 45, ผ.50)
 - `filings/pp30.ts` (`dueDateOf`), `filings/pnd-wht.ts` (`pndDue`), `filings/pnd1a.ts` (`due`), `filings/cit.ts` — today paper dates only; no online column, no holiday shift, no ภ.ง.ด.2ก/3ก, no ม.70 / ม.70 ทวิ split → research: FR §2 table (item 45)
-- `filings/pp36.ts` (`pp36RowOf`) — today base = line net (100,000, VAT 7,000); skips ภ.พ.36 for any payee flagged `vatDRegistered`; builds a row for any payer and service type → research: gross-up base per payer mode (Ham to choose, see item 47); VES-registered provider with a VAT-registered Thai payer still files; scope split by payer registration (items 47, 48, ผ.51, ผ.52)
+- `filings/pp36.ts` (`pp36RowOf`) — today base = line net (100,000, VAT 7,000); skips ภ.พ.36 for any payee flagged `vatDRegistered`; builds a row for any payer and service type → research: gross-up base, "in full" only (ruled 2026-12-08, see item 47); VES-registered provider with a VAT-registered Thai payer still files; scope split by payer registration (items 47, 48, ผ.51, ผ.52)
 - `filings/pp30.ts` (`pp36VatOf`) — today claims the ภ.พ.36 of the payment month in the next ภ.พ.30 = remittance month → research: same (item 46)

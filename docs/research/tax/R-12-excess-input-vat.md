@@ -2,7 +2,7 @@
 
 | Status | Spec refs | Effective date checked |
 |---|---|---|
-| Partial → Ham | SP0 §6.5 G2 | 2026-10-14 |
+| Ham ruling | SP0 §6.5 G2 | 2026-10-14 |
 
 ## Question
 When input VAT exceeds output VAT in a month, may the registrant carry the excess forward or take a cash refund, how is
@@ -66,6 +66,13 @@ Ham must rule on:
 (a) Gemini's "no partial split" — recommend enforcing it (all-or-nothing election per return matches the form's single
 signature box) but marking it as a design choice until a source is found.
 
+**Ham ruling 2026-12-08 (Sana's ruling pack, research-backed):**
+
+- D-12-1 (item 43): A, all-or-nothing refund or carry per return, a design choice. Reason: one signature box on the ภ.พ.30; no text on a partial split (ม.84; พ.ร.ฎ. 242 ม.3).
+- Item 44: VAT is netted by a month-end closing entry. Reason: no law fixes the posting date (HB §3; RC ข้อ 44).
+
+Still open in this note: none; every open point is ruled or settled by source, so the status is Ham ruling.
+
 ## Implementation consequences
 - Per period store: line 5, 7, 8, 9, 10, 11, 12, refund elected (bool), filing type (ordinary / additional).
 - Line 10 auto-filled only from the immediately preceding ordinary return with carry-forward elected; manual entry blocked.
@@ -81,13 +88,13 @@ Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 202
 RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
 MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
 Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
-Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
 "D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
 
 | Item | Maps to | Status |
 |---|---|---|
-| 43 | D-12-1 · R-12 | product choice |
-| 44 | none · R-12 | product choice |
+| 43 | D-12-1 · R-12 | Ham ruling |
+| 44 | none · R-12 | Ham ruling |
 | ผ.47 | S-12-1 · R-12 | settled — mock differs |
 | ผ.48 | S-12-2 · R-12 | settled — mock differs |
 | ผ.49 | S-12-3 · R-12 | settled — mock differs |
@@ -95,14 +102,14 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### 43 — Split excess input VAT: refund and carry
 - Finding: The ภ.พ.30 has one signature box: signed = refund of line 12, unsigned = carry forward (ม.84, พ.ร.ฎ. 242 ม.3). The form text has no partial split; no source says it is allowed or barred. RC: keep ordinary and additional returns apart.
 - Primary sources: ม.84 and 84/1 https://www.rd.go.th/5207.html · พ.ร.ฎ. 242 https://www.rd.go.th/2381.html · แบบ ภ.พ.30 https://www.rd.go.th/fileadmin/tax_pdf/vat/2568/pp30_010968.pdf
-- Status: product choice
-- Ham: D-12-1 answered: partial. Research gives no source for a split; it supports Rec A only as a design choice (Rec A text: mark design choice until a source is found). Status is product choice although RC grades 43 ยืนยันตามแบบที่ตรวจ.
+- Status: Ham ruling (2026-12-08; research status was product choice)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — D-12-1 A: all-or-nothing refund or carry per return (design choice). Earlier: D-12-1 answered: partial. Research gives no source for a split; it supports Rec A only as a design choice (Rec A text: mark design choice until a source is found). Status is product choice although RC grades 43 ยืนยันตามแบบที่ตรวจ.
 
 #### 44 — VAT netting entry: month-end or filing day
 - Finding: No law fixes the posting date of the output-versus-input VAT closing entry. HB §3 calls it a design choice; Sana recommends a month-end closing entry (HB §6). RC cites vendor help pages that treat VAT closing as a period-end task, separate from the payment, as practice, not law.
 - Primary sources: PEAK https://app-peak-landing-page-prod.azurewebsites.net/peak-manual/financial-accounting-data/create-journal-entry/recording-sales-tax-transfer-journal-entry · FlowAccount https://flowaccount.com/help-center/category/tax-management/guide-vat-management
-- Status: product choice
-- Ham: product choice.
+- Status: Ham ruling (2026-12-08; research status was product choice)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — VAT is netted by a month-end closing entry. Earlier: product choice.
 
 #### ผ.47 — Excess input VAT: refund or carry
 - Finding: Excess input VAT is a credit; the registrant signs the refund box on the ordinary ภ.พ.30 to refund; unsigned carries to the next month (ม.84; พ.ร.ฎ. 242 ม.3).
@@ -124,5 +131,5 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 
 **Implementation consequences (mock not changed in this session):**
 - `frontend/src/mocks/engine/filings/pp30.ts` (`pp30Boxes`) — today the ordinary line 10 to 12 formula gives the same results; carry only, no refund election, no ค.10 task, additional returns outside the system → research: refund election per return (all-or-nothing, design choice), additional return ignores line 10, ค.10 task with deadline = original deadline + 3 years (items 43, ผ.47, ผ.48, ผ.49)
-- `pp30.ts` (`pp30Netting`), `frontend/src/mocks/fixtures/coa.ts` — today netting on the finalize day; a payment dated before it leaves 2154 briefly in debit → research: product choice, month-end closing entry recommended by Sana (item 44)
+- `pp30.ts` (`pp30Netting`), `frontend/src/mocks/fixtures/coa.ts` — today netting on the finalize day; a payment dated before it leaves 2154 briefly in debit → research: product choice, month-end closing entry recommended by Sana; ruled 2026-12-08: month-end closing entry (item 44)
 - Filing deadlines incl. ภ.พ.30: see R-07 note, item 45, and ACCOUNTANT-VECTORS.md V-13.

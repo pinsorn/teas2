@@ -73,6 +73,13 @@ No 2020-2026 amendment touching numbering was found on the pages opened.
   hard error (Gemini, unsupported) or a reconciliation warning (Claude/Codex).
 - Ham to rule whether per-branch series is mandatory (Gemini) or the default (Claude/Codex).
 
+**Ham ruling 2026-12-08 (Sana's ruling pack, research-backed):**
+
+- D-03-1 (item 6): B, gap report with each gap explained; not a hard error. Reason: no source makes a gap an offence; cancelled numbers stay marked ยกเลิก (ป.86/2542 ข้อ 25).
+- D-03-2 (items 7, ผ.11): research replaces Rec A; a separate series per branch is a setting, not mandatory; issue per establishment is required. Reason: ม.86 ว.3 requires per-establishment issue and prescribes no series.
+
+Still open in this note: S-03-3 / ผ.12 (pending evidence).
+
 ## Implementation consequences
 - Number allocated atomically at issue, not at draft. Uniqueness key: issuer + establishment + document type + series + number.
 - Series policy per tenant: continuous, yearly or monthly reset, with a period prefix when resetting.
@@ -89,29 +96,29 @@ Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 202
 RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
 MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
 Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
-Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
 "D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
 
 | Item | Maps to | Status |
 |---|---|---|
-| 6 | D-03-1 | product choice |
-| 7 | D-03-2 | product choice |
+| 6 | D-03-1 | Ham ruling |
+| 7 | D-03-2 | Ham ruling |
 | ผ.10 | S-03-1 | settled |
-| ผ.11 | S-03-2 | product choice |
+| ผ.11 | S-03-2 | Ham ruling |
 | ผ.12 | S-03-3 | pending evidence |
 | ผ.13 | S-03-4 | settled |
 
 #### 6 — Invoice-number gap: error or report
 - Finding: Serial number required (ม.86/4(3)); cancelled number stays marked ยกเลิก and is never reused (ป.86/2542 ข้อ 25). ฉบับ 89 contains no gap rule (ข้อ 14 is system security). A gap is not an offence by itself; an unexplained gap draws scrutiny. Month-end gap report, each gap explained.
 - Primary sources: ม.85–86 https://www.rd.go.th/5208.html · ประกาศ VAT 89 https://www.rd.go.th/3374.html · ป.86/2542 https://www.rd.go.th/3568.html
-- Status: product choice
-- Ham: D-03-1 answered: matches Rec B (warning plus explanation). Consistent with Ham 2026-10-18 "a cross-month revise keeps its number": a revise creates no gap.
+- Status: Ham ruling (2026-12-08; research status was product choice)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — D-03-1 B: gap report, each gap explained; not a hard error. Earlier: D-03-1 answered: matches Rec B (warning plus explanation). Consistent with Ham 2026-10-18 "a cross-month revise keeps its number": a revise creates no gap.
 
 #### 7 — Number series per branch
 - Finding: ม.86 ว.3 issue per establishment confirmed. No source requires a separate running series per branch. Uniqueness key issuer + establishment + document type + series + number; one series per establishment by default. Research leans to B (default); the key shape of Rec A stays valid.
 - Primary sources: ม.85–86 https://www.rd.go.th/5208.html · ป.86/2542 https://www.rd.go.th/3568.html · ประกาศ VAT 89 https://www.rd.go.th/3374.html
-- Status: product choice
-- Ham: D-03-2 partial: research does not prove the "mandatory" reading of Rec A (leans B). Consistent with SP4.2 Q-D6 (Ham 2026-10-27, interim: branch fixed at 00000 until SP-R rules; both answers become a setting).
+- Status: Ham ruling (2026-12-08; research status was product choice)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — D-03-2: a separate series per branch is a setting, not mandatory; issue per establishment is required. Earlier: D-03-2 partial: research does not prove the "mandatory" reading of Rec A (leans B). Consistent with SP4.2 Q-D6 (Ham 2026-10-27, interim: branch fixed at 00000 until SP-R rules; both answers become a setting).
 
 #### ผ.10 — Serial number; book number only if books
 - Finding: Serial number on tax invoice, DN and CN; book number only if books are used (ม.86/4(3), 86/9, 86/10).
@@ -122,8 +129,8 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### ผ.11 — Per-establishment issue; full invoices in sequence
 - Finding: ม.86 ว.3 issue per establishment; ruling 9254: full invoices issued in the order already issued. RC: establishment is a legal dimension; a rule for separate series or restart is not shown by the sources it read. MA warns that 9254 is cited for numbering; this note's spot check quotes it as confirming sequence.
 - Primary sources: ม.85–86 https://www.rd.go.th/5208.html · ข้อหารือ กค 0811/พ.9254 https://www.rd.go.th/25290.html · ประกาศ VAT 89 https://www.rd.go.th/3374.html
-- Status: product choice
-- Ham: follows D-03-2 (a setting); no Ham outcome beyond the Q-D6 holding rule.
+- Status: Ham ruling (2026-12-08; research status was product choice)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — with D-03-2: a separate series per branch is a setting; issue per establishment is required. Earlier: follows D-03-2 (a setting); no Ham outcome beyond the Q-D6 holding rule.
 
 #### ผ.12 — Monthly reset; series by customer or cash/credit
 - Finding: Primary text supports it: ruling 11941 (monthly reset and customer-type series allowed if every invoice is complete) and ruling 4076 (cash and credit series allowed; says nothing about reset), both opened in this note. RC did not confirm them from its own sources and grades ผ.11–12 จำกัด, so not locked; implement as a tenant setting. ฉบับ 89 ข้อ 4 concerns splitting reports, not numbering.

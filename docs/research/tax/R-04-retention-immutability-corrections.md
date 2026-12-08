@@ -112,6 +112,12 @@ Ham must rule on:
 (d) whether the product prompts tenants to file ภ.อ.11 when they store tax documents only electronically (ป.121/2545 ข้อ 7-8).
 Gemini's manual strike-through rule and penalty amounts are not adopted (unsupported / wrong).
 
+**Ham ruling 2026-12-08 (Sana's ruling pack, research-backed):**
+
+- D-04-1 / S-04-3 (ผ.16): A, the no-trace-free-edit standard applies to all tenants (accepted Rec of ผ.16, whose question is D-04-1). Reason: binding for the named regimes (ฉบับ 89 ข้อ 12; ป.121/2545 ข้อ 6(1)(ค)); no source forbids the wider scope.
+
+Still open in this note: D-04-2 (item 8, Round 2 candidate); D-04-3 with ผ.17 and D-04-4 / item 9 (pending evidence).
+
 ## Implementation consequences
 - Retention engine as data: per record class store `closing_date`, `filing_date`/`report_date`, `issue_date`, `cessation_date`,
   `extension_order`, `legal_hold`; `retain_until = max(applicable clocks)`; block hard delete before it. Tests: Dec 2569 tax
@@ -131,7 +137,7 @@ Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 202
 RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
 MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
 Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
-Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
 "D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
 
 | Item | Maps to | Status |
@@ -140,7 +146,7 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 | 9 | D-04-4 | pending evidence |
 | ผ.14 | S-04-1 | settled |
 | ผ.15 | S-04-2 | settled |
-| ผ.16 | S-04-3 | product choice |
+| ผ.16 | S-04-3 | Ham ruling |
 | ผ.17 | S-04-4 | pending evidence |
 
 #### 8 — Default retention horizon
@@ -170,8 +176,8 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### ผ.16 — No trace-free edits; correction report
 - Finding: ฉบับ 89 ข้อ 12 and ป.121/2545 ข้อ 6(1)(ค): no deletion or trace-free edit of computerised VAT records or electronic Revenue-Code documents; corrections by adjusting entries plus an automatic correction report (reference, date, time, user, count, amount). RC: backup, access and storage differ by regime; scope beyond the binding regimes (all tenants) is a design decision.
 - Primary sources: ประกาศ VAT 89 https://www.rd.go.th/3374.html · ป.121/2545 https://www.rd.go.th/13489.html · RD 02-2566 https://www.rd.go.th/fileadmin/user_upload/tortor/standard/STD-02-2566_Data_Retention_V01.00.0000.pdf
-- Status: product choice
-- Ham: D-04-1 is excluded from the accountant file; its Rec A (apply to all tenants) is not contradicted.
+- Status: Ham ruling (2026-12-08; research status was product choice)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — D-04-1 A (accepted Rec of ผ.16): no trace-free edits for all tenants. Earlier: D-04-1 is excluded from the accountant file; its Rec A (apply to all tenants) is not contradicted.
 
 #### ผ.17 — 10 years not a minimum; books in Thailand
 - Finding: 10 years is assessment exposure, not a retention minimum (กค 0706/4151). ม.13 ว.3: networked books must be on a computer in the Kingdom. RC: do not infer a right to use a foreign cloud from ม.13 alone.

@@ -71,6 +71,12 @@ Opened 2026-10-14; law stated as of 2026-10-14. gemini.md URLs unwrapped from `g
 - Ham to rule: whether to implement Gemini's unverified special cases (กฎกระทรวง 189, ป.36/2536, consignment) now or
   defer them behind a manual override.
 
+**Ham ruling 2026-12-08 (Sana's ruling pack, research-backed):**
+
+- D-09-1 (item 32): B, special tax points deferred behind a manual tax-point override. Reason: ม.78–78/3 and กฎกระทรวง 189 vary by transaction type.
+
+Still open in this note: D-09-2 / item 33 (pending evidence); P-10 (item 34, Round 2 candidate).
+
 ## Implementation consequences
 - Store delivery, title transfer, payment, invoice, instalment-due and use dates; tax point = earliest applicable per
   taxable portion.
@@ -88,12 +94,12 @@ Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 202
 RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
 MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
 Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
-Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
 "D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
 
 | Item | Maps to | Status |
 |---|---|---|
-| 32 | D-09-1 | product choice |
+| 32 | D-09-1 | Ham ruling |
 | 33 | D-09-2 | pending evidence |
 | 34 | P-10 | settled — mock differs |
 | ผ.31 | S-09-1 | settled |
@@ -103,8 +109,8 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### 32 — Special tax points: automatic or manual
 - Finding: ม.78–78/3 and กฎกระทรวง 189 give special tax points (utilities, intangibles, vending machines, credit-card payments); consignment and booking have contract-specific conditions. The spot check in this note did not open them; RC grades the matter a policy choice. Defer behind a manual tax-point override.
 - Primary sources: ม.77–79 https://www.rd.go.th/5205.html
-- Status: product choice
-- Ham: D-09-1 supports Rec B (defer, manual override); remains a product choice.
+- Status: Ham ruling (2026-12-08; research status was product choice)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — D-09-1 B: deferred behind a manual tax-point override. Earlier: D-09-1 supports Rec B (defer, manual override); remains a product choice.
 
 #### 33 — Delivery note as use of service
 - Finding: Ruling 6743 treats made-to-order work as a service; a delivery note and billing without payment did not itself create the tax point. Facts matter: issue of a tax invoice or actual use earlier still creates it (ม.78/1(1)). Keep the use date as its own field.

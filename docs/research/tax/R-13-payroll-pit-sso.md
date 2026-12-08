@@ -106,6 +106,15 @@ Ham must rule on:
 (c) SSO rounding rule (Gemini's ม.46 whole-baht claim, unverified) and whether to compute the disaster-area rate automatically
    or by manual employer flag.
 
+**Ham ruling 2026-12-08 (Sana's ruling pack, research-backed):**
+
+- D-13-3 (item 55): SSO contributions rounded per insured person, 50 satang up. Reason: SSA ม.46 วรรคห้า.
+- Item 59: keep as built (one account 2190). Reason: chart-of-accounts policy (RC ข้อ 59).
+- Item 60 (supersedes the 2026-10-18 group 07 approval "work period = pay-date month"): ภ.ง.ด.1 uses the month of the actual transfer; SSO uses the month the wage fell due; store work month, wage due date and actual pay date; on-time pay gives the same result as before. Reason: ม.50(1), 52; SSA ม.47 วรรคสาม.
+- Item 78: opening PIT (2153) and SSO (2160) payables are cleared by direct payment with evidence; no back-filing inside the program. Reason: no statute prescribes a program step (RC / MA ข้อ 78).
+
+Still open in this note: D-13-1 / item 53 and item 58 and the สปส.1-10 month field of item 60 (accountant); D-13-2 / item 54 and S-13-4 / ผ.61 (pending evidence); D-13-4 (item 56, Round 2 candidate).
+
 ## Implementation consequences
 - Dated SSO table (floor, ceiling, rate per side) plus a per-employer reduced-rate period (province, months, rate); tests:
   wage 20,000 in Jul 2569 → 875 each side; wage 20,000 in Feb 2569, Songkhla-registered → 525 each side.
@@ -122,19 +131,19 @@ Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 202
 RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
 MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
 Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
-Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; the 2026-10-18 group 07 outcome on item 60 is superseded; other recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
 "D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
 
 | Item | Maps to | Status |
 |---|---|---|
 | 53 | D-13-1 · R-13 | pending evidence |
 | 54 | D-13-2 · R-13 | pending evidence |
-| 55 | D-13-3 · R-13 | settled — mock differs |
+| 55 | D-13-3 · R-13 | Ham ruling |
 | 56 | D-13-4 · R-13 | settled — mock differs |
 | 57 | none · R-13 | settled — mock differs |
 | 58 | none · R-13 | pending evidence |
-| 59 | none · R-13 | product choice |
-| 60 | none · R-13 | conflicts with a Ham ruling |
+| 59 | none · R-13 | Ham ruling |
+| 60 | none · R-13 | pending evidence |
 | ผ.58 | S-13-1 · R-13 | settled |
 | ผ.59 | S-13-2 · R-13 | settled |
 | ผ.60 | S-13-3 · R-13 | settled — mock differs |
@@ -158,9 +167,9 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### 55 — ปัดเศษเงินสมทบประกันสังคม
 - Finding: ปัดต่อผู้ประกันตนที่ 50 สตางค์ขึ้น (82.50 → 83; 500.525 → 501; 500.49 → 500) ตาม ม.46 วรรคห้า; เอกสารอ้าง ม.46 วรรคสาม ซึ่งไม่ใช่. การรับไฟล์ → 80–82.
 - Primary sources: https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/44f803b3b47fc4ff34da59410ae8680c.pdf#page=14; https://lawnode.org/eli/th/act/2533/act_social_security_2533/section/47
-- Status: settled — mock differs
+- Status: Ham ruling (2026-12-08; research status was settled — mock differs)
 - Mock: frontend/src/mocks/engine/payroll.ts:47 (`ssoOf`) — today ปัดต่อสลิป → research: ต่อผู้ประกันตน
-- Ham: D-13-3 answered: resolves the "more" Rec (ม.46 วรรคห้า)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — D-13-3: round per insured person, 50 satang up (ม.46 วรรคห้า). Earlier: D-13-3 answered: resolves the "more" Rec (ม.46 วรรคห้า)
 
 #### 56 — อัตราสมทบลดพื้นที่ประสบภัย
 - Finding: ตารางเพดานมีวันที่: 17,500 (2569–2571), 20,000 (2572–2574), 23,000 (จาก 2575), ขั้นต่ำ 1,650. ธ.ค. 2568–พ.ค. 2569 ฝ่ายละ 3% ใน 9 จังหวัด ตามจังหวัดที่จดทะเบียน, ม.39 = 283 บาท, ส่วนเกินขอคืนได้. ตัวอย่าง 20,000 ก.ค. 2569 → 875 ต่อฝ่าย; 20,000 ก.พ. 2569 สงขลา → 525 ต่อฝ่าย.
@@ -186,16 +195,16 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### 59 — เงินหักพนักงาน บัญชี 2190
 - Finding: ไม่มีคำตอบทางกฎหมายว่าใช้บัญชีใด; ผังบัญชี/นโยบาย.
 - Primary sources: — (RC ข้อ 59 นโยบาย)
-- Status: product choice
+- Status: Ham ruling (2026-12-08; research status was product choice)
 - Mock: frontend/src/mocks/engine/payroll.ts:265 — today 2190 → research: ไม่มีข้อกำหนด
-- Ham: product choice
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — keep as built (one account 2190). Earlier: product choice
 
 #### 60 — ภ.ง.ด.1 และ สปส.1-10 งวดเดือนใด
 - Finding: ภ.ง.ด.1 ตามเดือนที่โอนจริง (ม.50(1), 52); SSO ตามเดือนที่ค่าจ้างถึงกำหนด (ม.47 วรรคสาม); จ่ายตรงเวลาได้ผลเดียวกัน. เก็บ 3 ช่อง: เดือนทำงาน, วันที่ถึงกำหนด, วันจ่ายจริง. ช่องเดือนใน สปส.1-10 ยัง pending evidence. e-Payment +7 วันทำการ (ค่าจ้าง ม.ค. 2568–ธ.ค. 2572) เป็นพารามิเตอร์แยก. Vector: ถึงกำหนด 30 ก.ย. จ่าย 3 ต.ค. → ภ.ง.ด.1 งวด ต.ค., SSO ครบ 15 ต.ค.; ถึงกำหนด 5 ต.ค. จ่ายตรงเวลา → ภ.ง.ด.1 งวด ต.ค., SSO ครบ 15 พ.ย.
 - Primary sources: https://www.rd.go.th/5937.html (ม.50, 52); https://lawnode.org/eli/th/act/2533/act_social_security_2533/section/47; https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/44f803b3b47fc4ff34da59410ae8680c.pdf#page=14
-- Status: conflicts with a Ham ruling
+- Status: pending evidence (2026-12-08; was conflicts with a Ham ruling, resolved by the Ham ruling; the สปส.1-10 month field stays pending)
 - Mock: frontend/src/mocks/engine/filings/pnd1.ts — today `runsOf` ใช้ `documentDate` (เดือนวันจ่าย) → research: ภ.ง.ด.1 ตามเดือนโอนจริง; SSO ตามเดือนค่าจ้างถึงกำหนด
-- Ham: CONFLICT — needs Ham re-ruling: work period = pay-date month (keep), Ham 2026-10-18 group 07
+- Ham: ruled 2026-12-08 — ภ.ง.ด.1 by the month of the actual transfer; SSO by the month the wage fell due (ม.47 วรรคสาม); store work month, wage due date and actual pay date; supersedes the 2026-10-18 group 07 approval. The สปส.1-10 month field stays pending (accountant). Earlier: CONFLICT — needs Ham re-ruling: work period = pay-date month (keep), Ham 2026-10-18 group 07
 
 #### ผ.58 — ภาษีเงินเดือนตามวิธีประมาณปี
 - Finding: ป.96/2543: ประมาณเงินได้ทั้งปี ผู้เข้าใหม่คูณงวดที่เหลือ ใช้ ล.ย.01 ตั้งแต่ ม.ค.; บริจาคเมื่อจ่ายจริง; โบนัสคิดส่วนเพิ่ม.
@@ -237,4 +246,4 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 - `frontend/src/mocks/engine/payroll.ts` — today SSO rounded per slip (`ssoOf`), second run by issue order ("m2"), 2190 account → research: round per insured person, 50 satang up (item 55); method by pay type (item 57); 2190 is a product choice (item 59).
 - `frontend/src/mocks/fixtures/payroll-tables.ts` — today ssoRateBp 500, floor 1650, ceiling 17500 single values → research: dated wage-base table and the 9-province relief (items 56, ผ.60); floor per month per person if it applies (item 58).
 - `frontend/src/mocks/engine/filings/pnd1a.ts` — today due = end of February → research: online date parameter, 8 มี.ค. 2570 unconfirmed (item 53).
-- Opening PIT / SSO payables 2153 / 2160 (item 78): `frontend/src/mocks/engine/reconcile.ts` — no payment path → add one (Ham chooses).
+- Opening PIT / SSO payables 2153 / 2160 (item 78): `frontend/src/mocks/engine/reconcile.ts` — no payment path → add one (ruled 2026-12-08: direct payment with evidence, no back-filing).

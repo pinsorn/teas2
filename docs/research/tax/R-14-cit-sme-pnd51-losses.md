@@ -113,6 +113,13 @@ Ham must rule on:
    FIFO (common practice, no source found);
 (c) whether TEAS 2 automates the ข้อ 16 reduction or only shows the statutory 20% exposure plus a "voluntary filing" hint.
 
+**Ham ruling 2026-12-08 (Sana's ruling pack, research-backed):**
+
+- D-14-3 (item 63): A, oldest loss first (FIFO) with a separate BOI loss pool. Reason: ใบแนบ ภ.ง.ด.50 หน้า 2 ข้อ 3–4; FR §1 ข้อ 63.
+- Item 79: keep as built, calendar fiscal year for now. Reason: the law facts do not contradict the interim rule.
+
+Still open in this note: D-14-2 / item 62 (accountant); D-14-1 (item 61) and D-14-4 (item 64), Round 2 candidates; S-14-4 / ผ.65 (pending evidence).
+
 ## Implementation consequences
 - Effective-dated rate tables: general 20%; SME 0/15/20 with thresholds 300,000 / 3,000,000. Entity flags: `paid_up_capital_at_period_end`,
   `sales_services_revenue` (excludes other income), irreversible `sme_breached_since_2555`.
@@ -131,19 +138,19 @@ Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 202
 RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
 MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
 Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
-Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
 "D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
 
 | Item | Maps to | Status |
 |---|---|---|
 | ข้อ 61 surcharge base | D-14-1 | settled — mock differs |
 | ข้อ 62 five years or periods | D-14-2 | pending evidence |
-| ข้อ 63 oldest loss first | D-14-3 | settled — mock differs |
+| ข้อ 63 oldest loss first | D-14-3 | Ham ruling |
 | ข้อ 64 surcharge reduction | D-14-4 | settled |
 | ข้อ 65 donation 2% base | none | settled — mock differs |
 | ข้อ 66 entertainment cap | none | settled |
 | ข้อ 67 year-end CIT journal | none | settled — mock differs |
-| ข้อ 79 non-calendar fiscal year | none | product choice |
+| ข้อ 79 non-calendar fiscal year | none | Ham ruling |
 | ผ.62 rate and SME test | S-14-1 | settled — mock differs |
 | ผ.63 ภ.ง.ด.51 base | S-14-2 | settled — mock differs |
 | ผ.64 surcharge test, safe harbours | S-14-3 | settled — mock differs |
@@ -164,9 +171,9 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### 63 — Oldest loss first (FIFO)
 - Finding: Ordinary companies set off earlier losses first, in order, within 5 years, never above that period's net profit (ใบแนบ ภ.ง.ด.50 หน้า 2 ข้อ 3-4). BOI: exempt-period losses usable within 5 years from the end of the exemption, year(s) freely chosen; separate pool. The order comes from the form instructions, not the statute.
 - Primary sources: https://www.rd.go.th/fileadmin/tax_pdf/cit/2566/CIT50_attach2_010267.pdf#page=2 · https://www.rd.go.th/5939.html · https://www.boi.go.th/upload/content/BOI_July_2013_38418.pdf#page=62
-- Status: settled — mock differs
+- Status: Ham ruling (2026-12-08; research status was settled — mock differs)
 - Mock: frontend/src/mocks/engine/filings/cit.ts:52-54 (lossSetOff) — oldest first matches the ordinary rule, but the mock has no separate BOI pool (5 years from the end of the exemption, years chosen freely).
-- Ham: D-14-3 answered: matches Rec A (now sourced to the form instructions).
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — D-14-3 A: oldest loss first (FIFO), separate BOI loss pool. Earlier: D-14-3 answered: matches Rec A (now sourced to the form instructions).
 
 #### 64 — Surcharge reduction: compute or show only
 - Finding: ท.ป.81/2542 ข้อ 16 covers only the ม.67 ตรี surcharge of ภ.ง.ด.51 (0.10% within 2 days, 0.50% within 2-7 days, other cases 1.5% per month, cap 20%), with filing and payment together and no written warning. ท.ป.369/2569 (from 3 ก.ค. 2569) amends ข้อ 14, 15, 17. ม.27 and ม.89/1 have a separate 0.75% per month rule on an approved extension. CS: show the statutory rate plus a hint, no automatic reduction.
@@ -195,8 +202,8 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### 79 — Non-calendar fiscal year support
 - Finding: Product scope. CIT, DBD statements and the VAT 1,800,000 threshold follow the company's accounting period (ม.65, พ.ร.ฎ. 432 ม.5(2)); employee annual returns (ภ.ง.ด.1ก, 50 ทวิ) follow the calendar year. The "over 90%" claim is removed (no survey). The research does not contradict the interim "calendar only for now" rule.
 - Primary sources: https://www.rd.go.th/5937.html · https://www.rd.go.th/5939.html · https://www.rd.go.th/22646.html
-- Status: product choice
-- Ham: product choice; interim item answered (fiscal year = calendar "for now").
+- Status: Ham ruling (2026-12-08; research status was product choice)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — keep as built: calendar fiscal year for now. Earlier: product choice; interim item answered (fiscal year = calendar "for now").
 
 #### ผ.62 — CIT 20% and the SME test from 2555
 - Finding: 20% rate; SME when paid-up capital at period end ≤ 5,000,000 and sales / service revenue ≤ 30,000,000 in every period beginning from 1 ม.ค. 2555 (พ.ร.ฎ. 530 ม.8); brackets 0 / 15% / 20% at 300,000 and 3,000,000. Use the 2555 start only for this right.

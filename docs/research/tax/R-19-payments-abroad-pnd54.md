@@ -98,6 +98,14 @@ Ham must rule on:
 (c) nil-return practice when a treaty fully exempts the payment (Gemini says no filing; unsourced);
 (d) classification policy for software/SaaS/cloud fees (40(3) royalty vs 40(8)) pending an opened RD ruling.
 
+**Ham ruling 2026-12-08 (Sana's ruling pack, research-backed):**
+
+- D-19-1 (item 49): B, the user enters the treaty rate per payment with treaty and residence evidence; never automatic; fallback 15%, dividends 10%. Reason: ม.70; ภ.ง.ด.54 instructions.
+- D-19-2: B, foreign payer-borne tax is "in full" only, no "once" for ภ.ง.ด.54; net 100,000 at 15% → base 117,647.06, tax 17,647.06, ภ.พ.36 VAT 8,235.29. Reason: ป.104/2544 ข้อ 4. Item 50 stays pending evidence for the accountant.
+- D-19-3 (interim): no automatic zero-amount ภ.ง.ด.54; prompt the user case by case. Reason: the instructions are silent on nil returns. The filing duty (item 51) stays pending (accountant).
+
+Still open in this note: items 50 and 51 (duty) and D-19-4 / item 52 (accountant).
+
 ## Implementation consequences
 - Supplier fields: foreign juristic, carries on business in TH (Y/N), treaty country, residence-certificate ref/date.
 - Rate lookup (income type, treaty country, article, payment date) with fallback 15% / 10%; 40(7)/(8) → no ภ.ง.ด.54.
@@ -113,12 +121,12 @@ Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 202
 RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
 MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
 Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
-Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
 "D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
 
 | Item | Maps to | Status |
 |---|---|---|
-| 49 | D-19-1 · R-19 | product choice |
+| 49 | D-19-1 · R-19 | Ham ruling |
 | 50 | D-19-2 · R-19 | pending evidence |
 | 51 | D-19-3 · R-19 | pending evidence |
 | 52 | D-19-4 · R-19 | pending evidence |
@@ -130,23 +138,23 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### 49 — อัตราตามอนุสัญญาภาษีซ้อน
 - Finding: ห้ามใช้ 0% หรืออัตราอนุสัญญาอัตโนมัติ; ผู้ใช้ระบุอนุสัญญาพร้อมหนังสือรับรองถิ่นที่อยู่; ค่าสำรอง 15% / เงินปันผล 10%.
 - Primary sources: https://www.rd.go.th/5939.html (ม.70); https://www.rd.go.th/2625.html
-- Status: product choice
+- Status: Ham ruling (2026-12-08; research status was product choice)
 - Mock: frontend/src/mocks/engine/settlement.ts — today ต่างประเทศ grossup_always → research: อัตราจากผู้ใช้ ไม่อัตโนมัติ
-- Ham: D-19-1 answered: matches Rec B
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — D-19-1 B: the user enters the treaty rate per payment with evidence; never automatic; fallback 15%, dividends 10%. Earlier: D-19-1 answered: matches Rec B
 
 #### 50 — ภ.ง.ด.54 รองรับออกภาษีให้ครั้งเดียว
 - Finding: แบบมีเพียง หักนำส่ง / ออกภาษีให้; ฐาน VAT เมื่อใช้ครั้งเดียวไม่มีแหล่ง. เปิด BEAR_ONCE สำหรับ ภ.ง.ด.54 เป็นทางเลือกผลิตภัณฑ์.
 - Primary sources: https://www.rd.go.th/5939.html; https://www.rd.go.th/3616.html
 - Status: pending evidence
 - Mock: frontend/src/mocks/engine/settlement.ts:97 — today ต่างประเทศ gross-up เสมอ → research: ยังไม่ยืนยัน once
-- Ham: D-19-2 answered: partial (consistent with Rec B only as default; "once" for ภ.ง.ด.54 unproven)
+- Ham: D-19-2 ruled 2026-12-08 (B, "in full" only); this item stays pending evidence for the accountant. Earlier: D-19-2 answered: partial (consistent with Rec B only as default; "once" for ภ.ง.ด.54 unproven)
 
 #### 51 — ยกเว้นตามอนุสัญญา ต้องยื่น ภ.ง.ด.54 ศูนย์หรือไม่
 - Finding: ยังไม่ชัด; ตัดสินเป็นรายกรณี ไม่ยื่นศูนย์อัตโนมัติ; ข้อความ FR เปิดให้นโยบายแนบ COR.
 - Primary sources: https://www.rd.go.th/5939.html
 - Status: pending evidence
 - Mock: —
-- Ham: D-19-3 answered: partial (Rec B consistent only as optional prompt)
+- Ham: D-19-3 interim ruling 2026-12-08: no automatic zero-amount ภ.ง.ด.54, prompt case by case; the filing duty stays pending (accountant). Earlier: D-19-3 answered: partial (Rec B consistent only as optional prompt)
 
 #### 52 — SaaS/คลาวด์ต่างประเทศ ประเภทเงินได้ใด
 - Finding: จำแนกตามสัญญา; กค 0702/1626: A = cloud/SaaS, B และ C = เขียนโปรแกรมเฉพาะ. ค่าตั้งต้น FOR-SVC 40(8) 15% ภ.ง.ด.54 ไม่ปลอดภัย; ผู้ใช้เลือกต่อสัญญาพร้อมข้อบทอนุสัญญาและหนังสือรับรองถิ่นที่อยู่.

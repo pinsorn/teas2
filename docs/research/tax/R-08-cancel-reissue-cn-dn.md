@@ -77,6 +77,13 @@ Opened 2026-10-14; law stated as of 2026-10-14. gemini.md URLs unwrapped from `g
 - **Cap:** no statutory cap found. Ham to rule whether TEAS 2 enforces a cumulative CN ≤ original as a design rule.
 - **Paper receipt (ใบเสร็จ) cancellation:** no primary rule found; Ham to rule on the TEAS 2 procedure.
 
+**Ham ruling 2026-12-08 (Sana's ruling pack, research-backed):**
+
+- D-08-1 (item 27): A, cumulative CN cap as a soft block with override and reason, a design rule. Reason: ป.80/2542 states no cap.
+- D-08-3 (item 29): A, warn and require a necessity reason. Reason: ม.86/9–10 "ในกรณีจำเป็น".
+
+Still open in this note: D-08-2 / item 28, items 30, 31 and S-08-2 / ผ.28 (pending evidence).
+
 ## Implementation consequences
 - Reissue workflow branches on channel: paper/PDF-not-certificate → copy original date; certificate-signed e-tax →
   today's date. Store original and replacement number/date and the creation timestamp separately.
@@ -93,14 +100,14 @@ Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 202
 RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
 MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
 Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
-Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
 "D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
 
 | Item | Maps to | Status |
 |---|---|---|
-| 27 | D-08-1 | product choice |
+| 27 | D-08-1 | Ham ruling |
 | 28 | D-08-2 | pending evidence |
-| 29 | D-08-3 | product choice |
+| 29 | D-08-3 | Ham ruling |
 | 30 | none (O-3 CN reason wording) | pending evidence |
 | 31 | none | pending evidence |
 | ผ.27 | S-08-1 | settled |
@@ -111,8 +118,8 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### 27 — Cumulative CN cap vs original invoice
 - Finding: ป.80/2542 states no monetary cap. ม.86/10 lets the note cite original value, correct value and difference, so a total above the original is illogical by nature. A cumulative cap and residual handling across several notes is a program consistency rule: soft block with override and reason, labelled a design rule. Built: per-line credit cap G3 (ADR-0002 context).
 - Primary sources: ป.80/2542 https://www.rd.go.th/3574.html · ม.85–86 https://www.rd.go.th/5208.html
-- Status: product choice
-- Ham: D-08-1 answered: matches Rec A (soft block, design rule). No recorded Ham outcome on the cap itself.
+- Status: Ham ruling (2026-12-08; research status was product choice)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — D-08-1 A: soft block with override and reason, labelled a design rule. Earlier: D-08-1 answered: matches Rec A (soft block, design rule). No recorded Ham outcome on the cap itself.
 
 #### 28 — Cancel a wrong paper receipt
 - Finding: ป.86/2542 ข้อ 25 is a tax-invoice rule; receipts (ใบรับ) have separate provisions (ม.105 ทวิ ff.) that RC says must be read. No primary rule found for a paper receipt. Mirroring the invoice procedure (recall, ยกเลิก mark, new number, reference) is a control practice. Checked against Ham 2026-10-16 (D-13 settlements are records without a legal series): unrelated.
@@ -123,8 +130,8 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### 29 — CN/DN dated after event month + 1
 - Finding: Settled kernel: ม.86/9–10, issue in the event month or, when necessary, the next month; a later note may need an additional return (RC: judged case by case). Open: warn and require a necessity reason vs hard block is a product choice (Rec A: warn).
 - Primary sources: ม.85–86 https://www.rd.go.th/5208.html · ป.80/2542 https://www.rd.go.th/3574.html
-- Status: product choice
-- Ham: D-08-3 answered on the kernel: matches Rec A (warn and require a reason). Consistent with Ham 2026-10-18 "a cross-month revise keeps its number": numbering of a revise is unrelated to the note's date check.
+- Status: Ham ruling (2026-12-08; research status was product choice)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — D-08-3 A: warn and require a necessity reason. Earlier: D-08-3 answered on the kernel: matches Rec A (warn and require a reason). Consistent with Ham 2026-10-18 "a cross-month revise keeps its number": numbering of a revise is unrelated to the note's date check.
 
 #### 30 — Reason wording printed on CN/DN
 - Finding: Grounds in ม.82/9–10 and notice ฉบับ 82 are separate from the text that ม.86/9–10 requires on the note. MA lists extra reasons (CN: price calculated too high, short quantity, service contract cancelled or not provided, refund of advance or deposit, statutory compensation; DN: price calculated too low, service beyond agreement), but they are unverified against the notice: RC did not check them. Built list: RETURN, PRICE_REDUCTION, DISCOUNT, SERVICE_SHORT, PRICE_INCREASE, QTY_EXCESS, OTHER.

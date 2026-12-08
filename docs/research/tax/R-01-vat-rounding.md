@@ -77,6 +77,12 @@ allocated so lines sum to the total (all three models' safe default);
 document's figures (Codex);
 (c) whether the พ.ร.ฎ. 10 ม.5 baht-fraction exemption touches ภ.พ.30 / ภ.พ.36 payable totals — research before R-12/R-18 formats.
 
+**Ham ruling 2026-12-08 (Sana's ruling pack, research-backed):**
+
+- D-01-2 (item 2): rule B confirmed; CN/DN VAT = VAT delta, original vs proposed, per tax code. Reason: no source forbids rule B or states how a note is rounded (ม.85–86; ป.80/2542).
+
+Still open in this note: D-01-1 with ผ.4 (Ham will choose); D-01-3 / item 3 and S-01-2 / ผ.2 (pending evidence).
+
 ## Implementation consequences
 - Decimal arithmetic only; `round_half_up(abs(x), 2) * sign(x)` pending ruling (b).
 - Invoice VAT = round(Σ taxable net × rate) per rate group; inclusive mode: round(Σ gross × 7/107), net = gross − VAT.
@@ -92,13 +98,13 @@ Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 202
 RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
 MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
 Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
-Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
 "D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
 
 | Item | Maps to | Status |
 |---|---|---|
 | 1 | D-01-1 | product choice |
-| 2 | D-01-2 | product choice |
+| 2 | D-01-2 | Ham ruling |
 | 3 | D-01-3 | pending evidence |
 | ผ.1 | S-01-1 | settled |
 | ผ.2 | S-01-2 | pending evidence |
@@ -114,8 +120,8 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### 2 — CN/DN VAT calculation method
 - Finding: ม.86/9–10 have the note show VAT on the value difference. Rule B (original VAT minus proposed VAT per tax code) is a reconciliation alternative that can differ by 0.01 from computing on the difference (example: 0.04 − 0.02 = 0.02 vs 0.20 × 7% = 0.014 → 0.01). RC will not certify rule B as a substitute for the statute text in every case; no source forbids it; no source states the rounding of a note.
 - Primary sources: ม.85–86 https://www.rd.go.th/5208.html · ป.80/2542 https://www.rd.go.th/3574.html · ป.86/2542 https://www.rd.go.th/3568.html
-- Status: product choice
-- Ham: consistent with D-01-2 rule B (Ham 2026-10-14), which stands. Research finds no contradiction: RC says "cannot certify", not "wrong". ม.86/9–10 value-difference VAT can differ by 0.01 (0.02 vs 0.01); flag for Ham or the accountant. Not marked answered, not reversed.
+- Status: Ham ruling (2026-12-08; research status was product choice)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — rule B confirmed (D-01-2); the 2026-10-14 ruling stands. Earlier: consistent with D-01-2 rule B (Ham 2026-10-14), which stands. Research finds no contradiction: RC says "cannot certify", not "wrong". ม.86/9–10 value-difference VAT can differ by 0.01 (0.02 vs 0.01); flag for Ham or the accountant. Not marked answered, not reversed.
 
 #### 3 — Baht-fraction exemption on returns
 - Finding: พ.ร.ฎ. 10 ม.5 exempts the baht fraction ("เศษของบาท") of computed tax. RC: the claim that e-Filing payment drops satang for both ภ.พ.30 and ภ.พ.36 needs a receipt and payment check per channel; posting the satang difference is accounting policy.

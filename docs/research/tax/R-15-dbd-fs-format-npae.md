@@ -95,6 +95,15 @@ Ham must rule on:
 (b) whether TEAS 2 produces the optional cash-flow statement (RD lists it as a ภ.ง.ด.50 attachment);
 (c) whether to treat the 2566 notice as current without a primary DBD index check (the DBD law page could not be read).
 
+**Ham ruling 2026-12-08 (Sana's ruling pack, research-backed):**
+
+- D-15-1 (item 68): DBD P&L format 2.7 (Ham 2026-10-17); Rec A (2.1 + 2.4) is not adopted. Reason: the notice lets a company choose one of nine (ข้อ 6).
+- D-15-2 (item 69): B, no cash-flow statement in v1. Reason: optional for NPAEs.
+- Item 71: keep as built. Reason: placement and the close control are design (RC ข้อ 71).
+- Item 72 (supersedes the 2026-10-18 group 08 "kept as built" for presentation): the ledger stays as built; wrong-side balances are reclassified only in statement presentation, with no netting: an overdraft shows as a liability; a debit-balance payable shows as an asset when it is a prepayment or claim. Reason: DBD form 2 line 3.1; TFRS for NPAEs.
+
+Still open in this note: D-15-3 / item 70 (pending evidence).
+
 ## Implementation consequences
 - Mapping tables as versioned data: `dbd_form2_line` (BS 1.1-5.7; P&L nature 1-16, function 1-12 …), `pnd50_line` (schedules 3-9,
   2568 ed.), `current_flag`, `tax_attribute`. Block closing when a posting account with a balance is unmapped.
@@ -113,16 +122,16 @@ Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 202
 RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
 MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
 Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
-Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; the 2026-10-18 group 08 outcome on item 72 is superseded for presentation; other recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
 "D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
 
 | Item | Maps to | Status |
 |---|---|---|
-| ข้อ 68 P&L presentations in v1 | D-15-1 | product choice |
-| ข้อ 69 cash-flow statement | D-15-2 | product choice |
+| ข้อ 68 P&L presentations in v1 | D-15-1 | Ham ruling |
+| ข้อ 69 cash-flow statement | D-15-2 | Ham ruling |
 | ข้อ 70 is the 2566 notice current | D-15-3 | pending evidence |
-| ข้อ 71 placement of 5100 / 5120 / 3900 | none | product choice |
-| ข้อ 72 wrong-side balances | none | conflicts with a Ham ruling |
+| ข้อ 71 placement of 5100 / 5120 / 3900 | none | Ham ruling |
+| ข้อ 72 wrong-side balances | none | Ham ruling |
 | ผ.66 notice 2566 and form 2 | S-15-1 | settled |
 | ผ.67 required statements, nine formats | S-15-2 | settled |
 | ผ.68 omitted lines, TFRS extras | S-15-3 | settled |
@@ -131,14 +140,14 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### 68 — P&L presentations supported in v1
 - Finding: The 2566 notice (ข้อ 6) lets a company pick one of nine presentations; no source says which SMEs use most. Ham's 2026-10-17 ruling (2.7, by function, multi-step) is consistent with MA, which advises adding the multi-step form. D-15-1 Rec A listed 2.1 and 2.4. Not a conflict.
 - Primary sources: https://www.dbd.go.th/storage/law/63ed8d68-5f29-46c3-94e8-669f0cea5438.pdf
-- Status: product choice
-- Ham: product choice; D-15-1 answered: partial. Ruling 2.7 differs from the Rec A pair (2.1 + 2.4); the research does not contradict the ruling.
+- Status: Ham ruling (2026-12-08; research status was product choice)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — D-15-1: DBD P&L format 2.7 (Ham 2026-10-17); Rec A (2.1 + 2.4) not adopted. Earlier: product choice; D-15-1 answered: partial. Ruling 2.7 differs from the Rec A pair (2.1 + 2.4); the research does not contradict the ruling.
 
 #### 69 — Cash-flow statement for non-public entities
 - Finding: Under TFRS for NPAEs and the DBD notice the cash-flow statement is optional for NPAEs within the standard scope (check duties of specialised businesses, RC); the ภ.ง.ด.50 attachment list names it, so attach it when the company prepared one. Whether TEAS 2 drafts it is a product decision.
 - Primary sources: https://www.dbd.go.th/storage/law/63ed8d68-5f29-46c3-94e8-669f0cea5438.pdf · https://www.rd.go.th/fileadmin/tax_pdf/cit/2568/300169Ins50.pdf · https://acpro-std.tfac.or.th/standard/2/-NPAEs
-- Status: product choice
-- Ham: D-15-2 answered: partial. Optionality settled, v1 scope open; matches Rec B.
+- Status: Ham ruling (2026-12-08; research status was product choice)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — D-15-2 B: no cash-flow statement in v1; attach only if the company prepared one. Earlier: D-15-2 answered: partial. Optionality settled, v1 scope open; matches Rec B.
 
 #### 70 — Is the 2566 DBD notice still current
 - Finding: No newer notice was found by web search; the DBD law index is JavaScript-rendered and unreadable, so "not contradicted, not proven". Tie the claim to the check date and entity type; stamp the notice version on every export and keep a manual check task.
@@ -149,14 +158,14 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### 71 — Line placement of 5100 / 5120 / 3900
 - Finding: The statement face has one line "ต้นทุนขายหรือต้นทุนการให้บริการ"; service-firm professional fees may be service cost, so 5120 needs a per-company mapping. 3900 is a clearing account; after substance review it must be cleared before issuing statements. Blocking the close on 3900 is an internal-control proposal, not law. Consistent with Ham's "DBD gross profit as built".
 - Primary sources: https://www.dbd.go.th/storage/law/63ed8d68-5f29-46c3-94e8-669f0cea5438.pdf · https://www.rd.go.th/fileadmin/tax_pdf/cit/2568/300169Ins50.pdf
-- Status: product choice
-- Ham: product choice (no recorded ruling; 3900 / 5100 / 5120 sit on the O-3 ledger-carry list, not on the interim list).
+- Status: Ham ruling (2026-12-08; research status was product choice)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — keep as built. Earlier: product choice (no recorded ruling; 3900 / 5100 / 5120 sit on the O-3 ledger-carry list, not on the interim list).
 
 #### 72 — Wrong-side balances in the DBD balance sheet
 - Finding: An overdraft is a liability (form 2 line 3.1); a debit-balance payable is an asset when it is a prepayment or a claim; no netting; check per party or item. Sana recommends keeping the ledger as built and reclassifying only in the statement presentation (product choice).
 - Primary sources: https://www.dbd.go.th/storage/law/63ed8d68-5f29-46c3-94e8-669f0cea5438.pdf · https://acpro-std.tfac.or.th/standard/2/-NPAEs
-- Status: conflicts with a Ham ruling
-- Ham: CONFLICT — needs Ham re-ruling: wrong-side balances kept as built, 2026-10-18 (group 08).
+- Status: Ham ruling (2026-12-08; research status was conflicts with a Ham ruling)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — the ledger stays as built; wrong-side balances are reclassified only in statement presentation, no netting (overdraft as a liability; debit-balance payable as an asset when a prepayment or claim); supersedes the 2026-10-18 group 08 "kept as built" for presentation. Earlier: CONFLICT — needs Ham re-ruling: wrong-side balances kept as built, 2026-10-18 (group 08).
 
 #### ผ.66 — DBD notice 2566 and form 2
 - Finding: The notice (RG 140 ตอนพิเศษ 288 ง, 17 พ.ย. 2566) applies to periods from 1 ม.ค. 2567; ข้อ 2(2): limited companies use form 2.
@@ -183,7 +192,7 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 - Ham: none.
 
 **Implementation consequences (mock not changed in this session):**
-- `frontend/src/mocks/engine/reports/balance-sheet.ts:27` — today a wrong-side balance stays negative in its own section → research: reclassify in the filed statement only (ข้อ 72, pending Ham).
+- `frontend/src/mocks/engine/reports/balance-sheet.ts:27` — today a wrong-side balance stays negative in its own section → research: reclassify in the filed statement only (ข้อ 72, ruled 2026-12-08: presentation only, no netting).
 - `frontend/src/mocks/engine/reports/profit-loss.ts:68,111` and `frontend/src/mocks/engine/reports/balance-sheet.ts:13` — today class view plus DBD format 2.7, gross profit follows the account mapping, 3900 not blocked → research: no change; per-company mapping for 5100 / 5120, decide on blocking the close on 3900 (ข้อ 68, 71).
 - `docs/specs/SP0-charter.md:253` — spec text only → research: no change (ผ.69).
 - Version-stamp the DBD notice on every export and keep a manual DBD index check (ข้อ 70).
