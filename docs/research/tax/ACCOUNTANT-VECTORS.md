@@ -84,7 +84,9 @@ Dated note 2026-12-08 round 3 (recorded 2026-12-09): V-14 was added after Ham's 
 - **Sources:** [พ.ร.บ.ประกันสังคม ม.46](https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/44f803b3b47fc4ff34da59410ae8680c.pdf#page=14) (FR §1 ข้อ 55).
 - **Mock today:** `frontend/src/mocks/engine/payroll.ts` (`ssoOf`) — 5% in satang, no baht rounding.
 - **Scenario:** engine-level unit vectors; also changes the SSO lines of **S-15**. Whether the SSO portal accepts
-  the exported file is a separate open point (items 80–82).
+  the exported file is a separate open point (items 80–82). Dated note 2026-12-09: S-15 now hires E-002 on day 2, so
+  both S-15 wages are above the 17,500 ceiling and each SSO line is 875 with no fraction; S-15 no longer exercises this
+  rounding, which S-21 (82.50 → 83) and the engine unit vectors still do.
 
 ## V-05 — SSO wage floor (item 58)
 
@@ -99,7 +101,7 @@ Dated note 2026-12-08 round 3 (recorded 2026-12-09): V-14 was added after Ham's 
   [พ.ร.บ.ประกันสังคม ม.46](https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/44f803b3b47fc4ff34da59410ae8680c.pdf#page=14).
 - **Mock today:** `payroll.ts` + `mocks/fixtures/payroll-tables.ts` — floor per slip, monthly cap 875 (interim, Ham
   2026-10-18 "kept for now as [SP-R]").
-- **Scenario:** S-15's mid-month hire earns about 15,000, above the floor → **S-21** "Full-month wage below the SSO
+- **Scenario:** S-15's mid-month hire earns about 15,000 (about 29,000 since 2026-12-09, hired on day 2), above the floor → **S-21** "Full-month wage below the SSO
   floor"; **S-21b** "Part-month joiner below the SSO floor".
 
 ## V-06 — SSO wage-base ceiling by year (item 56)

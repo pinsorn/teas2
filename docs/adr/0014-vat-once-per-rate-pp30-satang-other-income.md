@@ -19,6 +19,7 @@
   ruling กค 0706/พ./691 (https://www.rd.go.th/30745.html) allows VAT on the total, for an abbreviated tax invoice (RC
   reads it as an abbreviated-invoice ruling only). Rev 3 item 1 cites the ETDA e-Tax structure (ETDA Rec. 3-2560 V03),
   which carries the tax total per rate at document level; that point was taken from Rev 3 and not opened for this note.
+  Dated note 2026-12-09: opened ETDA Rec. 3-2560 (Trade Services Message Standard, version 2.0), English translation V03 (https://www.etda.or.th/getattachment/43f4a6d7-946e-4fc3-b5d4-e3c64f9d197a/20250515_ETDA-Rec-3-2560_English-V03.pdf.aspx; the Thai text is the authoritative one). In its Table 2 the header trade tax (3.3.2 `ApplicableHeaderTradeSettlement/ApplicableTradeTax`, 0..n: tax type, rate, basis amount and VAT amount, pp. 20–21) is required on a tax invoice and on a debit / credit note, while the line trade tax (3.4.5.1 `SpecifiedLineTradeSettlement/ApplicableTradeTax`, p. 32) is bilaterally determined; guideline 8.15 (p. 41) shows one header entry per tax type and rate (VAT 7%, VAT 0%, FRE). No rule ties the header VAT amount to the sum of line VAT amounts. The structure does carry VAT per rate at document level, as Rev 3 says; it does not prescribe how that amount is computed.
   The example: two lines of 0.50 at 7% give 0.08 per line and 0.07 on the total.
 - Ham's rule B for D-01-2 (2026-10-14; confirmed 2026-12-08): each CN / DN line per tax code carries that code's actual
   VAT change, original against proposed, so the note total is the absolute delta. ADR-0011 caps the cumulative note VAT
@@ -121,7 +122,7 @@ Not ruled here:
 - The purchase side: the method used for the ข้อ 10 computed-VAT comparison is not ruled. Computing per line
   under-claims against a vendor who computes per rate (S-03: printed 7.66, per line 7.65). Recommendation for Ham / Sana:
   compute per rate as for sales, or accept a printed figure equal to either legal method. ผ.2 / S-01-2 stays pending
-  evidence.
+  evidence. SP4.4 spec note (coordinator 2026-12-09; not a ruling): on the purchase side, accept the printed VAT on a vendor's tax invoice when it equals either legal method (once per rate, or per line summed); otherwise flag the invoice for review. Never silently replace the printed figure. ผ.2 stays pending evidence.
 - Lines of both signs at one rate (a negative line on a VAT-inclusive document): how display VAT, and so each line's
   net, is allocated. Two inclusive lines of +107.00 and −107.00 at 7% give `VAT_r` = 0, and a 0 share would leave nets
   of ±107.00 rather than ±100.00.

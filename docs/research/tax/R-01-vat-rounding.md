@@ -147,6 +147,7 @@ Ham rulings of 2026-12-08 (rounds 1 and 3 in this note) are recorded in the Outc
 - Primary sources: ป.86/2542 https://www.rd.go.th/3568.html · ม.80–82 https://www.rd.go.th/5206.html
 - Status: pending evidence
 - Ham: none
+- SP4.4 spec note (coordinator 2026-12-09; not a ruling): on the purchase side, accept the printed VAT on a vendor's tax invoice when it equals either legal method (once per rate, or per line summed); otherwise flag the invoice for review. Never silently replace the printed figure. ผ.2 stays pending evidence.
 
 #### ผ.3 — Multi-sheet invoice totals on last sheet
 - Finding: Total value and VAT appear once, on the last sheet (ป.86/2542 ข้อ 9); RC adds that ป.86 states the multi-sheet conditions and what each sheet shows.

@@ -11,7 +11,7 @@
     "V-004": { "kind": "vendor", "name": "CloudNine Software Inc.", "foreign": true, "vatRegistered": false, "type": "juristic", "country": "US" },
     "V-005": { "kind": "vendor", "name": "ร้านป้าแดงอาหาร", "taxId": "3601000555665", "vatRegistered": false, "type": "individual" },
     "E-001": { "kind": "employee", "name": "นายวีระ ทองดี", "taxId": "1100500222336", "monthlySalary": "45000.00", "hiredDay": 1 },
-    "E-002": { "kind": "employee", "name": "นางสาวพิมพ์ใจ แสงทอง", "taxId": "1201100778892", "monthlySalary": "30000.00", "hiredDay": 16 },
+    "E-002": { "kind": "employee", "name": "นางสาวพิมพ์ใจ แสงทอง", "taxId": "1201100778892", "monthlySalary": "30000.00", "hiredDay": 2 },
     "B-001": { "kind": "customer-vendor", "name": "บริษัท สองฝั่งการพิมพ์ จำกัด", "taxId": "0105565021170", "branchCode": "00000", "vatRegistered": true, "type": "juristic" },
     "E-003": { "kind": "employee", "name": "นางสาวสายใจ บุญมา", "taxId": "1100400335511", "monthlySalary": "1200.00", "hiredDay": 1 },
     "E-004": { "kind": "employee", "name": "นายเอกชัย ศรีงาม", "taxId": "3200900127743", "monthlySalary": "3000.00", "hiredDay": 20 }
