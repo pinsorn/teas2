@@ -208,7 +208,7 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 
 #### 20 — หัก 1% ผ่านธนาคาร ยังลง ภ.ง.ด.3/53 และ 50 ทวิ
 - Finding: เมื่อนำส่งผ่าน e-WHT สำเร็จ ไม่ต้องลงบรรทัด ภ.ง.ด.3/53 และไม่ออก 50 ทวิ; การลงซ้ำ = ยื่นซ้ำ (duplicate filing ไม่ใช่ "ผิดกฎหมาย" แต่ต้องแก้). Only for a successful e-WHT remittance; an ordinary transfer or an unsuccessful item keeps the normal ภ.ง.ด.3/53 + 50 ทวิ flow (RC). กฎกระทรวง 402 scope per item 18.
-- Primary sources: https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mr402.pdf; https://www.rd.go.th/5951.html; https://www.rd.go.th/5937.html
+- Primary sources: https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mr402.pdf; https://www.rd.go.th/5951.html; https://www.rd.go.th/5937.html; ประกาศอธิบดีฯ ภาษีเงินได้ (ฉบับที่ 20) ข้อ 5 วรรคสี่ https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/dgg20.pdf (opened 2026-12-09: the bank's e-receipt is the WHT evidence and the 50 ทวิ is exempted)
 - Status: Ham ruling (2026-12-08; research status was settled — mock differs)
 - Mock: frontend/src/mocks/engine/wht.ts; frontend/src/mocks/engine/wht-certificates.ts; frontend/src/mocks/engine/filings/pnd-wht.ts — today ลงบรรทัดและออก 50 ทวิ ตามปกติ → research: ข้ามบรรทัด/ไม่ออก 50 ทวิ เมื่อ e-WHT สำเร็จ
 - Ham: ruled 2026-12-08 (Sana's ruling pack) — D-06-4: a successful e-WHT remittance gets no ภ.ง.ด.3/53 line and no 50 ทวิ; an ordinary transfer or a failed e-WHT keeps the normal flow. Earlier: D-06-4 answered: reverses Rec B ("file as usual")

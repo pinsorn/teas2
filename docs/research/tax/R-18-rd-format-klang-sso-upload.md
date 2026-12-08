@@ -149,8 +149,8 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 - Ham: D-18-1 answered: matches Rec A
 
 #### 81 — ไฟล์ของ ภ.พ.30
-- Finding: มีสองช่องทาง (กรอกเอง; ผู้ยื่นรวมนำเข้า); กรมไม่ประกาศเลย์เอาต์นำเข้า.
-- Primary sources: https://efiling.rd.go.th/rd-cms/ask; https://efiling.rd.go.th/rd-cms/askresult?iDisplay=15&question=53
+- Finding: มีสองช่องทาง (กรอกเอง; ผู้ยื่นรวมนำเข้า). แก้ 2026-12-09 (Rev 3 ข้อ 80–81; spec opened): กรมประกาศรูปแบบข้อมูล ภ.พ.30 สำหรับผู้ได้อนุมัติให้ยื่นรวม ผ่าน RD Prep แบบโอนย้ายข้อมูล, Version 01.00.0001 (24 ก.พ. 2569), ใช้ตั้งแต่ 1 มี.ค. 2569; ยังต้องมีเทมเพลตจริงและทดสอบอัปโหลด.
+- Primary sources: https://efiling.rd.go.th/rd-cms/ask; https://efiling.rd.go.th/rd-cms/askresult?iDisplay=15&question=53; RD-eFiling_DataTransfer_V01000001.pdf (see REV3-EVIDENCE-2026-12.md)
 - Status: pending evidence
 - Mock: frontend/src/mocks/engine/filings/pp30.ts
 - Ham: D-18-2 answered: matches Rec A
@@ -163,7 +163,7 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 - Ham: D-18-3 answered: partial (Rec B stands with caveat that neither format is confirmed)
 
 #### 83 — แบบฟอร์มใหม่ปี 2568-2569
-- Finding: Form dates settled: สปส.1-10 ฉบับ 2 พ.ศ. 2568 from 1 Jan 2569; new ภ.พ.30 from 1 Mar 2569. Field-level differences between old and new forms come from MA only, not verified. Open: RD Prep minimum version 1.3.2+ for the new forms has no release note or official notice — verify before go-live.
+- Finding: Form dates settled: สปส.1-10 ฉบับ 2 พ.ศ. 2568 from 1 Jan 2569; new ภ.พ.30 from 1 Mar 2569. Field-level differences between old and new forms come from MA only, not verified. Open: RD Prep minimum version for the new forms has no release note or official notice — verify before go-live. 2026-12-09 (Rev 3 ข้อ 83): the RD e-Filing banner (Rimi's screenshot) says RD Prep V.1.3.2 supports the new ภ.พ.30 from 1 มี.ค. 69; it does not say 1.3.2 is the minimum.
 - Primary sources: https://rd.go.th/fileadmin/user_upload/lorkhor/newsbanner/2025/10/info_new_PP30_and_Attach_PP3031102568f.pdf; https://www.rd.go.th/fileadmin/tax_pdf/vat/2568/pp30_010968.pdf; https://www.rd.go.th/7049.html
 - Status: pending evidence
 - Mock: frontend/src/mocks/engine/filings/pp30.ts — today เลขช่อง 1–12 ตามแบบทางการ → research: ตรง
@@ -184,8 +184,8 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 - Ham: none
 
 #### ผ.76 — นำเข้า ภ.พ.30 ผู้ยื่นรวม
-- Finding: กรมไม่เผยแพร่รูปแบบนำเข้า ภ.พ.30; ต้องมีเทมเพลตจริงและทดสอบ.
-- Primary sources: https://efiling.rd.go.th/rd-cms/ask
+- Finding: แก้ 2026-12-09 (Rev 3; spec opened): กรมประกาศรูปแบบนำเข้า ภ.พ.30 ผู้ยื่นรวม (RD Prep DataTransfer Version 01.00.0001, 24 ก.พ. 2569); ต้องมีเทมเพลตจริงและทดสอบ.
+- Primary sources: https://efiling.rd.go.th/rd-cms/ask; RD-eFiling_DataTransfer_V01000001.pdf (see REV3-EVIDENCE-2026-12.md)
 - Status: pending evidence
 - Mock: frontend/src/mocks/engine/filings/pp30.ts
 - Ham: none

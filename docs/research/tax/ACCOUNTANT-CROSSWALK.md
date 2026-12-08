@@ -15,15 +15,20 @@ unchanged. Before 2026-12-08 a row whose research disagreed with a recorded ruli
 left (60 and 72 were re-ruled). No mock or code was changed.
 Round 2 of 2026-12-08 (Sana's ruling pack, research-backed) ruled rows 8, 11, 14, 18, 19, 24, 25, 34, 42, 46, 56, 57, 61, 64, 65,
 67, ผ.32 and ผ.56 and amended row 27 to a hard block per tax code; their outcomes start "**Ham ruling 2026-12-08 (round 2)**".
+Rev 3 reconciliation of 2026-12-09 (Rio's Rev 3, the newest research file): rows 3 and 58 left `pending evidence` on primary
+sources opened that day; rows 81, 83 and ผ.76 gained evidence and stay pending (status notes). No ruling changed. Rev 3
+evidence per R-note: [REV3-EVIDENCE-2026-12.md](REV3-EVIDENCE-2026-12.md).
 
 ## Sources and precedence
 
 Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 2026-12-08) · CS = `TEAS2\agy-out\CLOSURE-SUMMARY-9-GROUPS.md` ·
 RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
 MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review) ·
-DEC = [DECISIONS.md](DECISIONS.md).
+DEC = [DECISIONS.md](DECISIONS.md) · Rev3 = `TEAS2\agy-out\RESEARCH-ACCOUNTANT-QUESTIONS-2026-12-08.md` (Rio, Rev 3;
+summary `TEAS2\codex-out\TEAS2-ACCOUNTANT-RESEARCH-TIMELINE-2026-12-08.md`).
 
-1. FR > CS > RC > CR > MA. Ham ruled on 2026-12-08 that FR is primary, per the document timeline.
+1. Rev3 > FR > CS > RC > CR > MA. Ham ruled on 2026-12-08 that FR is primary, per the document timeline; Rev 3 is newer and
+   sits above FR from 2026-12-09. Rule 4 still puts an opened statute above both, and no research file changes a recorded ruling.
 2. HB is a reviewer overlay, not the answer key. An HB correction is applied only where HB cites evidence or a statute, and the row
    says so.
 3. The RC grade caps a status: an item RC grades จำกัด or แก้ is not `settled` unless the outcome says why; RC นโยบาย is `product choice`.
@@ -37,7 +42,7 @@ and no status changed. Where FR speaks (10, 19, 42,
 45, 51, 53, 55, 56, 60, 63, 64, 65, 73, 75, 79, ผ.23, ผ.62, 80–82, ผ.77) it agrees with the row. Where FR is silent, the status now
 rests on: 1 and ผ.4, the R-01 outcome (both methods are legal); 2, the D-01-2 ruling; 20, 24, 25, 34, 47, 48 and 57, RC ยืนยัน
 grades; 22, ผ.21–22 as RC confirms them; 26, RC นโยบาย; 44, no law fixes the posting date; 52, HB §3's per-contract correction,
-applied because it cites กค 0702/1626; 58, RC จำกัด; 72, the conflict with the 2026-10-18 ruling (since resolved by the 2026-12-08 Ham ruling).
+applied because it cites กค 0702/1626; 58, RC จำกัด until 2026-12-09, then the opened กฎกระทรวง and สปส.1-10 instructions; 72, the conflict with the 2026-10-18 ruling (since resolved by the 2026-12-08 Ham ruling).
 Since 2026-12-08, rows 2, 20, 26, 44, 47 and 72 (round 1) and 24, 25, 34 and 57 (round 2) carry status `Ham ruling`; the grounds
 above are their research status.
 
@@ -68,6 +73,11 @@ same rate as its invoice; reading the rate from the referenced invoice matters o
 has no 9% + 1% formula and one rate for every tax point; the dated table and the expiry block are recorded under ผ.44) ·
 64 (the mock does not compute the reduction, as the rule says; the missing 20% amount and hint are recorded under ผ.64).
 Rows 42 and 64 carry `Ham ruling` since round 2; the mock still agrees.
+Rev 3 reconciliation 2026-12-09: 3 (`pending evidence` → `product choice`: the RD e-Filing payment page, opened, settles the
+satang rule over RC's จำกัด; how the dropped satang is posted is policy for Ham) · 58 (`pending evidence` → `settled — mock
+differs`: กฎกระทรวง 2568 ข้อ 3 and สปส.1-10 ฉบับ 2 คำชี้แจง ข้อ 1, 4 and 6, opened, answer RC's จำกัด) · 81, ผ.76 (outcome
+corrected: RD does publish the RD Prep ภ.พ.30 data-transfer format; still pending for a template and an upload test) · 83
+(RD e-Filing banner cited; the minimum version is still unproven).
 
 Columns: id · topic · maps to (D-xx / S-xx / P-xx and the R-NN note; "none" = no D-point) · outcome (one line) ·
 source (the files that grade it) · status · mock file (`frontend/src/mocks/…`; "—" = none named).
@@ -77,10 +87,10 @@ source (the files that grade it) · status · mock file (`frontend/src/mocks/…
 | Status | Questions 1–83 | Appendix ผ.1–ผ.77 | Total |
 |---|---:|---:|---:|
 | settled | 1 | 37 | 38 |
-| settled — mock differs | 3 | 20 | 23 |
+| settled — mock differs | 4 | 20 | 24 |
 | conflicts with a Ham ruling | 0 | 0 | 0 |
-| pending evidence | 29 | 14 | 43 |
-| product choice | 1 | 1 | 2 |
+| pending evidence | 27 | 14 | 41 |
+| product choice | 2 | 1 | 3 |
 | Ham ruling | 49 | 5 | 54 |
 | out of SP-R scope | 0 | 0 | 0 |
 | **Total** | **83** | **77** | **160** |
@@ -88,7 +98,8 @@ source (the files that grade it) · status · mock file (`frontend/src/mocks/…
 Conflicts: none since the 2026-12-08 rulings. Before them: 60 (vs 2026-10-18 group 07 "work period = pay-date month"; now
 `pending evidence` for the สปส.1-10 month field) and 72 (vs 2026-10-18 group 08 "wrong-side balances kept as built"; now
 `Ham ruling`). Counts before 2026-12-08 rulings: settled 46, mock differs 40, conflicts 2, pending 42, product choice 30. After round 1,
-before round 2: settled 45, mock differs 34, pending 43, product choice 2, Ham ruling 36.
+before round 2: settled 45, mock differs 34, pending 43, product choice 2, Ham ruling 36. After round 2, before the Rev 3
+reconciliation of 2026-12-09: settled 38, mock differs 23, pending 43, product choice 2, Ham ruling 54.
 
 ## Notable mock differences (not changed)
 
@@ -104,6 +115,10 @@ before round 2: settled 45, mock differs 34, pending 43, product choice 2, Ham r
 - ผ.56 — `frontend/src/mocks/engine/filings/pp36.ts` keeps the line net as the ภ.พ.36 base under a gross-up; the base is the
   full consideration plus the borne tax.
 - ผ.57 — `frontend/src/mocks/engine/wht-certificates.ts` (`syncWts`) issues a 50 ทวิ for every WHT line, ภ.ง.ด.54 included; none is issued for a ม.70 payment.
+- 3 — `frontend/src/mocks/engine/filings/payment.ts:60` accepts only the exact satang as a ภ.พ.30 payment; e-Filing collects the
+  ภ.พ.30 payable without its satang (not ภ.พ.36 or a WHT return); where the fraction is posted is for Ham.
+- 58 — `frontend/src/mocks/engine/payroll.ts:47-51` (`ssoOf`) floors each slip and keeps satang; the rule floors the month's wage
+  per insured person and rounds the contribution to whole baht.
 - 56 — `frontend/src/mocks/fixtures/payroll-tables.ts` has one 5% rate and one 17,500 ceiling; the rule has dated ceilings
   (17,500 / 20,000 / 23,000) and the nine-province relief.
 
@@ -113,7 +128,7 @@ before round 2: settled 45, mock differs 34, pending 43, product choice 2, Ham r
 |---|---|---|---|---|---|---|
 | 1 | VAT once on total or per line | D-01-1 · R-01 | Both methods are legal; no text mandates per-line or per-total; ruling 691 allows total but for abbreviated invoices only. Built = per line (header = sum of lines). Ham chooses; 2 × 0.50 at 7% = 0.08 per line vs 0.07 on total. | RC ข้อ 1 จำกัด; HB §4; R-01 Outcome | product choice | — |
 | 2 | CN/DN VAT calculation method | D-01-2 · R-01 | **Ham ruling 2026-12-08:** Keep rule B (Ham 2026-10-14 confirmed): CN/DN VAT = VAT delta, original vs proposed, per tax code. Research: Rule B (Ham 2026-10-14): VAT delta, original vs proposed, per tax code. Research cannot certify it as the statutory method: ม.86/9–10 shows VAT on the value difference, which can differ by 0.01 (0.02 vs 0.01 in the example). Nothing forbids rule B; no contradiction found. | RC ข้อ 2 จำกัด; HB §4; DEC D-01-2; Ham 2026-12-08 | Ham ruling | — |
-| 3 | Baht-fraction exemption on returns | D-01-3 · R-01 | พ.ร.ฎ. 10 ม.5 exempts the baht fraction; whether e-Filing drops satang for ภ.พ.30 and ภ.พ.36 payable, and how the difference is posted, is unverified (posting is accounting policy). Keep exact satang meanwhile. | RC ข้อ 3 จำกัด; R-01 Outcome | pending evidence | — |
+| 3 | Baht-fraction exemption on returns | D-01-3 · R-01 | พ.ร.ฎ. 10 ม.5 exempts the baht fraction. The RD e-Filing payment page (opened 2026-12-09) waives the satang of the computed tax on payment except WHT returns (ภ.ง.ด.1, 2, 3, 53, 54) and ภ.พ.36; ภ.พ.30 is not an exception, so a ภ.พ.30 payment drops the satang (Rev 3: 200.39 → 200) and a ภ.พ.36 payment keeps it. Open for Ham: how the dropped satang is posted (accounting policy); the mock pays the exact satang meanwhile (Rec C). Rev 3 still suggests a portal test. | e-Filing payment page efiling.rd.go.th/rd-cms/bank (opened); Rev3 ข้อ 3; RC ข้อ 3 จำกัด; R-01 Outcome | product choice | frontend/src/mocks/engine/filings/payment.ts:60 |
 | 4 | ม.82/16 gross-turnover registrants in scope | D-02-1 · R-02 | **Ham ruling 2026-12-08:** D-02-1 Rec B: ม.82/16 gross-turnover registrants are out of TEAS 2 scope. Research: Scoping choice, not a tax rule: ม.82/16 exists, but whether TEAS 2 serves such registrants is a team decision; keep out of scope (Rec B). MA says the special 1.5% regime lapsed (RC did not verify). | RC ข้อ 4 นโยบาย; MA ข้อ 4; Ham 2026-12-08 | Ham ruling | — |
 | 5 | Original/copy legends and rubber stamp | D-02-2 · R-02 | **Ham ruling 2026-12-08:** The rubber-stamp ban applies only in the ประกาศ 39 / 182 case (two legends of a set where the tax invoice is not the first document); TEAS 2 prints the legends from the system. Research: Rubber-stamp ban is real but narrow: the two legends of a document set where the tax invoice is not the first document (ประกาศ 39 as amended by 182). Do not extend it to every "ต้นฉบับ" on every document; TEAS 2 prints by computer anyway. | RC ข้อ 5 ยืนยันแบบมีเงื่อนไข; R-02 Outcome; Ham 2026-12-08 | Ham ruling | — |
 | 6 | Invoice-number gap: error or report | D-03-1 · R-03 | **Ham ruling 2026-12-08:** D-03-1 Rec B: a gap report with each gap explained; a gap is not a hard error. Research: Serial number required (ม.86/4(3)); a cancelled number stays, marked ยกเลิก, never reused. No source makes a gap an offence by itself: gap report with each gap explained is a control tool (Rec B). No conflict with "revise keeps its number". | RC ข้อ 6 จำกัด; R-03 Outcome; Ham 2026-12-08 | Ham ruling | — |
@@ -168,7 +183,7 @@ before round 2: settled 45, mock differs 34, pending 43, product choice 2, Ham r
 | 55 | ปัดเศษเงินสมทบประกันสังคม | D-13-3 · R-13 | **Ham ruling 2026-12-08:** Round SSO contributions per insured person, 50 satang up (ม.46 วรรคห้า; D-13-3). Mock differs (not changed). Research: ปัดต่อผู้ประกันตน 50 สตางค์ขึ้น (82.50 เป็น 83, 500.525 เป็น 501, 500.49 เป็น 500) ตาม ม.46 วรรคห้า ไม่ใช่วรรคสามตามเอกสาร ; also: การรับไฟล์ → 80-82 | RC ข้อ 55 ยืนยันหลักปัดเศษ; HB §4; FR §1; Ham 2026-12-08 | Ham ruling | frontend/src/mocks/engine/payroll.ts |
 | 56 | อัตราสมทบลดพื้นที่ประสบภัย | D-13-4 · R-13 | **Ham ruling 2026-12-08 (round 2):** D-13-4 Rec B: a dated reduced-rate period per employer from a dated SSO table (ceilings and the 9-province relief as below); how the 1,650 floor applies to a part month stays open (item 58). Mock differs (not changed). Research: ตารางเพดานมีวันที่ (กฎกระทรวง 2568 ข้อ 3-5): 17,500 ปี 2569-2571, 20,000 ปี 2572-2574, 23,000 จากปี 2575, ขั้นต่ำ 1,650 ; มาตรการ 9 จังหวัด งวด ธ.ค. 2568-พ.ค. 2569 ตามจังหวัดที่จดทะเบียน: ม.33 ฝ่ายละ 3%, ม.39 เดือนละ 283 บาท, ข้อ 3 ขอคืนส่วนเกินได้ ([ประกาศกระทรวงแรงงาน ราชกิจจาฯ เล่ม 143 ตอนพิเศษ 6 ง หน้า 7](https://ratchakitcha.soc.go.th/documents/100888.pdf)) | FR §1 ข้อ 56 / ผ.60, §2; RC ข้อ 56 ยืนยันเพดาน; HB §3 §4; Ham 2026-12-08 round 2 | Ham ruling | frontend/src/mocks/fixtures/payroll-tables.ts |
 | 57 | จ่ายเงินเดือนสองรอบในเดือน หักภาษีอย่างไร | none · R-13 | **Ham ruling 2026-12-08 (round 2):** Withholding method by pay type (regular salary by the annual estimate, a bonus by the incremental method), not by issue order; replaces the 2026-10-18 group 07 interim. Mock differs (not changed). Research: แยกตามประเภทการจ่าย เงินเดือนประจำคิดวิธีประมาณปี โบนัสคิดแบบส่วนเพิ่ม ไม่ใช่ตามลำดับการออก (mock m2) ; ตอบรายการชั่วคราว ; ตรวจโบนัสหลายครั้ง ปรับสิ้นปี งวดที่เหลือ | RC ข้อ 57 ยืนยันเงื่อนไขคำนวณ; HB §4; Ham 2026-12-08 round 2 | Ham ruling | frontend/src/mocks/engine/payroll.ts |
-| 58 | ฐานค่าจ้าง 1,650 ใช้กับเดือนที่จ่ายไม่เต็ม | none · R-13 | ยังไม่มีหลักฐานว่าผู้เข้าใหม่กลางเดือนใช้ขั้นต่ำเต็ม ; ถ้าใช้ ขั้นต่ำเป็นต่อเดือนต่อคน ไม่ใช่ต่อสลิป (1,650 x 5% = 82.50 เป็น 83) | HB §4; RC ข้อ 58 จำกัด | pending evidence | frontend/src/mocks/fixtures/payroll-tables.ts |
+| 58 | ฐานค่าจ้าง 1,650 ใช้กับเดือนที่จ่ายไม่เต็ม | none · R-13 | กฎกระทรวงค่าจ้างขั้นต่ำและขั้นสูง พ.ศ. 2568 ข้อ 3(1) (ราชกิจจาฯ 12 ธ.ค. 2568): ไม่ต่ำกว่าเดือนละ 1,650; สปส.1-10 ฉบับ 2 คำชี้แจง ข้อ 1: ผู้ได้รับค่าจ้างต่ำกว่า 1,650 คำนวณจาก 1,650 ไม่มีข้อยกเว้นเดือนไม่เต็ม (ทั้งสองเปิดดู 2026-12-09) ; ผู้เข้าใหม่กลางเดือนได้ 1,200 จ่าย 83 (1,650 x 5% = 82.50, ข้อ 4 ปัดเป็นบาท) ; ข้อ 6 ไม่มีค่าจ้าง = 0 ; แบบรายงานรายคนต่อเดือนค่าจ้าง ขั้นต่ำจึงต่อเดือนต่อคน ไม่ใช่ต่อสลิป (Rev 3: จ่ายหลายครั้งในเดือนเดียวรวมต่อคน) ; mock ใช้ขั้นต่ำกับเงินเดือนตามสัดส่วน (ตรง) แต่ต่อสลิปและเป็นสตางค์ | กฎกระทรวง 2568 ข้อ 3 + สปส.1-10 คำชี้แจง ข้อ 1, 4, 6 (opened); Rev3 ข้อ 58; HB §4; RC ข้อ 58 จำกัด | settled — mock differs | frontend/src/mocks/engine/payroll.ts:47-51 · frontend/src/mocks/fixtures/payroll-tables.ts |
 | 59 | เงินหักพนักงานนำส่งบุคคลอื่น บัญชี 2190 | none · R-13 | **Ham ruling 2026-12-08:** Keep as built (2190). Research: ไม่มีคำตอบทางกฎหมายว่าใช้บัญชีใด เป็นเรื่องผังบัญชีที่ผู้ใช้/Ham เลือก | RC ข้อ 59 นโยบาย; Ham 2026-12-08 | Ham ruling | frontend/src/mocks/engine/payroll.ts |
 | 60 | ภ.ง.ด.1 และ สปส.1-10 งวดเดือนใด | none · R-13 | **Ham ruling 2026-12-08 (supersedes 2026-10-18 group 07):** ภ.ง.ด.1 uses the month of the actual transfer; SSO uses the month the wage fell due (ม.47 วรรคสาม); store work month, wage due date and actual pay date. Still pending (accountant): the สปส.1-10 month field. Mock differs (not changed): one pay-date month. Research: Ham 2026-10-18 งวด = เดือนวันจ่าย แต่ ภ.ง.ด.1 ตามเดือนโอนจริง (ม.50(1), 52) SSO ตามเดือนที่ค่าจ้างถึงกำหนด (ม.47 วรรคสาม) ; also: ช่องเดือน สปส.1-10 pending evidence | RC ข้อ 60 แก้; HB §4; FR §1; Ham 2026-12-08 | pending evidence | frontend/src/mocks/engine/filings/pnd1.ts |
 | 61 | Surcharge base for ภ.ง.ด.51 shortfall | D-14-1 · R-14 | **Ham ruling 2026-12-08 (round 2):** D-14-1 Rec A: shortfall = ½ × actual annual tax − ภ.ง.ด.51 tax paid, before WHT; 20% only when the estimate is short by more than 25% without reasonable cause. Mock differs (not changed). Research: Shortfall = ½ × actual annual tax − ภ.ง.ด.51 tax paid, before the WHT credit; 20% surcharge only if the estimate is short by more than 25% without reasonable cause (400,000 → 200,000 − 120,000 = 80,000 → 16,000). Statute gives no numeric definition. RC confirms with conditions: the example holds for the estimate-short case; non-filing and actual six-month profit are separate cases in the ภ.ง.ด.51 instructions. | RC ข้อ 61 ยืนยันแบบมีเงื่อนไข; MA ข้อ 61; R-14 Agreement 3; Ham 2026-12-08 round 2 | Ham ruling | frontend/src/mocks/fixtures/cit-year.ts:23 · frontend/src/mocks/engine/filings/cit.ts:170 |
@@ -191,9 +206,9 @@ before round 2: settled 45, mock differs 34, pending 43, product choice 2, Ham r
 | 78 | Opening PIT / SSO payables (2153 / 2160) | none · R-13 | **Ham ruling 2026-12-08:** Direct payment with evidence (2153 / 2160); no back-filing in the program. Research: Same principle as 77: clear December's PIT and SSO payables by a payment path that records payment evidence and cannot create a duplicate payroll or tax entry; MA prefers a direct payment over back-filing ภ.ง.ด.1 / สปส.1-10 ; open: which path. | RC ข้อ 78 นโยบาย; MA ข้อ 78; STATUS; Ham 2026-12-08 | Ham ruling | frontend/src/mocks/engine/reconcile.ts:455 |
 | 79 | Non-calendar fiscal year support | none · R-14 | **Ham ruling 2026-12-08:** Keep as built: calendar fiscal year for now. Research: Which release supports it is a product choice. Legal facts: CIT, DBD statements and the VAT threshold follow the company's accounting period (ม.65, พ.ร.ฎ. 432 ม.5(2)); employee-side annual returns (ภ.ง.ด.1ก) stay on the calendar year. The "over 90%" claim is removed. | FR §1 ข้อ 79; CS กลุ่ม 9; RC ข้อ 79 จำกัด; HB §4; Ham 2026-12-08 | Ham ruling | frontend/src/mocks/engine/company.ts:109 · frontend/src/contract/platform.ts:14 |
 | 80 | ยื่น ภ.ง.ด.3/53 ออนไลน์ ไฟล์ใด | D-18-1 · R-18 | ต้องสร้างไฟล์รูปแบบกลาง V2.0 ผ่าน RD Prep mapping (V2.0 คือส่วนต่อ SWC) ; open: ต้องมีเทมเพลตจริงและทดสอบอัปโหลด | RC ข้อ 80 แก้; DEC D-18-1 | pending evidence | frontend/src/mocks/engine/filings/index.ts |
-| 81 | ไฟล์ของ ภ.พ.30 | D-18-2 · R-18 | มีสองช่องทาง (กรอกเอง กับผู้ยื่นรวมนำเข้า) กรมไม่ประกาศเลย์เอาต์นำเข้า ภ.พ.30 ; open: ต้องมีเทมเพลตจริง | RC ข้อ 81 ยืนยันว่ามีสองช่องทาง; DEC D-18-2 | pending evidence | frontend/src/mocks/engine/filings/pp30.ts |
+| 81 | ไฟล์ของ ภ.พ.30 | D-18-2 · R-18 | มีสองช่องทาง (กรอกเอง กับผู้ยื่นรวมนำเข้า) กรมประกาศรูปแบบข้อมูล ภ.พ.30 สำหรับผู้ได้อนุมัติให้ยื่นรวม ผ่าน RD Prep แบบโอนย้ายข้อมูล (RD-eFiling_DataTransfer_V01000001.pdf, Version 01.00.0001, 24 ก.พ. 2569, ใช้ตั้งแต่ 1 มี.ค. 2569; เปิดดู 2026-12-09) ; open: ต้องมีเทมเพลตจริงและทดสอบอัปโหลด | DataTransfer spec (opened); Rev3 ข้อ 80–81; RC ข้อ 81 ยืนยันว่ามีสองช่องทาง; DEC D-18-2 | pending evidence | frontend/src/mocks/engine/filings/pp30.ts |
 | 82 | ส่ง สปส.1-10 ด้วยไฟล์ใด | D-18-3 · R-18 | ไฟล์ 135 ตัวอักษร (2553) เทียบกับเทมเพลต .xlsx ของ e-Service ยังไม่ยืนยันว่าใช้ปัจจุบัน ; open: ต้องมีเทมเพลต สปส. จริงและทดสอบอัปโหลด | RC ข้อ 82 จำกัด; DEC D-18-3 | pending evidence | frontend/src/mocks/engine/filings/sso.ts |
-| 83 | แบบฟอร์มใหม่ปี 2568-2569 | D-18-4 · R-18 | Form dates settled: สปส.1-10 ฉบับ 2 from 1 Jan 2569; ภ.พ.30 new from 1 Mar 2569. Field differences from MA only, unverified. Open: RD Prep minimum version 1.3.2+ has no release note — verify before go-live. | RC ข้อ 83 ยืนยันวันแบบใหม่; DEC D-18-4 | pending evidence | frontend/src/mocks/engine/filings/pp30.ts |
+| 83 | แบบฟอร์มใหม่ปี 2568-2569 | D-18-4 · R-18 | Form dates settled: สปส.1-10 ฉบับ 2 from 1 Jan 2569; ภ.พ.30 new from 1 Mar 2569. Field differences from MA only, unverified. Open: the RD e-Filing banner says RD Prep V.1.3.2 supports the new ภ.พ.30 from 1 มี.ค. 69 (Rev 3 ข้อ 83), but no release note names a minimum version — verify before go-live. | Rev3 ข้อ 83 (banner); RC ข้อ 83 ยืนยันวันแบบใหม่; DEC D-18-4 | pending evidence | frontend/src/mocks/engine/filings/pp30.ts |
 | ผ.1 | VAT rounding rule and 7/107 | S-01-1 · R-01 | Round VAT at the 3rd decimal: below 5 drop, 5 or more round up (ป.86/2542 ข้อ 4(6)); VAT-inclusive prices use 7/107 while the combined rate is 7%. Name the source a คำสั่ง, not a ประกาศ. | RC ผ.1 ยืนยัน; R-01 Outcome | settled | — |
 | ผ.2 | Buyer claim: lower of printed and computed | S-01-2 · R-01 | Seller owes VAT on value × rate; buyer claims the lower of printed and computed. A gap beyond rounding may defeat the claim, but materiality under ม.82/5(2) must be checked first; R-01 consequence "block the claim" is stronger than RC allows. | RC ผ.2 จำกัด; R-01 | pending evidence | — |
 | ผ.3 | Multi-sheet invoice totals on last sheet | S-01-3 · R-01 | A multi-sheet invoice shows total value and total VAT once, on the last sheet; ป.86/2542 sets the multi-sheet conditions and what each sheet shows. | RC ผ.3 ยืนยัน; R-01 | settled | — |
@@ -269,5 +284,5 @@ before round 2: settled 45, mock differs 34, pending 43, product choice 2, Ham r
 | ผ.73 | Instrument is พ.ร.ฎ. 145, not a ministerial regulation | S-16-4 · R-16 | The depreciation instrument is พ.ร.ฎ. (ฉบับที่ 145) พ.ศ. 2527; correct the "กฎกระทรวง 145" reference in SP0 §6.5 G4. | RC ผ.73 ยืนยัน; R-16 Outcome | settled | — |
 | ผ.74 | รูปแบบไฟล์กลาง V2.0 ของ ภ.ง.ด.3/3ก/53 | S-18-1 · R-18 | ไฟล์กลาง ฉบับ 2.0 ปรับปรุง 16 มิ.ย. 2568 ข้อความ UTF-8 คั่นด้วยตัวคั่นเส้นตั้ง วันที่ พ.ศ. ววดดปปปป ทศนิยม 2 ตำแหน่ง รหัสสาขา 6 หลัก ; Format กลาง 2.0 คือ SWC แยกจาก RD Prep; spec ภ.ง.ด.3 มี record ไม่เกิน 3 รายการ อ่านคอลัมน์ 3 กับ 53 แยก | RC ผ.74 ยืนยัน; HB §3 | settled | frontend/src/mocks/engine/filings/index.ts |
 | ผ.75 | RD Prep นำเข้าไฟล์และ .rdx | S-18-2 · R-18 | RD Prep นำเข้าไฟล์คั่นด้วยตัวคั่นโดยจับคู่คอลัมน์ แล้วสร้าง .rdx ระบบยื่นแบบใหม่รับ .rdx | RC ผ.75 ยืนยันสำหรับ RD Prep | settled | frontend/src/mocks/engine/filings/index.ts |
-| ผ.76 | นำเข้า ภ.พ.30 ผู้ยื่นรวม | S-18-3 · R-18 | กรมไม่เผยแพร่รูปแบบนำเข้า ภ.พ.30 ; open: ต้องมีเทมเพลตจริงและทดสอบ | RC ผ.76 จำกัด | pending evidence | frontend/src/mocks/engine/filings/pp30.ts |
+| ผ.76 | นำเข้า ภ.พ.30 ผู้ยื่นรวม | S-18-3 · R-18 | กรมประกาศรูปแบบนำเข้า ภ.พ.30 ผู้ยื่นรวม (RD Prep DataTransfer Version 01.00.0001, 24 ก.พ. 2569; เปิดดู 2026-12-09) ; open: ต้องมีเทมเพลตจริงและทดสอบ | DataTransfer spec (opened); Rev3 ข้อ 80–81/ผ.76; RC ผ.76 จำกัด | pending evidence | frontend/src/mocks/engine/filings/pp30.ts |
 | ผ.77 | ไฟล์ สปส. 135 ตัวอักษร | S-18-4 · R-18 | ตัวอย่างปี 2553 มีอยู่ แต่ยังไม่ยืนยันว่ารับปัจจุบัน ; open: ต้องมีเทมเพลต สปส. และทดสอบอัปโหลด | HB §4; RC ผ.77 จำกัด | pending evidence | frontend/src/mocks/engine/filings/sso.ts |

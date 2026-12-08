@@ -148,7 +148,7 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; the 2
 | 55 | D-13-3 · R-13 | Ham ruling |
 | 56 | D-13-4 · R-13 | Ham ruling |
 | 57 | none · R-13 | Ham ruling |
-| 58 | none · R-13 | pending evidence |
+| 58 | none · R-13 | settled — mock differs |
 | 59 | none · R-13 | Ham ruling |
 | 60 | none · R-13 | pending evidence |
 | ผ.58 | S-13-1 · R-13 | settled |
@@ -193,10 +193,10 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; the 2
 - Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — withholding method by pay type (regular salary by the annual estimate, a bonus by the incremental method), not by issue order; replaces the 2026-10-18 group 07 interim. Earlier: interim item answered (withholding method by issue order)
 
 #### 58 — ฐานค่าจ้าง 1,650 ใช้กับเดือนที่จ่ายไม่เต็ม
-- Finding: ยังไม่มีหลักฐานว่าผู้เข้าใหม่กลางเดือนใช้ขั้นต่ำเต็ม. ถ้าใช้ ขั้นต่ำต่อเดือนต่อคน ไม่ใช่ต่อสลิป (1,650 × 5% = 82.50 → 83). (หมายเหตุจาก MA เท่านั้น)
-- Primary sources: https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/44f803b3b47fc4ff34da59410ae8680c.pdf#page=14
-- Status: pending evidence
-- Mock: frontend/src/mocks/fixtures/payroll-tables.ts — today floor ต่อสลิป → research: รอหลักฐาน
+- Finding (opened 2026-12-09; Rev 3 ข้อ 58 agrees): กฎกระทรวงกำหนดค่าจ้างขั้นต่ำและขั้นสูงที่ใช้เป็นฐานในการคำนวณเงินสมทบ พ.ศ. 2568 ข้อ 3(1): 1 ม.ค. 2569–31 ธ.ค. 2571 ไม่ต่ำกว่าเดือนละ 1,650 และไม่เกินเดือนละ 17,500. สปส.1-10 ฉบับ 2 ส่วนที่ 2 คำชี้แจง ข้อ 1: ผู้ได้รับค่าจ้างต่ำกว่า 1,650 ให้คำนวณจาก 1,650 (ไม่มีข้อยกเว้นเดือนไม่เต็ม); ข้อ 4: เศษตั้งแต่ 50 สตางค์ปัดเป็น 1 บาท ต่ำกว่าปัดทิ้ง; ข้อ 6: ไม่มีค่าจ้าง กรอก 0. ผู้เข้าใหม่กลางเดือนได้ 1,200 → ฐาน 1,650 → 82.50 → 83. แบบรายงานรายคนต่อเดือนค่าจ้าง ขั้นต่ำจึงต่อเดือนต่อคน ไม่ใช่ต่อสลิป (Rev 3: จ่ายหลายครั้งในเดือนเดียวรวมต่อคน).
+- Primary sources: กฎกระทรวง 2568 (ราชกิจจานุเบกษา เล่ม 142 ตอนที่ 81 ก, 12 ธ.ค. 2568; local copy in Rimi's library, see REV3-EVIDENCE-2026-12.md) · สปส.1-10 ฉบับ 2 (local copy, same file) · https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/44f803b3b47fc4ff34da59410ae8680c.pdf#page=14
+- Status: settled — mock differs
+- Mock: frontend/src/mocks/engine/payroll.ts:47-51 (`ssoOf`) — today floors a prorated salary (ตรง) แต่ต่อสลิปและเป็นสตางค์ → research: ต่อเดือนต่อคน ปัดเป็นบาท
 - Ham: interim item answered (SSO floor per slip): partial (per month per person if floor applies)
 
 #### 59 — เงินหักพนักงาน บัญชี 2190

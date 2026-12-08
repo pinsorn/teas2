@@ -81,7 +81,7 @@ document's figures (Codex);
 
 - D-01-2 (item 2): rule B confirmed; CN/DN VAT = VAT delta, original vs proposed, per tax code. Reason: no source forbids rule B or states how a note is rounded (ม.85–86; ป.80/2542).
 
-Still open in this note: D-01-1 with ผ.4 (Ham will choose); D-01-3 / item 3 and S-01-2 / ผ.2 (pending evidence).
+Still open in this note: D-01-1 with ผ.4 (Ham will choose); D-01-3 / item 3 (product choice since 2026-12-09: how the satang a ภ.พ.30 payment drops is posted) and S-01-2 / ผ.2 (pending evidence).
 
 ## Implementation consequences
 - Decimal arithmetic only; `round_half_up(abs(x), 2) * sign(x)` pending ruling (b).
@@ -105,7 +105,7 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 |---|---|---|
 | 1 | D-01-1 | product choice |
 | 2 | D-01-2 | Ham ruling |
-| 3 | D-01-3 | pending evidence |
+| 3 | D-01-3 | product choice |
 | ผ.1 | S-01-1 | settled |
 | ผ.2 | S-01-2 | pending evidence |
 | ผ.3 | S-01-3 | settled |
@@ -124,9 +124,9 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 - Ham: ruled 2026-12-08 (Sana's ruling pack) — rule B confirmed (D-01-2); the 2026-10-14 ruling stands. Earlier: consistent with D-01-2 rule B (Ham 2026-10-14), which stands. Research finds no contradiction: RC says "cannot certify", not "wrong". ม.86/9–10 value-difference VAT can differ by 0.01 (0.02 vs 0.01); flag for Ham or the accountant. Not marked answered, not reversed.
 
 #### 3 — Baht-fraction exemption on returns
-- Finding: พ.ร.ฎ. 10 ม.5 exempts the baht fraction ("เศษของบาท") of computed tax. RC: the claim that e-Filing payment drops satang for both ภ.พ.30 and ภ.พ.36 needs a receipt and payment check per channel; posting the satang difference is accounting policy.
-- Primary sources: พ.ร.ฎ. 10 ม.5 https://www.rd.go.th/2376.html · แบบ VAT https://www.rd.go.th/7049.html · ภ.พ.36 form https://www.rd.go.th/fileadmin/tax_pdf/vat/2568/pp36_010968.pdf
-- Status: pending evidence
+- Finding: พ.ร.ฎ. 10 ม.5 exempts the baht fraction ("เศษของบาท") of computed tax. RC: the claim that e-Filing payment drops satang for both ภ.พ.30 and ภ.พ.36 needs a receipt and payment check per channel; posting the satang difference is accounting policy. 2026-12-09 (Rev 3 ข้อ 3; page opened): the e-Filing payment page waives the satang of the computed tax on payment except WHT returns (ภ.ง.ด.1, 2, 3, 53, 54) and ภ.พ.36, so a ภ.พ.30 payment drops the satang and a ภ.พ.36 payment keeps it; how the dropped satang is posted is a product choice for Ham.
+- Primary sources: e-Filing payment page https://efiling.rd.go.th/rd-cms/bank (note under "ชำระภาษี") · พ.ร.ฎ. 10 ม.5 https://www.rd.go.th/2376.html · แบบ VAT https://www.rd.go.th/7049.html · ภ.พ.36 form https://www.rd.go.th/fileadmin/tax_pdf/vat/2568/pp36_010968.pdf
+- Status: product choice
 - Ham: D-01-3 partial: exemption confirmed, effect on returns unverified; stays at Rec C (exact satang meanwhile, research before R-12 / R-18 formats freeze).
 
 #### ผ.1 — VAT rounding rule and 7/107
@@ -154,4 +154,4 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 - Ham: follows item 1 / D-01-1; no Ham outcome recorded.
 
 **Implementation consequences (mock not changed in this session):**
-- No mock file named by the research for items 1–3 and ผ.1–4. Item 2: built per rule B, unchanged; flag the possible 0.01 difference. Item 3: keep exact satang until a portal test. ผ.2: purchase-side compare should warn and ask rather than block the claim (stronger behaviour in the Outcome above is not supported by RC).
+- No mock file named by the research for items 1–3 and ผ.1–4. Item 2: built per rule B, unchanged; flag the possible 0.01 difference. Item 3: keep exact satang until Ham rules the posting (since 2026-12-09 the e-Filing page settles that a ภ.พ.30 payment drops it). ผ.2: purchase-side compare should warn and ask rather than block the claim (stronger behaviour in the Outcome above is not supported by RC).

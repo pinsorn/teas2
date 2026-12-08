@@ -177,7 +177,7 @@ Item status is the crosswalk status. "Matches" does not close an item whose own 
 |---|---|---|---|---|
 | **D-05-1** | 10 (Ham ruling) | Two separate rights: deferral into a later ภ.พ.30 ends at invoice month + 6 (ม.82/3 ว.4, ประกาศ 4/76); past that, an additional return of the original month plus refund within 3 years of its filing deadline (ม.84/1(1)). Never a current ภ.พ.30; no single earlier-of date. | reverses the "block at the earlier" half of the Rec (keeps "show both" and "never into a current ภ.พ.30") | **Ruled 2026-12-08:** two separate rights, no earlier-of deadline, never into a current return (research replaces the Rec). Asked: research reverses the "block at the earlier" half: choose |
 | **D-06-4** | 20 (Ham ruling) | A successful e-WHT remittance means no ภ.ง.ด.3/53 line and no 50 ทวิ; keeping the line is a duplicate filing (a filing error to fix, not "illegal"). | reverses Rec B ("file and issue as usual") | **Ruled 2026-12-08:** research replaces Rec B — no ภ.ง.ด.3/53 line and no 50 ทวิ after a successful e-WHT remittance; an ordinary transfer or a failed e-WHT keeps the normal flow. Asked: research reverses Rec B: choose |
-| D-01-3 | 3 (pending evidence) | พ.ร.ฎ. 10 ม.5 exempts the baht fraction; the effect on the ภ.พ.30 / ภ.พ.36 payable and how the difference is posted are unverified. | partial (Rec C stays) | open part: effect on the returns; Rec C = keep exact satang meanwhile |
+| D-01-3 | 3 (product choice since 2026-12-09, §8) | พ.ร.ฎ. 10 ม.5 exempts the baht fraction; the e-Filing payment page settles that a ภ.พ.30 payment drops the satang and a ภ.พ.36 payment keeps it; how the difference is posted is unruled. | partial (Rec C stays) | open part: the posting (Ham); Rec C = keep exact satang meanwhile |
 | D-02-2 | 5 (Ham ruling) | A narrow rule exists: rubber stamp barred for the two legends of a document set where the tax invoice is not the first document (ประกาศ 39 as amended by 182); not for generic "ต้นฉบับ" or system-printed legends. | partial — reverses Rec B in part (a narrow legal rule exists) | **Ruled 2026-12-08:** research replaces Rec B — the ban applies only in the ประกาศ 39 / 182 case; legends are system-printed. Asked: open part: whether to state the narrow rule as law for those two legends |
 | D-03-2 | 7 (Ham ruling) | ม.86 ว.3 requires issue per establishment; no source requires a separate running series per branch; research leans to default (B). | partial (Rec A) | **Ruled 2026-12-08:** B — a setting, not mandatory (research replaces Rec A). Asked: open part: mandatory (Rec A) vs default; both become a setting |
 | D-04-3 | ผ.17 (pending evidence) | ม.13 ว.3: networked books must sit on a computer in the Kingdom; supports Rec A (Thailand-resident copy or inspector permission). A foreign cloud cannot be concluded from ม.13 alone. | partial (Rec A) | open part: the foreign-cloud question (SP3 Q6) |
@@ -252,7 +252,7 @@ The P-items and the group 06 / 07 leftovers are interim defaults, not rulings. E
 | group 06 "Still [SP-R]": CIT journal | 67 (Ham ruling) | Accepted practice: Dr prepaid CIT / Cr bank on ภ.ง.ด.51 (80,000.00); at year end Dr 5600 200,000.00 / Cr prepaid 80,000.00 + 1180 30,000.00 + CIT payable 90,000.00; pay ภ.ง.ด.50 Dr payable / Cr bank. Account codes and timing are TEAS spec. | no CIT journal; the user books 5600 by JV; no CIT payable account | **Ruled 2026-12-08 (round 2):** ภ.ง.ด.51 to prepaid CIT; at year end CIT expense against prepaid CIT and WHT receivable (1180), the rest to CIT payable, cleared when ภ.ง.ด.50 is paid; account codes and timing are TEAS spec (ADR-0013). Asked: confirm: the built default changes |
 | group 07 "kept for now": withholding method by issue order | 57 (Ham ruling) | Method by pay type: regular salary by the annual-estimate method, bonus incremental; not by issue order. | by issue order (m2) | **Ruled 2026-12-08 (round 2):** by pay type (regular salary by the annual estimate, a bonus by the incremental method), not by issue order. Asked: confirm: the built default changes |
 | group 07 "kept for now": 2190 deductions | 59 (Ham ruling) | No legal answer which account. | account 2190 | **Ruled 2026-12-08:** keep as built (2190). Asked: choose: §3b item 59 |
-| group 07 "kept for now": SSO floor per slip | 58 (pending evidence) | Not proven that the 1,650 floor applies to a mid-month joiner; if it applies it is per month per person, not per slip (1,650.00 × 5% = 82.50 → 83.00). | floor per slip | nothing now; pending evidence (§6) |
+| group 07 "kept for now": SSO floor per slip | 58 (settled — mock differs since 2026-12-09, §8) | The 1,650 floor applies to a mid-month joiner, per month per person, not per slip (1,650.00 × 5% = 82.50 → 83.00). | floor per slip | settled (§8); the mock differs (per slip) |
 | OB 2153 / 2160 (opening PIT / SSO payables) | 78 (Ham ruling) | Same principle as 77; clear through a payment path with evidence; MA prefers a direct payment over back-filing. | no path clears it | **Ruled 2026-12-08:** direct payment with evidence; no back-filing in the program. Asked: choose the clearing path: §3b item 78 |
 
 Not touched by the research: P-06 and P-07 (self-approval, approval amount).
@@ -339,3 +339,18 @@ Research confirms an interim P-default: P-03 (14) — input VAT reduced in the m
 
 Not candidates (partial, an open part remains): D-04-3, D-04-4, D-08-2, D-11-1, D-16-2, D-17-1. Items 57, 65 and 67 reverse
 interim group 06 / 07 defaults but carry no D- or P-id (§5); ruled 2026-12-08 round 2 (67: ADR-0013).
+
+## 8. Rev 3 reconciliation (2026-12-09)
+
+Rio's Rev 3 and Rimi's gap evidence (2026-12-08) were checked against this pack. No recorded ruling changed, and Rev 3
+contradicts none of them. Primary sources opened on 2026-12-09 are listed in [REV3-EVIDENCE-2026-12.md](REV3-EVIDENCE-2026-12.md).
+
+- Item 3 / D-01-3 is now a product choice for Ham: the RD e-Filing payment page waives the satang on payment except WHT
+  returns (ภ.ง.ด.1, 2, 3, 53, 54) and ภ.พ.36, so a ภ.พ.30 payment drops the satang (200.39 → 200.00) and a ภ.พ.36 payment
+  keeps it. Ham chooses how the dropped satang is posted; Rec C (exact satang) holds meanwhile.
+- Item 58 is settled — mock differs (its §5 and §6 rows and the §7 left-out list are superseded for it): กฎกระทรวง 2568
+  ข้อ 3 and the สปส.1-10 ฉบับ 2 คำชี้แจง ข้อ 1 compute anyone paid below 1,650 on 1,650, with no part-month exception; the
+  floor is per month per insured person. It no longer needs the accountant.
+- Items 81 and ผ.76: RD does publish the RD Prep ภ.พ.30 data-transfer format (Version 01.00.0001, 24 ก.พ. 2569); the earlier
+  "no published layout" wording is superseded. A real template and an upload test are still open.
+- Every other pending row is unchanged; REV3-EVIDENCE-2026-12.md notes what Rev 3 added to 50, 51, 52, 53, 60, 62, 75, 80, 82 and 83.
