@@ -2,7 +2,7 @@
 
 | Date | Status | Deciders |
 |---|---|---|
-| 2026-12-08 | Accepted | Ham, orchestrator |
+| 2026-12-08 (D-06-2 added the same day, round 2) | Accepted | Ham, orchestrator |
 
 ## Context
 
@@ -33,7 +33,10 @@ Ham rulings 2026-12-08 (Sana's ruling pack, research-backed):
 ## Consequences
 
 - A WHT line needs an e-WHT flag and the remittance outcome (success / failed) before the ภ.ง.ด.3/53 export and the
-  50 ทวิ run. Which payments qualify for the 1% e-WHT rate is D-06-2 (not ruled; Round 2 in HAM-RULINGS §7).
+  50 ทวิ run. Which payments qualify for the 1% e-WHT rate is D-06-2, ruled 2026-12-08 round 2 (Rec A, without the
+  "order pending" note): payments from 1 ม.ค. 2569 to 31 ธ.ค. 2570 remitted through the ม.3 ปัณรส bank channel only, as
+  effective-dated WHT rate rows with the e-WHT flag; ท.ป.371/2569 amends ท.ป.4/2528 for that method. An ordinary
+  transfer keeps the normal rate.
 - A WHT contract or payment carries the payer mode with no default; ภ.ง.ด.54 offers deduct and "in full" only.
 - A treaty rate below the WHT type's rate is per-payment data with evidence attached, not tax reference data (§6.6).
 - Item 50 (ภ.ง.ด.54 "once") and item 51 (zero ภ.ง.ด.54 under a treaty; interim: prompt case by case) stay open for
@@ -48,9 +51,9 @@ Ham rulings 2026-12-08 (Sana's ruling pack, research-backed):
   which gets no WT and no ภ.ง.ด.3/53 line.
 - SP0 §3.1 WT row and §7.11 "Issues | PV / PR → WT": the same e-WHT exception.
 - SP0 §6.5 G3 "WHT rate comes from the WHT type in force on the payment date": except a ภ.ง.ด.54 treaty rate entered
-  per payment with evidence.
+  per payment with evidence; the 1% e-WHT rate (D-06-2, round 2) applies only to a payment remitted through e-WHT.
 
-Links: [DECISIONS.md](../research/tax/DECISIONS.md) (D-06-1, D-06-4, D-19-1, D-19-2) ·
+Links: [DECISIONS.md](../research/tax/DECISIONS.md) (D-06-1, D-06-2, D-06-4, D-19-1, D-19-2) ·
 [R-06](../research/tax/R-06-wht-rates-modes-50tawi.md) · [R-07](../research/tax/R-07-reverse-charge-pp36.md) ·
 [R-19](../research/tax/R-19-payments-abroad-pnd54.md) · [HAM-RULINGS-2026-12.md](../research/tax/HAM-RULINGS-2026-12.md) §2, §4 ·
-[ACCOUNTANT-CROSSWALK.md](../research/tax/ACCOUNTANT-CROSSWALK.md) rows 17, 20, 47, 49, 50.
+[ACCOUNTANT-CROSSWALK.md](../research/tax/ACCOUNTANT-CROSSWALK.md) rows 17, 18, 20, 47, 49, 50.
