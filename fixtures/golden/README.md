@@ -18,6 +18,7 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
 - Citations inside `teas2Delta` are rule, ADR, decision, item and vector ids plus the date of Ham's ruling — no URLs.
 - Party kind `customer-vendor` is one party that is both a customer and a vendor.
 - A step with `"expect": "refused"` must be refused and leave no posting.
+- A capture may expect no document: `wht-certificate` on a ม.70 payment records that none is issued.
 
 ## Scenario map
 
@@ -33,7 +34,7 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
 | S-08 | Vendor invoice (recoverable VAT) + PV, WHT 1% deduct | R-05, R-06 (ordinary transfer, ADR-0010 decision 1) | no | — |
 | S-09 | PV to an individual, WHT 3%, gross-up once | R-06 (D-06-1 once: A added once) | no | — |
 | S-10 | PV to an individual, WHT 3%, gross-up every time | R-06 (D-06-1 in full) | no | — |
-| S-11 | Foreign software service: ภ.ง.ด.54 + ภ.พ.36 | R-07, R-19, ADR-0010 | yes | item 52 |
+| S-11 | Foreign software service: ภ.ง.ด.54 + ภ.พ.36 | R-07, R-19, S-19-4, ADR-0010 | yes | item 52 |
 | S-12 | Non-VAT vendor + forbidden input VAT (entertainment) | R-05 | no | — |
 | S-13 | Invoice (accrual) + receipt | R-11 | no | — |
 | S-14 | Standalone receipt (TEAS 1 cash-basis path, G1 delta) | R-11, G1 | yes | — |
@@ -43,7 +44,7 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
 | S-18 | Expense claim with forbidden input VAT | R-05 | no | — |
 | S-19 | CIT year with qualifying donations, one group | R-14, item 65, V-01 | yes | — |
 | S-19b | CIT year with qualifying donations, both groups at the cap | R-14, item 65, V-02 | yes | — |
-| S-20 | S-11 with the payer bearing 15% in full | R-07, R-19, ADR-0010 (decision 3), D-19-2, S-19-3, V-03 | yes | item 52 |
+| S-20 | S-11 with the payer bearing 15% in full | R-07, R-19, ADR-0010 (decision 3), D-19-2, S-19-3, S-19-4, V-03 | yes | item 52 |
 | S-21 | Full-month wage below the SSO floor | R-13, D-13-4, D-13-3, V-04, V-05 | yes | — |
 | S-21b | Part-month joiner below the SSO floor | R-13, item 58, V-05, V-04 | yes | — |
 | S-22 | Payroll month for an employer in an SSO relief province | R-13, D-13-4, V-07 | yes | — |
@@ -63,8 +64,8 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
 | S-31b | CIT year: estimate short by more than 25% | R-14, ADR-0013, D-14-1, D-14-4 | yes | the ledger spec (who posts the CIT entry); surcharge posting (no ruling; ADR-0013 covers only the CIT legs) |
 | S-32 | PV remitted through e-WHT (1%) | R-06, ADR-0010 (decisions 1, 5), D-06-4, D-06-2 | yes | — |
 | S-32b | Same PV by ordinary transfer | R-06, ADR-0010 (decisions 1, 5), D-06-4, D-06-2 | yes | — |
-| S-33 | Foreign payment at a user-entered treaty rate | R-19, S-19-3, ADR-0010 (decision 4), D-19-1 | yes | — |
-| S-33b | Foreign payment without treaty evidence | R-19, S-19-3, ADR-0010 (decision 4), D-19-1 | yes | — |
+| S-33 | Foreign payment at a user-entered treaty rate | R-19, S-19-3, S-19-4, ADR-0010 (decision 4), D-19-1 | yes | item 52 (income type only) |
+| S-33b | Foreign payment without treaty evidence | R-19, S-19-3, S-19-4, ADR-0010 (decision 4), D-19-1 | yes | item 52 (income type only) |
 | S-34 | CIT year using earlier tax losses | R-14, D-14-3, item 63 | yes | — |
 
 ## Notes for Tasks 8–9

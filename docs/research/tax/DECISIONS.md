@@ -530,7 +530,7 @@ Settled by source:
 - Evidence: test is registration in the 9 provinces, not residence (ประกาศกระทรวงแรงงาน 2569); current window ended May 2569.
 - Rec: B (Medium) — dated reduced-rate period per employer.
 - Impact: SSO table design.
-- **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed): B** — a dated reduced-rate period per employer, from a dated SSO rate table: wage-base ceiling 17,500 (2569–2571), 20,000 (2572–2574) and 23,000 (from 2575), floor 1,650; area relief for employers registered in the 9 provinces for wage months ธ.ค. 2568 to พ.ค. 2569: ม.33 3% each side, ม.39 283 บาท a month. How the 1,650 floor applies to a part month stays open (item 58, accountant). Reason: กฎกระทรวง 2568 ข้อ 3–5 (https://ratchakitcha.soc.go.th/documents/98728.pdf); ประกาศกระทรวงแรงงาน, ราชกิจจานุเบกษา เล่ม 143 ตอนพิเศษ 6 ง หน้า 7 (https://ratchakitcha.soc.go.th/documents/100888.pdf); the test is the registration province.
+- **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed): B** — a dated reduced-rate period per employer, from a dated SSO rate table: wage-base ceiling 17,500 (2569–2571), 20,000 (2572–2574) and 23,000 (from 2575), floor 1,650; area relief for employers registered in the 9 provinces for wage months ธ.ค. 2568 to พ.ค. 2569: ม.33 3% each side, ม.39 283 บาท a month. How the 1,650 floor applies to a part month stays open (item 58, accountant; settled 2026-12-09, see ข้อ 58). Reason: กฎกระทรวง 2568 ข้อ 3–5 (https://ratchakitcha.soc.go.th/documents/98728.pdf); ประกาศกระทรวงแรงงาน, ราชกิจจานุเบกษา เล่ม 143 ตอนพิเศษ 6 ง หน้า 7 (https://ratchakitcha.soc.go.th/documents/100888.pdf); the test is the registration province.
 
 ### Accountant research 2026-12
 

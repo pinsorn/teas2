@@ -120,7 +120,7 @@ Still open after round 1: D-13-1 / item 53 and item 58 and the สปส.1-10 mo
 - D-13-4 (item 56): B, a dated reduced-rate period per employer from a dated SSO table: wage-base ceiling 17,500 (2569–2571), 20,000 (2572–2574), 23,000 (from 2575), floor 1,650; area relief for employers registered in the 9 provinces for wage months ธ.ค. 2568 to พ.ค. 2569: ม.33 3% each side, ม.39 283 บาท a month. How the floor applies to a part month stays open (item 58). S-13-3 / ผ.60 (the same table, settled — mock differs) is not ruled separately. Reason: กฎกระทรวง 2568 ข้อ 3–5; ประกาศกระทรวงแรงงาน (ราชกิจจานุเบกษา เล่ม 143 ตอนพิเศษ 6 ง หน้า 7).
 - Item 57: withholding method by pay type (regular salary by the annual estimate, a bonus by the incremental method), not by issue order; replaces the 2026-10-18 group 07 interim "[SP-R] withholding method by issue order". Reason: RC ข้อ 57; ป.96/2543.
 
-Still open in this note: D-13-1 / item 53 and item 58 and the สปส.1-10 month field of item 60 (accountant); D-13-2 / item 54 and S-13-4 / ผ.61 (pending evidence).
+Still open in this note: D-13-1 / item 53 and the สปส.1-10 month field of item 60 (accountant; item 58 settled 2026-12-09); D-13-2 / item 54 and S-13-4 / ผ.61 (pending evidence).
 
 ## Implementation consequences
 - Dated SSO table (floor, ceiling, rate per side) plus a per-employer reduced-rate period (province, months, rate); tests:
@@ -183,7 +183,7 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; the 2
 - Primary sources: https://ratchakitcha.soc.go.th/documents/54509.pdf; https://ratchakitcha.soc.go.th/documents/98728.pdf; https://ratchakitcha.soc.go.th/documents/100888.pdf; https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/f2ebf7a94c878bdc9fa50ccca33d19f1.pdf
 - Status: Ham ruling (2026-12-08 round 2; research status was settled — mock differs)
 - Mock: frontend/src/mocks/fixtures/payroll-tables.ts — today 5% / 17,500 ค่าเดียว → research: ตารางมีวันที่ + มาตรการ 9 จังหวัด
-- Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — D-13-4 B: a dated reduced-rate period per employer from a dated SSO table with the area relief; how the 1,650 floor applies to a part month stays open (item 58). Earlier: D-13-4 answered: matches Rec B
+- Ham: ruled 2026-12-08 round 2 (Sana's ruling pack) — D-13-4 B: a dated reduced-rate period per employer from a dated SSO table with the area relief; how the 1,650 floor applies to a part month stays open (item 58; settled 2026-12-09, block 58). Earlier: D-13-4 answered: matches Rec B
 
 #### 57 — จ่ายเงินเดือนสองรอบในเดือน
 - Finding: คิดตามประเภทจ่าย: เงินเดือนประจำวิธีประมาณปี, โบนัสแบบส่วนเพิ่ม; ไม่ตาม "ลำดับการออก". Check multiple special payments, the year-end adjustment and the remaining periods (RC ข้อ 57).
@@ -251,6 +251,6 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; the 2
 **Implementation consequences (mock not changed in this session):**
 - `frontend/src/mocks/engine/filings/pnd1.ts` — today `runsOf` keys on `documentDate` (pay-date month) → research: ภ.ง.ด.1 follows the actual-transfer month, SSO the month the wage fell due; store work month, wage due date, actual pay date (item 60 — conflicts with Ham 2026-10-18).
 - `frontend/src/mocks/engine/payroll.ts` — today SSO rounded per slip (`ssoOf`), second run by issue order ("m2"), 2190 account → research: round per insured person, 50 satang up (item 55); method by pay type (item 57); 2190 is a product choice (item 59).
-- `frontend/src/mocks/fixtures/payroll-tables.ts` — today ssoRateBp 500, floor 1650, ceiling 17500 single values → research: dated wage-base table and the 9-province relief (items 56, ผ.60); floor per month per person if it applies (item 58).
+- `frontend/src/mocks/fixtures/payroll-tables.ts` — today ssoRateBp 500, floor 1650, ceiling 17500 single values → research: dated wage-base table and the 9-province relief (items 56, ผ.60); floor per month per person (item 58, settled 2026-12-09).
 - `frontend/src/mocks/engine/filings/pnd1a.ts` — today due = end of February → research: online date parameter, 8 มี.ค. 2570 unconfirmed (item 53).
 - Opening PIT / SSO payables 2153 / 2160 (item 78): `frontend/src/mocks/engine/reconcile.ts` — no payment path → add one (ruled 2026-12-08: direct payment with evidence, no back-filing).
