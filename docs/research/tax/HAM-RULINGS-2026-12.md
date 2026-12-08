@@ -188,7 +188,7 @@ Item status is the crosswalk status. "Matches" does not close an item whose own 
 | D-03-1 | 6 (product choice) | No source makes a gap an offence by itself; gap report with each gap explained. | matches Rec B | confirm Rec B |
 | D-04-2 | 8 (settled) | Floor = max of the legal clocks plus legal hold; 10 years is a policy option, not law. | matches Rec A | confirm Rec A |
 | D-05-2 | 11 (settled) | Window is invoice month + 1 to + 6; January invoice accepted in July, rejected in August; no warning at month 5. | matches Rec B | confirm Rec B |
-| D-06-2 | 18 (settled — mock differs) | Apply 1% (กฎกระทรวง 402) to payments 1 Jan 2569 to 31 Dec 2570 via the ม.3 ปัณรส bank channel only, with an e-WHT flag; ท.ป.371/2569 text not opened by the mapper. | matches Rec A | confirm Rec A |
+| D-06-2 | 18 (settled — mock differs) | Apply 1% (กฎกระทรวง 402) to payments 1 Jan 2569 to 31 Dec 2570 via the ม.3 ปัณรส bank channel only, with an e-WHT flag; ท.ป.371/2569 (opened 2026-12-08: ordered 17 พ.ย. 2569, in force 1 ม.ค. 2569, 1% to 31 ธ.ค. 2570 where remitted under ม.3 ปัณรส) makes Rec A's "order pending" note stale. | matches Rec A | confirm Rec A |
 | D-06-3 | 19 (settled) | No automatic recalculation of Jan–Oct 2569 payments; keep actual withheld / remitted amounts and flag candidates. | matches the Rec (flag only) | confirm Rec (flag only) |
 | D-07-1 | 46 (settled) | ภ.พ.36 input-VAT credit locked to the month of remittance and RD receipt (ป.104 ข้อ 5; ruling กค 0706(กม.07)/พ./868). | matches Rec A | confirm Rec A |
 | D-08-1 | 27 (product choice) | No statutory cap; a cumulative cap is a design rule, soft block with override and reason. | matches Rec A | confirm Rec A |

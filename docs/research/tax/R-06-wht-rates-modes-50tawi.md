@@ -174,7 +174,7 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 - Ham: D-06-1 answered: partial (law settles the "once" meaning; Rec B "field defaulted to first-round tax" stays Ham's choice)
 
 #### 18 — ใช้ 1% ผ่านธนาคารทันทีหรือไม่
-- Finding: กฎกระทรวง 402 ให้หัก 1% กับการจ่าย 1 ม.ค. 2569 ถึง 31 ธ.ค. 2570 ผ่านช่องทางธนาคาร ม.3 ปัณรส เท่านั้น; ท.ป.371/2569 แก้ ท.ป.4/2528 ตาม MA/consolidated text, Rimi ไม่ได้เปิดเนื้อหา 371 เอง (ธงเปิด); ท.ป.371/2569 text not opened by the mapper (RC cites it via ท.ป.4 consolidated). ต้องมีแฟลก e-WHT + ขอบเขตประเภทเงินได้.
+- Finding: กฎกระทรวง 402 ให้หัก 1% กับการจ่าย 1 ม.ค. 2569 ถึง 31 ธ.ค. 2570 ผ่านช่องทางธนาคาร ม.3 ปัณรส เท่านั้น; ท.ป.371/2569 แก้ ท.ป.4/2528 (เปิดอ่านแล้ว 2026-12-08: สั่ง 17 พ.ย. 2569 ใช้บังคับ 1 ม.ค. 2569 อัตรา 1.0% เมื่อนำส่งด้วยวิธีตาม ม.3 ปัณรส สำหรับเงินได้ที่จ่ายถึง 31 ธ.ค. 2570; ดู DECISIONS D-06-2). ต้องมีแฟลก e-WHT + ขอบเขตประเภทเงินได้.
 - Primary sources: https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mr402.pdf; https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/tp371A.pdf; https://www.rd.go.th/5951.html (ม.3 ปัณรส); https://www.rd.go.th/3479.html
 - Status: settled — mock differs
 - Mock: frontend/src/mocks/fixtures/wht-types.ts — today ไม่มีแฟลก e-WHT, ไม่มี 1% → research: อัตรา 1% เมื่อจ่ายผ่านช่องทางธนาคาร ภายในช่วงวันที่
