@@ -13,19 +13,19 @@ scenario S-01…S-18 from the plan text, or to a **proposed** new one (S-19…S-
 `fixtures/golden/` was created: no TEAS 1 capture exists (Tasks 8–9 not run).
 
 **Status** uses the crosswalk values. A vector whose item is `pending evidence` or `conflicts with a Ham ruling` must
-not be frozen into a golden fixture until that point closes. Statuses updated for Ham's rulings of 2026-12-08.
+not be frozen into a golden fixture until that point closes. Statuses updated for Ham's rulings of 2026-12-08, rounds 1 and 2.
 
 ## Summary
 
 | Vector | Item | Subject | Status | Scenario |
 |---|---|---|---|---|
-| V-01 | 65 | Donation cap, one group (2/102) | settled — mock differs | proposed S-19 |
-| V-02 | 65 | Donation cap, both groups (2/104) | settled — mock differs | proposed S-19 (variant) |
+| V-01 | 65 | Donation cap, one group (2/102) | Ham ruling (2026-12-08 round 2); mock differs | proposed S-19 |
+| V-02 | 65 | Donation cap, both groups (2/104) | Ham ruling (2026-12-08 round 2); mock differs | proposed S-19 (variant) |
 | V-03 | 47 | ภ.พ.36 base when the payer bears 15% WHT in full | Ham ruling (2026-12-08: in full only for foreign payments); mock differs | planned S-11 → proposed S-20 |
 | V-04 | 55 | SSO contribution rounding per insured person | Ham ruling (2026-12-08); mock differs | engine unit vectors; feeds planned S-15 |
 | V-05 | 58 | SSO wage floor 1,650 | pending evidence (mid-month joiner) | proposed S-21 |
-| V-06 | 56 | SSO wage-base ceiling by year | settled — mock differs | planned S-15 |
-| V-07 | 56 | 9-province SSO relief | settled — mock differs | proposed S-22 |
+| V-06 | 56 | SSO wage-base ceiling by year | Ham ruling (2026-12-08 round 2, D-13-4 B); mock differs | planned S-15 |
+| V-07 | 56 | 9-province SSO relief | Ham ruling (2026-12-08 round 2, D-13-4 B); mock differs | proposed S-22 |
 | V-08 | 75 | Tax depreciation, full year in a 366-day year | settled core of a pending item | proposed S-23 |
 | V-09 | 75 | Tax depreciation, December purchase (31 days) | settled core of a pending item | proposed S-23 |
 | V-10 | 75 | Tax depreciation, short period (90 days) | settled core of a pending item | proposed S-23 |
@@ -119,7 +119,7 @@ not be frozen into a golden fixture until that point closes. Statuses updated fo
 - **Rule:** ประกาศกระทรวงแรงงาน ข้อ 1–3 (ข้อ 3 allows a refund of any excess paid). The test is registration in the
   area, by period and insured-person type.
 - **Sources:** [ประกาศกระทรวงแรงงาน ราชกิจจาฯ เล่ม 143 ตอนพิเศษ 6 ง หน้า 7 ข้อ 1–3](https://ratchakitcha.soc.go.th/documents/100888.pdf) (FR §1 ข้อ 56).
-- **Mock today:** `payroll-tables.ts` — no area or dated rate. Automatic vs manual application is D-13-4 (open).
+- **Mock today:** `payroll-tables.ts` — no area or dated rate. Automatic vs manual application was D-13-4, open when this vector was written; ruled 2026-12-08 round 2: B, a dated reduced-rate period per employer.
 - **Scenario:** **proposed S-22** "payroll month for a company registered in a relief province".
 
 ## V-08 / V-09 / V-10 — Tax depreciation day count (item 75)
