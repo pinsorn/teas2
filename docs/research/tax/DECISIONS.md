@@ -45,6 +45,12 @@ the research bullets of P-01, P-09, S-03-2, S-04-3, S-07-3 and the no-D-id items
 above is the 2026-10-14 count, kept as history. Every point without a ruling line is still open; the next questions are in
 [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md), "Round 2 candidates".
 
+**Ham rulings 2026-12-08, round 2** (Sana's ruling pack, research-backed; Ham tapped "Use all Sana's recommendations" with the note
+"บันทึกทั้งชุดรวมแก้ข้อ 27 เป็น hard block ข้อ 1 กับข้อที่รอหลักฐานยังค้างไว้"): recorded as a "Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed)" line under D-04-2, D-05-2,
+D-06-2, D-06-3, D-07-1, D-13-4, D-14-1, D-14-4 and D-20-2; D-08-1 is amended from the round-1 soft block to a hard block per tax
+code. Also recorded in the research bullets of P-03, P-08, P-10, P-11, S-09-2 (deposit and advance part only), S-19-3 and the
+no-D-id items 57, 65, 67. Still open: D-01-1 (Ham's choice) and every point marked pending evidence.
+
 ---
 
 ## R-01 · การปัดเศษ VAT (per line vs total; SP0 §6.2 I2)
@@ -182,6 +188,7 @@ Settled by source:
 - Evidence: no source makes 10 years a minimum (กค 0706/4151, https://www.rd.go.th/28312.html).
 - Rec: A (Medium) — floor + legal hold; 10 years as a selectable tenant policy.
 - Impact: retention engine, storage cost SP0 §7.12.
+- **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed): A** — the retention floor is the longest applicable legal clock (accounts 5 years, up to 7; VAT records 5 years, plus 2 after cessation, up to 7), with a legal-hold flag; 10 years is a selectable tenant policy, not law. Reason: no source makes 10 years a minimum (กค 0706/4151, https://www.rd.go.th/28312.html); พ.ร.บ.การบัญชี and the Revenue Code set the clocks.
 
 **D-04-3** Hosting outside Thailand?
 - A (Claude, Codex): require a Thailand-resident copy or an inspector-permission route. B (Gemini, unsourced): cloud accepted in "modern practice".
@@ -197,7 +204,7 @@ Settled by source:
 
 ### Accountant research 2026-12
 
-- **D-04-2** (ข้อ 8): settled — floor is the max of the legal clocks (accounts 5 years max 7; VAT records 5 years +2 after cessation, max 7); 10 years is a policy option, not law. vs Rec A: matches. [พ.ร.บ.การบัญชี](https://www.dbd.go.th/storage/law/9718f7ee-dd9f-463e-aa79-c7157355cec5.pdf) · [กค 0706/4151](https://www.rd.go.th/28312.html)
+- **D-04-2** (ข้อ 8): Ham ruling (2026-12-08 round 2; research status was settled) — floor is the max of the legal clocks (accounts 5 years max 7; VAT records 5 years +2 after cessation, max 7); 10 years is a policy option, not law. vs Rec A: matches. [พ.ร.บ.การบัญชี](https://www.dbd.go.th/storage/law/9718f7ee-dd9f-463e-aa79-c7157355cec5.pdf) · [กค 0706/4151](https://www.rd.go.th/28312.html)
 - **D-04-3** (hosting, interim; SP3 Q6): pending evidence — answered in part: ม.13 ว.3 puts networked books on a computer in the Kingdom; research supports Rec A (Thailand-resident copy or inspector permission). Open: a foreign cloud cannot be concluded from ม.13 alone. [พ.ร.บ.การบัญชี](https://www.dbd.go.th/storage/law/9718f7ee-dd9f-463e-aa79-c7157355cec5.pdf)
 - **D-04-4** (ข้อ 9): pending evidence — ภ.อ.11 is named in ป.121/2545 ข้อ 7–8, but applicability to each tenant is unverified; separate it from RD 02-2566 and DBD storage. vs Rec A: partial (Weak). [ป.121/2545](https://www.rd.go.th/13489.html)
 - **S-04-1** (ผ.14): settled — accounts at least 5 years, max 7 by DBD order.
@@ -227,11 +234,12 @@ Settled by source:
 - Evidence: contradicts ฉบับ 4 and ruling 941 (window counted from the month after issue); "e-Filing validation" claim has no source.
 - Rec: B (Strong) — window is M+1…M+6 (Jan invoice accepted in Jul, rejected in Aug).
 - Impact: claim-month validation SP0 §6.2 I6.
+- **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed): B** — no hard warning at invoice month + 5; the claim window is the 6 months counted from the month after the invoice month (a January invoice is accepted in July and rejected in August). Reason: ประกาศ VAT 76 and ruling 941 count the window from the month after issue (https://www.rd.go.th/3386.html, https://www.rd.go.th/23990.html).
 
 ### Accountant research 2026-12
 
 - **D-05-1** (ข้อ 10): Ham ruling (2026-12-08; research status was settled — mock differs) — two separate rights: deferral into a later ภ.พ.30 ends at invoice month + 6 (ม.82/3 ว.4, ประกาศ 4/76); past that, additional return of the original month plus refund within 3 years of its filing deadline (ม.84/1(1)). No single earlier-of deadline; never a current return. vs Rec A: partial (keeps "show both" and "never into a current ภ.พ.30"; reverses "block at the earlier"). https://www.rd.go.th/5207.html · https://www.rd.go.th/23990.html
-- **D-05-2** (ข้อ 11): settled — window is invoice month + 1 to + 6 counted from the month after issue; January invoice accepted in July, rejected in August; no hard warning at month 5. vs Rec B: matches. https://www.rd.go.th/3386.html
+- **D-05-2** (ข้อ 11): Ham ruling (2026-12-08 round 2; research status was settled) — window is invoice month + 1 to + 6 counted from the month after issue; January invoice accepted in July, rejected in August; no hard warning at month 5. vs Rec B: matches. https://www.rd.go.th/3386.html
 - **S-05-1** (ผ.18): settled — mock differs — confirmed; mock lacks reason code and endorsement.
 - **S-05-2** (ผ.19): settled — mock differs — confirmed; keep VAT, accounting and CIT flags separate.
 - **S-05-3** (ผ.20): settled — confirmed.
@@ -260,12 +268,14 @@ Settled by source:
 - Evidence: MR 402 (https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mr402.pdf); ท.ป.4/2528 page still ends the 1% windows 31 Dec 2568 (https://www.rd.go.th/3479.html).
 - Rec: A (Medium) — the regulation is law; show an "order pending" note.
 - Impact: WHT rate table SP0 §6.2 I7, every services/rent payment from 1 Jan 2569.
+- **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed): A, without the "order pending" note** — the 1% rate applies to payments from 1 ม.ค. 2569 to 31 ธ.ค. 2570 remitted through the ม.3 ปัณรส bank channel only, as effective-dated WHT rate rows with an e-WHT flag; an ordinary transfer keeps the normal rate. Reason: กฎกระทรวง 402 sets the window, and ท.ป.371/2569 (in force from 1 ม.ค. 2569) amends ท.ป.4/2528 to 1.0% to 31 ธ.ค. 2570 for that method (https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/tp371A.pdf). The order the Rec waited for now exists, so its "order pending" note is dropped; the Rec line above is kept as history.
 
 **D-06-3** Jan–Oct 2569 payments already withheld at normal rates, now that MR 402 is retroactive?
 - A: refund/correct (amended returns + new 50 ทวิ). B: leave as filed. No model decided.
 - Evidence: MR 402 gazetted 9 Oct 2569 for payments from 1 Jan 2569; no RD guidance on corrections found.
 - Rec: flag-only (Weak) — list affected payments as correction candidates, tenant decides; no automatic change.
 - Impact: historical data, amended ภ.ง.ด.3/53.
+- **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed): the flag-only Rec** — no automatic recalculation of the Jan–Oct 2569 items; keep the amounts actually withheld and remitted and list the affected payments as correction candidates. The payee credits the tax under ม.60 or claims a refund under ม.63; the payer's correction of an over-remittance is a separate matter and is kept apart. Reason: no RD guidance prescribes a correction; tax withheld under ม.3 เตรส is credited under ม.60 and refunded under ม.63 (กค 0811/07926, https://www.rd.go.th/23113.html).
 
 **D-06-4** Do e-WHT transactions skip the ภ.ง.ด.3/53 line and the 50 ทวิ?
 - A (Gemini): yes. B (Claude, Codex, implicit): no, file and issue as usual.
@@ -284,8 +294,8 @@ Settled by source:
 ### Accountant research 2026-12
 
 - **D-06-1** (ข้อ 17): Ham ruling (2026-12-08; research status was product choice) — law: "once" = fixed amount A added once, payee bears the rest (10,000 → base 10,300, tax 309, payee nets 9,991); "in full" = N/(1−r). Default of field A: ruled 2026-12-08 (first-round tax, user may change it). vs Rec B: partial. https://www.rd.go.th/3616.html · https://www.rd.go.th/3558.html
-- **D-06-2** (ข้อ 18): settled — mock differs — apply 1% (กฎกระทรวง 402) to payments 1 Jan 2569 to 31 Dec 2570 via the ม.3 ปัณรส bank channel only, with an e-WHT flag; the 1 Jan 2569 start is กฎกระทรวง 402's window (checked by Sana, HB §3). ท.ป.371/2569 opened 2026-12-08 (PDF text): ordered 17 พ.ย. 2569 under ม.3 เตรส and กฎกระทรวง 144 as amended by กฎกระทรวง 402; ข้อ 1–15 replace the 1% sub-clauses of ท.ป.4/2528 (as amended by ท.ป.354/2566) in ข้อ 3/1, 3/2, 6, 7, 8, 9, 10/1, 12/1 and 12/2 with 1.0% for income paid 1 ม.ค. 2566 to 31 ธ.ค. 2570 and remitted by the method set under ม.3 ปัณรส; ข้อ 16 puts the order in force from 1 ม.ค. 2569. The 1% rate ends 31 ธ.ค. 2570, the same end date as กฎกระทรวง 402; the consolidated ท.ป.4/2528 page (https://www.rd.go.th/3479.html, updated 24 พ.ย. 2569) shows the amended clauses. Rec A's "order pending" note is stale: the order now exists (the Evidence line above predates it); Rec A's rate rule is unchanged. vs Rec A: matches. https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mr402.pdf · https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/tp371A.pdf
-- **D-06-3** (ข้อ 19): settled — no automatic recalculation; keep actual withheld / remitted amounts and flag candidates. Route (FR §1 ข้อ 19): tax withheld under ม.3 เตรส is credited under ม.60 and refunded under ม.63, applied mutatis mutandis, a company payee included (กค 0811/07926); ม.69 ทวิ (listed government payers) and ม.69 ตรี (buying immovable property from a company or partnership) are other cases. Keep the payee's credit or refund apart from the payer's correction of an over-remittance, and check e-WHT rate eligibility per transaction before correcting a past item. vs Rec (flag only): matches. https://www.rd.go.th/5951.html · https://www.rd.go.th/5937.html · https://www.rd.go.th/5939.html · https://www.rd.go.th/23113.html
+- **D-06-2** (ข้อ 18): Ham ruling (2026-12-08 round 2; research status was settled — mock differs) — apply 1% (กฎกระทรวง 402) to payments 1 Jan 2569 to 31 Dec 2570 via the ม.3 ปัณรส bank channel only, with an e-WHT flag; the 1 Jan 2569 start is กฎกระทรวง 402's window (checked by Sana, HB §3). ท.ป.371/2569 opened 2026-12-08 (PDF text): ordered 17 พ.ย. 2569 under ม.3 เตรส and กฎกระทรวง 144 as amended by กฎกระทรวง 402; ข้อ 1–15 replace the 1% sub-clauses of ท.ป.4/2528 (as amended by ท.ป.354/2566) in ข้อ 3/1, 3/2, 6, 7, 8, 9, 10/1, 12/1 and 12/2 with 1.0% for income paid 1 ม.ค. 2566 to 31 ธ.ค. 2570 and remitted by the method set under ม.3 ปัณรส; ข้อ 16 puts the order in force from 1 ม.ค. 2569. The 1% rate ends 31 ธ.ค. 2570, the same end date as กฎกระทรวง 402; the consolidated ท.ป.4/2528 page (https://www.rd.go.th/3479.html, updated 24 พ.ย. 2569) shows the amended clauses. Rec A's "order pending" note is stale: the order now exists (the Evidence line above predates it); Rec A's rate rule is unchanged. vs Rec A: matches. https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mr402.pdf · https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/tp371A.pdf
+- **D-06-3** (ข้อ 19): Ham ruling (2026-12-08 round 2; research status was settled) — no automatic recalculation; keep actual withheld / remitted amounts and flag candidates. Route (FR §1 ข้อ 19): tax withheld under ม.3 เตรส is credited under ม.60 and refunded under ม.63, applied mutatis mutandis, a company payee included (กค 0811/07926); ม.69 ทวิ (listed government payers) and ม.69 ตรี (buying immovable property from a company or partnership) are other cases. Keep the payee's credit or refund apart from the payer's correction of an over-remittance, and check e-WHT rate eligibility per transaction before correcting a past item. vs Rec (flag only): matches. https://www.rd.go.th/5951.html · https://www.rd.go.th/5937.html · https://www.rd.go.th/5939.html · https://www.rd.go.th/23113.html
 - **D-06-4** (ข้อ 20): Ham ruling (2026-12-08; research status was settled — mock differs) — a successful e-WHT remittance means no ภ.ง.ด.3/53 line and no 50 ทวิ (a duplicate filing otherwise). Only for a successful e-WHT remittance; an ordinary transfer or unsuccessful item keeps the normal flow (RC). vs Rec B ("file as usual"): reverses. https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mr402.pdf · https://www.rd.go.th/5951.html
 - **D-06-5** (ข้อ 21): Ham ruling (2026-12-08; research status was product choice) — general 15% ภ.ง.ด.2 confirmed with conditions; v1 scope and exempt interest types open. vs Rec B: partial. https://www.rd.go.th/5937.html
 - **S-06-1** (ผ.21): settled — main WHT rates per กฎกระทรวง 144 and ท.ป.4/2528.
@@ -313,10 +323,11 @@ Settled by source:
 - Evidence: ป.104/2544 ข้อ 5 (https://www.rd.go.th/3549.html); ruling 868 (https://www.rd.go.th/25561.html) name only the remittance month.
 - Rec: A (Strong) — block earlier months; revisit if a ruling says otherwise.
 - Impact: ภ.พ.30 input-VAT posting SP0 §6.2 I8 / §6.5 G2.
+- **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed): A** — the ภ.พ.36 VAT is claimed as input VAT in the month the ภ.พ.36 is filed and the tax remitted, with the RD receipt as the tax invoice; no earlier or later month. Reason: ป.104/2544 ข้อ 5 (https://www.rd.go.th/3549.html) and ruling 868 (https://www.rd.go.th/25561.html) name only that month.
 
 ### Accountant research 2026-12
 
-- **D-07-1** (ข้อ 46): settled — credit locked to the month of remittance and RD receipt (ป.104 ข้อ 5; ruling กค 0706(กม.07)/พ./868). vs Rec A: matches. https://www.rd.go.th/3549.html · https://www.rd.go.th/25561.html
+- **D-07-1** (ข้อ 46): Ham ruling (2026-12-08 round 2; research status was settled) — credit locked to the month of remittance and RD receipt (ป.104 ข้อ 5; ruling กค 0706(กม.07)/พ./868). vs Rec A: matches. https://www.rd.go.th/3549.html · https://www.rd.go.th/25561.html
 - **S-07-1** (ผ.50): settled — mock differs — confirmed, due day 7 / online 15 (dated parameter to 31 Jan 2570); mock ภ.พ.36 shows the 15th.
 - **S-07-2** (ผ.51): settled — mock differs — confirmed; mock has no scope split by payer registration.
 - **S-07-3** (ผ.52): Ham ruling (2026-12-08; research status was settled — mock differs) — confirmed; absorbed WHT added to the base (mock base = line net). **Ham ruling 2026-12-08 (Sana's ruling pack, research-backed):** foreign payer-borne tax uses "in full" only: net 100,000 at 15% → base 117,647.06, tax 17,647.06, VAT 8,235.29; the D-06-1 "once" reading is for domestic WHT only. Reason: ป.104/2544 ข้อ 4 adds the borne tax iteratively (https://www.rd.go.th/3549.html).
@@ -341,6 +352,7 @@ Settled by source:
 - Rec: A (Medium) — soft block with override and reason; label it a design rule, not law.
 - Impact: CN workflow SP0 §6.5 G3.
 - **Ham ruling 2026-12-08 (Sana's ruling pack, research-backed): A** — a cumulative CN cap as a soft block with override and reason, labelled a design rule, not law. Reason: ป.80/2542 states no monetary cap (https://www.rd.go.th/3574.html); the cap keeps notes consistent in the program.
+- **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed), amending the round-1 line above: hard block per tax code, no override** — the cumulative credit notes against an invoice never exceed its value and VAT per tax code; there is no override; if the original is wrong, fix the invoice reference. This replaces the soft block with override and reason of Rec A and round 1. Reason (Sana's ruling pack): a CN reduces the value of the original supply (ม.82/10, 86/10), so it cannot reduce output VAT beyond what was charged; an override would reopen the defect ADR-0002 closed. The research finding is unchanged: ป.80/2542 states no monetary cap.
 
 **D-08-2** Procedure to cancel a wrong paper receipt (ใบเสร็จ)?
 - A (Gemini): mirror the invoice procedure — reissue with a new number and "ยกเลิกและออกแทน…" wording. B (Claude/Codex): no primary rule; block cancel or leave to the user.
@@ -357,7 +369,7 @@ Settled by source:
 
 ### Accountant research 2026-12
 
-- **D-08-1** (ข้อ 27): Ham ruling (2026-12-08; research status was product choice) — no statutory cap; a cumulative cap across notes is a design rule, soft block with override and reason. vs Rec A: matches. [ป.80/2542](https://www.rd.go.th/3574.html)
+- **D-08-1** (ข้อ 27): Ham ruling (2026-12-08, amended in round 2; research status was product choice) — no statutory cap; a cumulative cap across notes is a rule of the program. Round 1 ruled a soft block with override and reason; round 2 amends it to a hard block per tax code with no override. vs Rec A: round 1 matched; round 2 drops the override. [ป.80/2542](https://www.rd.go.th/3574.html)
 - **D-08-2** (ข้อ 28): pending evidence — no primary rule found for cancelling a paper receipt; mirroring the invoice procedure is a control practice. vs Rec A: partial (Weak). [ม.105 ทวิ–จัตวา](https://www.rd.go.th/5203.html)
 - **D-08-3** (ข้อ 29): Ham ruling (2026-12-08; research status was product choice) — settled kernel: issue in the event month or the next when necessary (ม.86/9–10); open: warn with a necessity reason vs hard block. vs Rec A: matches on the kernel. Consistent with "a cross-month revise keeps its number". [ม.85–86](https://www.rd.go.th/5208.html)
 - **S-08-1** (ผ.27): settled — paper cancel and reissue per ป.86/2542 ข้อ 25.
@@ -395,7 +407,7 @@ Settled by source:
 - **D-09-1** (ข้อ 32): Ham ruling (2026-12-08; research status was product choice) — special tax points exist (ม.78–78/3, กฎกระทรวง 189); defer behind a manual override. vs Rec B: supports. [ม.77–79](https://www.rd.go.th/5205.html)
 - **D-09-2** (ข้อ 33): pending evidence — ruling 6743 is fact-specific; use date kept as a manual field. vs Rec B: matches. [กค 6743](https://www.rd.go.th/32686.html)
 - **S-09-1** (ผ.31): settled — tax points by sale type; store each trigger date.
-- **S-09-2** (ผ.32): settled — mock differs: deposits and advances tied to the price are taxable on receipt; retention taxed on the gross progress payment, none on release.
+- **S-09-2** (ผ.32): Ham ruling (2026-12-08 round 2; research status was settled — mock differs) — deposits and advances tied to the price are taxable on receipt; retention taxed on the gross progress payment, none on release. **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed):** the deposit and advance part, as P-10. The retention part is research (settled), not ruled.
 - **S-09-3** (ผ.33): settled — same-day consolidated invoice, narrow profile.
 - **ข้อ 34** (P-10): settled — mock differs; see `## P`.
 - Detail: R-09 note, section "Accountant research 2026-12".
@@ -518,18 +530,19 @@ Settled by source:
 - Evidence: test is registration in the 9 provinces, not residence (ประกาศกระทรวงแรงงาน 2569); current window ended May 2569.
 - Rec: B (Medium) — dated reduced-rate period per employer.
 - Impact: SSO table design.
+- **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed): B** — a dated reduced-rate period per employer, from a dated SSO rate table: wage-base ceiling 17,500 (2569–2571), 20,000 (2572–2574) and 23,000 (from 2575), floor 1,650; area relief for employers registered in the 9 provinces for wage months ธ.ค. 2568 to พ.ค. 2569: ม.33 3% each side, ม.39 283 บาท a month. How the 1,650 floor applies to a part month stays open (item 58, accountant). Reason: กฎกระทรวง 2568 ข้อ 3–5 (https://ratchakitcha.soc.go.th/documents/98728.pdf); ประกาศกระทรวงแรงงาน, ราชกิจจานุเบกษา เล่ม 143 ตอนพิเศษ 6 ง หน้า 7 (https://ratchakitcha.soc.go.th/documents/100888.pdf); the test is the registration province.
 
 ### Accountant research 2026-12
 
 - **D-13-1** (ข้อ 53): pending evidence — 8 มี.ค. 2570 unconfirmed; keep as a dated parameter. vs Rec B: matches. https://www.rd.go.th/2619.html
 - **D-13-2** (ข้อ 54): pending evidence — ม.47 core amounts confirmed; other caps unverified. vs Rec A: matches. https://www.rd.go.th/5937.html
 - **D-13-3** (ข้อ 55): Ham ruling (2026-12-08; research status was settled — mock differs) — round per insured person, 50 satang up (ม.46 วรรคห้า): 82.50 → 83, 500.525 → 501, 500.49 → 500. Resolves the "more" Rec. https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/44f803b3b47fc4ff34da59410ae8680c.pdf#page=14
-- **D-13-4** (ข้อ 56): settled — mock differs — dated wage-base table (17,500 for 2569-2571; 20,000 for 2572-2574; 23,000 from 2575; floor 1,650; กฎกระทรวง 2568 ข้อ 3–5) plus the 9-province relief for wage months Dec 2568 to May 2569 by registration province: ม.33 3% each side, ม.39 283 บาท a month, and ข้อ 3 lets the excess already paid be refunded (ประกาศกระทรวงแรงงาน, ราชกิจจานุเบกษา เล่ม 143 ตอนพิเศษ 6 ง หน้า 7; FR §1 ข้อ 56 / ผ.60). vs Rec B: matches. Relief: https://ratchakitcha.soc.go.th/documents/100888.pdf · wage-base table: https://ratchakitcha.soc.go.th/documents/98728.pdf · e-Payment extension only, not the relief: https://ratchakitcha.soc.go.th/documents/54509.pdf
+- **D-13-4** (ข้อ 56): Ham ruling (2026-12-08 round 2; research status was settled — mock differs) — dated wage-base table (17,500 for 2569-2571; 20,000 for 2572-2574; 23,000 from 2575; floor 1,650; กฎกระทรวง 2568 ข้อ 3–5) plus the 9-province relief for wage months Dec 2568 to May 2569 by registration province: ม.33 3% each side, ม.39 283 บาท a month, and ข้อ 3 lets the excess already paid be refunded (ประกาศกระทรวงแรงงาน, ราชกิจจานุเบกษา เล่ม 143 ตอนพิเศษ 6 ง หน้า 7; FR §1 ข้อ 56 / ผ.60). vs Rec B: matches. Relief: https://ratchakitcha.soc.go.th/documents/100888.pdf · wage-base table: https://ratchakitcha.soc.go.th/documents/98728.pdf · e-Payment extension only, not the relief: https://ratchakitcha.soc.go.th/documents/54509.pdf
 - **S-13-1** (ผ.58): settled — salary WHT by ป.96/2543 annual-estimate method.
 - **S-13-2** (ผ.59): settled — ม.47 main allowances.
 - **S-13-3** (ผ.60): settled — mock differs — 5% each side with the dated base table; mock has a single value.
 - **S-13-4** (ผ.61): pending evidence — online due date and 1ก tick details unconfirmed (tie to 45 / 53).
-- **ข้อ 57** (no D-id): settled — mock differs — method by pay type (salary regular, bonus marginal), not issue order; check multiple special payments, the year-end adjustment and the remaining periods (RC ข้อ 57).
+- **ข้อ 57** (no D-id): Ham ruling (2026-12-08 round 2; research status was settled — mock differs) — method by pay type (salary regular, bonus marginal), not issue order; check multiple special payments, the year-end adjustment and the remaining periods (RC ข้อ 57). **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed):** withholding method by pay type: regular salary by the annual estimate, a bonus by the incremental method; not by issue order. Replaces the 2026-10-18 group 07 interim "[SP-R] withholding method by issue order". Reason: the research (RC ข้อ 57); salary WHT follows the ป.96/2543 annual-estimate method (S-13-1, https://www.rd.go.th/3558.html).
 - **ข้อ 58** (no D-id): pending evidence — 1,650 floor for mid-month joiners unproven; if it applies it is per month per person.
 - **ข้อ 59** (no D-id): Ham ruling (2026-12-08; research status was product choice) — no legal answer for the 2190 account. **Ham ruling 2026-12-08 (Sana's ruling pack, research-backed):** keep as built (one account 2190). Reason: a chart-of-accounts policy, no legal rule (RC ข้อ 59).
 - **ข้อ 60** (no D-id): pending evidence (2026-12-08; was conflicts with a Ham ruling, resolved by the Ham ruling below; the สปส.1-10 month field stays pending) — ภ.ง.ด.1 follows the actual-transfer month (ม.50(1), 52), SSO the month the wage fell due (ม.47 วรรคสาม); vs Ham 2026-10-18 group 07 "work period = pay-date month (keep)", superseded 2026-12-08; the สปส.1-10 month field is pending evidence. **Ham ruling 2026-12-08 (Sana's ruling pack, research-backed):** ภ.ง.ด.1 uses the month of the actual transfer; SSO uses the month the wage fell due (ม.47 วรรคสาม); store work month, wage due date and actual pay date; on-time pay gives the same result as before. Reason: ม.50(1), 52 tie ภ.ง.ด.1 to the payment; SSA ม.47 วรรคสาม deems late pay paid on the due date.
@@ -550,6 +563,7 @@ Settled by source:
 - Evidence: ม.67 ตรี; ภ.ง.ด.51 instructions 7.2.1 (https://www.rd.go.th/fileadmin/tax_pdf/cit/2567/Ins51_240467.pdf) — "ภาษีที่ชำระขาด" not defined numerically.
 - Rec: A (Strong) — confirm.
 - Impact: year-end check SP0 §6.2 I11.
+- **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed): A** — "ภาษีที่ชำระขาด" = ½ × actual annual tax − ภ.ง.ด.51 tax paid, before WHT; the 20% surcharge applies only when the estimate is short by more than 25% without reasonable cause (400,000 → 200,000 − 120,000 = 80,000 → 16,000). Reason: ม.67 ตรี; ภ.ง.ด.51 instructions 7.2.1 (https://www.rd.go.th/fileadmin/tax_pdf/cit/2567/Ins51_240467.pdf).
 
 **D-14-2** Loss carry-forward: five years or five periods?
 - A (statute text; Claude, กค 0702/2531): "ไม่เกินห้าปีก่อนรอบระยะเวลาบัญชีปีปัจจุบัน" — five years. B (Codex, Gemini): five periods; a short period counts as one.
@@ -569,20 +583,21 @@ Settled by source:
 - Evidence: ท.ป.81/2542 ข้อ 16 and ท.ป.369/2569 rewrite the request rules from 3 Jul 2569 (https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/tp369A.pdf).
 - Rec: B (Medium) — relief is discretionary.
 - Impact: ภ.ง.ด.51 module.
+- **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed): B** — show the statutory 20% exposure plus a "file voluntarily" hint; no automated reduction ladder. Reason: relief under ท.ป.81/2542 ข้อ 16 is discretionary and covers only the ม.67 ตรี surcharge (https://www.rd.go.th/3361.html).
 
 ### Accountant research 2026-12
 
-- **D-14-1** (ข้อ 61): settled — mock differs — "ภาษีที่ชำระขาด" = ½ × actual annual tax − ภ.ง.ด.51 tax paid, before WHT; 20% only when the estimate is short by more than 25% without reasonable cause (400,000 → 200,000 − 120,000 = 80,000 → 16,000). RC confirms with conditions: the example holds for the estimate-short case; non-filing and actual six-month profit are separate cases in the instructions. vs Rec A: matches. https://www.rd.go.th/fileadmin/tax_pdf/cit/2567/Ins51_240467.pdf · https://www.rd.go.th/3597.html
+- **D-14-1** (ข้อ 61): Ham ruling (2026-12-08 round 2; research status was settled — mock differs) — "ภาษีที่ชำระขาด" = ½ × actual annual tax − ภ.ง.ด.51 tax paid, before WHT; 20% only when the estimate is short by more than 25% without reasonable cause (400,000 → 200,000 − 120,000 = 80,000 → 16,000). RC confirms with conditions: the example holds for the estimate-short case; non-filing and actual six-month profit are separate cases in the instructions. vs Rec A: matches. https://www.rd.go.th/fileadmin/tax_pdf/cit/2567/Ins51_240467.pdf · https://www.rd.go.th/3597.html
 - **D-14-2** (ข้อ 62): pending evidence — ม.65 ตรี (12), as opened at https://www.rd.go.th/5939.html, reads "ไม่เกินห้าปีก่อนรอบระยะเวลาบัญชีปีปัจจุบัน" (five years; Rec A); FR §1 ข้อ 63 says "5 รอบระยะเวลาบัญชี" (CS / MA also say periods). An opened statute text outranks every research file, FR included (crosswalk precedence rule 4), so this point does not follow FR here; it stays pending and on Ham's list, and how a short period counts stays open for the accountant. vs Rec A: partial. https://www.rd.go.th/5939.html · https://www.rd.go.th/26854.html
 - **D-14-3** (ข้อ 63): Ham ruling (2026-12-08; research status was settled — mock differs) — ordinary companies: oldest loss first, in year order, capped at the period's net profit (ใบแนบ ภ.ง.ด.50 หน้า 2 ข้อ 3-4) = mock lossSetOff; BOI: 5 years from the end of the exemption, years chosen freely. vs Rec A: matches. https://www.rd.go.th/fileadmin/tax_pdf/cit/2566/CIT50_attach2_010267.pdf#page=2
-- **D-14-4** (ข้อ 64): settled — show the statutory 20% plus a hint; ท.ป.81/2542 ข้อ 16 covers only the ม.67 ตรี surcharge, ท.ป.369/2569 amends ข้อ 14, 15, 17; ม.27 / ม.89/1 0.75% is a separate rule. vs Rec B: matches. https://www.rd.go.th/3361.html · https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/tp369A.pdf
+- **D-14-4** (ข้อ 64): Ham ruling (2026-12-08 round 2; research status was settled) — show the statutory 20% plus a hint; ท.ป.81/2542 ข้อ 16 covers only the ม.67 ตรี surcharge, ท.ป.369/2569 amends ข้อ 14, 15, 17; ม.27 / ม.89/1 0.75% is a separate rule. vs Rec B: matches. https://www.rd.go.th/3361.html · https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/tp369A.pdf
 - **S-14-1** (ผ.62): settled — mock differs: confirmed (พ.ร.ฎ. 530 ม.8, from 1 ม.ค. 2555); mock tests the current year only.
 - **S-14-2** (ผ.63): settled — mock differs: confirmed; the mock halves the tax (SME 2,000,000 → 127,500) instead of the profit (→ 105,000), cit.ts:184.
 - **S-14-3** (ผ.64): settled — mock differs: confirmed; the mock has no safe-harbour check.
 - **S-14-4** (ผ.65): pending evidence — ladder confirmed for the ม.67 ตรี surcharge only; the content of the ท.ป.369/2569 changes to ข้อ 14, 15, 17 is described differently by R-14 and CS.
-- **ข้อ 65** (no D-id): settled — mock differs — deduct losses first, then ป.52/2537: 600,000 × 2/102 = 11,764.71 (one group), 2/104 = 11,538.46 per group (both); mock uses spent − 2% × base. https://www.rd.go.th/3595.html
+- **ข้อ 65** (no D-id): Ham ruling (2026-12-08 round 2; research status was settled — mock differs) — deduct losses first, then ป.52/2537: 600,000 × 2/102 = 11,764.71 (one group), 2/104 = 11,538.46 per group (both); mock uses spent − 2% × base. https://www.rd.go.th/3595.html **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed):** deduct eligible losses first, then the ป.52/2537 cap: 2/102 for one group, 2/104 for each group when both groups reach the cap. Replaces the group 06 interim "[SP-R] donation base". Reason: ป.52/2537 (https://www.rd.go.th/3595.html).
 - **ข้อ 66** (no D-id): settled — 0.3% of the larger of revenue and paid-up capital, max 10,000,000; gifts 2,000 per person per occasion; cap matches the mock; the 2,000 gift limit is not modelled. https://www.rd.go.th/2361.html
-- **ข้อ 67** (no D-id): settled — mock differs — year-end CIT journal (prepaid CIT → 5600 → payable) is accepted accounting practice (option ก of the question; no Ham decision); mock books none; answers the group 06 interim "CIT journal".
+- **ข้อ 67** (no D-id): Ham ruling (2026-12-08 round 2; research status was settled — mock differs) — year-end CIT journal (prepaid CIT → 5600 → payable) is accepted accounting practice (option ก of the question; no Ham decision at mapping); mock books none; answers the group 06 interim "CIT journal". **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed):** ภ.ง.ด.51 is paid to prepaid CIT; at year end CIT expense is booked against prepaid CIT and WHT receivable (1180), the rest to CIT payable, cleared when ภ.ง.ด.50 is paid. Account codes and timing are TEAS spec. Replaces the group 06 interim "[SP-R] CIT journal". Reason: accepted accounting practice (TFRS for NPAEs); no statute prescribes the entries. ADR-0013.
 - **ข้อ 79** (no D-id): Ham ruling (2026-12-08; research status was product choice) — non-calendar fiscal year is a release decision; law facts (ม.65, พ.ร.ฎ. 432 ม.5(2); ภ.ง.ด.1ก stays calendar) in the note; the interim "calendar for now" is not contradicted. **Ham ruling 2026-12-08 (Sana's ruling pack, research-backed):** keep as built: calendar fiscal year for now. Reason: the law facts do not contradict the interim rule; the release is a product choice (FR §1 ข้อ 79).
 - Detail: R-14 note, section "Accountant research 2026-12".
 
@@ -796,7 +811,7 @@ Settled by source:
 - **D-19-4** (ข้อ 52): pending evidence — classify per contract (กค 0702/1626: A cloud/SaaS, B and C custom programming); default FOR-SVC 40(8) 15% is unsafe. vs Rec C: matches. https://www.rd.go.th/67737.html · https://www.rd.go.th/28754.html
 - **S-19-1** (ผ.54): settled — mock differs — ม.70 scope and rates (15%; dividends 10%; treaty).
 - **S-19-2** (ผ.55): settled — in-full gross-up N/(1−r); the form records only borne or deducted.
-- **S-19-3** (ผ.56): settled — mock differs — ภ.พ.36 base = full consideration + borne tax (117,647.06 / 8,235.29 for net 100,000 at 15%).
+- **S-19-3** (ผ.56): Ham ruling (2026-12-08 round 2; research status was settled — mock differs) — ภ.พ.36 base = full consideration + borne tax (117,647.06 / 8,235.29 for net 100,000 at 15%). **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed):** the ภ.พ.36 base when the payer bears the tax is "in full", as the round-1 ruling on foreign payer-borne tax (D-19-2 Rec B; HAM-RULINGS §2). Reason: ป.104/2544 ข้อ 4 (https://www.rd.go.th/3549.html).
 - **S-19-4** (ผ.57): settled — mock differs — no 50 ทวิ for ม.70; MR 364 applies, MR 402 does not.
 - Detail: R-19 note, section "Accountant research 2026-12".
 
@@ -819,12 +834,13 @@ Settled by source:
 - Evidence: none opened; belongs with R-08.
 - Rec: A (Weak) — consistent with a CN reversing the original supply; needs its own source.
 - Impact: CN/DN engine SP0 §6.2 I9 / §6.6.
+- **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed): A** — a CN or DN uses the VAT rate of the original invoice; check the transitional clause of any rate-changing decree. Reason: a note adjusts the original supply (ม.82/9–82/10, https://www.rd.go.th/5206.html; ม.86/9–86/10, https://www.rd.go.th/5208.html).
 
 
 ### Accountant research 2026-12
 
 - **D-20-1** (ข้อ 41): pending evidence — 7% to 30 Sep 2570 (พ.ร.ฎ. 807); 9% + 1% fallback unsupported; no default row, block posting until the new decree is entered; lawful rate with no decree open. vs Rec B: matches. https://www.rd.go.th/5206.html · https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/dc807.pdf
-- **D-20-2** (ข้อ 42): settled — adjustment notes take the original transaction's rate; check the transitional clause of any rate-changing decree. vs Rec A: matches. https://www.rd.go.th/5206.html · https://www.rd.go.th/5208.html
+- **D-20-2** (ข้อ 42): Ham ruling (2026-12-08 round 2; research status was settled) — adjustment notes take the original transaction's rate; check the transitional clause of any rate-changing decree. vs Rec A: matches. https://www.rd.go.th/5206.html · https://www.rd.go.th/5208.html
 - **S-20-1** (ผ.44): settled — mock differs — confirmed; mock is a flat 7%.
 - **S-20-2** (ผ.45): settled — ม.80 states 10.0, 9% + 1% unsourced, rate by tax point.
 - **S-20-3** (ผ.46): pending evidence — decree list confirmed for 646 and 807 only; check each decree's date range before loading history rows.
@@ -851,7 +867,7 @@ Default = what is built now.
 
 - **P-01** (ข้อ 12): Ham ruling (2026-12-08; research status was product choice) — upper bound invoice month + 6 and the reason are law; the recorded-month floor is a system limit. Built default: kept; add received date and reason code. **Ham ruling 2026-12-08 (Sana's ruling pack, research-backed):** keep as built (claim period not before the month the bill is recorded, not later than invoice month + 6). Reason: the ceiling is law (ม.82/3, ประกาศ 4 ข้อ 1); the floor is a system limit (RC ข้อ 12).
 - **P-02** (ข้อ 13): pending evidence — VAT to 5170 is the accounting treatment, but check the original-month refund route first; CIT deductibility of expired-window VAT is open. Built default: kept for booking; add the refund-route check and a CIT flag.
-- **P-03** (ข้อ 14): settled — buyer reduces input VAT in the month the credit note is received (ม.82/10); debit notes keep the window. Built default: kept.
+- **P-03** (ข้อ 14): Ham ruling (2026-12-08 round 2; research status was settled) — buyer reduces input VAT in the month the credit note is received (ม.82/10); debit notes keep the window. Built default: kept. **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed):** confirmed; keep as built. Reason: ม.82/10 (https://www.rd.go.th/5206.html).
 - **P-04** (ข้อ 15): pending evidence — capitalising into asset cost (TAS 16) is the accounting treatment; tax depreciation depends on the cause of non-claimability. Built default: kept for accounting; tax side open.
 - **P-05** (ข้อ 16): pending evidence — normal case is a full tax invoice in the company name (ม.86/4, 86/14); other ม.86/14 documents and employee-name invoices open. Built default: kept for the normal case.
 
@@ -866,7 +882,7 @@ Default = what is built now.
 
 ### Accountant research 2026-12
 
-- **P-08** (ข้อ 24): settled — mock differs — offset counts as a payment, so WHT applies. Built default: changes (refusal of netting / prepayment on a WHT-typed bill is dropped).
+- **P-08** (ข้อ 24): Ham ruling (2026-12-08 round 2; research status was settled — mock differs) — offset counts as a payment, so WHT applies. Built default: changes (refusal of netting / prepayment on a WHT-typed bill is dropped). **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed):** the interim refusal is reversed: an offset counts as a payment, so WHT applies; netting is allowed together with WHT. Reason: ม.50 (https://www.rd.go.th/5937.html); ป.73/2541 (https://www.rd.go.th/3580.html). ADR-0012.
 - **P-09** (ข้อ 26): Ham ruling (2026-12-08; research status was product choice) — law sets no tolerance; 100.00 bank fee / 1.00 rounding is policy. Built default: kept. **Ham ruling 2026-12-08 (Sana's ruling pack, research-backed):** keep as built (100.00 per document, rounding 1.00, each role with its own cumulative cap). Reason: the law sets no tolerance; system policy (RC ข้อ 26).
-- **P-10** (ข้อ 34): settled — mock differs — REVERSED: deposits and advances tied to the price are taxable on receipt (ป.73/2541 ข้อ 2; ม.78/1(1)), with exceptions for returnable containers and qualifying rent deposits. Built default: changes (no-VAT default is wrong; ledger.ts posts no OutputVat on a deposit today). [ป.73/2541](https://www.rd.go.th/3580.html) · [ม.77–79](https://www.rd.go.th/5205.html)
-- **P-11** (ข้อ 25): settled — mock differs — advance that is consideration is withheld at payment; a refundable deposit is not (ป.73/2541 ข้อ 1). Built default: changes (prepayment PV currently posts no WHT).
+- **P-10** (ข้อ 34): Ham ruling (2026-12-08 round 2; research status was settled — mock differs) — REVERSED: deposits and advances tied to the price are taxable on receipt (ป.73/2541 ข้อ 2; ม.78/1(1)), with exceptions for returnable containers and qualifying rent deposits. Built default: changes (no-VAT default is wrong; ledger.ts posts no OutputVat on a deposit today). [ป.73/2541](https://www.rd.go.th/3580.html) · [ม.77–79](https://www.rd.go.th/5205.html) **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed):** the interim default is reversed: a deposit or advance that forms part of the price creates output VAT when received; exceptions: returnable-container deposits and qualifying rent deposits. Reason: ป.73/2541 ข้อ 2; ม.78/1(1). ADR-0012.
+- **P-11** (ข้อ 25): Ham ruling (2026-12-08 round 2; research status was settled — mock differs) — advance that is consideration is withheld at payment; a refundable deposit is not (ป.73/2541 ข้อ 1). Built default: changes (prepayment PV currently posts no WHT). **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed):** the interim default is reversed: an advance to a vendor that is consideration is withheld at payment; a refundable deposit is not. Reason: ป.73/2541 ข้อ 1 (https://www.rd.go.th/3580.html). ADR-0012.
