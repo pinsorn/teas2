@@ -79,9 +79,11 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
   (`docs/discovery/01-ui-feature-inventory.md` line 1087), so S-11 in deduct mode may not be capturable from TEAS 1;
   record what TEAS 1 does and leave the TEAS 2 expectation to Task 10. Capture plan 2026-12-09: S-11 is not captured
   (Conventions).
-- S-17's month totals take in S-11's documents. Task 8 decides whether the runner still runs S-11 in TEAS 1 (in its
-  forced in-full mode) for S-17's totals without writing `teas1/S-11.json`, or leaves S-17's ภ.ง.ด.54 / ภ.พ.36 legs
-  to Task 10.
+- S-17's month totals take in S-11's documents, so the runner still runs S-11 in TEAS 1, in the in-full mode TEAS 1
+  forces, and writes no `teas1/S-11.json` (decided 2026-12-09). S-17's ภ.ง.ด.54 / ภ.พ.36 lines therefore come from an
+  in-full S-11; Task 10 owns the deduct-mode delta.
+- The runner creates only the parties of the scenarios it runs (the capture set plus S-11). B-001, E-003 and E-004
+  belong to TEAS 2-only scenarios and are not created in TEAS 1.
 - S-31b surcharge (เงินเพิ่ม): expected treatment, pending the SP4.8 spec and not a Ham ruling — a non-deductible
   expense (ม.65 ตรี (6)) posted to its own expense account and added back on ภ.ง.ด.50.
 - S-17 inherits the holds of S-03 (D-01-1) and S-11 (item 52). Its D-07-1 leg shows only when the run also files and remits the ภ.พ.36 (the claim falls on the ภ.พ.30 of the month it is filed and remitted, often the next month), and its V-13 online-date leg only for a legal due date on or before 31 ม.ค. 2570, the end of the confirmed online extension.

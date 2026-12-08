@@ -349,6 +349,12 @@ Expected: `TINs ok 18 scenarios`.
   `fixtures/golden/teas1/S-NN.json` and `fixtures/golden/teas1/pdf/*.pdf`.
 - Consumes: env `TEAS1_ADMIN_USER`, `TEAS1_ADMIN_PASSWORD` (never committed).
 
+**Order (2026-12-09):** Task 8 Steps 1–4 → Task 9 Steps 1–3 → Task 8 Steps 5–7 → Task 9 Steps 4–5. Step 5 checks each
+route with an authenticated call, so it needs a booted TEAS 1 with an admin. Capture set (2026-12-09,
+`fixtures/golden/README.md`): S-01…S-18 except S-11, plus S-20; S-11 still runs in TEAS 1, in the in-full mode TEAS 1
+forces, only so that S-17's month totals are complete, and no `teas1/S-11.json` is written. The runner creates only
+the parties of the scenarios it runs.
+
 - [ ] **Step 1: Write the failing normaliser test**
 
 ```js
@@ -472,7 +478,8 @@ git commit -m "test(golden): TEAS 1 capture tool with normaliser"
 ### Task 9: Boot a clean TEAS 1 locally and capture
 
 **Files:**
-- Create: `fixtures/golden/teas1/S-01.json` … `S-18.json`, `fixtures/golden/teas1/pdf/*.pdf`
+- Create: `fixtures/golden/teas1/S-01.json` … `S-18.json` without `S-11.json`, plus `S-20.json` (capture set,
+  Task 8), `fixtures/golden/teas1/pdf/*.pdf`
 
 - [ ] **Step 1: Create an empty database**
 
@@ -495,7 +502,8 @@ cd "Y:\ClaudePlayground\TEAS-Project\backend"
 $env:ASPNETCORE_ENVIRONMENT='Development'; $env:ASPNETCORE_URLS='http://localhost:5080'
 $env:ConnectionStrings__Postgres="Host=localhost;Port=5432;Database=teas_golden;Username=accounting;Password=$env:TEAS1_DEV_DB_PASSWORD"
 # TEAS1_DEV_DB_PASSWORD = the local dev password documented in TEAS-Project/README.md step 1
-$env:SeedDemoData='false'
+$env:Database__SeedDemoData='false'   # config key Database:SeedDemoData (default already false); not SeedDemoData
+$env:InstanceSecrets__Path='<scratch folder outside the TEAS 1 tree>\appsettings.Secrets.json'   # set before boot: keeps onboarding secrets out of the TEAS 1 tree
 dotnet run --project src\Accounting.Api
 ```
 Run it in the background; poll `http://localhost:5080/health` until 200. Expected: migrations and bootstrap scripts
@@ -504,7 +512,10 @@ applied once, no demo companies.
 - [ ] **Step 3: Create the super-admin through onboarding**
 
 Use the onboarding endpoint (per README: a clean install starts in the onboarding wizard). Store the chosen
-credentials in the shell env (`TEAS1_ADMIN_USER`, `TEAS1_ADMIN_PASSWORD`) only.
+credentials in the shell env (`TEAS1_ADMIN_USER`, `TEAS1_ADMIN_PASSWORD`) only. TEAS 1's API onboarding is
+`BootstrapAdminEndpoints` (super-admin with no company, then the create-company step) and `InstanceSetupEndpoints`
+(MFA AES key, access-token lifetime); never SQL. The credentials are generated test values: never print them and never
+write them into a committed file.
 
 - [ ] **Step 4: Run the capture twice and compare**
 
