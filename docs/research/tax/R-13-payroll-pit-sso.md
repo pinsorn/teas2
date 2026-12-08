@@ -148,7 +148,7 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; the 2
 | ผ.59 | S-13-2 · R-13 | settled |
 | ผ.60 | S-13-3 · R-13 | settled — mock differs |
 | ผ.61 | S-13-4 · R-13 | pending evidence |
-| 78 | none · R-13 | product choice |
+| 78 | none · R-13 | Ham ruling |
 
 #### 53 — กำหนดยื่น ภ.ง.ด.1ก ออนไลน์ปี 2569
 - Finding: 8 มี.ค. 2570 ยังยืนยันไม่ได้; ฐานคือสิ้นเดือน ก.พ. 2570 ตามประกาศ 2 พ.ย. 2526; ตั้งเป็นพารามิเตอร์ปฏิทิน.
@@ -237,9 +237,9 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; the 2
 #### 78 — Opening PIT / SSO payables (2153 / 2160)
 - Finding: Same principle as 77: clear December's PIT and SSO payables through a payment path that records payment evidence and cannot duplicate payroll or tax entries; MA prefers a direct payment over re-keying ภ.ง.ด.1 / สปส.1-10. STATUS says this belongs to SP-R.
 - Primary sources: none cited in research (practice question)
-- Status: product choice
+- Status: Ham ruling (2026-12-08; research status was product choice)
 - Mock: frontend/src/mocks/engine/reconcile.ts:455 — today an opening balance on 2153 / 2160 cannot be cleared by any path → research: add the payment path.
-- Ham: product choice; interim item answered (2026-10-18 group 07 "OB 2153 / 2160 deferred to SP-R", direction only)
+- Ham: ruled 2026-12-08 (Sana's ruling pack) — opening PIT (2153) and SSO (2160) payables are cleared by direct payment with evidence; no back-filing inside the program. Earlier: product choice; interim item answered (2026-10-18 group 07 "OB 2153 / 2160 deferred to SP-R", direction only)
 
 **Implementation consequences (mock not changed in this session):**
 - `frontend/src/mocks/engine/filings/pnd1.ts` — today `runsOf` keys on `documentDate` (pay-date month) → research: ภ.ง.ด.1 follows the actual-transfer month, SSO the month the wage fell due; store work month, wage due date, actual pay date (item 60 — conflicts with Ham 2026-10-18).
