@@ -122,10 +122,10 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 | 50 | D-19-2 · R-19 | pending evidence |
 | 51 | D-19-3 · R-19 | pending evidence |
 | 52 | D-19-4 · R-19 | pending evidence |
-| ผ.54 | S-19-1 · R-19 | settled |
+| ผ.54 | S-19-1 · R-19 | settled — mock differs |
 | ผ.55 | S-19-2 · R-19 | settled |
-| ผ.56 | S-19-3 · R-19 | settled |
-| ผ.57 | S-19-4 · R-19 | settled |
+| ผ.56 | S-19-3 · R-19 | settled — mock differs |
+| ผ.57 | S-19-4 · R-19 | settled — mock differs |
 
 #### 49 — อัตราตามอนุสัญญาภาษีซ้อน
 - Finding: ห้ามใช้ 0% หรืออัตราอนุสัญญาอัตโนมัติ; ผู้ใช้ระบุอนุสัญญาพร้อมหนังสือรับรองถิ่นที่อยู่; ค่าสำรอง 15% / เงินปันผล 10%.
@@ -158,7 +158,7 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### ผ.54 — ม.70 ขอบเขตและอัตรา
 - Finding: ม.70 ครอบคลุม ม.40(2)–(6) จ่ายบริษัทต่างประเทศที่ไม่ประกอบกิจการในไทย 15%; ปันผล 10% (ม.70 ทวิ); หรืออัตราอนุสัญญา; ยื่น 7 (กระดาษ) / 15 (ออนไลน์).
 - Primary sources: https://www.rd.go.th/5939.html
-- Status: settled
+- Status: settled — mock differs
 - Mock: frontend/src/mocks/fixtures/wht-types.ts — today FOR-SVC 40(8) 15% → research: ไม่ตรงประเภทเงินได้
 - Ham: none
 
@@ -172,19 +172,19 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### ผ.56 — ฐาน ภ.พ.36
 - Finding: ฐาน = ค่าตอบแทนเต็มก่อนหัก + ภาษีที่ออกให้ (ป.104/2544 ข้อ 4); สุทธิ 100,000 ที่ 15% → ฐาน 117,647.06 ภาษี 8,235.29; อนุสัญญา/0% ไม่ยกเว้น ภ.พ.36. (VAT 7,000 ที่ฐาน 100,000)
 - Primary sources: https://www.rd.go.th/3549.html; https://www.rd.go.th/fileadmin/tax_pdf/vat/2568/pp36_010968.pdf
-- Status: settled
-- Mock: frontend/src/mocks/engine/settlement.ts — today ฐาน ภ.พ.36 [SP-R] → research: ตรงตัวอย่าง
+- Status: settled — mock differs
+- Mock: frontend/src/mocks/engine/filings/pp36.ts — today base = line net under a gross-up (lines 18, 22) → research: base = full consideration + borne tax
 - Ham: interim item answered (ภ.พ.36 gross-up base)
 
 #### ผ.57 — ไม่ออก 50 ทวิ ตาม ม.70
 - Finding: ม.50 ทวิ ไม่รวม ม.70 จึงไม่ออก 50 ทวิ; e-remittance กฎกระทรวง 364 ใช้ได้; 1% ตาม 402 ใช้ไม่ได้.
 - Primary sources: https://www.rd.go.th/5937.html; https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mr364.pdf; https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mr402.pdf
-- Status: settled
-- Mock: frontend/src/mocks/engine/wht-certificates.ts
+- Status: settled — mock differs
+- Mock: frontend/src/mocks/engine/wht-certificates.ts — today a 50 ทวิ for every WHT line incl. ภ.ง.ด.54 (`syncWts`, no form filter) → research: none for ม.70
 - Ham: none
 
 **Implementation consequences (mock not changed in this session):**
 - `frontend/src/mocks/engine/settlement.ts` — today foreign payee is grossed up always (grossup_always), no treaty input → research: treaty rate chosen by the user with residence evidence, never automatic 0% (items 49, 50); BEAR_ONCE for ภ.ง.ด.54 unproven.
 - `frontend/src/kit/doc-editor/DocEditor.tsx:191` and `frontend/src/mocks/fixtures/wht-types.ts` — today default FOR-SVC 40(8) 15% ภ.ง.ด.54 → research: classify per contract (cloud/SaaS vs custom programming), user picks (item 52, ผ.54).
-- ภ.พ.36 base (ผ.56): full consideration plus borne tax; net 100,000 at 15% → 117,647.06 / 8,235.29.
-- No 50 ทวิ for ม.70 rows (ผ.57): `frontend/src/mocks/engine/wht-certificates.ts`.
+- `frontend/src/mocks/engine/filings/pp36.ts` — today ภ.พ.36 base = line net under a gross-up (lines 18, 22) → research: full consideration plus borne tax; net 100,000 at 15% → 117,647.06 / 8,235.29 (ผ.56).
+- `frontend/src/mocks/engine/wht-certificates.ts` — today `syncWts` issues a 50 ทวิ for every WHT line incl. ภ.ง.ด.54 → research: none for ม.70 rows (ผ.57).

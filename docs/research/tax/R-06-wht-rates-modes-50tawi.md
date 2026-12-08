@@ -161,8 +161,8 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 | ผ.21 | S-06-1 · R-06 | settled |
 | ผ.22 | S-06-2 · R-06 | settled |
 | ผ.23 | S-06-3 · R-06 | settled — mock differs |
-| ผ.24 | S-06-4 · R-06 | settled |
-| ผ.25 | S-06-5 · R-06 | settled |
+| ผ.24 | S-06-4 · R-06 | settled — mock differs |
+| ผ.25 | S-06-5 · R-06 | settled — mock differs |
 | ผ.26 | S-06-6 · R-06 | pending evidence |
 | 77 | none · R-06 (also R-12) | product choice |
 
@@ -260,15 +260,15 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### ผ.24 — ออกให้ตลอดไปกับครั้งเดียว
 - Finding: ตลอดไป = คำนวณซ้ำจนไม่มีภาษีเพิ่ม; ครั้งเดียว = บวกจำนวนคงที่ครั้งเดียว; ผู้รับรับที่เหลือ. ป.7/2528 ข้อ 2–3; ป.96/2543 ข้อ 1(7)–(8) ตัวอย่าง 6.
 - Primary sources: https://www.rd.go.th/3616.html; https://www.rd.go.th/3558.html
-- Status: settled
+- Status: settled — mock differs
 - Mock: frontend/src/mocks/engine/wht.ts — today `grossup_once` รองรับเฉพาะ A = ภาษีรอบแรก → research: A ตั้งได้ (ดูข้อ 17)
 - Ham: none
 
 #### ผ.25 — ฐานกฎหมายของ 1% ผ่านธนาคาร
 - Finding: กฎกระทรวง 402 จ่าย 1 ม.ค. 2569 ถึง 31 ธ.ค. 2570 ช่องทางธนาคาร ม.3 ปัณรส เท่านั้น; ท.ป.371/2569 แก้ ท.ป.4.
 - Primary sources: https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mr402.pdf; https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/tp371A.pdf
-- Status: settled
-- Mock: —
+- Status: settled — mock differs
+- Mock: frontend/src/mocks/engine/wht.ts — today no 1% e-WHT rate or channel flag → research: 1% under กฎกระทรวง 402 with channel flag and scope (see item 18)
 - Ham: none
 
 #### ผ.26 — หนังสือรับรอง 50 ทวิ และกำหนดยื่น

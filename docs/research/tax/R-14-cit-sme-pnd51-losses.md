@@ -138,7 +138,7 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 |---|---|---|
 | ข้อ 61 surcharge base | D-14-1 | settled — mock differs |
 | ข้อ 62 five years or periods | D-14-2 | pending evidence |
-| ข้อ 63 oldest loss first | D-14-3 | settled |
+| ข้อ 63 oldest loss first | D-14-3 | settled — mock differs |
 | ข้อ 64 surcharge reduction | D-14-4 | settled |
 | ข้อ 65 donation 2% base | none | settled — mock differs |
 | ข้อ 66 entertainment cap | none | settled |
@@ -164,7 +164,8 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 #### 63 — Oldest loss first (FIFO)
 - Finding: Ordinary companies set off earlier losses first, in order, within 5 years, never above that period's net profit (ใบแนบ ภ.ง.ด.50 หน้า 2 ข้อ 3-4). BOI: exempt-period losses usable within 5 years from the end of the exemption, year(s) freely chosen; separate pool. The order comes from the form instructions, not the statute.
 - Primary sources: https://www.rd.go.th/fileadmin/tax_pdf/cit/2566/CIT50_attach2_010267.pdf#page=2 · https://www.rd.go.th/5939.html · https://www.boi.go.th/upload/content/BOI_July_2013_38418.pdf#page=62
-- Status: settled
+- Status: settled — mock differs
+- Mock: frontend/src/mocks/engine/filings/cit.ts:52-54 (lossSetOff) — oldest first matches the ordinary rule, but the mock has no separate BOI pool (5 years from the end of the exemption, years chosen freely).
 - Ham: D-14-3 answered: matches Rec A (now sourced to the form instructions).
 
 #### 64 — Surcharge reduction: compute or show only
@@ -226,7 +227,7 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 - `frontend/src/mocks/engine/filings/cit.ts:69,133` — today donationExcess = spent − 2% × l16 → research: ป.52/2537 formulas 2/102 and 2/104, lower group first when only one reaches the cap (ข้อ 65).
 - `frontend/src/mocks/engine/filings/cit.ts:34` and `frontend/src/mocks/fixtures/cit-year.ts:8,10` — today SME test on the current year's capital and revenue only → research: add an irreversible "ever exceeded since 2555" flag (ผ.62).
 - `frontend/src/mocks/engine/filings/cit.ts:170` and `frontend/src/mocks/fixtures/cit-year.ts:23` — today a warning below 75% of actual, no safe-harbour check, no shortfall amount → research: suppress the exposure when ป.50/2537 ข้อ 1(1)-(2) holds; show ½ × actual tax − ภ.ง.ด.51 tax and the 20% amount (ข้อ 61, ผ.64).
-- `frontend/src/mocks/engine/filings/cit.ts:52-54` and `frontend/src/mocks/fixtures/cit-year.ts:19-20` — today loss of year Y usable in Y+1..Y+5, oldest first, no BOI pool → research: unchanged for ordinary companies; years vs periods and short-period counting open (ข้อ 62, 63).
+- `frontend/src/mocks/engine/filings/cit.ts:52-54` and `frontend/src/mocks/fixtures/cit-year.ts:19-20` — today loss of year Y usable in Y+1..Y+5, oldest first, no separate BOI pool (5 years from the exemption end, years chosen freely) → research: unchanged for ordinary companies, BOI pool missing in the mock; years vs periods and short-period counting open (ข้อ 62, 63).
 - `frontend/src/mocks/fixtures/cit-year.ts:4` and `frontend/src/mocks/fixtures/coa.ts:90` — today no CIT journal, 5600 booked by JV, no CIT payable account → research: generate the three entries and add prepaid / payable accounts (ข้อ 67).
 - `frontend/src/mocks/engine/filings/cit.ts:66-67` — entertainment cap matches; the 2,000 per person gift limit is not in the rule table (ข้อ 66).
 - `frontend/src/mocks/engine/company.ts:109` — today rejects any start month except January → research: unchanged until Ham chooses a release; keep company period and employee tax year as separate fields (ข้อ 79).

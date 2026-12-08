@@ -39,6 +39,12 @@ DEC = [DECISIONS.md](DECISIONS.md).
 A row with several facets takes the strictest status, in this order: conflict > pending evidence > product choice >
 settled — mock differs > settled. The outcome names the other facets.
 
+Status notes. These rows are `settled` although part of their evidence is unopened or was corrected, for the reason given:
+18 (กฎกระทรวง 402 checked by Sana, HB §3; the ท.ป.371/2569 text was not opened) · 45 (HB §4 lists it settled; the
+8 มี.ค. 2570 date belongs to item 53) · 46 (RC confirms the main result; the outcome corrects the ruling number) ·
+ผ.45 (RC grades it แก้; the outcome states the correction) · ผ.60 (ceilings confirmed; the nine-province relief verified by
+Sana, HB §3).
+
 Columns: id · topic · maps to (D-xx / S-xx / P-xx and the R-NN note; "none" = no D-point) · outcome (one line) ·
 source (the files that grade it) · status · mock file (`frontend/src/mocks/…`; "—" = none named).
 
@@ -46,8 +52,8 @@ source (the files that grade it) · status · mock file (`frontend/src/mocks/…
 
 | Status | Questions 1–83 | Appendix ผ.1–ผ.77 | Total |
 |---|---:|---:|---:|
-| settled | 10 | 42 | 52 |
-| settled — mock differs | 16 | 18 | 34 |
+| settled | 9 | 37 | 46 |
+| settled — mock differs | 17 | 23 | 40 |
 | conflicts with a Ham ruling | 2 | 0 | 2 |
 | pending evidence | 28 | 14 | 42 |
 | product choice | 27 | 3 | 30 |
@@ -68,6 +74,9 @@ kept as built").
 - ผ.41, ผ.42 — `frontend/src/mocks/engine/vat-threshold.ts` flags exactly 1,800,000.00 as over (the law says under),
   counts a rolling 12 months by document date, and does not split tax codes.
 - 57 — `frontend/src/mocks/engine/payroll.ts` withholds by issue order; the rule is by payment type.
+- ผ.56 — `frontend/src/mocks/engine/filings/pp36.ts` keeps the line net as the ภ.พ.36 base under a gross-up; the base is the
+  full consideration plus the borne tax.
+- ผ.57 — `syncWts` issues a 50 ทวิ for every WHT line, ภ.ง.ด.54 included; none is issued for a ม.70 payment.
 - 56 — `frontend/src/mocks/fixtures/payroll-tables.ts` has one 5% rate and one 17,500 ceiling; the rule has dated ceilings
   (17,500 / 20,000 / 23,000) and the nine-province relief.
 
@@ -137,7 +146,7 @@ kept as built").
 | 60 | ภ.ง.ด.1 และ สปส.1-10 งวดเดือนใด | none · R-13 | CONFLICT — needs Ham re-ruling: Ham 2026-10-18 งวด = เดือนวันจ่าย แต่ ภ.ง.ด.1 ตามเดือนโอนจริง (ม.50(1), 52) SSO ตามเดือนที่ค่าจ้างถึงกำหนด (ม.47 วรรคสาม) ; also: ช่องเดือน สปส.1-10 pending evidence | RC ข้อ 60 แก้; HB §4; FR §1 | conflicts with a Ham ruling | frontend/src/mocks/engine/filings/pnd1.ts |
 | 61 | Surcharge base for ภ.ง.ด.51 shortfall | D-14-1 · R-14 | Shortfall = ½ × actual annual tax − ภ.ง.ด.51 tax paid, before the WHT credit; 20% surcharge only if the estimate is short by more than 25% without reasonable cause (400,000 → 200,000 − 120,000 = 80,000 → 16,000). Statute gives no numeric definition. RC confirms with conditions: the example holds for the estimate-short case; non-filing and actual six-month profit are separate cases in the ภ.ง.ด.51 instructions. | RC ข้อ 61 ยืนยันแบบมีเงื่อนไข; MA ข้อ 61; R-14 Agreement 3 | settled — mock differs | frontend/src/mocks/fixtures/cit-year.ts:23 · frontend/src/mocks/engine/filings/cit.ts:170 |
 | 62 | Loss carry-forward: five years or periods | D-14-2 · R-14 | Statute text says five years before the current period (mock: Y+1..Y+5); FR / CS / MA read it as five accounting periods; how a short period counts is not settled by any source ; open: years vs periods, short-period counting. | RC ข้อ 62 ยืนยันแก่น; FR §1 ข้อ 63; CS กลุ่ม 5; MA ข้อ 62; R-14 Agreement 5 | pending evidence | frontend/src/mocks/fixtures/cit-year.ts:19-20 · frontend/src/mocks/engine/filings/cit.ts:52-54 |
-| 63 | Oldest loss first (FIFO) | D-14-3 · R-14 | Ordinary companies set off the oldest loss first, in year order, capped at that period's net profit (ใบแนบ ภ.ง.ด.50 หน้า 2 ข้อ 3-4) = mock lossSetOff. BOI exception: losses of the exempt period usable within 5 years of the exemption end, year(s) chosen freely; separate pool. | FR §1 ข้อ 63; CS กลุ่ม 5; RC ข้อ 63 จำกัด (HB §4 wins) | settled | frontend/src/mocks/fixtures/cit-year.ts:19 · frontend/src/mocks/engine/filings/cit.ts:52-54 (no BOI pool) |
+| 63 | Oldest loss first (FIFO) | D-14-3 · R-14 | Ordinary companies set off the oldest loss first, in year order, capped at that period's net profit (ใบแนบ ภ.ง.ด.50 หน้า 2 ข้อ 3-4) = mock lossSetOff. BOI exception: losses of the exempt period usable within 5 years of the exemption end, year(s) chosen freely; separate pool. | FR §1 ข้อ 63; CS กลุ่ม 5; RC ข้อ 63 จำกัด (HB §4 wins) | settled — mock differs | frontend/src/mocks/fixtures/cit-year.ts:19 · frontend/src/mocks/engine/filings/cit.ts:52-54 (no BOI pool) |
 | 64 | Surcharge reduction: compute or show only | D-14-4 · R-14 | Show the statutory 20% plus a hint; do not auto-compute the reduction. ท.ป.81/2542 ข้อ 16 (0.10% / 0.50% / 1.5% per month, cap 20%) covers only the ม.67 ตรี surcharge; ท.ป.369/2569 amends ข้อ 14, 15, 17; ม.27 / ม.89/1 (0.75% per month on approved extension) are separate rules. | FR §1 ข้อ 64; CS กลุ่ม 2; RC ข้อ 64 แก้; HB §4 | settled | — (mock shows the under-estimate warning only) |
 | 65 | Base for the 2% donation cap | none · R-14 | Deduct eligible losses first, then ป.52/2537: one group at the cap → base × 2/102 (600,000 → 11,764.71; add back 38,235.29); both groups at the cap → base × 2/104 each (11,538.46). The 12,000 figure (flat 2%) is wrong. | FR §1 ข้อ 65; CR ข้อ 65; RC ข้อ 65 แก้; HB §4, §7, §8 | settled — mock differs | frontend/src/mocks/engine/filings/cit.ts:69,133 · frontend/src/mocks/fixtures/cit-year.ts:17-18 |
 | 66 | Entertainment expense deduction cap | none · R-14 | Deductible up to 0.3% of the larger of revenue (before expenses) and paid-up capital at period end, max 10,000,000 (กฎกระทรวง 143 as amended by 222); gifts max 2,000 per person per occasion. Example 20M / 5M / 80,000 → deduct 60,000, add back 20,000. | RC ข้อ 66 ยืนยัน; MA ข้อ 66 | settled | frontend/src/mocks/fixtures/cit-year.ts:15-16 · frontend/src/mocks/engine/filings/cit.ts:66-67 |
@@ -181,8 +190,8 @@ kept as built").
 | ผ.21 | อัตราหัก ณ ที่จ่ายหลัก | S-06-1 · R-06 | อัตราหลักตามกฎกระทรวง 144 และ ท.ป.4/2528: เช่า 5% วิชาชีพ จ้างทำของ บริการ 3% โฆษณา 2% ขนส่ง 1% รางวัล 5% | RC ผ.21-22 ยืนยันแก่น; HB §3 | settled | frontend/src/mocks/fixtures/wht-types.ts |
 | ผ.22 | ผู้จ่ายที่ผูกพันและแบบที่ใช้ | S-06-2 · R-06 | บางประเภทผูกเฉพาะผู้จ่ายนิติบุคคล รางวัลและนักแสดงผูกทุกผู้จ่าย; ม.40(2) ให้บุคคลธรรมดาใช้ ภ.ง.ด.1 | RC ผ.21-22 ยืนยันแก่น; HB §3 | settled | frontend/src/mocks/fixtures/wht-types.ts |
 | ผ.23 | ภ.ง.ด.3/53 และแบบรายปี | S-06-3 · R-06 | ภ.ง.ด.3 บุคคลธรรมดา ภ.ง.ด.53 นิติบุคคล รายเดือน ; แบบรายปี 1ก/1ก พิเศษ ก.พ. 2ก/3ก ม.ค. ; ไม่ใช่เส้นตายเดียว MASTER ล้าสมัย | RC ผ.23 แก้ถ้าตีความเป็นเส้นตายเดียว; HB §4 | settled — mock differs | frontend/src/mocks/engine/filings/pnd-wht.ts |
-| ผ.24 | ออกให้ตลอดไปกับครั้งเดียว | S-06-4 · R-06 | ตลอดไป = คำนวณซ้ำจนไม่มีภาษีเพิ่ม ครั้งเดียว = บวกจำนวนคงที่ครั้งเดียว ผู้รับรับที่เหลือ ตาม ป.7/2528 และ ป.96/2543 ; mock รองรับเฉพาะกรณีภาษีรอบแรก | RC ผ.24 ยืนยัน; HB §3 | settled | frontend/src/mocks/engine/wht.ts |
-| ผ.25 | ฐานกฎหมายของ 1% ผ่านธนาคาร | S-06-5 · R-06 | กฎกระทรวง 402 ใช้กับจ่าย 1 ม.ค. 2569 ถึง 31 ธ.ค. 2570 ผ่านช่องทางธนาคาร ม.3 ปัณรส เท่านั้น ; ท.ป.371/2569 แก้ ท.ป.4 | RC ผ.25 ยืนยันแบบมีเงื่อนไข; FR §1 | settled | — |
+| ผ.24 | ออกให้ตลอดไปกับครั้งเดียว | S-06-4 · R-06 | ตลอดไป = คำนวณซ้ำจนไม่มีภาษีเพิ่ม ครั้งเดียว = บวกจำนวนคงที่ครั้งเดียว ผู้รับรับที่เหลือ ตาม ป.7/2528 และ ป.96/2543 ; mock รองรับเฉพาะกรณีภาษีรอบแรก | RC ผ.24 ยืนยัน; HB §3 | settled — mock differs | frontend/src/mocks/engine/wht.ts |
+| ผ.25 | ฐานกฎหมายของ 1% ผ่านธนาคาร | S-06-5 · R-06 | กฎกระทรวง 402 ใช้กับจ่าย 1 ม.ค. 2569 ถึง 31 ธ.ค. 2570 ผ่านช่องทางธนาคาร ม.3 ปัณรส เท่านั้น ; ท.ป.371/2569 แก้ ท.ป.4 | RC ผ.25 ยืนยันแบบมีเงื่อนไข; FR §1 | settled — mock differs | frontend/src/mocks/engine/wht.ts |
 | ผ.26 | หนังสือรับรอง 50 ทวิ และกำหนดยื่น | S-06-6 · R-06 | ใช้แบบตามประกาศ 62 ออก 2 ฉบับ ; open: ความหมาย ลำดับที่ ช่องติ๊ก 7 ช่อง และกำหนดยื่นออนไลน์ ผูกข้อ 45/53 ยังไม่ยืนยันครบ | RC ผ.26 จำกัด | pending evidence | frontend/src/kit/paper/WhtCertificatePaper.tsx |
 | ผ.27 | Cancel and reissue a paper invoice | S-08-1 · R-08 | Recall original, mark ยกเลิก, new number, original date, wording per ป.86/2542 ข้อ 25(3), note in the report of the reissue month; no deadline. | RC ผ.27–28 ยืนยันกระดาษ; R-08 | settled | — |
 | ผ.28 | E-signed invoice replacement | S-08-2 · R-08 | Certificate-signed e-tax replacement: new number, date of the new preparation, no recall (2566 notification ข้อ 6). RC wants the channel's submission and reference-data rules checked before locking. | RC ผ.27–28 จำกัด e-Tax; R-08 | pending evidence | — |
@@ -211,10 +220,10 @@ kept as built").
 | ผ.51 | ภ.พ.36 scope by payer registration | S-07-2 · R-07 | Since 1 Sep 2564 a registered payer remits on e-services and other services; a non-registered payer only on non-electronic services (ม.83/6 as amended by Act 53). Mock files ภ.พ.36 for any payer and service type. | RC ผ.51–52 ยืนยัน; R-07 | settled — mock differs | frontend/src/mocks/engine/filings/pp36.ts |
 | ผ.52 | ภ.พ.36 base: absorbed WHT added | S-07-3 · R-07 | Base is the full fee before WHT; WHT the payer absorbs is added into the base, calculated iteratively (ป.104/2544 ข้อ 4). Mock base = line net. | RC ผ.51–52 ยืนยัน; HB §3 §8 | settled — mock differs | frontend/src/mocks/engine/filings/pp36.ts |
 | ผ.53 | Penalties not input VAT; unregistered payer cost | S-07-4 · R-07 | Penalties and surcharges are not input VAT; a payer not VAT-registered bears the ภ.พ.36 VAT as cost. | RC ผ.53 ยืนยันหลัก; R-07 | settled | frontend/src/mocks/engine/filings/pp30.ts |
-| ผ.54 | ม.70 ผู้จ่ายต่างประเทศ ขอบเขตและอัตรา | S-19-1 · R-19 | ม.70 ครอบคลุม ม.40(2)-(6) จ่ายบริษัทต่างประเทศ 15% เงินปันผล 10% หรืออัตราอนุสัญญา ; ค่าตั้งต้น FOR-SVC 40(8) ของ mock ไม่ตรง | RC ผ.54-55 ยืนยันแก่น; HB §3 | settled | frontend/src/mocks/fixtures/wht-types.ts |
+| ผ.54 | ม.70 ผู้จ่ายต่างประเทศ ขอบเขตและอัตรา | S-19-1 · R-19 | ม.70 ครอบคลุม ม.40(2)-(6) จ่ายบริษัทต่างประเทศ 15% เงินปันผล 10% หรืออัตราอนุสัญญา ; ค่าตั้งต้น FOR-SVC 40(8) ของ mock ไม่ตรง | RC ผ.54-55 ยืนยันแก่น; HB §3 | settled — mock differs | frontend/src/mocks/fixtures/wht-types.ts |
 | ผ.55 | ออกภาษีให้ต่างประเทศและแบบ ภ.ง.ด.54 | S-19-2 · R-19 | ตลอดไป: เงินได้ = สุทธิ / (1 - อัตรา) แบบมีเพียง หักนำส่ง กับ ออกภาษีให้ ; ตัวอย่าง 100,000 ที่ 15% | RC ผ.54-55 ยืนยันแก่น; HB §3 | settled | frontend/src/mocks/engine/settlement.ts |
-| ผ.56 | ฐาน ภ.พ.36 เมื่อจ่ายต่างประเทศ | S-19-3 · R-19 | ฐาน = ค่าตอบแทนเต็มก่อนหัก บวกภาษีที่ออกให้ ตัวอย่างสุทธิ 100,000 ที่ 15% ฐาน 117,647.06 ภาษี 8,235.29 ; อนุสัญญา/0% ไม่ยกเว้น ภ.พ.36 | RC ผ.56-57 ยืนยันแก่น; HB §3 | settled | frontend/src/mocks/engine/settlement.ts |
-| ผ.57 | ไม่ออก 50 ทวิ ตาม ม.70 | S-19-4 · R-19 | ม.50 ทวิ ไม่รวม ม.70 จึงไม่ออก 50 ทวิ ; การนำส่งอิเล็กทรอนิกส์กฎกระทรวง 364 ใช้ได้ แต่ 1% ตาม 402 ใช้ไม่ได้ | RC ผ.56-57 ยืนยันแก่น; HB §3 | settled | frontend/src/mocks/engine/wht-certificates.ts |
+| ผ.56 | ฐาน ภ.พ.36 เมื่อจ่ายต่างประเทศ | S-19-3 · R-19 | ฐาน = ค่าตอบแทนเต็มก่อนหัก บวกภาษีที่ออกให้ ตัวอย่างสุทธิ 100,000 ที่ 15% ฐาน 117,647.06 ภาษี 8,235.29 ; อนุสัญญา/0% ไม่ยกเว้น ภ.พ.36 | RC ผ.56-57 ยืนยันแก่น; HB §3 | settled — mock differs | frontend/src/mocks/engine/filings/pp36.ts |
+| ผ.57 | ไม่ออก 50 ทวิ ตาม ม.70 | S-19-4 · R-19 | ม.50 ทวิ ไม่รวม ม.70 จึงไม่ออก 50 ทวิ ; การนำส่งอิเล็กทรอนิกส์กฎกระทรวง 364 ใช้ได้ แต่ 1% ตาม 402 ใช้ไม่ได้ | RC ผ.56-57 ยืนยันแก่น; HB §3 | settled — mock differs | frontend/src/mocks/engine/wht-certificates.ts |
 | ผ.58 | ภาษีเงินเดือนตามวิธีประมาณปี | S-13-1 · R-13 | คิดตาม ป.96/2543: ประมาณเงินได้ทั้งปี ผู้เข้าใหม่คูณงวดที่เหลือ ใช้ ล.ย.01 ตั้งแต่ ม.ค. โบนัสคิดส่วนเพิ่ม ยืนยันตามกรณี | RC ผ.58-59 ยืนยันตามกรณี; HB §3 | settled | frontend/src/mocks/engine/payroll.ts |
 | ผ.59 | ค่าลดหย่อนหลักตาม ม.47 | S-13-2 · R-13 | ส่วนตัว 60,000 คู่สมรส 60,000 บุตร 30,000 บิดามารดา 30,000 ผู้พิการ 60,000 สมทบประกันสังคมตามจริง ค่าใช้จ่าย 50% ไม่เกิน 100,000 | RC ผ.58-59 ยืนยันตามกรณี; HB §3 | settled | frontend/src/mocks/fixtures/payroll-tables.ts |
 | ผ.60 | อัตราและฐานค่าจ้างประกันสังคม | S-13-3 · R-13 | 5% ทั้งสองฝ่าย ฐาน 1,650-17,500 ปี 2569-2571 แล้ว 20,000 และ 23,000 ตามตารางมีวันที่ ; 9 จังหวัด 3% ธ.ค. 2568-พ.ค. 2569 ; mock มี 5% ค่าเดียว | RC ผ.60 ยืนยันเพดาน/จำกัดมาตรการพื้นที่; HB §3 | settled — mock differs | frontend/src/mocks/fixtures/payroll-tables.ts |

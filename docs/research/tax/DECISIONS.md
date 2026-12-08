@@ -274,8 +274,8 @@ Settled by source:
 - **S-06-1** (ผ.21): confirmed — main WHT rates per กฎกระทรวง 144 and ท.ป.4/2528.
 - **S-06-2** (ผ.22): confirmed — payer-class limits; ม.40(2) to individuals uses ภ.ง.ด.1.
 - **S-06-3** (ผ.23): settled — mock differs — ภ.ง.ด.3 / 53 monthly; 1ก / 1ก พิเศษ Feb; 2ก / 3ก Jan; not one deadline.
-- **S-06-4** (ผ.24): confirmed — "in full" iterates, "once" adds a fixed amount once.
-- **S-06-5** (ผ.25): confirmed — กฎกระทรวง 402 scope (bank channel, 1 Jan 2569 to 31 Dec 2570).
+- **S-06-4** (ผ.24): settled — mock differs — "in full" iterates, "once" adds a fixed amount once.
+- **S-06-5** (ผ.25): settled — mock differs — กฎกระทรวง 402 scope (bank channel, 1 Jan 2569 to 31 Dec 2570).
 - **S-06-6** (ผ.26): pending evidence — ประกาศ 62 form, 2 copies; "ลำดับที่", 7 tick boxes and online due date unconfirmed (tie to 45 / 53).
 - **ข้อ 22** (no D-id): settled — mock differs — the type table needs payer-class conditions and scope.
 - **ข้อ 23** (no D-id): pending evidence — blank "ลำดับที่" / "เล่มที่" not proven acceptable.
@@ -549,7 +549,7 @@ Settled by source:
 
 - **D-14-1** (ข้อ 61): settled — mock differs — "ภาษีที่ชำระขาด" = ½ × actual annual tax − ภ.ง.ด.51 tax paid, before WHT; 20% only when the estimate is short by more than 25% without reasonable cause (400,000 → 200,000 − 120,000 = 80,000 → 16,000). RC confirms with conditions: the example holds for the estimate-short case; non-filing and actual six-month profit are separate cases in the instructions. vs Rec A: matches. https://www.rd.go.th/fileadmin/tax_pdf/cit/2567/Ins51_240467.pdf · https://www.rd.go.th/3597.html
 - **D-14-2** (ข้อ 62): pending evidence — FR §1 ข้อ 63 says "5 รอบระยะเวลาบัญชี" (and CS / MA say periods) while the statute text says "ห้าปี" (Rec A = years); short-period counting is not settled by any source. On Ham's list. vs Rec A: partial. https://www.rd.go.th/5939.html · https://www.rd.go.th/26854.html
-- **D-14-3** (ข้อ 63): settled — ordinary companies: oldest loss first, in year order, capped at the period's net profit (ใบแนบ ภ.ง.ด.50 หน้า 2 ข้อ 3-4) = mock lossSetOff; BOI: 5 years from the end of the exemption, years chosen freely. vs Rec A: matches. https://www.rd.go.th/fileadmin/tax_pdf/cit/2566/CIT50_attach2_010267.pdf#page=2
+- **D-14-3** (ข้อ 63): settled — mock differs — ordinary companies: oldest loss first, in year order, capped at the period's net profit (ใบแนบ ภ.ง.ด.50 หน้า 2 ข้อ 3-4) = mock lossSetOff; BOI: 5 years from the end of the exemption, years chosen freely. vs Rec A: matches. https://www.rd.go.th/fileadmin/tax_pdf/cit/2566/CIT50_attach2_010267.pdf#page=2
 - **D-14-4** (ข้อ 64): settled — show the statutory 20% plus a hint; ท.ป.81/2542 ข้อ 16 covers only the ม.67 ตรี surcharge, ท.ป.369/2569 amends ข้อ 14, 15, 17; ม.27 / ม.89/1 0.75% is a separate rule. vs Rec B: matches. https://www.rd.go.th/3361.html · https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/tp369A.pdf
 - **S-14-1** (ผ.62): settled — mock differs: confirmed (พ.ร.ฎ. 530 ม.8, from 1 ม.ค. 2555); mock tests the current year only.
 - **S-14-2** (ผ.63): settled — mock differs: confirmed; the mock halves the tax (SME 2,000,000 → 127,500) instead of the profit (→ 105,000), cit.ts:184.
@@ -761,10 +761,10 @@ Settled by source:
 - **D-19-2** (ข้อ 50): pending evidence — ภ.ง.ด.54 has only "หักนำส่ง" / "ออกภาษีให้"; VAT base under "once" has no source. vs Rec B: partial. https://www.rd.go.th/5939.html
 - **D-19-3** (ข้อ 51): pending evidence — case by case, no automatic zero filing; COR-attachment policy open. vs Rec B: partial (consistent only as an optional prompt). https://www.rd.go.th/5939.html
 - **D-19-4** (ข้อ 52): pending evidence — classify per contract (กค 0702/1626: A cloud/SaaS, B and C custom programming); default FOR-SVC 40(8) 15% is unsafe. vs Rec C: matches. https://www.rd.go.th/67737.html · https://www.rd.go.th/28754.html
-- **S-19-1** (ผ.54): confirmed — ม.70 scope and rates (15%; dividends 10%; treaty).
+- **S-19-1** (ผ.54): settled — mock differs — ม.70 scope and rates (15%; dividends 10%; treaty).
 - **S-19-2** (ผ.55): confirmed — in-full gross-up N/(1−r); the form records only borne or deducted.
-- **S-19-3** (ผ.56): confirmed — ภ.พ.36 base = full consideration + borne tax (117,647.06 / 8,235.29 for net 100,000 at 15%).
-- **S-19-4** (ผ.57): confirmed — no 50 ทวิ for ม.70; MR 364 applies, MR 402 does not.
+- **S-19-3** (ผ.56): settled — mock differs — ภ.พ.36 base = full consideration + borne tax (117,647.06 / 8,235.29 for net 100,000 at 15%).
+- **S-19-4** (ผ.57): settled — mock differs — no 50 ทวิ for ม.70; MR 364 applies, MR 402 does not.
 - Detail: R-19 note, section "Accountant research 2026-12".
 
 ## R-20 · อัตรา VAT / พ.ร.ฎ. (SP0 §6.6)
