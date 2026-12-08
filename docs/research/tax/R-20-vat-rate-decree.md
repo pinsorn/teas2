@@ -114,7 +114,7 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 - Ham: D-20-1 answered: matches Rec B (no default row) as a design consequence; legal rate after expiry stays open.
 
 #### 42 — CN/DN: original invoice rate or own date
-- Finding: FR §1: an adjustment of the original transaction takes the rate of that transaction and refers to the original invoice; if the rate changes, check the transitional clause of the instrument. CS group 8: keep answer A and cite ม.82/9–82/10 and ม.86/9–86/10. MASTER 42 is stale and not used. RC grades 42 จำกัด; HB §4 settles it.
+- Finding: FR §1: an adjustment of the original transaction takes the rate of that transaction and refers to the original invoice; if the rate changes, check the transitional clause of the instrument. CS group 8: keep answer A and cite ม.82/9–82/10 and ม.86/9–86/10. MASTER 42 is stale and not used. RC grades 42 จำกัด; FR §1 ข้อ 42 settles it.
 - Primary sources: ม.82/9–82/10 https://www.rd.go.th/5206.html · ม.86/9–86/10 https://www.rd.go.th/5208.html
 - Status: settled
 - Ham: D-20-2 answered: matches Rec A (inherit the original rate); Rec was Weak, now backed by FR and CS.

@@ -27,8 +27,9 @@ DEC = [DECISIONS.md](DECISIONS.md).
 5. MA is stale for 10, 19, 42, 51, 55, 56, 63, 64, 73, 79, ผ.23 and ผ.62 (FR / CR supersede it there). MA's claims about other
    accounting programs are not evidence.
 
-Rule 1 is Ham's ruling; rules 2–5 are mapping rules. Until 2026-12-08 rule 2 read "HB §4 is the answer key and wins". Every row
-whose status came from HB §4 was re-checked against FR §1–§3 on 2026-12-08, and no status changed. Where FR speaks (10, 19, 42,
+FR first is Ham's ruling; the order below FR (from HB §2) and rules 2–5 are mapping rules. Until 2026-12-08 the first rule read
+"HB §4 (Sana's status list) is the answer key and wins." Every row whose status came from HB §4 was re-checked against FR §1–§3 on 2026-12-08,
+and no status changed. Where FR speaks (10, 19, 42,
 45, 51, 53, 55, 56, 60, 63, 64, 65, 73, 75, 79, ผ.23, ผ.62, 80–82, ผ.77) it agrees with the row. Where FR is silent, the status now
 rests on: 1 and ผ.4, the R-01 outcome (both methods are legal); 2, the D-01-2 ruling; 20, 24, 25, 34, 47, 48 and 57, RC ยืนยัน
 grades; 22, ผ.21–22 as RC confirms them; 26, RC นโยบาย; 44, no law fixes the posting date; 52, HB §3's per-contract correction,
