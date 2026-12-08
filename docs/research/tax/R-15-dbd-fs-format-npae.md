@@ -105,3 +105,85 @@ Ham must rule on:
   paid-up capital / other / retained earnings for schedule 9.
 - Spec §5.4: cite the DBD 2566 notice (RG 140 ตอนพิเศษ 288 ง, 17 Nov 2566) and the 2568 ภ.ง.ด.50 instructions; mark the version on
   every export.
+
+### Accountant research 2026-12
+
+Research of 2026-12-07/08 on the accountant questions (`คำถามถึงนักบัญชี-TEAS.docx`), mapped on 2026-12-08.
+Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 2026-12-08) · CS = `TEAS2\agy-out\CLOSURE-SUMMARY-9-GROUPS.md` ·
+RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
+MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
+Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
+Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+"D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
+
+| Item | Maps to | Status |
+|---|---|---|
+| ข้อ 68 P&L presentations in v1 | D-15-1 | product choice |
+| ข้อ 69 cash-flow statement | D-15-2 | product choice |
+| ข้อ 70 is the 2566 notice current | D-15-3 | pending evidence |
+| ข้อ 71 placement of 5100 / 5120 / 3900 | none | product choice |
+| ข้อ 72 wrong-side balances | none | conflicts with a Ham ruling |
+| ผ.66 notice 2566 and form 2 | S-15-1 | settled |
+| ผ.67 required statements, nine formats | S-15-2 | settled |
+| ผ.68 omitted lines, TFRS extras | S-15-3 | settled |
+| ผ.69 ภ.ง.ด.50 schedules fixed | S-15-4 | settled |
+
+#### 68 — P&L presentations supported in v1
+- Finding: The 2566 notice (ข้อ 6) lets a company pick one of nine presentations; no source says which SMEs use most. Ham's 2026-10-17 ruling (2.7, by function, multi-step) is consistent with MA, which advises adding the multi-step form. D-15-1 Rec A listed 2.1 and 2.4. Not a conflict.
+- Primary sources: https://www.dbd.go.th/storage/law/63ed8d68-5f29-46c3-94e8-669f0cea5438.pdf
+- Status: product choice
+- Ham: product choice; D-15-1 answered: partial. Ruling 2.7 differs from the Rec A pair (2.1 + 2.4); the research does not contradict the ruling.
+
+#### 69 — Cash-flow statement for non-public entities
+- Finding: Under TFRS for NPAEs and the DBD notice the cash-flow statement is optional for NPAEs within the standard scope (check duties of specialised businesses, RC); the ภ.ง.ด.50 attachment list names it, so attach it when the company prepared one. Whether TEAS 2 drafts it is a product decision.
+- Primary sources: https://www.dbd.go.th/storage/law/63ed8d68-5f29-46c3-94e8-669f0cea5438.pdf · https://www.rd.go.th/fileadmin/tax_pdf/cit/2568/300169Ins50.pdf · https://acpro-std.tfac.or.th/standard/2/-NPAEs
+- Status: product choice
+- Ham: D-15-2 answered: partial. Optionality settled, v1 scope open; matches Rec B.
+
+#### 70 — Is the 2566 DBD notice still current
+- Finding: No newer notice was found by web search; the DBD law index is JavaScript-rendered and unreadable, so "not contradicted, not proven". Tie the claim to the check date and entity type; stamp the notice version on every export and keep a manual check task.
+- Primary sources: https://www.dbd.go.th/storage/law/63ed8d68-5f29-46c3-94e8-669f0cea5438.pdf · https://www.dbd.go.th/storage/law/0fafe207-f3e1-4173-bca7-47c32219a932.pdf
+- Status: pending evidence
+- Ham: D-15-3 answered: matches Rec A (version stamp plus manual check); not closed.
+
+#### 71 — Line placement of 5100 / 5120 / 3900
+- Finding: The statement face has one line "ต้นทุนขายหรือต้นทุนการให้บริการ"; service-firm professional fees may be service cost, so 5120 needs a per-company mapping. 3900 is a clearing account; after substance review it must be cleared before issuing statements. Blocking the close on 3900 is an internal-control proposal, not law. Consistent with Ham's "DBD gross profit as built".
+- Primary sources: https://www.dbd.go.th/storage/law/63ed8d68-5f29-46c3-94e8-669f0cea5438.pdf · https://www.rd.go.th/fileadmin/tax_pdf/cit/2568/300169Ins50.pdf
+- Status: product choice
+- Ham: product choice (no recorded ruling; 3900 / 5100 / 5120 sit on the O-3 ledger-carry list, not on the interim list).
+
+#### 72 — Wrong-side balances in the DBD balance sheet
+- Finding: An overdraft is a liability (form 2 line 3.1); a debit-balance payable is an asset when it is a prepayment or a claim; no netting; check per party or item. Sana recommends keeping the ledger as built and reclassifying only in the statement presentation (product choice).
+- Primary sources: https://www.dbd.go.th/storage/law/63ed8d68-5f29-46c3-94e8-669f0cea5438.pdf · https://acpro-std.tfac.or.th/standard/2/-NPAEs
+- Status: conflicts with a Ham ruling
+- Ham: CONFLICT — needs Ham re-ruling: wrong-side balances kept as built, 2026-10-18 (group 08).
+
+#### ผ.66 — DBD notice 2566 and form 2
+- Finding: The notice (RG 140 ตอนพิเศษ 288 ง, 17 พ.ย. 2566) applies to periods from 1 ม.ค. 2567; ข้อ 2(2): limited companies use form 2.
+- Primary sources: https://www.dbd.go.th/storage/law/63ed8d68-5f29-46c3-94e8-669f0cea5438.pdf
+- Status: settled
+- Ham: none.
+
+#### ผ.67 — Required statements and nine P&L formats
+- Finding: Required: financial position, P&L (nine presentations), changes in equity, notes, comparatives. Optional: cash flow, comprehensive income, consolidated.
+- Primary sources: https://www.dbd.go.th/storage/law/63ed8d68-5f29-46c3-94e8-669f0cea5438.pdf · https://www.dbd.go.th/storage/law/0fafe207-f3e1-4173-bca7-47c32219a932.pdf
+- Status: settled
+- Ham: none.
+
+#### ผ.68 — Omitted lines and TFRS extra lines
+- Finding: ข้อ 7: omit lines with nothing to show; ข้อ 8: TFRS-required extras are aggregated into the nearest prescribed group and detailed in the notes.
+- Primary sources: https://www.dbd.go.th/storage/law/63ed8d68-5f29-46c3-94e8-669f0cea5438.pdf
+- Status: settled
+- Ham: none.
+
+#### ผ.69 — ภ.ง.ด.50 2568 schedules are fixed
+- Finding: Schedules cannot be edited or extended; schedule 9 equity = paid-up capital / other / retained earnings; each account needs a form 2 line, a ภ.ง.ด.50 line, a current flag and a tax attribute. Consistent with Ham's 2026-10-17 mapping basis.
+- Primary sources: https://www.rd.go.th/fileadmin/tax_pdf/cit/2568/300169Ins50.pdf
+- Status: settled
+- Ham: none.
+
+**Implementation consequences (mock not changed in this session):**
+- `frontend/src/mocks/engine/reports/balance-sheet.ts:27` — today a wrong-side balance stays negative in its own section → research: reclassify in the filed statement only (ข้อ 72, pending Ham).
+- `frontend/src/mocks/engine/reports/profit-loss.ts:68,111` and `frontend/src/mocks/engine/reports/balance-sheet.ts:13` — today class view plus DBD format 2.7, gross profit follows the account mapping, 3900 not blocked → research: no change; per-company mapping for 5100 / 5120, decide on blocking the close on 3900 (ข้อ 68, 71).
+- `docs/specs/SP0-charter.md:253` — spec text only → research: no change (ผ.69).
+- Version-stamp the DBD notice on every export and keep a manual DBD index check (ข้อ 70).

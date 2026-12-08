@@ -123,3 +123,110 @@ Ham must rule on:
 - Deadline table as data: ภ.ง.ด.51 month 6 + 2 months (+8 days online), ภ.ง.ด.50 150 days (+8 online), online window end 31 Jan 2570.
 - Tax-loss ledger by originating period with expiry per (b).
 - Spec §6.2 I11: cite ม.67 ทวิ/ตรี, พ.ร.ฎ. 530 ม.6-8, ท.ป.81/2542 ข้อ 16, ป.50/2537.
+
+### Accountant research 2026-12
+
+Research of 2026-12-07/08 on the accountant questions (`คำถามถึงนักบัญชี-TEAS.docx`), mapped on 2026-12-08.
+Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 2026-12-08) · CS = `TEAS2\agy-out\CLOSURE-SUMMARY-9-GROUPS.md` ·
+RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
+MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
+Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
+Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+"D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
+
+| Item | Maps to | Status |
+|---|---|---|
+| ข้อ 61 surcharge base | D-14-1 | settled — mock differs |
+| ข้อ 62 five years or periods | D-14-2 | pending evidence |
+| ข้อ 63 oldest loss first | D-14-3 | settled |
+| ข้อ 64 surcharge reduction | D-14-4 | settled |
+| ข้อ 65 donation 2% base | none | settled — mock differs |
+| ข้อ 66 entertainment cap | none | settled |
+| ข้อ 67 year-end CIT journal | none | settled — mock differs |
+| ข้อ 79 non-calendar fiscal year | none | product choice |
+| ผ.62 rate and SME test | S-14-1 | settled — mock differs |
+| ผ.63 ภ.ง.ด.51 base | S-14-2 | settled — mock differs |
+| ผ.64 surcharge test, safe harbours | S-14-3 | settled — mock differs |
+| ผ.65 relief ladder | S-14-4 | pending evidence |
+
+#### 61 — Surcharge base for ภ.ง.ด.51 shortfall
+- Finding: Surcharge (ม.67 ตรี) = 20% of "ภาษีที่ชำระขาด", read as ½ × actual annual tax − ภ.ง.ด.51 tax paid, before WHT credit. Example 400,000 → 200,000 − 120,000 = 80,000 → 16,000. Only when the estimate is short by more than 25% without reasonable cause. The statute and instruction 7.2.1 give no numeric definition. RC confirms with conditions: the example holds for the estimate-short case; non-filing and actual six-month profit are separate cases in the ภ.ง.ด.51 instructions.
+- Primary sources: https://www.rd.go.th/fileadmin/tax_pdf/cit/2567/Ins51_240467.pdf · https://www.rd.go.th/5939.html · https://www.rd.go.th/3597.html
+- Status: settled — mock differs
+- Ham: D-14-1 answered: matches Rec A (the Ham answer itself is still unrecorded).
+
+#### 62 — Loss carry-forward: five years or periods
+- Finding: ม.65 ตรี(12) says "ไม่เกินห้าปีก่อนรอบระยะเวลาบัญชีปีปัจจุบัน" (five years) and กค 0702/2531 repeats it. FR §1 ข้อ 63 says "5 รอบระยะเวลาบัญชี" (five accounting periods); CS group 5 and MA ข้อ 62 say the same and count a short period as one. RC: core confirmed, a short period needs its own ruling or example. No source rules on short periods.
+- Primary sources: https://www.rd.go.th/5939.html · https://www.rd.go.th/26854.html · https://www.rd.go.th/fileadmin/tax_pdf/cit/2566/CIT50_attach2_010267.pdf#page=2
+- Status: pending evidence
+- Ham: D-14-2 answered: partial. The statute text supports Rec A (years); FR / CS / MA wording points to periods; short-period counting unresolved. On Ham's list.
+
+#### 63 — Oldest loss first (FIFO)
+- Finding: Ordinary companies set off earlier losses first, in order, within 5 years, never above that period's net profit (ใบแนบ ภ.ง.ด.50 หน้า 2 ข้อ 3-4). BOI: exempt-period losses usable within 5 years from the end of the exemption, year(s) freely chosen; separate pool. The order comes from the form instructions, not the statute.
+- Primary sources: https://www.rd.go.th/fileadmin/tax_pdf/cit/2566/CIT50_attach2_010267.pdf#page=2 · https://www.rd.go.th/5939.html · https://www.boi.go.th/upload/content/BOI_July_2013_38418.pdf#page=62
+- Status: settled
+- Ham: D-14-3 answered: matches Rec A (now sourced to the form instructions).
+
+#### 64 — Surcharge reduction: compute or show only
+- Finding: ท.ป.81/2542 ข้อ 16 covers only the ม.67 ตรี surcharge of ภ.ง.ด.51 (0.10% within 2 days, 0.50% within 2-7 days, other cases 1.5% per month, cap 20%), with filing and payment together and no written warning. ท.ป.369/2569 (from 3 ก.ค. 2569) amends ข้อ 14, 15, 17. ม.27 and ม.89/1 have a separate 0.75% per month rule on an approved extension. CS: show the statutory rate plus a hint, no automatic reduction.
+- Primary sources: https://www.rd.go.th/3361.html · https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/tp369A.pdf · https://www.rd.go.th/5943.html · https://www.rd.go.th/5209.html
+- Status: settled
+- Ham: D-14-4 answered: matches Rec B.
+
+#### 65 — Base for the 2% donation cap
+- Finding: Deduct eligible tax losses first, then apply ป.52/2537. Base 600,000, one qualifying group of 50,000 → 600,000 × 2/102 = 11,764.71, add back 38,235.29. Both groups at the cap → 600,000 × 2/104 = 11,538.46 per group. The flat 12,000 is wrong.
+- Primary sources: https://www.rd.go.th/3595.html · https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/attechfile_p52.pdf#page=2 · https://www.rd.go.th/fileadmin/tax_pdf/cit/2568/300169Ins50.pdf#page=7
+- Status: settled — mock differs
+- Ham: interim item answered (2026-10-17 group 06 "donation base / line 17").
+
+#### 66 — Entertainment expense deduction cap
+- Finding: Cap = 0.3% of the larger of revenue (before expenses) and paid-up capital at period end, at most 10,000,000 (กฎกระทรวง 143 as amended by 222); gifts at most 2,000 per person per occasion. Example revenue 20M, capital 5M, spent 80,000 → deduct 60,000, add back 20,000 (ภ.ง.ด.50 line 8.2). The cap matches the mock; the 2,000 gift limit is not modelled.
+- Primary sources: https://www.rd.go.th/2361.html · https://www.rd.go.th/5939.html
+- Status: settled
+- Ham: none (not in DECISIONS.md).
+
+#### 67 — Year-end CIT journal entries
+- Finding: Accepted accounting practice (option ก of the question; no Ham decision): (1) ภ.ง.ด.51 paid 80,000: Dr prepaid CIT / Cr bank; (2) year end: Dr 5600 200,000 / Cr prepaid CIT 80,000, Cr 1180 30,000, Cr CIT payable 90,000; (3) ภ.ง.ด.50 paid: Dr CIT payable 90,000 / Cr bank. Credits above tax go to a refundable asset. Invariant: 200,000 = 80,000 + 30,000 + 90,000. Codes and timing are TEAS spec, not law.
+- Primary sources: https://acpro-std.tfac.or.th/standard/2/-NPAEs · https://www.rd.go.th/fileadmin/tax_pdf/cit/2568/300169Ins50.pdf
+- Status: settled — mock differs
+- Ham: interim item answered (2026-10-17 group 06 "CIT journal").
+
+#### 79 — Non-calendar fiscal year support
+- Finding: Product scope. CIT, DBD statements and the VAT 1,800,000 threshold follow the company's accounting period (ม.65, พ.ร.ฎ. 432 ม.5(2)); employee annual returns (ภ.ง.ด.1ก, 50 ทวิ) follow the calendar year. The "over 90%" claim is removed (no survey). The research does not contradict the interim "calendar only for now" rule.
+- Primary sources: https://www.rd.go.th/5937.html · https://www.rd.go.th/5939.html · https://www.rd.go.th/22646.html
+- Status: product choice
+- Ham: product choice; interim item answered (fiscal year = calendar "for now").
+
+#### ผ.62 — CIT 20% and the SME test from 2555
+- Finding: 20% rate; SME when paid-up capital at period end ≤ 5,000,000 and sales / service revenue ≤ 30,000,000 in every period beginning from 1 ม.ค. 2555 (พ.ร.ฎ. 530 ม.8); brackets 0 / 15% / 20% at 300,000 and 3,000,000. Use the 2555 start only for this right.
+- Primary sources: https://www.rd.go.th/28271.html · https://www.rd.go.th/65296.html
+- Status: settled — mock differs
+- Ham: none.
+
+#### ผ.63 — ภ.ง.ด.51 base, rate table, deadline
+- Finding: Base = ½ × estimated profit, then the rate table (SME 2,000,000 → 1,000,000 → 105,000; non-SME 5,000,000 → 2,500,000 → 500,000); WHT credited afterwards; due 2 months after month 6, +8 days online (returns due up to 31 ม.ค. 2570); none for a first or last period under 12 months.
+- Primary sources: https://www.rd.go.th/fileadmin/tax_pdf/cit/2567/Ins51_240467.pdf · https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mofexpandfornet7A.pdf · https://www.rd.go.th/5939.html
+- Status: settled — mock differs
+- Ham: none.
+
+#### ผ.64 — 20% surcharge test and safe harbours
+- Finding: Surcharge when actual exceeds the estimate by more than 25% without reasonable cause (exactly 25% none). Safe harbours ป.50/2537 ข้อ 1(1)-(2): half-year tax at least half of the previous period's ภ.ง.ด.50 tax, or estimate not below the previous profit while tax is lower only through exemption or a rate cut.
+- Primary sources: https://www.rd.go.th/3597.html · https://www.rd.go.th/5939.html
+- Status: settled — mock differs
+- Ham: none.
+
+#### ผ.65 — Voluntary-filing surcharge relief ladder
+- Finding: The ข้อ 16 ladder is confirmed for the ม.67 ตรี surcharge only. RC grades the row จำกัด: use the consolidated text in force at the event date. This note's Agreement 2 describes ท.ป.369/2569 as rewriting ข้อ 14, 15, 17 (written request, cooperation, DG approval); CS describes a time cap on ข้อ 14 and removal of "งด" in ข้อ 15, 17. Not reconciled.
+- Primary sources: https://www.rd.go.th/3361.html · https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/tp369A.pdf
+- Status: pending evidence
+- Ham: none.
+
+**Implementation consequences (mock not changed in this session):**
+- `frontend/src/mocks/engine/filings/cit.ts:184` — today the ภ.ง.ด.51 takes half of the TAX on the estimated profit (SME 2,000,000 → 127,500) → research: apply the rate table to half of the profit (SME 2,000,000 → base 1,000,000 → 105,000), then credit WHT (ผ.63).
+- `frontend/src/mocks/engine/filings/cit.ts:69,133` — today donationExcess = spent − 2% × l16 → research: ป.52/2537 formulas 2/102 and 2/104, lower group first when only one reaches the cap (ข้อ 65).
+- `frontend/src/mocks/engine/filings/cit.ts:34` and `frontend/src/mocks/fixtures/cit-year.ts:8,10` — today SME test on the current year's capital and revenue only → research: add an irreversible "ever exceeded since 2555" flag (ผ.62).
+- `frontend/src/mocks/engine/filings/cit.ts:170` and `frontend/src/mocks/fixtures/cit-year.ts:23` — today a warning below 75% of actual, no safe-harbour check, no shortfall amount → research: suppress the exposure when ป.50/2537 ข้อ 1(1)-(2) holds; show ½ × actual tax − ภ.ง.ด.51 tax and the 20% amount (ข้อ 61, ผ.64).
+- `frontend/src/mocks/engine/filings/cit.ts:52-54` and `frontend/src/mocks/fixtures/cit-year.ts:19-20` — today loss of year Y usable in Y+1..Y+5, oldest first, no BOI pool → research: unchanged for ordinary companies; years vs periods and short-period counting open (ข้อ 62, 63).
+- `frontend/src/mocks/fixtures/cit-year.ts:4` and `frontend/src/mocks/fixtures/coa.ts:90` — today no CIT journal, 5600 booked by JV, no CIT payable account → research: generate the three entries and add prepaid / payable accounts (ข้อ 67).
+- `frontend/src/mocks/engine/filings/cit.ts:66-67` — entertainment cap matches; the 2,000 per person gift limit is not in the rule table (ข้อ 66).
+- `frontend/src/mocks/engine/company.ts:109` — today rejects any start month except January → research: unchanged until Ham chooses a release; keep company period and employee tax year as separate fields (ข้อ 79).

@@ -105,3 +105,86 @@ Ham must rule on:
   WHT 15,000, wire 85,000, VAT 7,000; net-100,000 → 17,647.06 / 8,235.29; treaty 0% → VAT 7,000.
 - No 50 ทวิ for ภ.ง.ด.54 rows; separate ภ.ง.ด.54 and ภ.พ.36 due dates (7th / 15th online, dated parameter).
 - Spec §6.2 I7 and R-07 implementation: feed borne WHT into the ภ.พ.36 base.
+
+### Accountant research 2026-12
+
+Research of 2026-12-07/08 on the accountant questions (`คำถามถึงนักบัญชี-TEAS.docx`), mapped on 2026-12-08.
+Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 2026-12-08) · CS = `TEAS2\agy-out\CLOSURE-SUMMARY-9-GROUPS.md` ·
+RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
+MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
+Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
+Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+"D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
+
+| Item | Maps to | Status |
+|---|---|---|
+| 49 | D-19-1 · R-19 | product choice |
+| 50 | D-19-2 · R-19 | pending evidence |
+| 51 | D-19-3 · R-19 | pending evidence |
+| 52 | D-19-4 · R-19 | pending evidence |
+| ผ.54 | S-19-1 · R-19 | settled |
+| ผ.55 | S-19-2 · R-19 | settled |
+| ผ.56 | S-19-3 · R-19 | settled |
+| ผ.57 | S-19-4 · R-19 | settled |
+
+#### 49 — อัตราตามอนุสัญญาภาษีซ้อน
+- Finding: ห้ามใช้ 0% หรืออัตราอนุสัญญาอัตโนมัติ; ผู้ใช้ระบุอนุสัญญาพร้อมหนังสือรับรองถิ่นที่อยู่; ค่าสำรอง 15% / เงินปันผล 10%.
+- Primary sources: https://www.rd.go.th/5939.html (ม.70); https://www.rd.go.th/2625.html
+- Status: product choice
+- Mock: frontend/src/mocks/engine/settlement.ts — today ต่างประเทศ grossup_always → research: อัตราจากผู้ใช้ ไม่อัตโนมัติ
+- Ham: D-19-1 answered: matches Rec B
+
+#### 50 — ภ.ง.ด.54 รองรับออกภาษีให้ครั้งเดียว
+- Finding: แบบมีเพียง หักนำส่ง / ออกภาษีให้; ฐาน VAT เมื่อใช้ครั้งเดียวไม่มีแหล่ง. เปิด BEAR_ONCE สำหรับ ภ.ง.ด.54 เป็นทางเลือกผลิตภัณฑ์.
+- Primary sources: https://www.rd.go.th/5939.html; https://www.rd.go.th/3616.html
+- Status: pending evidence
+- Mock: frontend/src/mocks/engine/settlement.ts:97 — today ต่างประเทศ gross-up เสมอ → research: ยังไม่ยืนยัน once
+- Ham: D-19-2 answered: partial (consistent with Rec B only as default; "once" for ภ.ง.ด.54 unproven)
+
+#### 51 — ยกเว้นตามอนุสัญญา ต้องยื่น ภ.ง.ด.54 ศูนย์หรือไม่
+- Finding: ยังไม่ชัด; ตัดสินเป็นรายกรณี ไม่ยื่นศูนย์อัตโนมัติ; ข้อความ FR เปิดให้นโยบายแนบ COR.
+- Primary sources: https://www.rd.go.th/5939.html
+- Status: pending evidence
+- Mock: —
+- Ham: D-19-3 answered: partial (Rec B consistent only as optional prompt)
+
+#### 52 — SaaS/คลาวด์ต่างประเทศ ประเภทเงินได้ใด
+- Finding: จำแนกตามสัญญา; กค 0702/1626: A = cloud/SaaS, B และ C = เขียนโปรแกรมเฉพาะ. ค่าตั้งต้น FOR-SVC 40(8) 15% ภ.ง.ด.54 ไม่ปลอดภัย; ผู้ใช้เลือกต่อสัญญาพร้อมข้อบทอนุสัญญาและหนังสือรับรองถิ่นที่อยู่.
+- Primary sources: https://www.rd.go.th/67737.html (0702/1626); https://www.rd.go.th/28754.html (0706/392); https://www.rd.go.th/43057.html (0702/3370)
+- Status: pending evidence
+- Mock: frontend/src/kit/doc-editor/DocEditor.tsx:191 — today ค่าตั้งต้น FOR-SVC → research: ผู้ใช้เลือกต่อสัญญา
+- Ham: D-19-4 answered: matches Rec C
+
+#### ผ.54 — ม.70 ขอบเขตและอัตรา
+- Finding: ม.70 ครอบคลุม ม.40(2)–(6) จ่ายบริษัทต่างประเทศที่ไม่ประกอบกิจการในไทย 15%; ปันผล 10% (ม.70 ทวิ); หรืออัตราอนุสัญญา; ยื่น 7 (กระดาษ) / 15 (ออนไลน์).
+- Primary sources: https://www.rd.go.th/5939.html
+- Status: settled
+- Mock: frontend/src/mocks/fixtures/wht-types.ts — today FOR-SVC 40(8) 15% → research: ไม่ตรงประเภทเงินได้
+- Ham: none
+
+#### ผ.55 — ออกภาษีให้ต่างประเทศและแบบ ภ.ง.ด.54
+- Finding: ตลอดไป: เงินได้ = สุทธิ / (1 − อัตรา); แบบมีเพียง หักนำส่ง / ออกภาษีให้. 100,000 ที่ 15% → หัก 15,000, โอน 85,000.
+- Primary sources: https://www.rd.go.th/5939.html; https://www.rd.go.th/3616.html
+- Status: settled
+- Mock: frontend/src/mocks/engine/settlement.ts — today grossup_always → research: ยืนยัน
+- Ham: none
+
+#### ผ.56 — ฐาน ภ.พ.36
+- Finding: ฐาน = ค่าตอบแทนเต็มก่อนหัก + ภาษีที่ออกให้ (ป.104/2544 ข้อ 4); สุทธิ 100,000 ที่ 15% → ฐาน 117,647.06 ภาษี 8,235.29; อนุสัญญา/0% ไม่ยกเว้น ภ.พ.36. (VAT 7,000 ที่ฐาน 100,000)
+- Primary sources: https://www.rd.go.th/3549.html; https://www.rd.go.th/fileadmin/tax_pdf/vat/2568/pp36_010968.pdf
+- Status: settled
+- Mock: frontend/src/mocks/engine/settlement.ts — today ฐาน ภ.พ.36 [SP-R] → research: ตรงตัวอย่าง
+- Ham: interim item answered (ภ.พ.36 gross-up base)
+
+#### ผ.57 — ไม่ออก 50 ทวิ ตาม ม.70
+- Finding: ม.50 ทวิ ไม่รวม ม.70 จึงไม่ออก 50 ทวิ; e-remittance กฎกระทรวง 364 ใช้ได้; 1% ตาม 402 ใช้ไม่ได้.
+- Primary sources: https://www.rd.go.th/5937.html; https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mr364.pdf; https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mr402.pdf
+- Status: settled
+- Mock: frontend/src/mocks/engine/wht-certificates.ts
+- Ham: none
+
+**Implementation consequences (mock not changed in this session):**
+- `frontend/src/mocks/engine/settlement.ts` — today foreign payee is grossed up always (grossup_always), no treaty input → research: treaty rate chosen by the user with residence evidence, never automatic 0% (items 49, 50); BEAR_ONCE for ภ.ง.ด.54 unproven.
+- `frontend/src/kit/doc-editor/DocEditor.tsx:191` and `frontend/src/mocks/fixtures/wht-types.ts` — today default FOR-SVC 40(8) 15% ภ.ง.ด.54 → research: classify per contract (cloud/SaaS vs custom programming), user picks (item 52, ผ.54).
+- ภ.พ.36 base (ผ.56): full consideration plus borne tax; net 100,000 at 15% → 117,647.06 / 8,235.29.
+- No 50 ทวิ for ม.70 rows (ผ.57): `frontend/src/mocks/engine/wht-certificates.ts`.

@@ -92,3 +92,61 @@ of an invoice bearing its actual late date, not an endorsement of that practice;
 - Buyer side: claim window = invoice month + 1 through invoice month + 6, endorsement text required when claimed late.
 - Do not ship penalty-waiver estimates until the 2024-2026 orders are verified.
 - Tests: late invoice posts VAT to the tax-point month; claim in invoice month + 6 accepted, + 7 rejected.
+
+### Accountant research 2026-12
+
+Research of 2026-12-07/08 on the accountant questions (`คำถามถึงนักบัญชี-TEAS.docx`), mapped on 2026-12-08.
+Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 2026-12-08) · CS = `TEAS2\agy-out\CLOSURE-SUMMARY-9-GROUPS.md` ·
+RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
+MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
+Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
+Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+"D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
+
+| Item | Maps to | Status |
+|---|---|---|
+| 35 | D-17-1 | pending evidence |
+| 36 | D-17-2 | product choice |
+| ผ.34 | S-17-1 | settled |
+| ผ.35 | S-17-2 | settled |
+| ผ.36 | S-17-3 | pending evidence |
+| ผ.37 | S-17-4 | settled |
+
+#### 35 — Date printed on late first invoice
+- Finding: RC corrected the cited ruling: the link given as 0702/พ./7621 is 80/40495 (late invoice on a goods delivery); 0811(กม.06)/พ.941 is a hire-purchase case. Separate actual preparation date, tax-point month and reissue (ป.86 ข้อ 25). Output VAT stays in the tax-point month; late issue risks 2x penalty. This note reads ruling 941's directive as the tax-point date while its March 2541 scenario describes the penalised consequence of an actual-date invoice. MA leans to not back-dating.
+- Primary sources: กค 0811(กม.06)/พ.941 https://www.rd.go.th/23990.html · 80/40495 https://www.rd.go.th/27935.html · ม.87–90 https://www.rd.go.th/5209.html
+- Status: pending evidence
+- Ham: D-17-1 partial: dates must be kept as separate fields (settled); which date is printed is not decided (A tax-point date vs B actual date flagged ออกล่าช้า); stays Weak, no reversal of Rec B proven.
+
+#### 36 — Penalty-relief estimate on late invoice
+- Finding: ม.89 and 89/1 separate penalty and surcharge. ท.ป.369/2569 amends parts of ท.ป.81/2542 (VAT penalty tiers unchanged per MA; adds ข้อ 5/1 for unregistered operators) and ท.ป.370/2569 concerns delegation. RC: check tax type, conditions and effective date before computing relief. Show statutory rates, no estimate.
+- Primary sources: ม.87–90 https://www.rd.go.th/5209.html · ท.ป.81/2542 https://www.rd.go.th/3361.html · ท.ป.369/2569 https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/tp369A.pdf
+- Status: product choice
+- Ham: D-17-2 answered: matches Rec B (no estimate). MA has now read the 2024-2026 orders; RC still limits the use.
+
+#### ผ.34 — Invoice immediately; VAT in tax-point month
+- Finding: ม.86 and 86/4(7): invoice immediately at the tax point showing its issue date; output VAT belongs to the tax-point month whenever produced. RC: duty, actual issue date and penalty are separate facts.
+- Primary sources: ม.85–86 https://www.rd.go.th/5208.html
+- Status: settled
+- Ham: none
+
+#### ผ.35 — Penalties for late invoice
+- Finding: ม.89(5) 2x penalty, ม.90/2(3) criminal exposure, ม.89/1 surcharge 1.5% per month capped. Check the amendments to ป.86 and the circumstances of each case.
+- Primary sources: ม.87–90 https://www.rd.go.th/5209.html
+- Status: settled
+- Ham: none
+
+#### ผ.36 — Cancel-reissue date: paper vs e-tax
+- Finding: Paper cancel and reissue keeps the original date (ป.86 ข้อ 25); e-tax replacement carries the date of the new preparation (2023 notification ข้อ 6(1)). RC: confirm the e-tax channel requirement directly.
+- Primary sources: ป.86/2542 https://www.rd.go.th/3568.html · 2023 notification https://rd.go.th/fileadmin/user_upload/kormor/newlaw/pae_TaxInvoiceA.pdf
+- Status: pending evidence
+- Ham: none
+
+#### ผ.37 — Buyer input-VAT claim window 6 months
+- Finding: ประกาศ 4 as amended by 76: claim up to 6 months from the month after the invoice month, with the endorsement "ถือเป็นภาษีซื้อในเดือนภาษี..."; invoice month + 5 is wrong. Test: claim at invoice month + 6 accepted, + 7 rejected. Consistent with built P-01.
+- Primary sources: ประกาศ VAT 76 https://www.rd.go.th/3386.html · ประกาศ VAT 4 https://www.rd.go.th/3417.html
+- Status: settled
+- Ham: none (P-01 is consistent)
+
+**Implementation consequences (mock not changed in this session):**
+- No mock file named by the research for these items. Keep actual preparation date, tax-point month and reissue as separate fields; show statutory penalty rates only, no relief estimate.

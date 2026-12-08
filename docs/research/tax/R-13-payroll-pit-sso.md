@@ -114,3 +114,127 @@ Ham must rule on:
 - Allowance profile per employee per tax year with legal-cap table as data; donation only when paid.
 - Deadline table as data: ภ.ง.ด.1 7th/15th; ภ.ง.ด.1ก end Feb / 8 Mar (pending (a)); 50 ทวิ 15 Feb and leaver +1 month; SSO 15th.
 - Spec §6.2 I11: replace any hard-coded 15,000 / 750 with the dated table.
+
+### Accountant research 2026-12
+
+Research of 2026-12-07/08 on the accountant questions (`คำถามถึงนักบัญชี-TEAS.docx`), mapped on 2026-12-08.
+Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 2026-12-08) · CS = `TEAS2\agy-out\CLOSURE-SUMMARY-9-GROUPS.md` ·
+RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
+MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
+Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
+Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+"D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
+
+| Item | Maps to | Status |
+|---|---|---|
+| 53 | D-13-1 · R-13 | pending evidence |
+| 54 | D-13-2 · R-13 | pending evidence |
+| 55 | D-13-3 · R-13 | settled — mock differs |
+| 56 | D-13-4 · R-13 | settled — mock differs |
+| 57 | none · R-13 | settled — mock differs |
+| 58 | none · R-13 | pending evidence |
+| 59 | none · R-13 | product choice |
+| 60 | none · R-13 | conflicts with a Ham ruling |
+| ผ.58 | S-13-1 · R-13 | settled |
+| ผ.59 | S-13-2 · R-13 | settled |
+| ผ.60 | S-13-3 · R-13 | settled — mock differs |
+| ผ.61 | S-13-4 · R-13 | pending evidence |
+| 78 | none · R-13 | product choice |
+
+#### 53 — กำหนดยื่น ภ.ง.ด.1ก ออนไลน์ปี 2569
+- Finding: 8 มี.ค. 2570 ยังยืนยันไม่ได้; ฐานคือสิ้นเดือน ก.พ. 2570 ตามประกาศ 2 พ.ย. 2526; ตั้งเป็นพารามิเตอร์ปฏิทิน.
+- Primary sources: https://www.rd.go.th/2619.html; https://www.rd.go.th/2625.html
+- Status: pending evidence
+- Mock: frontend/src/mocks/engine/filings/pnd1a.ts:62 — today สิ้น ก.พ. → research: รอยืนยันวันออนไลน์
+- Ham: D-13-1 answered: matches Rec B (parameter)
+
+#### 54 — ค่าลดหย่อนที่ v1 ต้องรองรับ
+- Finding: จำนวนหลัก ม.47: ส่วนตัว/คู่สมรส 60,000; บุตร 30,000; บิดามารดา 30,000; ผู้พิการ 60,000. เพดานอื่นไม่ได้ตรวจ.
+- Primary sources: https://www.rd.go.th/5937.html; https://www.rd.go.th/fileadmin/tax_pdf/pit/2569/Ins94_160669.pdf
+- Status: pending evidence
+- Mock: frontend/src/mocks/fixtures/payroll-tables.ts — today personal/spouse/child/SSO cap 10,500/other manual → research: ครบหลัก; ที่เหลือรอ
+- Ham: D-13-2 answered: matches Rec A
+
+#### 55 — ปัดเศษเงินสมทบประกันสังคม
+- Finding: ปัดต่อผู้ประกันตนที่ 50 สตางค์ขึ้น (82.50 → 83; 500.525 → 501; 500.49 → 500) ตาม ม.46 วรรคห้า; เอกสารอ้าง ม.46 วรรคสาม ซึ่งไม่ใช่. การรับไฟล์ → 80–82.
+- Primary sources: https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/44f803b3b47fc4ff34da59410ae8680c.pdf#page=14; https://lawnode.org/eli/th/act/2533/act_social_security_2533/section/47
+- Status: settled — mock differs
+- Mock: frontend/src/mocks/engine/payroll.ts:47 (`ssoOf`) — today ปัดต่อสลิป → research: ต่อผู้ประกันตน
+- Ham: D-13-3 answered: resolves the "more" Rec (ม.46 วรรคห้า)
+
+#### 56 — อัตราสมทบลดพื้นที่ประสบภัย
+- Finding: ตารางเพดานมีวันที่: 17,500 (2569–2571), 20,000 (2572–2574), 23,000 (จาก 2575), ขั้นต่ำ 1,650. ธ.ค. 2568–พ.ค. 2569 ฝ่ายละ 3% ใน 9 จังหวัด ตามจังหวัดที่จดทะเบียน, ม.39 = 283 บาท, ส่วนเกินขอคืนได้. ตัวอย่าง 20,000 ก.ค. 2569 → 875 ต่อฝ่าย; 20,000 ก.พ. 2569 สงขลา → 525 ต่อฝ่าย.
+- Primary sources: https://ratchakitcha.soc.go.th/documents/54509.pdf; https://ratchakitcha.soc.go.th/documents/98728.pdf; https://ratchakitcha.soc.go.th/documents/100888.pdf; https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/f2ebf7a94c878bdc9fa50ccca33d19f1.pdf
+- Status: settled — mock differs
+- Mock: frontend/src/mocks/fixtures/payroll-tables.ts — today 5% / 17,500 ค่าเดียว → research: ตารางมีวันที่ + มาตรการ 9 จังหวัด
+- Ham: D-13-4 answered: matches Rec B
+
+#### 57 — จ่ายเงินเดือนสองรอบในเดือน
+- Finding: คิดตามประเภทจ่าย: เงินเดือนประจำวิธีประมาณปี, โบนัสแบบส่วนเพิ่ม; ไม่ตาม "ลำดับการออก". Check multiple special payments, the year-end adjustment and the remaining periods (RC ข้อ 57).
+- Primary sources: https://www.rd.go.th/5937.html (ประมวลรัษฎากร ม.38–64); https://www.rd.go.th/3558.html (ป.96/2543)
+- Status: settled — mock differs
+- Mock: frontend/src/mocks/engine/payroll.ts:90 — today ตามลำดับการออก (m2) → research: ตามประเภทจ่าย
+- Ham: interim item answered (withholding method by issue order)
+
+#### 58 — ฐานค่าจ้าง 1,650 ใช้กับเดือนที่จ่ายไม่เต็ม
+- Finding: ยังไม่มีหลักฐานว่าผู้เข้าใหม่กลางเดือนใช้ขั้นต่ำเต็ม. ถ้าใช้ ขั้นต่ำต่อเดือนต่อคน ไม่ใช่ต่อสลิป (1,650 × 5% = 82.50 → 83). (หมายเหตุจาก MA เท่านั้น)
+- Primary sources: https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/44f803b3b47fc4ff34da59410ae8680c.pdf#page=14
+- Status: pending evidence
+- Mock: frontend/src/mocks/fixtures/payroll-tables.ts — today floor ต่อสลิป → research: รอหลักฐาน
+- Ham: interim item answered (SSO floor per slip): partial (per month per person if floor applies)
+
+#### 59 — เงินหักพนักงาน บัญชี 2190
+- Finding: ไม่มีคำตอบทางกฎหมายว่าใช้บัญชีใด; ผังบัญชี/นโยบาย.
+- Primary sources: — (RC ข้อ 59 นโยบาย)
+- Status: product choice
+- Mock: frontend/src/mocks/engine/payroll.ts:265 — today 2190 → research: ไม่มีข้อกำหนด
+- Ham: product choice
+
+#### 60 — ภ.ง.ด.1 และ สปส.1-10 งวดเดือนใด
+- Finding: ภ.ง.ด.1 ตามเดือนที่โอนจริง (ม.50(1), 52); SSO ตามเดือนที่ค่าจ้างถึงกำหนด (ม.47 วรรคสาม); จ่ายตรงเวลาได้ผลเดียวกัน. เก็บ 3 ช่อง: เดือนทำงาน, วันที่ถึงกำหนด, วันจ่ายจริง. ช่องเดือนใน สปส.1-10 ยัง pending evidence. e-Payment +7 วันทำการ (ค่าจ้าง ม.ค. 2568–ธ.ค. 2572) เป็นพารามิเตอร์แยก. Vector: ถึงกำหนด 30 ก.ย. จ่าย 3 ต.ค. → ภ.ง.ด.1 งวด ต.ค., SSO ครบ 15 ต.ค.; ถึงกำหนด 5 ต.ค. จ่ายตรงเวลา → ภ.ง.ด.1 งวด ต.ค., SSO ครบ 15 พ.ย.
+- Primary sources: https://www.rd.go.th/5937.html (ม.50, 52); https://lawnode.org/eli/th/act/2533/act_social_security_2533/section/47; https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/44f803b3b47fc4ff34da59410ae8680c.pdf#page=14
+- Status: conflicts with a Ham ruling
+- Mock: frontend/src/mocks/engine/filings/pnd1.ts — today `runsOf` ใช้ `documentDate` (เดือนวันจ่าย) → research: ภ.ง.ด.1 ตามเดือนโอนจริง; SSO ตามเดือนค่าจ้างถึงกำหนด
+- Ham: CONFLICT — needs Ham re-ruling: work period = pay-date month (keep), Ham 2026-10-18 group 07
+
+#### ผ.58 — ภาษีเงินเดือนตามวิธีประมาณปี
+- Finding: ป.96/2543: ประมาณเงินได้ทั้งปี ผู้เข้าใหม่คูณงวดที่เหลือ ใช้ ล.ย.01 ตั้งแต่ ม.ค.; บริจาคเมื่อจ่ายจริง; โบนัสคิดส่วนเพิ่ม.
+- Primary sources: https://www.rd.go.th/3558.html
+- Status: settled
+- Mock: frontend/src/mocks/engine/payroll.ts
+- Ham: none
+
+#### ผ.59 — ค่าลดหย่อนหลักตาม ม.47
+- Finding: ส่วนตัว 60,000; คู่สมรส 60,000; บุตร 30,000/คน (คนที่สองเกิดตั้งแต่ 2561 เพิ่ม 30,000); บิดามารดา 30,000/คน; ผู้พิการ 60,000; สมทบประกันสังคมตามจริง; ค่าใช้จ่าย 50% ไม่เกิน 100,000.
+- Primary sources: https://www.rd.go.th/5937.html
+- Status: settled
+- Mock: frontend/src/mocks/fixtures/payroll-tables.ts
+- Ham: none
+
+#### ผ.60 — อัตราและฐานค่าจ้างประกันสังคม
+- Finding: 5% ทั้งสองฝ่าย; ฐาน 1,650–17,500 จาก 1 ม.ค. 2569 เป็น 20,000 (2572) และ 23,000 (2575); 9 จังหวัด 3% ธ.ค. 2568–พ.ค. 2569; นำส่งภายใน 15.
+- Primary sources: https://ratchakitcha.soc.go.th/documents/54509.pdf; https://ratchakitcha.soc.go.th/documents/98728.pdf; https://ratchakitcha.soc.go.th/documents/100888.pdf
+- Status: settled — mock differs
+- Mock: frontend/src/mocks/fixtures/payroll-tables.ts — today 5% ค่าเดียว → research: ตารางมีวันที่
+- Ham: none
+
+#### ผ.61 — กำหนดยื่น ภ.ง.ด.1 และ 50 ทวิ ลูกจ้าง
+- Finding: ภ.ง.ด.1 วันที่ 7 กระดาษ / 15 ออนไลน์; 50 ทวิ ให้ลูกจ้างภายใน 15 ก.พ. หรือ 1 เดือนเมื่อลาออก; วันที่ออนไลน์และรายละเอียดติ๊ก 1ก ผูกข้อ 45/53 ยังไม่ยืนยัน.
+- Primary sources: https://www.rd.go.th/5937.html
+- Status: pending evidence
+- Mock: frontend/src/mocks/engine/filings/pnd1.ts
+- Ham: none
+
+#### 78 — Opening PIT / SSO payables (2153 / 2160)
+- Finding: Same principle as 77: clear December's PIT and SSO payables through a payment path that records payment evidence and cannot duplicate payroll or tax entries; MA prefers a direct payment over re-keying ภ.ง.ด.1 / สปส.1-10. STATUS says this belongs to SP-R.
+- Primary sources: none cited in research (practice question)
+- Status: product choice
+- Mock: frontend/src/mocks/engine/reconcile.ts:455 — today an opening balance on 2153 / 2160 cannot be cleared by any path → research: add the payment path.
+- Ham: product choice; interim item answered (2026-10-18 group 07 "OB 2153 / 2160 deferred to SP-R", direction only)
+
+**Implementation consequences (mock not changed in this session):**
+- `frontend/src/mocks/engine/filings/pnd1.ts` — today `runsOf` keys on `documentDate` (pay-date month) → research: ภ.ง.ด.1 follows the actual-transfer month, SSO the month the wage fell due; store work month, wage due date, actual pay date (item 60 — conflicts with Ham 2026-10-18).
+- `frontend/src/mocks/engine/payroll.ts` — today SSO rounded per slip (`ssoOf`), second run by issue order ("m2"), 2190 account → research: round per insured person, 50 satang up (item 55); method by pay type (item 57); 2190 is a product choice (item 59).
+- `frontend/src/mocks/fixtures/payroll-tables.ts` — today ssoRateBp 500, floor 1650, ceiling 17500 single values → research: dated wage-base table and the 9-province relief (items 56, ผ.60); floor per month per person if it applies (item 58).
+- `frontend/src/mocks/engine/filings/pnd1a.ts` — today due = end of February → research: online date parameter, 8 มี.ค. 2570 unconfirmed (item 53).
+- Opening PIT / SSO payables 2153 / 2160 (item 78): `frontend/src/mocks/engine/reconcile.ts` — no payment path → add one (Ham chooses).

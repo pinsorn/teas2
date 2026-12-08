@@ -84,3 +84,68 @@ document's figures (Codex);
 - Purchase side: compare printed vs computed; rounding-sized gap → claim min(printed, computed); larger gap → block claim,
   request cancel-reissue.
 - Tests: 100 incl. → 6.54; 180 incl. → 11.78; 2 × 0.50 net at 7% → 0.07 (not 0.08); buyer claim min rule both directions.
+
+### Accountant research 2026-12
+
+Research of 2026-12-07/08 on the accountant questions (`คำถามถึงนักบัญชี-TEAS.docx`), mapped on 2026-12-08.
+Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 2026-12-08) · CS = `TEAS2\agy-out\CLOSURE-SUMMARY-9-GROUPS.md` ·
+RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
+MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
+Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
+Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+"D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
+
+| Item | Maps to | Status |
+|---|---|---|
+| 1 | D-01-1 | product choice |
+| 2 | D-01-2 | product choice |
+| 3 | D-01-3 | pending evidence |
+| ผ.1 | S-01-1 | settled |
+| ผ.2 | S-01-2 | pending evidence |
+| ผ.3 | S-01-3 | settled |
+| ผ.4 | S-01-4 | product choice |
+
+#### 1 — VAT once on total or per line
+- Finding: Round VAT at the 3rd decimal (below 5 drop, 5 or more up). No text mandates per-line or per-total computation; ruling 691 allows computing on the total, but RC reads it as an abbreviated-invoice ruling only. Example: 2 lines of 0.50 at 7% = 0.08 per line, 0.07 on the total. Neither FlowAccount nor PEAK default is evidence.
+- Primary sources: ป.86/2542 https://www.rd.go.th/3568.html · กค 0706/พ./691 https://www.rd.go.th/30745.html
+- Status: product choice
+- Ham: D-01-1 not answered by research (both options legal); neither confirms nor reverses Rec A. Ham chooses; if total is chosen, per-line VAT becomes display-only with a residual line.
+
+#### 2 — CN/DN VAT calculation method
+- Finding: ม.86/9–10 have the note show VAT on the value difference. Rule B (original VAT minus proposed VAT per tax code) is a reconciliation alternative that can differ by 0.01 from computing on the difference (example: 0.04 − 0.02 = 0.02 vs 0.20 × 7% = 0.014 → 0.01). RC will not certify rule B as a substitute for the statute text in every case; no source forbids it; no source states the rounding of a note.
+- Primary sources: ม.85–86 https://www.rd.go.th/5208.html · ป.80/2542 https://www.rd.go.th/3574.html · ป.86/2542 https://www.rd.go.th/3568.html
+- Status: product choice
+- Ham: consistent with D-01-2 rule B (Ham 2026-10-14), which stands. Research finds no contradiction: RC says "cannot certify", not "wrong". ม.86/9–10 value-difference VAT can differ by 0.01 (0.02 vs 0.01); flag for Ham or the accountant. Not marked answered, not reversed.
+
+#### 3 — Baht-fraction exemption on returns
+- Finding: พ.ร.ฎ. 10 ม.5 exempts the baht fraction ("เศษของบาท") of computed tax. RC: the claim that e-Filing payment drops satang for both ภ.พ.30 and ภ.พ.36 needs a receipt and payment check per channel; posting the satang difference is accounting policy.
+- Primary sources: พ.ร.ฎ. 10 ม.5 https://www.rd.go.th/2376.html · แบบ VAT https://www.rd.go.th/7049.html · ภ.พ.36 form https://www.rd.go.th/fileadmin/tax_pdf/vat/2568/pp36_010968.pdf
+- Status: pending evidence
+- Ham: D-01-3 partial: exemption confirmed, effect on returns unverified; stays at Rec C (exact satang meanwhile, research before R-12 / R-18 formats freeze).
+
+#### ผ.1 — VAT rounding rule and 7/107
+- Finding: 3rd decimal below 5 drop, 5 or more round up; inclusive prices use 7/107 while the total rate is 7% (100 → 6.54; 180 → 11.78). The source is a คำสั่ง, not a ประกาศ.
+- Primary sources: ป.86/2542 https://www.rd.go.th/3568.html · ข้อหารือ กค 0811/พ.5044 https://www.rd.go.th/23993.html
+- Status: settled
+- Ham: none
+
+#### ผ.2 — Buyer claim: lower of printed and computed
+- Finding: Seller owes value × rate; buyer claims the lower of printed and computed (ป.86 ข้อ 4(6) ว.3, ข้อ 10). RC: check the anomaly and materiality of the document under ม.82/5(2) before cutting the claim. The built behaviour in this note ("larger gap → block the claim, request cancel and reissue") is stronger than RC allows; research supports warn and ask, not auto-reject beyond rounding.
+- Primary sources: ป.86/2542 https://www.rd.go.th/3568.html · ม.80–82 https://www.rd.go.th/5206.html
+- Status: pending evidence
+- Ham: none
+
+#### ผ.3 — Multi-sheet invoice totals on last sheet
+- Finding: Total value and VAT appear once, on the last sheet (ป.86/2542 ข้อ 9); RC adds that ป.86 states the multi-sheet conditions and what each sheet shows.
+- Primary sources: ป.86/2542 https://www.rd.go.th/3568.html
+- Status: settled
+- Ham: none
+
+#### ผ.4 — No mandated per-line or per-total VAT
+- Finding: True for the statute and ป.86. Ruling 691 concerns an abbreviated tax invoice, so it does not prove total computation for every full-invoice case. Same open facet as item 1.
+- Primary sources: กค 0706/พ./691 https://www.rd.go.th/30745.html · ป.86/2542 https://www.rd.go.th/3568.html
+- Status: product choice
+- Ham: follows item 1 / D-01-1; no Ham outcome recorded.
+
+**Implementation consequences (mock not changed in this session):**
+- No mock file named by the research for items 1–3 and ผ.1–4. Item 2: built per rule B, unchanged; flag the possible 0.01 difference. Item 3: keep exact satang until a portal test. ผ.2: purchase-side compare should warn and ask rather than block the claim (stronger behaviour in the Outcome above is not supported by RC).

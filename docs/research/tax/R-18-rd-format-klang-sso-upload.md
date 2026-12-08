@@ -119,3 +119,85 @@ Ham must rule on:
   R-13.
 - No hard-coded layouts: store layout definitions as versioned data with source URL and retrieval date.
 - Spec §6.7: replace "RD Prep Format กลาง for ภ.พ.30" with the findings above; mark SSO and ภ.พ.30 items as pending live tests.
+
+### Accountant research 2026-12
+
+Research of 2026-12-07/08 on the accountant questions (`คำถามถึงนักบัญชี-TEAS.docx`), mapped on 2026-12-08.
+Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 2026-12-08) · CS = `TEAS2\agy-out\CLOSURE-SUMMARY-9-GROUPS.md` ·
+RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
+MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
+Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
+Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+"D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
+
+| Item | Maps to | Status |
+|---|---|---|
+| 80 | D-18-1 · R-18 | pending evidence |
+| 81 | D-18-2 · R-18 | pending evidence |
+| 82 | D-18-3 · R-18 | pending evidence |
+| 83 | D-18-4 · R-18 | pending evidence |
+| ผ.74 | S-18-1 · R-18 | settled |
+| ผ.75 | S-18-2 · R-18 | settled |
+| ผ.76 | S-18-3 · R-18 | pending evidence |
+| ผ.77 | S-18-4 · R-18 | pending evidence |
+
+#### 80 — ยื่น ภ.ง.ด.3/53 ออนไลน์ ไฟล์ใด
+- Finding: ไฟล์รูปแบบกลาง V2.0 (ส่วนต่อ SWC) ผ่าน RD Prep mapping; ต้องมีเทมเพลตจริงและทดสอบอัปโหลด.
+- Primary sources: https://www.rd.go.th/fileadmin/user_upload/WHT/Download/FormatPND3V2_0.pdf; https://www.rd.go.th/fileadmin/user_upload/WHT/Download/FormatPND53V2_0.pdf; https://efiling.rd.go.th/content/download/RDPrep.pdf
+- Status: pending evidence
+- Mock: frontend/src/mocks/engine/filings/index.ts:121 — today ตัวอย่าง H/D/T export → research: V2.0 + RD Prep mapping
+- Ham: D-18-1 answered: matches Rec A
+
+#### 81 — ไฟล์ของ ภ.พ.30
+- Finding: มีสองช่องทาง (กรอกเอง; ผู้ยื่นรวมนำเข้า); กรมไม่ประกาศเลย์เอาต์นำเข้า.
+- Primary sources: https://efiling.rd.go.th/rd-cms/ask; https://efiling.rd.go.th/rd-cms/askresult?iDisplay=15&question=53
+- Status: pending evidence
+- Mock: frontend/src/mocks/engine/filings/pp30.ts
+- Ham: D-18-2 answered: matches Rec A
+
+#### 82 — ส่ง สปส.1-10 ด้วยไฟล์ใด
+- Finding: 135 ตัวอักษร (2553) เทียบกับเทมเพลต .xlsx ของ e-Service; ยังไม่ยืนยัน; ต้องมีเทมเพลตจริงและทดสอบอัปโหลด.
+- Primary sources: https://www.sso.go.th/eservices/web/UserManual.pdf; https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/949575a913c647db4f68facd08402585.zip; https://www.sso.go.th/wpr/main/downloads/%E0%B9%82%E0%B8%9B%E0%B8%A3%E0%B9%81%E0%B8%81%E0%B8%A3%E0%B8%A1%E0%B8%95%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%86_category_table-list_1_154_0
+- Status: pending evidence
+- Mock: frontend/src/mocks/engine/filings/sso.ts:53 — today 135 คอลัมน์ TIS-620 (เดา) → research: ยังไม่ยืนยัน
+- Ham: D-18-3 answered: partial (Rec B stands with caveat that neither format is confirmed)
+
+#### 83 — แบบฟอร์มใหม่ปี 2568-2569
+- Finding: Form dates settled: สปส.1-10 ฉบับ 2 พ.ศ. 2568 from 1 Jan 2569; new ภ.พ.30 from 1 Mar 2569. Field-level differences between old and new forms come from MA only, not verified. Open: RD Prep minimum version 1.3.2+ for the new forms has no release note or official notice — verify before go-live.
+- Primary sources: https://rd.go.th/fileadmin/user_upload/lorkhor/newsbanner/2025/10/info_new_PP30_and_Attach_PP3031102568f.pdf; https://www.rd.go.th/fileadmin/tax_pdf/vat/2568/pp30_010968.pdf; https://www.rd.go.th/7049.html
+- Status: pending evidence
+- Mock: frontend/src/mocks/engine/filings/pp30.ts — today เลขช่อง 1–12 ตามแบบทางการ → research: ตรง
+- Ham: D-18-4 answered: matches Rec A on dates; version open
+
+#### ผ.74 — รูปแบบไฟล์กลาง V2.0
+- Finding: ปรับปรุง 16 มิ.ย. 2568; UTF-8 คั่นด้วยเส้นตั้ง; มีบรรทัดหัวและรายการ; ทศนิยม 2 ตำแหน่ง; วันที่ พ.ศ. ววดดปปปป; รหัสสาขา 6 หลัก. Caveats: Format กลาง 2.0 is the SWC / SWC-UI format, separate from the RD Prep import (MA); the ภ.ง.ด.3 spec mentions "record ไม่เกิน 3 รายการ" and the 3 and 53 column definitions must be read separately (RC).
+- Primary sources: https://www.rd.go.th/fileadmin/user_upload/WHT/Download/FormatPND3V2_0.pdf; https://www.rd.go.th/fileadmin/user_upload/WHT/Download/FormatPND53V2_0.pdf
+- Status: settled
+- Mock: frontend/src/mocks/engine/filings/index.ts
+- Ham: none
+
+#### ผ.75 — RD Prep นำเข้าไฟล์และ .rdx
+- Finding: RD Prep นำเข้าไฟล์คั่นตัวคั่นโดยจับคู่คอลัมน์ แล้วสร้าง .rdx; ระบบยื่นแบบใหม่รับเฉพาะ .rdx.
+- Primary sources: https://efiling.rd.go.th/content/download/RDPrep.pdf
+- Status: settled
+- Mock: frontend/src/mocks/engine/filings/index.ts
+- Ham: none
+
+#### ผ.76 — นำเข้า ภ.พ.30 ผู้ยื่นรวม
+- Finding: กรมไม่เผยแพร่รูปแบบนำเข้า ภ.พ.30; ต้องมีเทมเพลตจริงและทดสอบ.
+- Primary sources: https://efiling.rd.go.th/rd-cms/ask
+- Status: pending evidence
+- Mock: frontend/src/mocks/engine/filings/pp30.ts
+- Ham: none
+
+#### ผ.77 — ไฟล์ สปส. 135 ตัวอักษร
+- Finding: ตัวอย่างปี 2553 มีอยู่ แต่ยังไม่ยืนยันว่ารับปัจจุบัน; ต้องมีเทมเพลต สปส. และทดสอบอัปโหลด.
+- Primary sources: https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/949575a913c647db4f68facd08402585.zip
+- Status: pending evidence
+- Mock: frontend/src/mocks/engine/filings/sso.ts
+- Ham: none
+
+**Implementation consequences (mock not changed in this session):**
+- `frontend/src/mocks/engine/filings/index.ts` — today a sample H/D/T export → research: central format V2.0 text via RD Prep mapping to .rdx; real templates and an upload test needed (items 80, ผ.74-75).
+- `frontend/src/mocks/engine/filings/sso.ts` — today a guessed 135-column TIS-620 layout → research: 135-char (2010) vs e-Service .xlsx unconfirmed; pending live tests (items 82, ผ.77).
+- `frontend/src/mocks/engine/filings/pp30.ts` — today boxes 1-12 numbered per the official form → research: matches; no RD-published ภ.พ.30 import layout (items 81, 83, ผ.76).

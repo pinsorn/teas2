@@ -81,3 +81,61 @@ No 2020-2026 amendment touching numbering was found on the pages opened.
 - Block saving a normal invoice dated earlier than the latest issued invoice in its series (links R-17).
 - Tests: monthly reset produces unique printed numbers; cancelled number never reissued; gap report lists cancelled
   numbers as explained.
+
+### Accountant research 2026-12
+
+Research of 2026-12-07/08 on the accountant questions (`คำถามถึงนักบัญชี-TEAS.docx`), mapped on 2026-12-08.
+Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 2026-12-08) · CS = `TEAS2\agy-out\CLOSURE-SUMMARY-9-GROUPS.md` ·
+RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
+MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
+Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
+Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+"D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
+
+| Item | Maps to | Status |
+|---|---|---|
+| 6 | D-03-1 | product choice |
+| 7 | D-03-2 | product choice |
+| ผ.10 | S-03-1 | settled |
+| ผ.11 | S-03-2 | product choice |
+| ผ.12 | S-03-3 | pending evidence |
+| ผ.13 | S-03-4 | settled |
+
+#### 6 — Invoice-number gap: error or report
+- Finding: Serial number required (ม.86/4(3)); cancelled number stays marked ยกเลิก and is never reused (ป.86/2542 ข้อ 25). ฉบับ 89 contains no gap rule (ข้อ 14 is system security). A gap is not an offence by itself; an unexplained gap draws scrutiny. Month-end gap report, each gap explained.
+- Primary sources: ม.85–86 https://www.rd.go.th/5208.html · ประกาศ VAT 89 https://www.rd.go.th/3374.html · ป.86/2542 https://www.rd.go.th/3568.html
+- Status: product choice
+- Ham: D-03-1 answered: matches Rec B (warning plus explanation). Consistent with Ham 2026-10-18 "a cross-month revise keeps its number": a revise creates no gap.
+
+#### 7 — Number series per branch
+- Finding: ม.86 ว.3 issue per establishment confirmed. No source requires a separate running series per branch. Uniqueness key issuer + establishment + document type + series + number; one series per establishment by default. Research leans to B (default); the key shape of Rec A stays valid.
+- Primary sources: ม.85–86 https://www.rd.go.th/5208.html · ป.86/2542 https://www.rd.go.th/3568.html · ประกาศ VAT 89 https://www.rd.go.th/3374.html
+- Status: product choice
+- Ham: D-03-2 partial: research does not prove the "mandatory" reading of Rec A (leans B). Consistent with SP4.2 Q-D6 (Ham 2026-10-27, interim: branch fixed at 00000 until SP-R rules; both answers become a setting).
+
+#### ผ.10 — Serial number; book number only if books
+- Finding: Serial number on tax invoice, DN and CN; book number only if books are used (ม.86/4(3), 86/9, 86/10).
+- Primary sources: ม.85–86 https://www.rd.go.th/5208.html
+- Status: settled
+- Ham: none
+
+#### ผ.11 — Per-establishment issue; full invoices in sequence
+- Finding: ม.86 ว.3 issue per establishment; ruling 9254: full invoices issued in the order already issued. RC: establishment is a legal dimension; a rule for separate series or restart is not shown by the sources it read. MA warns that 9254 is cited for numbering; this note's spot check quotes it as confirming sequence.
+- Primary sources: ม.85–86 https://www.rd.go.th/5208.html · ข้อหารือ กค 0811/พ.9254 https://www.rd.go.th/25290.html · ประกาศ VAT 89 https://www.rd.go.th/3374.html
+- Status: product choice
+- Ham: follows D-03-2 (a setting); no Ham outcome beyond the Q-D6 holding rule.
+
+#### ผ.12 — Monthly reset; series by customer or cash/credit
+- Finding: Primary text supports it: ruling 11941 (monthly reset and customer-type series allowed if every invoice is complete) and ruling 4076 (cash and credit series allowed; says nothing about reset), both opened in this note. RC did not confirm them from its own sources and grades ผ.11–12 จำกัด, so not locked; implement as a tenant setting. ฉบับ 89 ข้อ 4 concerns splitting reports, not numbering.
+- Primary sources: กค 0811/พ./11941 https://www.rd.go.th/25210.html · กค 0811/พ./4076 https://www.rd.go.th/25038.html · ประกาศ VAT 89 https://www.rd.go.th/3374.html
+- Status: pending evidence
+- Ham: none
+
+#### ผ.13 — Cancelled number stays; noted at reissue
+- Finding: Cancelled number stays in the series, marked ยกเลิก, kept with its copy, never reused, noted in the output-tax report of the replacement month (ป.86/2542 ข้อ 25).
+- Primary sources: ป.86/2542 https://www.rd.go.th/3568.html
+- Status: settled
+- Ham: none; consistent with "a reissue takes a new number in the new period; cancelled numbers stay" (SP4.2) and with the 2026-10-18 ruling.
+
+**Implementation consequences (mock not changed in this session):**
+- No mock file named by the research for these items. Number-gap audit (RP3) is already built; warning plus explanation is acceptable. Branch series: no change, both answers stay a setting.

@@ -77,3 +77,78 @@ Ham must rule on:
 - Input VAT posting: in the month of the RD receipt date only; block earlier months; RD receipt number required.
 - Tests: paid 20 Sep, remitted 7 Oct → October ภ.พ.30; non-registered company + foreign SaaS → no ภ.พ.36; non-registered +
   foreign consulting → ภ.พ.36, no credit; absorbed WHT increases the base.
+
+### Accountant research 2026-12
+
+Research of 2026-12-07/08 on the accountant questions (`คำถามถึงนักบัญชี-TEAS.docx`), mapped on 2026-12-08.
+Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 2026-12-08) · CS = `TEAS2\agy-out\CLOSURE-SUMMARY-9-GROUPS.md` ·
+RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
+MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
+Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
+Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+"D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
+
+| Item | Maps to | Status |
+|---|---|---|
+| 45 | none · R-07 | settled — mock differs |
+| 46 | D-07-1 · R-07 | settled |
+| 47 | none · R-07 | settled — mock differs |
+| 48 | none · R-07 | settled — mock differs |
+| ผ.50 | S-07-1 · R-07 | settled — mock differs |
+| ผ.51 | S-07-2 · R-07 | settled — mock differs |
+| ผ.52 | S-07-3 · R-07 | settled — mock differs |
+| ผ.53 | S-07-4 · R-07 | settled |
+
+#### 45 — Filing deadlines shown (paper and online) [cross-cutting: all returns]
+- Finding: Use the FR §2 deadline table, base and online columns, before the holiday shift. The online extension is a separate dated parameter: the MoF notice covers returns due 1 Feb 2567 to 31 Jan 2570 and applies only to returns filed and paid online; no extension past 31 Jan 2570 found as of 6 Dec 2569. FR §2 rows (base / online): ภ.ง.ด.1, 2, 3, 53 = 7th of next month / 15th; ภ.ง.ด.54 under ม.70 = 7 days from month-end of the payment / 15 days; ภ.ง.ด.54 under ม.70 ทวิ = 7 days from month-end of profit remittance / 15 days; ภ.พ.30 = 15th / 23rd; ภ.พ.36 (ม.83/6 payer) = 7 days from month-end of payment / 15 days; ภ.ง.ด.50 = 150 days after period end / 158 days; ภ.ง.ด.51 = 2 months after month 6 / 2 months 8 days; ภ.ง.ด.1ก and 1ก พิเศษ = within Feb next year / 8 Mar; ภ.ง.ด.2ก and 3ก = within Jan next year / 8 Feb. 8 Mar 2570 for tax year 2569 stays unconfirmed (item 53, not in this range).
+- Primary sources: FR §2 table cites ประกาศ 24 ก.ค. 2544 ข้อ 2–3 https://www.rd.go.th/2625.html · ประกาศออนไลน์ฉบับรวม https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mofexpandfornet7A.pdf · วันสุดท้ายตรงวันหยุด https://www.rd.go.th/39808.html · ม.58 https://www.rd.go.th/5937.html · ประกาศ 2 พ.ย. 2526 https://www.rd.go.th/2619.html · ม.70 and 70 ทวิ https://www.rd.go.th/5939.html
+- Status: settled — mock differs
+- Ham: none. RC grades 45 แก้ (split 2ก/3ก from 1ก; ภ.ง.ด.54 base by ม.70 vs ม.70 ทวิ); HB §4 settles it.
+
+#### 46 — ภ.พ.36 input VAT credit month
+- Finding: The credit is claimed in the month the ภ.พ.36 is filed and the RD receipt obtained (ป.104 ข้อ 5); ruling กค 0706(กม.07)/พ./868 (not "0811/868") supports an additional ภ.พ.30 for the receipt month and says ค.10 alone is not an additional return; the receipt counts as a tax invoice (ม.86/14).
+- Primary sources: ป.104/2544 https://www.rd.go.th/3549.html · กค 0706(กม.07)/พ./868 https://www.rd.go.th/25561.html · ม.83-84 https://www.rd.go.th/5207.html
+- Status: settled
+- Ham: D-07-1 answered: matches Rec A (lock to the remittance month). Gemini's later-month option stays unsourced.
+
+#### 47 — ภ.พ.36 base when payer bears WHT
+- Finding: Base = full fee before WHT; the tax the payer bears is added into the base (ป.104/2544 ข้อ 4; R-07 reads it as iterated to convergence). Vector (HB §7): net 100,000, payer bears 15% in full, base 117,647.06 (= 100,000 / 0.85), WHT 17,647.06, VAT 7% = 8,235.29 (RC ข้อ 47 same). The "once" wording of DECISIONS D-06-1 describes a different mode: tax added once, first-round tax only (DEC example: base 10,300, tax 309, payee nets 9,991). R-07 (b) and S-07-3 say the method belongs with R-06 / D-06-1. Not picked here.
+- Primary sources: ป.104/2544 ข้อ 4 https://www.rd.go.th/3549.html · ป.7/2528 (D-06-1 evidence) https://www.rd.go.th/3616.html · ป.96/2543 (D-06-1 evidence) https://www.rd.go.th/3558.html
+- Status: settled — mock differs
+- Ham: interim item answered (2026-10-17 group 06 "Still [SP-R]": ภ.พ.36 gross-up base): base is the gross-up, not the line net. Ham to choose: how R-06 / D-06-1 "once" (first-round tax added once, 10,300 / 309 / 9,991 in the DEC example) and the in-full formula (100,000 / 0.85 = 117,647.06) relate to the ภ.พ.36 base; both formulas listed, none chosen.
+
+#### 48 — VES-registered provider: ภ.พ.36 still due
+- Finding: RC: a payer registered for VAT in Thailand still remits ภ.พ.36 on a foreign e-service where the provider is registered under VES; check the VES status apart from an ordinary Thai-registered seller. MASTER adds that a seller with a Thai VAT registration issuing a full tax invoice removes the ภ.พ.36 duty (MASTER only; RC says to check separately).
+- Primary sources: ม.83/6 https://www.rd.go.th/5207.html · RD e-Service guide https://www.rd.go.th/fileadmin/user_upload/lorkhor/newsbanner/2021/09/220964-about_eservice.pdf#page=2 · แบบและคำแนะนำ ภ.พ.36 https://www.rd.go.th/fileadmin/tax_pdf/vat/2568/pp36_010968.pdf
+- Status: settled — mock differs
+- Ham: none.
+
+#### ผ.50 — ภ.พ.36 liability and due date
+- Finding: Liability arises when the fee is paid (ม.78/1(3)); filing due day 7 after the payment month, day 15 online (MoF ฉบับ 7 ข้อ 1.6(2)), valid for returns due to 31 Jan 2570, a dated parameter.
+- Primary sources: ประกาศออนไลน์ฉบับรวม https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mofexpandfornet7A.pdf · ป.104/2544 https://www.rd.go.th/3549.html · แบบ ภ.พ.36 https://www.rd.go.th/fileadmin/tax_pdf/vat/2568/pp36_010968.pdf
+- Status: settled — mock differs
+- Ham: none.
+
+#### ผ.51 — ภ.พ.36 scope by payer registration
+- Finding: Since 1 Sep 2564 a VAT-registered payer remits on e-services and other services; a non-registered payer remits only on non-electronic services (ม.83/6 as amended by Act 53). R-07 test: non-registered company + foreign SaaS means no ภ.พ.36.
+- Primary sources: ม.83/6 https://www.rd.go.th/5207.html · RD e-Service guide https://www.rd.go.th/fileadmin/user_upload/lorkhor/newsbanner/2021/09/220964-about_eservice.pdf#page=2
+- Status: settled — mock differs
+- Ham: none.
+
+#### ผ.52 — ภ.พ.36 base: absorbed WHT added
+- Finding: Base is the full fee before WHT; WHT the payer absorbs is added by iteration (ป.104/2544 ข้อ 4). See item 47 for the vector and the open once / in-full question.
+- Primary sources: ป.104/2544 https://www.rd.go.th/3549.html
+- Status: settled — mock differs
+- Ham: interim item answered (2026-10-17 group 06 "Still [SP-R]": ภ.พ.36 gross-up base) — same as item 47.
+
+#### ผ.53 — Penalties not input VAT; unregistered payer cost
+- Finding: Penalties and surcharges are not input VAT; a payer that is not VAT-registered bears the ภ.พ.36 VAT as cost.
+- Primary sources: ม.87-90 https://www.rd.go.th/5209.html · ม.82/3-82/5 https://www.rd.go.th/5206.html
+- Status: settled
+- Ham: none.
+
+**Implementation consequences (mock not changed in this session):**
+- `frontend/src/mocks/engine/filings/pp36.ts` — today `dueDate` reuses the ภ.พ.30 `dueDateOf`, so the ภ.พ.36 shows the 15th instead of the 7th (paper); no online column → research: 7th paper / 15th online as dated parameters, holiday shift applied after (items 45, ผ.50)
+- `filings/pp30.ts` (`dueDateOf`), `filings/pnd-wht.ts` (`pndDue`), `filings/pnd1a.ts` (`due`), `filings/cit.ts` — today paper dates only; no online column, no holiday shift, no ภ.ง.ด.2ก/3ก, no ม.70 / ม.70 ทวิ split → research: FR §2 table (item 45)
+- `filings/pp36.ts` (`pp36RowOf`) — today base = line net (100,000, VAT 7,000); skips ภ.พ.36 for any payee flagged `vatDRegistered`; builds a row for any payer and service type → research: gross-up base per payer mode (Ham to choose, see item 47); VES-registered provider with a VAT-registered Thai payer still files; scope split by payer registration (items 47, 48, ผ.51, ผ.52)
+- `filings/pp30.ts` (`pp36VatOf`) — today claims the ภ.พ.36 of the payment month in the next ภ.พ.30 = remittance month → research: same (item 46)

@@ -99,3 +99,61 @@ Ham must rule on:
   revenue M, output VAT M+1; same with tax invoice in M → output VAT M; construction advance received in year 1 → CIT revenue
   year 1 (pending (b)).
 - Spec §6.5 G1 / §5.12: cite ม.65 วรรคสอง and ท.ป.1/2528; remove any implication that issuing an invoice books revenue.
+
+### Accountant research 2026-12
+
+Research of 2026-12-07/08 on the accountant questions (`คำถามถึงนักบัญชี-TEAS.docx`), mapped on 2026-12-08.
+Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 2026-12-08) · CS = `TEAS2\agy-out\CLOSURE-SUMMARY-9-GROUPS.md` ·
+RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
+MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
+Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
+Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+"D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
+
+| Item | Maps to | Status |
+|---|---|---|
+| 37 | D-11-1 | pending evidence |
+| 38 | D-11-2 | product choice |
+| 39 | D-11-3 | product choice |
+| ผ.38 | S-11-1 | settled |
+| ผ.39 | S-11-2 | settled |
+| ผ.40 | S-11-4 | settled |
+
+#### 37 — Customer advances outside ป.73/2541
+- Finding: TFRS for NPAEs: advance before delivery or performance is a liability, not revenue. Tax: goods revenue follows delivery (กค 0706/10573); services by progress. CIT treatment depends on contract type; no ruling found for ordinary deposits. Keep a year-end review flag.
+- Primary sources: ม.65–76 https://www.rd.go.th/5939.html · กค 0706/10573 https://www.rd.go.th/36183.html · TFRS for NPAEs https://acpro-std.tfac.or.th/standard/2/-NPAEs · ป.73/2541 https://www.rd.go.th/3580.html
+- Status: pending evidence
+- Ham: D-11-1 partial: matches Rec A for the books; the tax side stays open (Weak).
+
+#### 38 — Automatic ป.73/2541 tax adjustment
+- Finding: Construction advances are CIT revenue on receipt; lump-sum rent and long-term service advances are revenue in the first period or spread (services up to 10 years). The result depends on the contract, so a manual adjustment on the ภ.ง.ด.50 working paper with a warning is a product decision.
+- Primary sources: ป.73/2541 https://www.rd.go.th/3580.html · ม.65–76 https://www.rd.go.th/5939.html
+- Status: product choice
+- Ham: D-11-2 answered: matches Rec B (manual in v1); remains a product choice.
+
+#### 39 — Service billing document before payment
+- Finding: Settled kernel: ม.78/1(1), service VAT arises on payment or earlier tax invoice or use; a ใบแจ้งหนี้ only bills. RC: use of the service before payment must be considered as a fact. Open: making ใบแจ้งหนี้ the default document, with a warning before an early tax invoice, is a product choice. Test: service done in M, paid in M+1, billing note only → revenue M, output VAT M+1; with a tax invoice in M → VAT M.
+- Primary sources: ม.77–79 https://www.rd.go.th/5205.html · ม.85–86 https://www.rd.go.th/5208.html
+- Status: product choice
+- Ham: D-11-3 answered on the kernel: matches Rec A; the default-document design stays a product choice.
+
+#### ผ.38 — Accrual basis for companies
+- Finding: ม.65 ว.2 and ท.ป.1/2528 ข้อ 2: accrual basis for companies and juristic partnerships; method change needs DG approval; no cash basis for SMEs. RC: separate CIT accrual, accounting standard recognition and VAT.
+- Primary sources: ม.65–76 https://www.rd.go.th/5939.html · ท.ป.1/2528 https://www.rd.go.th/3480.html
+- Status: settled
+- Ham: none
+
+#### ผ.39 — Revenue at delivery, not invoice date
+- Finding: Goods revenue when risks and rewards pass, normally delivery, independent of the invoice date (กค 0706/10573, ruling on its own facts); issuing an invoice is not the revenue event. Test: delivered 28 Dec, invoiced 10 Jan → revenue December.
+- Primary sources: กค 0706/10573 https://www.rd.go.th/36183.html · TFRS for NPAEs https://acpro-std.tfac.or.th/standard/2/-NPAEs
+- Status: settled
+- Ham: none
+
+#### ผ.40 — Construction and long-term advances
+- Finding: ป.73/2541 ข้อ 1(1)(ก): construction advances are CIT revenue on receipt; ข้อ 2(1)(ก): lump-sum rent or long-term service advances are revenue in the start period or spread over the contract (services up to 10 years).
+- Primary sources: ป.73/2541 https://www.rd.go.th/3580.html
+- Status: settled
+- Ham: none (D-11-2 relates; see item 38)
+
+**Implementation consequences (mock not changed in this session):**
+- No mock file named by the research for these items. Item 39: services billed before payment default to ใบแจ้งหนี้ with a warning before an early tax invoice (design choice). Item 38: manual adjustment in v1.

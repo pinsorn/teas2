@@ -135,3 +135,162 @@ Ham must rule on:
 - 50 ทวิ: stable per-return row number assigned before filing; checkbox from return type; no "ภ.ง.ด.1" box.
 - Due-date table as data (7th / 15th, holiday roll); the 15th rule expires with returns due 31 Jan 2570.
 - Spec §6.2 I7: add the payer-class predicate and the e-WHT flag.
+
+### Accountant research 2026-12
+
+Research of 2026-12-07/08 on the accountant questions (`คำถามถึงนักบัญชี-TEAS.docx`), mapped on 2026-12-08.
+Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 2026-12-08) · CS = `TEAS2\agy-out\CLOSURE-SUMMARY-9-GROUPS.md` ·
+RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
+MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
+Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
+Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+"D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
+
+| Item | Maps to | Status |
+|---|---|---|
+| 17 | D-06-1 · R-06 | product choice |
+| 18 | D-06-2 · R-06 | settled — mock differs |
+| 19 | D-06-3 · R-06 | settled |
+| 20 | D-06-4 · R-06 | settled — mock differs |
+| 21 | D-06-5 · R-06 | product choice |
+| 22 | none · R-06 | settled — mock differs |
+| 23 | none · R-06 | pending evidence |
+| 24 | P-08 · R-06 | settled — mock differs |
+| 25 | P-11 · R-06 | settled — mock differs |
+| 26 | P-09 · R-06 | product choice |
+| ผ.21 | S-06-1 · R-06 | settled |
+| ผ.22 | S-06-2 · R-06 | settled |
+| ผ.23 | S-06-3 · R-06 | settled — mock differs |
+| ผ.24 | S-06-4 · R-06 | settled |
+| ผ.25 | S-06-5 · R-06 | settled |
+| ผ.26 | S-06-6 · R-06 | pending evidence |
+| 77 | none · R-06 (also R-12) | product choice |
+
+#### 17 — ออกภาษีให้ครั้งเดียว จำนวนที่ออก
+- Finding: "ครั้งเดียว" = บวกจำนวนคงที่ A เข้าฐานหนึ่งครั้ง ผู้รับรับส่วนที่เหลือ. A = ภาษีรอบแรก, B = 10,000, r = 3% → ฐาน 10,300, ภาษี 309, ผู้รับสุทธิ 9,991. "ตลอดไป" (in full) = N/(1−r): 10,000 → 10,309.28, ภาษี 309.28. อธิบายทั้งสองสูตรให้ Ham เลือกค่าเริ่มต้นของช่อง A; ไม่เลือกแทน. STATUS ยังรอ Ham เรื่องสูตร gross-up-once.
+- Primary sources: https://www.rd.go.th/3616.html (ป.7/2528); https://www.rd.go.th/3558.html (ป.96/2543); https://www.rd.go.th/3479.html (ท.ป.4/2528)
+- Status: product choice
+- Mock: frontend/src/mocks/engine/wht.ts — today `grossup_once` = round(B×(1+r)) (เฉพาะกรณี A = ภาษีรอบแรก) → research: A เป็นช่องกำหนดได้; ค่าเริ่มต้นเป็นของ Ham
+- Ham: D-06-1 answered: partial (law settles the "once" meaning; Rec B "field defaulted to first-round tax" stays Ham's choice)
+
+#### 18 — ใช้ 1% ผ่านธนาคารทันทีหรือไม่
+- Finding: กฎกระทรวง 402 ให้หัก 1% กับการจ่าย 1 ม.ค. 2569 ถึง 31 ธ.ค. 2570 ผ่านช่องทางธนาคาร ม.3 ปัณรส เท่านั้น; ท.ป.371/2569 แก้ ท.ป.4/2528 ตาม MA/consolidated text, Rimi ไม่ได้เปิดเนื้อหา 371 เอง (ธงเปิด); ท.ป.371/2569 text not opened by the mapper (RC cites it via ท.ป.4 consolidated). ต้องมีแฟลก e-WHT + ขอบเขตประเภทเงินได้.
+- Primary sources: https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mr402.pdf; https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/tp371A.pdf; https://www.rd.go.th/5951.html (ม.3 ปัณรส); https://www.rd.go.th/3479.html
+- Status: settled — mock differs
+- Mock: frontend/src/mocks/fixtures/wht-types.ts — today ไม่มีแฟลก e-WHT, ไม่มี 1% → research: อัตรา 1% เมื่อจ่ายผ่านช่องทางธนาคาร ภายในช่วงวันที่
+- Ham: D-06-2 answered: matches Rec A
+
+#### 19 — แก้รายการ ม.ค.-ต.ค. 2569 ที่หักปกติ
+- Finding: ห้ามคำนวณใหม่อัตโนมัติ; เก็บยอดที่หักและนำส่งจริง; แสดงแฟลกรายการที่เข้าข่ายให้ตัดสินใจ. MA ล้าสมัยข้อนี้. ตัวเลขประกอบ: 100,000 หัก 3,000 vs 1,000 ต่างกัน 2,000.
+- Primary sources: https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mr402.pdf; https://www.rd.go.th/5937.html (ม.50, 52)
+- Status: settled
+- Mock: — (ไม่มีพฤติกรรมเทียบเท่า)
+- Ham: D-06-3 answered: matches Rec (flag only, no auto-recalculate button)
+
+#### 20 — หัก 1% ผ่านธนาคาร ยังลง ภ.ง.ด.3/53 และ 50 ทวิ
+- Finding: เมื่อนำส่งผ่าน e-WHT สำเร็จ ไม่ต้องลงบรรทัด ภ.ง.ด.3/53 และไม่ออก 50 ทวิ; การลงซ้ำ = ยื่นซ้ำ (duplicate filing ไม่ใช่ "ผิดกฎหมาย" แต่ต้องแก้). Only for a successful e-WHT remittance; an ordinary transfer or an unsuccessful item keeps the normal ภ.ง.ด.3/53 + 50 ทวิ flow (RC). กฎกระทรวง 402 scope per item 18.
+- Primary sources: https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mr402.pdf; https://www.rd.go.th/5951.html; https://www.rd.go.th/5937.html
+- Status: settled — mock differs
+- Mock: frontend/src/mocks/engine/wht.ts; frontend/src/mocks/engine/wht-certificates.ts; frontend/src/mocks/engine/filings/pnd-wht.ts — today ลงบรรทัดและออก 50 ทวิ ตามปกติ → research: ข้ามบรรทัด/ไม่ออก 50 ทวิ เมื่อ e-WHT สำเร็จ
+- Ham: D-06-4 answered: reverses Rec B ("file as usual")
+
+#### 21 — ดอกเบี้ยที่จ่ายให้บุคคลธรรมดา
+- Finding: กรณีทั่วไป 15% แบบ ภ.ง.ด.2 (10,000 → 1,500) ยืนยันแบบมีเงื่อนไข; ดอกเบี้ยบางประเภทยกเว้น/อัตราอื่น. ขอบเขต v1 ตาม D-06-5 เป็นทางเลือกผลิตภัณฑ์.
+- Primary sources: https://www.rd.go.th/5937.html; https://www.rd.go.th/3479.html
+- Status: product choice
+- Mock: frontend/src/mocks/fixtures/wht-types.ts — today INT-IND 15% ภ.ง.ด.2 → research: ตรงกรณีทั่วไป; ประเภทยกเว้นอยู่นอก v1 ถ้า Rec B
+- Ham: D-06-5 answered: partial (general 15% confirmed; v1 scope per Rec B remains Ham's)
+
+#### 22 — ตารางประเภทเงินได้และอัตรา
+- Finding: ตารางต้องแก้ตามอัตราและแบบที่ยืนยัน (ผ.21–22): ผูกผู้จ่ายนิติบุคคลกับบางประเภท; ม.40(2) บุคคลธรรมดา → ภ.ง.ด.1; เพิ่มเงื่อนไขขอบเขตต่อแถว. ถ้อยคำเฉพาะแถวดู RC ข้อ 22.
+- Primary sources: https://www.rd.go.th/3479.html; https://www.rd.go.th/5937.html
+- Status: settled — mock differs
+- Mock: frontend/src/mocks/fixtures/wht-types.ts — today 16 types, ไม่มีเงื่อนไขผู้จ่าย → research: ตารางมีเงื่อนไขผู้จ่าย/ขอบเขต
+- Ham: none
+
+#### 23 — ช่องลำดับที่และเล่มที่ใน 50 ทวิ
+- Finding: ยังไม่มีหลักฐานว่าเว้นว่าง ลำดับที่/เล่มที่ ได้ตามกฎหมาย; ผ.26 ว่าลำดับที่ = ลำดับในแบบ ภ.ง.ด. ซึ่งรู้หลังออก. ออกแบบเลขเอกสารผูกข้อ 45/53.
+- Primary sources: https://www.rd.go.th/3171.html (ประกาศ 62)
+- Status: pending evidence
+- Mock: frontend/src/kit/paper/WhtCertificatePaper.tsx:104 — today เว้นว่างลำดับที่ → research: ยังไม่ยืนยันว่ายอมรับ
+- Ham: none
+
+#### 24 — หักกลบหรือตัดเงินล่วงหน้ากับใบแจ้งหนี้
+- Finding: การหักกลบถือเป็นการจ่าย จึงต้องหัก ณ ที่จ่ายตามปกติ; P-08 ที่ปฏิเสธการหักกลบ/ตัดล่วงหน้าของบิลที่มี WHT ไม่ตรง.
+- Primary sources: https://www.rd.go.th/5937.html (ม.50); https://www.rd.go.th/3580.html (ป.73/2541)
+- Status: settled — mock differs
+- Mock: frontend/src/mocks/engine/settlement-records.ts:160 — today refuses netting → research: อนุญาต พร้อมหัก WHT
+- Ham: interim item answered (P-08)
+
+#### 25 — มัดจำ/เงินล่วงหน้าผู้ขายต้องหักหรือไม่
+- Finding: ป.73/2541 ข้อ 1: เงินล่วงหน้าที่เป็นค่าตอบแทน → หักตอนจ่าย (20,000 × 3% = 600); มัดจำที่คืนได้ → ไม่หัก; ตรวจตามสัญญา.
+- Primary sources: https://www.rd.go.th/3580.html; https://www.rd.go.th/5937.html
+- Status: settled — mock differs
+- Mock: frontend/src/mocks/engine/settlement-records.ts — today prepayment PV ไม่ลง WHT → research: หักเมื่อเป็นค่าตอบแทน
+- Ham: interim item answered (P-11)
+
+#### 26 — วงเงินตัดส่วนต่างและค่าธรรมเนียมธนาคาร
+- Finding: กฎหมายไม่กำหนด; เป็นนโยบายระบบ. ค่าตั้งต้น 100.00 (ค่าธรรมเนียมธนาคาร) / 1.00 (ปัดเศษ) เป็นทางเลือกของ Ham.
+- Primary sources: — (RC ข้อ 26 นโยบาย)
+- Status: product choice
+- Mock: frontend/src/mocks/engine/locks.ts:109 — today 100.00 / 1.00 → research: ใช้ได้เป็นค่าตั้งต้น ปรับได้
+- Ham: interim item answered (P-09)
+
+#### ผ.21 — อัตราหัก ณ ที่จ่ายหลัก
+- Finding: เช่า 5%; วิชาชีพ จ้างทำของ บริการ ส่งเสริมการขาย 3%; โฆษณา 2%; ขนส่ง เบี้ยประกันวินาศภัย 1%; รางวัล 5%; ม.40(2),(3) จ่ายบริษัท 3%; มูลนิธิ 10%.
+- Primary sources: https://www.rd.go.th/3479.html; https://www.rd.go.th/5937.html
+- Status: settled
+- Mock: frontend/src/mocks/fixtures/wht-types.ts — today ตรงส่วนใหญ่ → research: ยืนยัน
+- Ham: none
+
+#### ผ.22 — ผู้จ่ายที่ผูกพันและแบบที่ใช้
+- Finding: ค่าเช่า วิชาชีพ จ้างทำของ โฆษณา บริการ ผูกเฉพาะผู้จ่ายนิติบุคคล; รางวัล/นักแสดงผูกทุกผู้จ่าย; ม.40(2) ให้บุคคลธรรมดาใช้ ม.50(1) แบบ ภ.ง.ด.1.
+- Primary sources: https://www.rd.go.th/3479.html; https://www.rd.go.th/5937.html
+- Status: settled
+- Mock: frontend/src/mocks/fixtures/wht-types.ts — today ไม่มีเงื่อนไขผู้จ่าย → research: เพิ่มเงื่อนไข (ดูข้อ 22)
+- Ham: none
+
+#### ผ.23 — ภ.ง.ด.3/53 และแบบรายปี
+- Finding: ภ.ง.ด.3 = บุคคลธรรมดา (ม.40(5)–(8)), ภ.ง.ด.53 = นิติบุคคล, รายเดือน; รายปี 1ก (ภ.ง.ด.1ก พิเศษ ก.พ.), 2ก/3ก ม.ค.; ไม่ใช่เส้นตายเดียว. MA ล้าสมัย.
+- Primary sources: https://www.rd.go.th/5937.html; https://www.rd.go.th/2619.html (ประกาศ 2 พ.ย. 2526)
+- Status: settled — mock differs
+- Mock: frontend/src/mocks/engine/filings/pnd-wht.ts; frontend/src/mocks/engine/filings/pnd1a.ts — today กำหนดเดียว (pndDue 7; 1ก สิ้น ก.พ.) → research: กำหนดต่างกันตามแบบ
+- Ham: none
+
+#### ผ.24 — ออกให้ตลอดไปกับครั้งเดียว
+- Finding: ตลอดไป = คำนวณซ้ำจนไม่มีภาษีเพิ่ม; ครั้งเดียว = บวกจำนวนคงที่ครั้งเดียว; ผู้รับรับที่เหลือ. ป.7/2528 ข้อ 2–3; ป.96/2543 ข้อ 1(7)–(8) ตัวอย่าง 6.
+- Primary sources: https://www.rd.go.th/3616.html; https://www.rd.go.th/3558.html
+- Status: settled
+- Mock: frontend/src/mocks/engine/wht.ts — today `grossup_once` รองรับเฉพาะ A = ภาษีรอบแรก → research: A ตั้งได้ (ดูข้อ 17)
+- Ham: none
+
+#### ผ.25 — ฐานกฎหมายของ 1% ผ่านธนาคาร
+- Finding: กฎกระทรวง 402 จ่าย 1 ม.ค. 2569 ถึง 31 ธ.ค. 2570 ช่องทางธนาคาร ม.3 ปัณรส เท่านั้น; ท.ป.371/2569 แก้ ท.ป.4.
+- Primary sources: https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mr402.pdf; https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/tp371A.pdf
+- Status: settled
+- Mock: —
+- Ham: none
+
+#### ผ.26 — หนังสือรับรอง 50 ทวิ และกำหนดยื่น
+- Finding: แบบตามประกาศ 62 ออก 2 ฉบับ; ความหมาย "ลำดับที่", ช่องติ๊ก 7 ช่อง และกำหนดยื่นออนไลน์ยังไม่ยืนยันครบ; ผูกข้อ 45/53.
+- Primary sources: https://www.rd.go.th/3171.html
+- Status: pending evidence
+- Mock: frontend/src/kit/paper/WhtCertificatePaper.tsx — today 2 ฉบับ → research: ตรง; ที่เหลือรอหลักฐาน
+- Ham: none
+
+#### 77 — Opening VAT / WHT payables and clearing
+- Finding: No statute prescribes a program step. Practice: open prior-month input / output VAT and WHT payables by month and form, clear them when the tax is paid, with payment evidence. Posting straight to a control account by JV conflicts with the internal rule that uses document or kernel channels. Options A-D remain Ham's.
+- Primary sources: none cited in research (practice question)
+- Status: product choice
+- Mock: frontend/src/mocks/engine/opening.ts:20 and filings/pp30.ts:144 — today plain trial-balance lines with no way to clear → research: add a clearing workflow.
+- Ham: product choice; interim item answered (2026-10-17 group 06 "OB tax payables", direction only)
+
+**Implementation consequences (mock not changed in this session):**
+- `frontend/src/mocks/engine/wht.ts` — today `grossup_once` = round(B x (1+r)) only; no e-WHT 1% flag → research: field A for "once" (items 17, ผ.24); 1% e-WHT with channel flag and category scope (items 18, ผ.25).
+- `frontend/src/mocks/engine/wht-certificates.ts`, `frontend/src/mocks/engine/filings/pnd-wht.ts` — today e-WHT payments are still listed and certified → research: no ภ.ง.ด.3/53 line and no 50 ทวิ after a successful e-WHT remittance (item 20).
+- `frontend/src/mocks/fixtures/wht-types.ts` — today 16 types without payer-class conditions → research: payer predicate and scope per row (items 21, 22, ผ.21-22).
+- `frontend/src/mocks/engine/filings/pnd-wht.ts`, `filings/pnd1a.ts` — today one due-date rule → research: due dates per form (item ผ.23).
+- `frontend/src/mocks/engine/settlement-records.ts` — today netting / prepayment of a WHT bill refused (P-08), prepayment PV posts no WHT (P-11) → research: offset counts as payment; advance that is consideration is withheld at payment (items 24, 25).
+- `frontend/src/kit/paper/WhtCertificatePaper.tsx` — today "ลำดับที่" / "เล่มที่" left blank → research: not proven acceptable (items 23, ผ.26).
+- Payer-bears-tax mode (item 47): in-full gross-up 100,000/0.85 = 117,647.06 vs D-06-1 'once' (10,300 / 309 / 9,991) — Ham to choose; see R-07 note item 47 and HAM-RULINGS-2026-12.md.
+- Opening VAT / WHT payables (item 77): `frontend/src/mocks/engine/opening.ts`, `filings/pp30.ts` — plain trial-balance lines, no clearing path → add a clearing workflow (Ham chooses the path).

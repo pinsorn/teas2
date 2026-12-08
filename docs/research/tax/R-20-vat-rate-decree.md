@@ -88,3 +88,55 @@ belongs with R-08 and needs its own source.
 - Expiry alert ahead of 2027-09-30; adding a new row must need no code change.
 - Tests: tax point 2027-09-30 → 7%; tax point 2027-10-01 with no new row → blocked with a clear message.
 - Spec §6.6: cite 807 from the Gazette, not secondary sites.
+
+### Accountant research 2026-12
+
+Research of 2026-12-07/08 on the accountant questions (`คำถามถึงนักบัญชี-TEAS.docx`), mapped on 2026-12-08.
+Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 2026-12-08) · CS = `TEAS2\agy-out\CLOSURE-SUMMARY-9-GROUPS.md` ·
+RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
+MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
+Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
+Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+"D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
+
+| Item | Maps to | Status |
+|---|---|---|
+| 41 | D-20-1 · R-20 | pending evidence |
+| 42 | D-20-2 · R-20 | settled |
+| ผ.44 | S-20-1 · R-20 | settled — mock differs |
+| ผ.45 | S-20-2 · R-20 | settled |
+| ผ.46 | S-20-3 · R-20 | pending evidence |
+
+#### 41 — VAT rate after 30 Sep 2570, no decree
+- Finding: RC (แก้): the 7% rate to 30 Sep 2570 under พ.ร.ฎ. 807 is confirmed; ม.80 states 10.0, and the Gemini 9% + 1% fallback has no legal basis. So no default row after the expiry; block posting with a tax point after 30 Sep 2570 until an operator enters the new decree; expiry alert before 2570-09-30.
+- Primary sources: ม.80 https://www.rd.go.th/5206.html · พ.ร.ฎ. 807 https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/dc807.pdf · พ.ร.ฎ. 646 https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/dc646.pdf
+- Status: pending evidence
+- Ham: D-20-1 answered: matches Rec B (no default row) as a design consequence; legal rate after expiry stays open.
+
+#### 42 — CN/DN: original invoice rate or own date
+- Finding: FR §1: an adjustment of the original transaction takes the rate of that transaction and refers to the original invoice; if the rate changes, check the transitional clause of the instrument. CS group 8: keep answer A and cite ม.82/9–82/10 and ม.86/9–86/10. MASTER 42 is stale and not used. RC grades 42 จำกัด; HB §4 settles it.
+- Primary sources: ม.82/9–82/10 https://www.rd.go.th/5206.html · ม.86/9–86/10 https://www.rd.go.th/5208.html
+- Status: settled
+- Ham: D-20-2 answered: matches Rec A (inherit the original rate); Rec was Weak, now backed by FR and CS.
+
+#### ผ.44 — VAT rate 7% to 30 Sep 2570
+- Finding: 7% (6.3% under ม.80 as reduced plus 1/9 local) for liability arising 1 Oct 2560 to 30 Sep 2570, พ.ร.ฎ. 807 (Gazette เล่ม 143 ตอนที่ 50 ก, 23 Aug 2569, effective 1 Oct 2569).
+- Primary sources: พ.ร.ฎ. 807 Gazette https://ratchakitcha.soc.go.th/documents/126052.pdf · same text https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/dc807.pdf · RD explanation https://www.rd.go.th/59935.html
+- Status: settled — mock differs
+- Ham: none.
+
+#### ผ.45 — ม.80 states 10.0; rate by tax point
+- Finding: RC (แก้): ม.80 states ร้อยละ 10.0; the 9% + 1% formula has no source; the decree text keys the rate to the date VAT liability arises (tax point), not the print date (R-20 spot check; DEC S-20-2).
+- Primary sources: ม.80 https://www.rd.go.th/5206.html · พ.ร.ฎ. 807 https://ratchakitcha.soc.go.th/documents/126052.pdf
+- Status: settled
+- Ham: none.
+
+#### ผ.46 — Rate decree history 646 to 807
+- Finding: Decree list 646, 669, 684, 715, 724 (to 30 Sep 2566), 780, 790, 799, 807; no 2022 decree. RC grade จำกัด: 646 and 807 are confirmed; the continuous date range of every other decree must be checked from the real decree before the system uses history rows. R-20 rendered page 1 of 715, 724, 780, 790, 799 and read 669; 684 not shown as checked.
+- Primary sources: RD decree register https://www.rd.go.th/1603.html · พ.ร.ฎ. 646 https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/dc646.pdf · พ.ร.ฎ. 669 https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/dc669.pdf · พ.ร.ฎ. 715 https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/dc715.pdf
+- Status: pending evidence
+- Ham: none.
+
+**Implementation consequences (mock not changed in this session):**
+- `frontend/src/mocks/engine/vat.ts` (`RATE_BP` S7 = 700) — today a flat 7% with no dates, no expiry block, no history rows → research: effective-dated table from 2017-10-01 to 2027-09-30, lookup by tax-point date, block posting after 2570-09-30 with an expiry alert (items 41, ผ.44, ผ.45, ผ.46)
+- `frontend/src/mocks/engine/notes.ts` — today CN/DN VAT uses the flat rate of the line tax code → research: when the dated table exists, read the rate from the referenced original invoice (item 42)

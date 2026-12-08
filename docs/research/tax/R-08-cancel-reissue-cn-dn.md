@@ -85,3 +85,83 @@ Opened 2026-10-14; law stated as of 2026-10-14. gemini.md URLs unwrapped from `g
   reason when issued in the next month; buyer TIN/branch copied from the original.
 - Tests: paper reissue keeps the original date; e-tax reissue uses today's date and prints "ลงวันที่" of the original;
   CN issued two months after the event is warned/blocked.
+
+### Accountant research 2026-12
+
+Research of 2026-12-07/08 on the accountant questions (`คำถามถึงนักบัญชี-TEAS.docx`), mapped on 2026-12-08.
+Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 2026-12-08) · CS = `TEAS2\agy-out\CLOSURE-SUMMARY-9-GROUPS.md` ·
+RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
+MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
+Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
+Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+"D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
+
+| Item | Maps to | Status |
+|---|---|---|
+| 27 | D-08-1 | product choice |
+| 28 | D-08-2 | pending evidence |
+| 29 | D-08-3 | product choice |
+| 30 | none (O-3 CN reason wording) | pending evidence |
+| 31 | none | pending evidence |
+| ผ.27 | S-08-1 | settled |
+| ผ.28 | S-08-2 | pending evidence |
+| ผ.29 | S-08-3 | settled |
+| ผ.30 | S-08-4 | settled |
+
+#### 27 — Cumulative CN cap vs original invoice
+- Finding: ป.80/2542 states no monetary cap. ม.86/10 lets the note cite original value, correct value and difference, so a total above the original is illogical by nature. A cumulative cap and residual handling across several notes is a program consistency rule: soft block with override and reason, labelled a design rule. Built: per-line credit cap G3 (ADR-0002 context).
+- Primary sources: ป.80/2542 https://www.rd.go.th/3574.html · ม.85–86 https://www.rd.go.th/5208.html
+- Status: product choice
+- Ham: D-08-1 answered: matches Rec A (soft block, design rule). No recorded Ham outcome on the cap itself.
+
+#### 28 — Cancel a wrong paper receipt
+- Finding: ป.86/2542 ข้อ 25 is a tax-invoice rule; receipts (ใบรับ) have separate provisions (ม.105 ทวิ ff.) that RC says must be read. No primary rule found for a paper receipt. Mirroring the invoice procedure (recall, ยกเลิก mark, new number, reference) is a control practice. Checked against Ham 2026-10-16 (D-13 settlements are records without a legal series): unrelated.
+- Primary sources: ป.86/2542 https://www.rd.go.th/3568.html · ม.105 ทวิ–จัตวา https://www.rd.go.th/5203.html
+- Status: pending evidence
+- Ham: D-08-2 partial: no primary rule yet; Rec A (Weak) stands as a control rule.
+
+#### 29 — CN/DN dated after event month + 1
+- Finding: Settled kernel: ม.86/9–10, issue in the event month or, when necessary, the next month; a later note may need an additional return (RC: judged case by case). Open: warn and require a necessity reason vs hard block is a product choice (Rec A: warn).
+- Primary sources: ม.85–86 https://www.rd.go.th/5208.html · ป.80/2542 https://www.rd.go.th/3574.html
+- Status: product choice
+- Ham: D-08-3 answered on the kernel: matches Rec A (warn and require a reason). Consistent with Ham 2026-10-18 "a cross-month revise keeps its number": numbering of a revise is unrelated to the note's date check.
+
+#### 30 — Reason wording printed on CN/DN
+- Finding: Grounds in ม.82/9–10 and notice ฉบับ 82 are separate from the text that ม.86/9–10 requires on the note. MA lists extra reasons (CN: price calculated too high, short quantity, service contract cancelled or not provided, refund of advance or deposit, statutory compensation; DN: price calculated too low, service beyond agreement), but they are unverified against the notice: RC did not check them. Built list: RETURN, PRICE_REDUCTION, DISCOUNT, SERVICE_SHORT, PRICE_INCREASE, QTY_EXCESS, OTHER.
+- Primary sources: ม.85–86 https://www.rd.go.th/5208.html · ม.80–82 https://www.rd.go.th/5206.html · ฉบับ 195 https://www.rd.go.th/48267.html
+- Status: pending evidence
+- Ham: none (no D-xx; research finding for list O-3 "CN reason wording")
+
+#### 31 — Mixed correction: one note or CN + DN
+- Finding: CN (ม.82/10) and DN (ม.82/9) are different documents with different effects; no source or ป.80/2542 clause allows one note with both increasing and decreasing lines. Separate CN and DN, rule-B VAT each. Open: showing several grounds net in one signed note needs contract-specific evidence (RC); also: product choice (Ham, signed combined note).
+- Primary sources: ม.85–86 https://www.rd.go.th/5208.html · ป.80/2542 https://www.rd.go.th/3574.html · ม.80–82 https://www.rd.go.th/5206.html
+- Status: pending evidence
+- Ham: consistent with ADR-0002 (2026-10-16): research agrees with separate CN + DN. Signed combined note stays Ham's choice; no D-xx.
+
+#### ผ.27 — Cancel and reissue a paper invoice
+- Finding: Recall original, mark ยกเลิก, keep with the copy, new number, original date, wording ป.86/2542 ข้อ 25(3), note in the report of the reissue month, no deadline (ruling 9254). RC: confirmed for paper.
+- Primary sources: ป.86/2542 https://www.rd.go.th/3568.html · ข้อหารือ กค 0811/พ.9254 https://www.rd.go.th/25290.html
+- Status: settled
+- Ham: none
+
+#### ผ.28 — E-signed invoice replacement
+- Finding: Certificate-signed e-tax replacement: no recall, new number, date of the new preparation, wording "ฉบับใหม่แทนฉบับเดิมเลขที่ ... ลงวันที่ ..", noted in the report of the replacement month (2023 notification ข้อ 6). RC: for e-tax, compare the channel's file submission and reference-data rules.
+- Primary sources: 2023 notification https://rd.go.th/fileadmin/user_upload/kormor/newlaw/pae_TaxInvoiceA.pdf · RD 02-2566 https://www.rd.go.th/fileadmin/user_upload/tortor/standard/STD-02-2566_Data_Retention_V01.00.0000.pdf
+- Status: pending evidence
+- Ham: none
+
+#### ผ.29 — CN/DN grounds, contents, reporting month
+- Finding: Grounds ม.82/9–10; contents ม.86/9–10 plus buyer TIN and branch from 2558 for registered buyers (ฉบับ 194, 195); issue in event month or next when necessary; one note may cite several invoices (ป.80/2542 ข้อ 4); seller reports in issue month, buyer in receipt month.
+- Primary sources: ม.85–86 https://www.rd.go.th/5208.html · ป.80/2542 https://www.rd.go.th/3574.html · ฉบับ 195 https://www.rd.go.th/48267.html
+- Status: settled
+- Ham: none
+
+#### ผ.30 — Address correction by strike-through
+- Finding: Strike-through only after an official address change and within 1 year (ป.86/2542 ข้อ 12). Edit lock after issue; the official change is the only signed correction.
+- Primary sources: ป.86/2542 https://www.rd.go.th/3568.html
+- Status: settled
+- Ham: none
+
+**Implementation consequences (mock not changed in this session):**
+- `frontend/src/mocks/fixtures/reason-codes.ts` — today 7 codes (Thai wording, OTHER prints typed text) → research: extend only after the notice text is read (item 30; MA's extra reasons unverified).
+- `frontend/src/mocks/engine/corrections.ts` — holds the CN/DN plan (items 29, 30, 31) → research: warn plus necessity reason for a late note; keep separate CN and DN.

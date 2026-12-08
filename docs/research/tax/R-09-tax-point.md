@@ -80,3 +80,61 @@ Opened 2026-10-14; law stated as of 2026-10-14. gemini.md URLs unwrapped from `g
 - Same-day consolidation profile only for same buyer + same kind + paid on the spot.
 - Tests: deposit 30 % then delivery → VAT on 30 % then 70 %; hire-purchase instalment unpaid on due date still creates
   liability; retention release → zero VAT.
+
+### Accountant research 2026-12
+
+Research of 2026-12-07/08 on the accountant questions (`คำถามถึงนักบัญชี-TEAS.docx`), mapped on 2026-12-08.
+Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 2026-12-08) · CS = `TEAS2\agy-out\CLOSURE-SUMMARY-9-GROUPS.md` ·
+RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
+MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
+Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
+Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+"D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
+
+| Item | Maps to | Status |
+|---|---|---|
+| 32 | D-09-1 | product choice |
+| 33 | D-09-2 | pending evidence |
+| 34 | P-10 | settled — mock differs |
+| ผ.31 | S-09-1 | settled |
+| ผ.32 | S-09-2 | settled — mock differs |
+| ผ.33 | S-09-3 | settled |
+
+#### 32 — Special tax points: automatic or manual
+- Finding: ม.78–78/3 and กฎกระทรวง 189 give special tax points (utilities, intangibles, vending machines, credit-card payments); consignment and booking have contract-specific conditions. The spot check in this note did not open them; RC grades the matter a policy choice. Defer behind a manual tax-point override.
+- Primary sources: ม.77–79 https://www.rd.go.th/5205.html
+- Status: product choice
+- Ham: D-09-1 supports Rec B (defer, manual override); remains a product choice.
+
+#### 33 — Delivery note as use of service
+- Finding: Ruling 6743 treats made-to-order work as a service; a delivery note and billing without payment did not itself create the tax point. Facts matter: issue of a tax invoice or actual use earlier still creates it (ม.78/1(1)). Keep the use date as its own field.
+- Primary sources: กค 0706/พ./6743 https://www.rd.go.th/32686.html · ม.77–79 https://www.rd.go.th/5205.html
+- Status: pending evidence
+- Ham: D-09-2 partial: matches Rec B (not automatic, manual use-date field), but the ruling is fact-specific so the legal point is not closed.
+
+#### 34 — VAT on customer deposits and advances
+- Finding: Deposits, advances and booking money linked to the price are taxable when received (ป.73/2541 ข้อ 2; ม.78/1(1)), with an invoice at receipt and deduction at the final invoice. Exceptions: returnable containers, rent deposits meeting ป.74/2541 conditions. Retention money: VAT on the gross progress payment, none on release. Test: 30% deposit then delivery → VAT on 30% then on 70%. MA example: receipt 10,700 → output VAT 700.
+- Primary sources: ป.73/2541 https://www.rd.go.th/3580.html · ป.74/2541 https://rd.go.th/3578.html · ม.77–79 https://www.rd.go.th/5205.html
+- Status: settled — mock differs
+- Ham: interim item P-10 answered, REVERSED: the built default (no VAT on a deposit, tax point open) is wrong. Not a conflict with a recorded ruling.
+
+#### ผ.31 — Tax points by sale type
+- Finding: Goods: delivery, or earlier title transfer, payment or invoice (ม.78(1)); hire-purchase: each due date or earlier payment or invoice (ม.78(2)); services: payment or earlier invoice or use (ม.78/1(1)), staged by part; invoice immediately (ม.86). Keep delivery, title, payment, invoice, due and use dates.
+- Primary sources: ม.77–79 https://www.rd.go.th/5205.html · ม.85–86 https://www.rd.go.th/5208.html
+- Status: settled
+- Ham: none
+
+#### ผ.32 — Deposits and retention money
+- Finding: Same rule as item 34 (ป.73/2541 ข้อ 2–3, ข้อ 1(2)(ข)). RC: confirm the business type and the retention conditions before applying exceptions.
+- Primary sources: ป.73/2541 https://www.rd.go.th/3580.html · ป.74/2541 https://rd.go.th/3578.html
+- Status: settled — mock differs
+- Ham: interim item P-10 answered (reversed).
+
+#### ผ.33 — Same-day consolidated invoice
+- Finding: Repeat same-kind sales to one buyer may be covered by one same-day invoice (ป.86/2542 ข้อ 1 as amended by ป.155/2560). Test profile: same buyer, same kind, paid on the spot.
+- Primary sources: ป.86/2542 https://www.rd.go.th/3568.html
+- Status: settled
+- Ham: none
+
+**Implementation consequences (mock not changed in this session):**
+- `frontend/src/mocks/engine/ledger.ts` — today the deposit is credited to CustomerDeposit with `depositAmount` and no OutputVat is posted (plan note `docs/plans/sp1c/04-finance.md` line 137) → research: output VAT and tax invoice on receipt, deducted at the final invoice; no VAT on retention release (items 34, ผ.32, P-10).

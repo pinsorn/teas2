@@ -107,3 +107,78 @@ Ham must rule on:
 - Disposal workflow: VAT per tax point, tax invoice, gain/loss on the tax basis (car excess non-deductible), add-back of
   book-over-tax depreciation in ภ.ง.ด.50.
 - Spec §6.5 G4: correct the reference "กฎกระทรวง 145" to พ.ร.ฎ. ฉบับ 145; cite ป.3/2527 ข้อ 2-3 and กค 0706/5270.
+
+### Accountant research 2026-12
+
+Research of 2026-12-07/08 on the accountant questions (`คำถามถึงนักบัญชี-TEAS.docx`), mapped on 2026-12-08.
+Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 2026-12-08) · CS = `TEAS2\agy-out\CLOSURE-SUMMARY-9-GROUPS.md` ·
+RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
+MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
+Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
+Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+"D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
+
+| Item | Maps to | Status |
+|---|---|---|
+| ข้อ 73 accelerated methods in v1 | D-16-1 | product choice |
+| ข้อ 74 depreciation in the year of sale | D-16-2 | pending evidence |
+| ข้อ 75 divisor 365 or 366 | D-16-3 | pending evidence |
+| ข้อ 76 SME 40% allowance | D-16-4 | product choice |
+| ผ.70 VAT on sale of used asset | S-16-1 | pending evidence |
+| ผ.71 tax depreciation cap, proration | S-16-2 | pending evidence |
+| ผ.72 passenger-car cap | S-16-3 | settled |
+| ผ.73 instrument is พ.ร.ฎ. 145 | S-16-4 | settled |
+
+#### 73 — Accelerated depreciation methods in v1
+- Finding: พ.ร.ฎ. 145 ม.4 วรรคสอง-สาม also allows uneven-rate GAAP methods and double-declining for ม.4(5) non-car assets; the method is fixed unless approved. Starting with straight line is a product-scope proposal; the "over 95%" claim is removed (no survey).
+- Primary sources: https://www.rd.go.th/2369.html
+- Status: product choice
+- Ham: product choice; D-16-1 answered: matches Rec A.
+
+#### 74 — Depreciation in the year of sale
+- Finding: ป.3/2527 ข้อ 3 prorates by days held in the period; there is no explicit disposal text. The 151-day example needs the purchase date, sale date and a stated start / end day rule. Proration to the sale date does not conflict with the catch-up rule for late registration (Ham 2026-10-17).
+- Primary sources: https://www.rd.go.th/3618.html · https://www.rd.go.th/2369.html
+- Status: pending evidence
+- Ham: D-16-2 answered: partial. The direction matches Rec A (Weak); no source closes the day-count rule.
+
+#### 75 — Day divisor 365 or 366 for depreciation
+- Finding: RD examples for 1 ธ.ค. 2527 and 2539 (both 366-day years) use 31/365 = 8,493.15; the short-period example uses 90/365 = 24,657.53; a full year = 100,000 (500,000 × 20%), never × 366/365. Only a partial period spanning 29 ก.พ. has no direct source. Not urgent.
+- Primary sources: https://www.rd.go.th/3618.html · https://www.rd.go.th/828.html · https://www.rd.go.th/2369.html
+- Status: pending evidence
+- Ham: D-16-3 answered: matches Rec A (365) except the case spanning 29 ก.พ.
+
+#### 76 — SME accelerated wear allowance (40%)
+- Finding: ม.4 จัตวา-ฉ give a tax-only initial allowance (40% for machinery, equipment and computers, 25% for factory buildings, per MA ข้อ 76; RC confirms 40% / 25% by asset class) to taxpayers with fixed assets (excluding land) up to 200M and up to 200 employees (thresholds fixed assets ≤ 200M / employees ≤ 200 per MA and the question text; RC asks to verify eligibility); the test differs from the CIT SME test. Book depreciation stays straight line; the allowance is an ภ.ง.ด.50 adjustment. Whether TEAS 2 automates it is scope.
+- Primary sources: https://www.rd.go.th/2369.html
+- Status: product choice
+- Ham: D-16-4 answered: partial. Matches Rec B (manual adjustment); the own source pass the Rec asked for is now done by RC / MA.
+
+#### ผ.70 — VAT on sale of a registrant's used asset
+- Finding: Taxable sale at 7% on the price (market value if unreasonably low, ม.79/3) with a full tax invoice; no VAT for assets used solely in an exempt activity (กค 0702/พ./4939); assets held at deregistration are a deemed sale (กค 0706/5270). Exempt or mixed-use assets need a case check.
+- Primary sources: https://www.rd.go.th/5205.html · https://www.rd.go.th/43190.html · https://www.rd.go.th/31905.html · https://www.rd.go.th/23883.html
+- Status: pending evidence
+- Ham: none.
+
+#### ผ.71 — Tax depreciation cap and day proration
+- Finding: Tax depreciation = lower of the พ.ร.ฎ. 145 cap and the book rate (ป.3/2527 ข้อ 2); 500,000 × 20% × 31/365 = 8,493.15; 90/365 for a short period; at least 1 baht; hire purchase limited to instalments due. The 29 ก.พ.-spanning partial period remains open.
+- Primary sources: https://www.rd.go.th/3618.html · https://www.rd.go.th/2369.html · https://www.rd.go.th/828.html
+- Status: pending evidence
+- Ham: none.
+
+#### ผ.72 — Passenger-car cap of 1,000,000
+- Finding: Depreciable cost of a passenger car is capped at 1,000,000 (พ.ร.ฎ. 145 ม.5), car-rental excepted. Selling a car above 1M: deductible cost = 1,000,000 − depreciation taken (กค 0706/5270). The old 500,000 in ป.3/2527 is superseded.
+- Primary sources: https://www.rd.go.th/2369.html · https://www.rd.go.th/31905.html
+- Status: settled
+- Ham: none.
+
+#### ผ.73 — Instrument is พ.ร.ฎ. 145, not a ministerial regulation
+- Finding: The instrument is พ.ร.ฎ. (ฉบับที่ 145) พ.ศ. 2527. Correct SP0 §6.5 G4, which says "กฎกระทรวง 145".
+- Primary sources: https://www.rd.go.th/2369.html
+- Status: settled
+- Ham: none.
+
+**Implementation consequences (mock not changed in this session):**
+- `frontend/src/mocks/engine/assets.ts:33-50` — today monthly depreciation, days / days-in-month → research: days / 365 capped at the full-year amount; partial period spanning 29 ก.พ. open (ข้อ 75, ผ.71).
+- `frontend/src/mocks/engine/assets.ts:38` — today the disposal month is prorated to the sale day → research: same direction, day-count rule unproven (ข้อ 74).
+- `frontend/src/mocks/engine/assets.ts` — straight line only → research: same for v1 (ข้อ 73, 76).
+- `docs/specs/SP0-charter.md` §6.5 G4 — fix the "กฎกระทรวง 145" reference (ผ.73).

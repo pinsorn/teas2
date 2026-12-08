@@ -1,0 +1,297 @@
+# Ham rulings needed — accountant research 2026-12
+
+Research of 2026-12-07/08 on the 83 accountant questions (ข้อ 1–83) and ผ.1–ผ.77 (`คำถามถึงนักบัญชี-TEAS.docx`), mapped on 2026-12-08 on `docs/sp-r`.
+Rimi's final review (FR) is primary, per Ham 2026-12-08. Nothing here changes a recorded ruling: every recorded Ham outcome stays as it is until Ham answers.
+This file lists only what Ham decides: conflicts with a recorded ruling, the payer-bears-tax formula question, product choices, the open D-points the research now answers, and the interim items it answers.
+How to answer: reply per id with an option letter, or "confirm". D-point rows use the letters of [DECISIONS.md](DECISIONS.md) (A / B / C); rows without a D-id use the questionnaire letters of [ACCOUNTANT-QUESTIONS.md](ACCOUNTANT-QUESTIONS.md) (ก / ข / ค / ง). Full rows of every question: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md).
+
+Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 2026-12-08) · CS = `TEAS2\agy-out\CLOSURE-SUMMARY-9-GROUPS.md` ·
+RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
+MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
+
+Counts: conflicts 2 · payer-bears-tax 1 · product choices 30 · D-points to confirm 53 · interim items 17 · pending evidence 42.
+
+## 1. Conflicts with a recorded Ham ruling
+
+### 60 — ภ.ง.ด.1 และ สปส.1-10 งวดเดือนใด
+
+- **Status in the crosswalk:** conflicts with a Ham ruling.
+- **Recorded ruling:** "2026-10-18 group 07: work period = pay-date month (keep)."
+- **Research:** ภ.ง.ด.1 follows the month of the actual transfer (ม.50(1), 52); SSO follows the month the wage fell due (ม.47 วรรคสาม: late pay is deemed paid on the due date). For on-time pay both give the same answer; they differ only for late pay. The mock uses the scheduled pay date (`documentDate`) for both forms, so SSO is right and ภ.ง.ด.1 is wrong whenever pay slips into the next month. Store three fields: work month, wage due date, actual pay date. The SSO e-Payment extension of 7 working days (wage months ม.ค. 2568 – ธ.ค. 2572) is a separate parameter.
+  Vectors ([ACCOUNTANT-VECTORS.md](ACCOUNTANT-VECTORS.md)): **V-11** wage due 30 ก.ย., paid late on 3 ต.ค. → ภ.ง.ด.1 งวด ต.ค. (actual transfer), SSO due 15 ต.ค. (deemed paid on the due date); the mock puts ภ.ง.ด.1 in ก.ย. today. **V-12** wage due 5 ต.ค., paid on time → ภ.ง.ด.1 งวด ต.ค., SSO due 15 พ.ย. (same answer in the mock).
+- **Options:**
+  - A — keep the ruling as recorded (work period = pay-date month).
+  - B — Sana's recommendation: ภ.ง.ด.1 by actual transfer date; SSO by wage due date.
+  - C — no other option is named in the research; Ham may rule in free text.
+- **Sana's recommendation:** "ภ.ง.ด.1 by actual transfer date; SSO by wage due date — keeps Ham's 2026-10-18 result for on-time pay."
+- **Still pending inside this item:** the month field in the สปส.1-10 file (pending evidence; HB §4).
+- **Evidence:** [ม.50(1) และ 52](https://www.rd.go.th/5937.html) · [พ.ร.บ.ประกันสังคม ม.47](https://lawnode.org/eli/th/act/2533/act_social_security_2533/section/47) · [SSO act, page 14](https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/44f803b3b47fc4ff34da59410ae8680c.pdf#page=14) · [e-Payment notice](https://ratchakitcha.soc.go.th/documents/54509.pdf) · RC ข้อ 60 แก้; HB §4, §6; FR §1.
+- **Mock:** `frontend/src/mocks/engine/filings/pnd1.ts`
+
+### 72 — Wrong-side balances in the DBD balance sheet
+
+- **Status in the crosswalk:** conflicts with a Ham ruling.
+- **Recorded ruling:** "2026-10-18 group 08: aging default = due date; a cross-month revise keeps its number; wrong-side balances, DBD gross profit, outstanding PO residual and per-item control lines kept as built."
+- **Research:** an overdraft is a liability (form 2 line 3.1 "เงินเบิกเกินบัญชี…"); a debit-balance payable is an asset when it is a prepayment or a claim; no netting; check per party or item. The mock keeps a wrong-side balance negative in its own section. Sana's review (HB §3) calls the Red Alert overstated: it is presentation, and Ham approved "kept as built" on 2026-10-18.
+- **Options:**
+  - A — keep the ruling as recorded (wrong-side balances kept as built).
+  - B — Sana's recommendation: keep the ledger as built; reclassify wrong-side balances only in statement presentation (overdraft as a liability, debit payable as an asset where it is a prepayment or claim, no netting).
+  - C — no other option is named in the research; Ham may rule in free text.
+- **Sana's recommendation:** "keep the ledger as built; reclassify wrong-side balances only in statement presentation."
+- **Still pending inside this item:** none named in the packet.
+- **Evidence:** [DBD notice 2566](https://www.dbd.go.th/storage/law/63ed8d68-5f29-46c3-94e8-669f0cea5438.pdf) · [TFRS for NPAEs](https://acpro-std.tfac.or.th/standard/2/-NPAEs) · RC ข้อ 72 ยืนยันแก่นการนำเสนอ; MA ข้อ 72; HB §3, §6; DBD fs note line 3.1.
+- **Mock:** `frontend/src/mocks/engine/reports/balance-sheet.ts:27`
+
+## 2. Payer bears the tax: R-06 / D-06-1 "once" vs item 47 "in full"
+
+Question: when the payer bears the WHT, is the amount added to the base "in full" (iterated) or "once" (a fixed amount added once)? Items 17 (D-06-1, product choice) and 47 (settled — mock differs) use two different formulas. Research lists both and picks neither (HB §3: "Do not pick between 'once' and 'in full'"); there is no Sana recommendation.
+
+| Formula | Case | Base | WHT | Payee nets | ภ.พ.36 VAT 7% |
+|---|---|---|---|---|---|
+| **In full** (item 47; HB §7 / ACCOUNTANT-VECTORS V-03) | net 100,000.00, 15% borne by the payer in full | 100,000.00 / 0.85 = 117,647.06 | 17,647.06 | 100,000.00 | 8,235.29 |
+| **Once** (R-06 / D-06-1; ป.7/2528 ข้อ 3–4; DECISIONS example) | 10,000.00 + first-round tax 300.00 = 10,300.00, WHT 3% | 10,300.00 | 309.00 | 9,991.00 | not stated in the research |
+| **Once applied to the item-47 case** — the mapper's own arithmetic, NOT in the research | net 100,000.00 + first-round tax 15,000.00 | 115,000.00 | 17,250.00 | 97,750.00 | 8,050.00 |
+
+Note on the third row: D-19-2's option A (Gemini) carried a VAT base of 115,000 that DECISIONS labels "own construction", and D-19-2's Rec B excludes it; the research found no source for a VAT base under "once" (item 50, pending evidence).
+
+- **Options:**
+  - A — in full only (item 47 formula).
+  - B — once only (D-06-1 formula).
+  - C — both, chosen per contract; Ham states the default.
+- **Until Ham rules:** the R-07 and R-06 notes keep both formulas side by side; nothing is picked.
+- **Evidence:** item 17 — [ป.7/2528](https://www.rd.go.th/3616.html) · [ป.96/2543](https://www.rd.go.th/3558.html) · [ท.ป.4/2528](https://www.rd.go.th/3479.html); item 47 — [ป.104/2544 ข้อ 4](https://www.rd.go.th/3549.html) · [ป.7/2528](https://www.rd.go.th/3616.html) · [ป.96/2543](https://www.rd.go.th/3558.html); RC ข้อ 17, 47; HB §3, §7.
+- **Mock:** `frontend/src/mocks/engine/wht.ts` (item 17) · `frontend/src/mocks/engine/filings/pp36.ts` (item 47)
+
+## 3. Product choices
+
+### 3a. Named in the brief
+
+#### 1 — VAT once on total or per line (D-01-1)
+
+- **Question:** compute invoice VAT once on the taxable total per rate, or per line?
+- **Options:** A — one rounding on the taxable total per rate; per-line VAT display-only, with a residual line so the lines sum to the total. B — per-line half-up rounding, summed (built today).
+- **Example:** 2 lines of 0.50 at 7% → 0.08 per line (0.04 + 0.04) vs 0.07 on the total of 1.00.
+- **Research settles:** both methods are legal; no text mandates per-line or per-total (ป.86/2542 ข้อ 4(6), 10); ruling 691 allows the total but RC reads it as an abbreviated-invoice ruling only; the FlowAccount / PEAK defaults are not evidence.
+- **Research leaves open:** the choice itself. A changes SP0 I2 and needs an ADR and an engine rework (DECISIONS orchestrator note); B keeps everything as built. If the total is chosen, per-line VAT becomes display-only with a residual line. Same choice as ผ.4 (§3b).
+- **Recommendation:** no recommendation (Sana: "1: no recommendation from Sana; give the options neutrally"). DECISIONS.md Rec A (Strong) predates the research; the research neither confirms nor reverses it.
+- **Evidence:** [ป.86/2542](https://www.rd.go.th/3568.html) · [กค 0706/พ./691](https://www.rd.go.th/30745.html) · RC ข้อ 1 จำกัด; HB §4; R-01 Outcome.
+- **Mock:** — (built per line, header = sum of lines)
+
+#### 2 — CN/DN VAT calculation method (D-01-2)
+
+- **Recorded ruling:** "D-01-2 rule B — CN/DN VAT = VAT delta original vs proposed, per tax code (Ham 2026-10-14)." The research does not change it.
+- **Question:** confirm rule B, or revisit?
+- **Options:** A — confirm rule B as recorded. B — revisit: compute VAT on the value difference (ม.86/9–10) and round; this was the superseded DECISIONS Rec A (round the magnitude, then apply the sign).
+- **Research settles:** no contradiction found; RC says "cannot certify", not "wrong"; no source forbids rule B; no source states how a note is rounded.
+- **Research leaves open:** RC cannot certify rule B as the statutory method. ม.86/9–10 show VAT on the value difference, which can differ by 0.01: original 0.50 → VAT 0.04, new 0.30 → VAT 0.02, rule B delta 0.02, against 0.20 × 7% = 0.014 → 0.01.
+- **Recommendation:** none; the research leaves it unresolved. Flag the possible 0.01 difference for Ham or the accountant.
+- **Evidence:** [ม.85–86](https://www.rd.go.th/5208.html) · [ป.80/2542](https://www.rd.go.th/3574.html) · [ป.86/2542](https://www.rd.go.th/3568.html) · RC ข้อ 2 จำกัด; HB §4; DECISIONS D-01-2.
+- **Mock:** — (built per rule B)
+
+#### 26 — Small-difference and bank-fee tolerance (P-09)
+
+- **Question:** are the tolerances for writing off small differences appropriate?
+- **Options (questionnaire):** ก — 100.00 baht per document for bank fee and small write-off, 1.00 baht rounding, each role with its own cumulative cap (built). ข — the same amounts but one combined cap per document. ค — other amounts (state per document or per year).
+- **Research settles:** the law sets no tolerance; it is system policy; the built 100.00 / 1.00 is usable as a default and adjustable.
+- **Research leaves open:** the amounts and the cap structure are Ham's choice.
+- **Recommendation:** no recommendation (P-09 carries no Rec in DECISIONS.md; the built default is kept).
+- **Evidence:** no primary source (RC ข้อ 26 นโยบาย; HB §4).
+- **Mock:** `frontend/src/mocks/engine/locks.ts`
+
+#### 44 — VAT netting entry: month-end or filing day
+
+- **Question:** when is the output-vs-input VAT netted into the VAT payable account?
+- **Options (questionnaire):** ก — on the day the ภ.พ.30 is confirmed (filing day; built). ข — at month-end of the tax month. ค — other (describe).
+- **Research settles:** no law fixes the posting date; it is a design choice (HB §3). RC notes that FlowAccount and PEAK treat the VAT closing as a period-end task separate from the payment (practice, not law).
+- **Research leaves open:** the choice. Built today: netting on the finalize day, so a payment dated before it leaves 2154 briefly in debit.
+- **Recommendation:** Sana recommends ข, a month-end VAT closing entry (no strong legal driver either way).
+- **Evidence:** [PEAK](https://app-peak-landing-page-prod.azurewebsites.net/peak-manual/financial-accounting-data/create-journal-entry/recording-sales-tax-transfer-journal-entry) · [FlowAccount](https://flowaccount.com/help-center/category/tax-management/guide-vat-management) · RC ข้อ 44 ยืนยันแนวปฏิบัติ; HB §3, §6.
+- **Mock:** `frontend/src/mocks/engine/filings/pp30.ts` · `frontend/src/mocks/fixtures/coa.ts`
+
+#### 73 — Accelerated depreciation methods in v1 (D-16-1)
+
+- **Question:** which depreciation methods does v1 support?
+- **Options:** A — straight line only in v1. B — also the methods of พ.ร.ฎ. 145 ม.4 ว.2–3.
+- **Research settles:** the decree also allows uneven-rate GAAP methods and double-declining for ม.4(5) non-car assets; a chosen method is fixed unless approved; the "over 95%" SME claim is removed (no survey).
+- **Research leaves open:** the scope; straight line first is a product proposal.
+- **Recommendation:** Rec A (DECISIONS.md, Medium); the research matches it.
+- **Evidence:** [พ.ร.ฎ. 145](https://www.rd.go.th/2369.html) · FR §1 ข้อ 73; RC ข้อ 73 นโยบาย; HB §4.
+- **Mock:** `frontend/src/mocks/engine/assets.ts` (straight line only)
+
+#### 79 — Non-calendar fiscal year support
+
+- **Question:** which release supports a fiscal year other than the calendar year?
+- **Options (questionnaire):** ก — calendar year only for now (built; other periods refused). ข — support other accounting periods (state which, and what to watch).
+- **Research settles:** legal facts only: CIT, DBD statements and the VAT 1,800,000.00 threshold follow the company's accounting period (ม.65, พ.ร.ฎ. 432 ม.5(2)); employee-side annual returns (ภ.ง.ด.1ก, 50 ทวิ) stay on the calendar year; the "over 90%" claim is removed. The research does not contradict the interim rule.
+- **Research leaves open:** the release. "Fiscal year = calendar for now" (ADR-0006 / Q-M3) is interim, not a ruling.
+- **Recommendation:** no recommendation.
+- **Evidence:** [ม.58](https://www.rd.go.th/5937.html) · [ม.65–76](https://www.rd.go.th/5939.html) · [พ.ร.ฎ. 432](https://www.rd.go.th/22646.html) · FR §1 ข้อ 79; CS กลุ่ม 9; RC ข้อ 79 จำกัด; HB §4.
+- **Mock:** `frontend/src/mocks/engine/company.ts:109` · `frontend/src/contract/platform.ts:14`
+
+### 3b. Other product choices
+
+Rec = the Rec line of DECISIONS.md where the D-point has one; "none" = no recommendation in the inputs. Letters follow §3a (D-point rows A / B; others ก / ข / ค / ง).
+
+| id | question | options | research | Rec | evidence |
+|---|---|---|---|---|---|
+| 4 | Are ม.82/16 gross-turnover registrants in TEAS 2 scope? (D-02-1) | A gate the label for them · B out of scope | A scoping choice, not a tax rule: ม.82/16 exists and bars such registrants from charging VAT or issuing tax invoices; MA says the 1.5% regime lapsed (RC did not verify). Direction matches Rec B. | B (Medium) | [ม.80–82](https://www.rd.go.th/5206.html) · [ม.85–86](https://www.rd.go.th/5208.html) · [พ.ร.ฎ. 432](https://www.rd.go.th/22646.html) · RC ข้อ 4 |
+| 6 | Invoice-number gap: error or report? (D-03-1) | A forbidden, the system prevents it · B gap report, each gap explained | No source makes a gap an offence by itself; a cancelled number stays marked ยกเลิก, never reused (ป.86/2542 ข้อ 25); ฉบับ 89 has no gap rule; no conflict with "a cross-month revise keeps its number" (2026-10-18 group 08). | B (Medium) | [ม.85–86](https://www.rd.go.th/5208.html) · [ประกาศ VAT 89](https://www.rd.go.th/3374.html) · [ป.86/2542](https://www.rd.go.th/3568.html) |
+| 7 | Number series per branch: mandatory or default? (D-03-2) | A mandatory, uniqueness key issuer + establishment + document type + series · B default only | ม.86 ว.3 requires issue per establishment; no source requires a separate running series; research leans to B. SP4.2 Q-D6 (branch column fixed at 00000 until D-03-2) is interim; both answers become a setting. | A (Medium); research leans B | [ม.85–86](https://www.rd.go.th/5208.html) · [ป.86/2542](https://www.rd.go.th/3568.html) · [ประกาศ VAT 89](https://www.rd.go.th/3374.html) |
+| 12 | Late-recorded invoice: which claim month? (P-01) | ก keep the built rule: from the month recorded to invoice month + 6, no month already filed · ข change it | The upper bound invoice month + 6 and the reason are law (ประกาศ 4 ข้อ 1); barring months already filed is a system limit, not law. Store the received date and a reason code. | none (built default: floor kept) | [ม.82/3](https://www.rd.go.th/5206.html) · [ประกาศ VAT 76](https://www.rd.go.th/3386.html) · RC ข้อ 12 จำกัด |
+| 17 | "ออกภาษีให้ครั้งเดียว": what is the fixed amount A? (D-06-1) | A first-round tax (10,300.00 / 309.00 / 9,991.00) · B a user-entered fixed amount | Law settles the meaning of "once" (ป.7/2528 ข้อ 3; ป.96/2543 ตัวอย่าง 6); "in full" = N/(1−r): 10,000.00 → 10,309.28, tax 309.28. Open: the default of field A. Linked to §2. Built: `grossup_once` = round(B × (1 + r)). | B with field A defaulted to the first-round tax (Medium) | [ป.7/2528](https://www.rd.go.th/3616.html) · [ป.96/2543](https://www.rd.go.th/3558.html) · [ท.ป.4/2528](https://www.rd.go.th/3479.html) |
+| 21 | Interest paid to individuals in v1 scope? (D-06-5) | A include "generally 15%" · B out of v1, manual | General 15% ภ.ง.ด.2 confirmed with conditions (10,000.00 → 1,500.00); exempt or other-rate interest types open. Built INT-IND 15% matches the general case. | B (Weak) | [ม.50](https://www.rd.go.th/5937.html) · [ท.ป.4/2528](https://www.rd.go.th/3479.html) |
+| 27 | Cumulative CN cap against the original invoice (D-08-1) | A enforce as a product guard (soft block, override with reason) · B no cap | ป.80/2542 states no monetary cap; ม.86/10 supports citing original value, new value and difference; a cumulative cap is an in-program consistency rule, labelled a design rule. | A (Medium) | [ป.80/2542](https://www.rd.go.th/3574.html) · [ม.85–86](https://www.rd.go.th/5208.html) |
+| 29 | CN/DN dated after event month + 1: warn or block? (D-08-3) | A warn and require a necessity reason · B hard block | Timing rule confirmed (ม.86/9–10: event month, or the next when necessary); a late note may need an additional return. Warn vs block is the product choice. No conflict with revise numbering. | A (Medium) | [ม.85–86](https://www.rd.go.th/5208.html) · [ป.80/2542](https://www.rd.go.th/3574.html) |
+| 32 | Special tax points: automatic or manual? (D-09-1) | A implement now · B defer behind a manual tax-point override | ม.78–78/3 and กฎกระทรวง 189 give special tax points (utilities, intangibles, vending machines, credit cards; consignment and booking contract-specific); the R-09 spot check did not open them; research supports deferring. | B (Medium) | [ม.77–79](https://www.rd.go.th/5205.html) · RC ข้อ 32 นโยบาย |
+| 36 | Penalty-relief estimate on a late invoice? (D-17-2) | A show an estimate (ป.81/2542 logic) · B none until the 2024–2026 orders are read | Show only the statutory penalty and surcharge rates plus a note that voluntary filers may get relief; relief depends on tax type, conditions and effective date (ท.ป.81/2542 as amended by ท.ป.369/2569). | B (Strong) | [ม.87–90](https://www.rd.go.th/5209.html) · [ท.ป.81/2542](https://www.rd.go.th/3361.html) · [ท.ป.369/2569](https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/tp369A.pdf) |
+| 38 | Automatic ป.73/2541 tax adjustment? (D-11-2) | A automatic rule · B manual adjustment in v1 | The result depends on contract type (construction advances taxed on receipt; rent or long-term service lump sums at start or spread, services up to 10 years); manual with a warning. | B (Medium) | [ป.73/2541](https://www.rd.go.th/3580.html) · [ม.65–76](https://www.rd.go.th/5939.html) |
+| 39 | Billing document for services before payment? (D-11-3) | A ใบแจ้งหนี้ default with a warning before an early tax invoice · B tax invoice at completion | VAT timing confirmed (ม.78/1(1): payment, earlier tax invoice or use); a ใบแจ้งหนี้ only bills. Making it the default document is the product choice; use of the service before payment is a fact to consider. | A (Medium) | [ม.77–79](https://www.rd.go.th/5205.html) · [ม.85–86](https://www.rd.go.th/5208.html) |
+| 43 | Split excess input VAT into refund and carry? (D-12-1) | A all-or-nothing per return · B allow a split | One signature box on the ภ.พ.30 (signed = refund, unsigned = carry; ม.84, พ.ร.ฎ. 242 ม.3); no text on a partial split either way, so all-or-nothing stays a design choice until a source appears. | A (Strong as design) | [ม.84 และ 84/1](https://www.rd.go.th/5207.html) · [พ.ร.ฎ. 242](https://www.rd.go.th/2381.html) · [แบบ ภ.พ.30](https://www.rd.go.th/fileadmin/tax_pdf/vat/2568/pp30_010968.pdf) |
+| 49 | Treaty-rate source for payments abroad (D-19-1) | A maintained per-country table, evidence before a rate under 15% · B the tenant enters the rate per payment with evidence | Never auto-apply 0% or a treaty rate; the user records treaty and residence evidence; fallback 15%, dividends 10%. | B (Medium) | [ม.70](https://www.rd.go.th/5939.html) · [ประกาศ 24 ก.ค. 2544](https://www.rd.go.th/2625.html) |
+| 59 | Account for employee deductions paid to third parties (2190) | ก one account 2190 (built) · ข one account per type · ค other | No legal answer which account; a chart-of-accounts policy. | none | no primary source (RC ข้อ 59 นโยบาย) |
+| 68 | P&L presentations supported in v1 (D-15-1) | A by nature + by function single-step (the Rec A pair, 2.1 + 2.4) · B all nine | The notice lets a company choose one of nine (ข้อ 6); no evidence which SMEs use most. The 2026-10-17 ruling "DBD P&L format 2.7" answers D-15-1 in part and is not contradicted; the open part is which other presentations v1 supports (built: class view + 2.7). | A (Medium) | [DBD notice 2566](https://www.dbd.go.th/storage/law/63ed8d68-5f29-46c3-94e8-669f0cea5438.pdf) · RC ข้อ 68 จำกัด; MA ข้อ 68 |
+| 69 | Cash-flow statement drafted in v1? (D-15-2) | A produce it · B no, attach only if the company prepared one | Optional for a limited company under TFRS for NPAEs and the DBD notice; attach to ภ.ง.ด.50 only when prepared. | B (Weak) | [DBD notice 2566](https://www.dbd.go.th/storage/law/63ed8d68-5f29-46c3-94e8-669f0cea5438.pdf) · [ภ.ง.ด.50 instructions](https://www.rd.go.th/fileadmin/tax_pdf/cit/2568/300169Ins50.pdf) · [TFRS for NPAEs](https://acpro-std.tfac.or.th/standard/2/-NPAEs) |
+| 71 | Line placement of 5100 / 5120 / 3900 | ก as built (3900 cleared into retained earnings or another line) · ข other lines, e.g. professional fees of a service firm as service cost | The statement face has one line "ต้นทุนขายหรือต้นทุนการให้บริการ", so 5100 / 5120 need a per-company mapping; 3900 is a clearing account to clear before statements are issued; blocking the close on it is an internal-control proposal, not law. | none | [DBD notice 2566](https://www.dbd.go.th/storage/law/63ed8d68-5f29-46c3-94e8-669f0cea5438.pdf) · [ภ.ง.ด.50 instructions](https://www.rd.go.th/fileadmin/tax_pdf/cit/2568/300169Ins50.pdf) |
+| 76 | SME accelerated wear allowance (40%) in v1? (D-16-4) | A in scope in v1 · B out, manual adjustment | A tax-only allowance (ม.4 จัตวา-ฉ; fixed assets up to 200M and up to 200 employees, a test different from the CIT SME test); book depreciation stays straight line; ภ.ง.ด.50 adjustment. | B (Weak) | [พ.ร.ฎ. 145](https://www.rd.go.th/2369.html) · RC ข้อ 76 |
+| 77 | Opening VAT / WHT payables: how are they cleared? | ก pay with a PV or JV that clears the opening balance directly · ข open by month and form, clear when that period's tax is paid in the program · ค file the month's return in the program retroactively · ง other | No statute prescribes a program step; practice is to open prior-month balances and clear them when the tax is paid, with payment evidence. A direct JV to a control account conflicts with the internal rule. Built: plain trial-balance lines with no way to clear. | none | no primary source (practice question; RC ข้อ 77 นโยบาย; MA ข้อ 77) |
+| 78 | Opening PIT / SSO payables (2153 / 2160): how are they cleared? | ก a plain payment voucher clears the opening balance, no return in the program · ข file ภ.ง.ด.1 and สปส.1-10 retroactively · ค other | Same principle as 77: clear through a payment path that records payment evidence and cannot duplicate payroll or tax entries; MA prefers a direct payment over back-filing. Built: no path clears it. | none | no primary source (practice question; RC ข้อ 78 นโยบาย; MA ข้อ 78) |
+| ผ.4 | No mandated per-line or per-total VAT | as item 1 (D-01-1: A total · B per line) | True for the statute and ป.86; ruling 691 concerns an abbreviated invoice only, so it does not prove total computation for every full invoice. Same open choice as item 1. | none (follows item 1) | [กค 0706/พ./691](https://www.rd.go.th/30745.html) · [ป.86/2542](https://www.rd.go.th/3568.html) |
+| ผ.11 | Per-establishment issue; full invoices in sequence | as item 7 (a setting) | ม.86 ว.3 per establishment and ruling 9254 (issue in order) confirmed; a separate series or restart rule is not shown; keep as the D-03-2 setting. | as item 7 (A; research leans B) | [ม.85–86](https://www.rd.go.th/5208.html) · [กค 0811/พ.9254](https://www.rd.go.th/25290.html) · [ประกาศ VAT 89](https://www.rd.go.th/3374.html) |
+| ผ.16 | No trace-free edits: apply to all tenants? (D-04-1) | A all tenants · B only where the sources bind | ฉบับ 89 ข้อ 12 and ป.121/2545 ข้อ 6(1)(ค) bind computerised VAT records and electronic Revenue-Code documents; scope beyond them is a design decision. D-04-1 was excluded from the accountant file; its Rec A is not contradicted. | A (Medium) | [ประกาศ VAT 89](https://www.rd.go.th/3374.html) · [ป.121/2545](https://www.rd.go.th/13489.html) · [RD 02-2566](https://www.rd.go.th/fileadmin/user_upload/tortor/standard/STD-02-2566_Data_Retention_V01.00.0000.pdf) |
+
+## 4. Open D-points the research now answers
+
+Item status is the crosswalk status. "Matches" does not close an item whose own status is pending evidence. Reverses first (bold), then partial, then matches.
+
+| D-point | item | research says | vs Rec | asked of Ham |
+|---|---|---|---|---|
+| **D-05-1** | 10 (settled — mock differs) | Two separate rights: deferral into a later ภ.พ.30 ends at invoice month + 6 (ม.82/3 ว.4, ประกาศ 4/76); past that, an additional return of the original month plus refund within 3 years of its filing deadline (ม.84/1(1)). Never a current ภ.พ.30; no single earlier-of date. | reverses the "block at the earlier" half of the Rec (keeps "show both" and "never into a current ภ.พ.30") | research reverses the "block at the earlier" half: choose |
+| **D-06-4** | 20 (settled — mock differs) | A successful e-WHT remittance means no ภ.ง.ด.3/53 line and no 50 ทวิ; keeping the line is a duplicate filing (a filing error to fix, not "illegal"). | reverses Rec B ("file and issue as usual") | research reverses Rec B: choose |
+| D-01-3 | 3 (pending evidence) | พ.ร.ฎ. 10 ม.5 exempts the baht fraction; the effect on the ภ.พ.30 / ภ.พ.36 payable and how the difference is posted are unverified. | partial (Rec C stays) | open part: effect on the returns; Rec C = keep exact satang meanwhile |
+| D-02-2 | 5 (settled) | A narrow rule exists: rubber stamp barred for the two legends of a document set where the tax invoice is not the first document (ประกาศ 39 as amended by 182); not for generic "ต้นฉบับ" or system-printed legends. | partial (Rec B) | open part: whether to state the narrow rule as law for those two legends |
+| D-03-2 | 7 (product choice) | ม.86 ว.3 requires issue per establishment; no source requires a separate running series per branch; research leans to default (B). | partial (Rec A) | open part: mandatory (Rec A) vs default; both become a setting |
+| D-04-3 | ผ.17 (pending evidence) | ม.13 ว.3: networked books must sit on a computer in the Kingdom; supports Rec A (Thailand-resident copy or inspector permission). A foreign cloud cannot be concluded from ม.13 alone. | partial (Rec A) | open part: the foreign-cloud question (SP3 Q6) |
+| D-04-4 | 9 (pending evidence) | ป.121/2545 ข้อ 7–8 name ภ.อ.11, but RC asks to separate that process from RD 02-2566 and DBD storage rules; applicability per tenant unverified. | partial (Rec A, Weak) | open part: one reminder for every company |
+| D-06-1 | 17 (product choice) | Law settles the meaning: "once" = a fixed amount A added once, payee bears the rest; "in full" = N/(1−r). The default of field A is not settled. | partial (Rec B) | open part: default of field A (Rec B = first-round tax); see §2 for the link to item 47 |
+| D-06-5 | 21 (product choice) | General 15% ภ.ง.ด.2 confirmed with conditions (10,000.00 → 1,500.00); exempt or other-rate interest types are open. | partial (Rec B) | open part: v1 scope (Rec B = out of v1, manual) |
+| D-08-2 | 28 (pending evidence) | No primary rule found for a paper receipt; ม.105 ทวิ ff. not read; mirroring the invoice procedure is a control practice. | partial (Rec A, Weak) | open part: no primary rule; Rec A stands only as a control rule |
+| D-09-2 | 33 (pending evidence) | Ruling 6743: a delivery note and billing without payment did not itself trigger VAT, but it is fact-specific; payment, an earlier tax invoice or use still create the tax point. | partial (Rec B) | open part: the legal point is not closed; Rec B = manual use-date field |
+| D-11-1 | 37 (pending evidence) | Books: liability until delivery or performance (matches Rec A); CIT treatment of advances outside ป.73/2541 by contract type is open. | partial (Rec A) | open part: the CIT side; Rec A keeps a year-end review flag |
+| D-12-1 | 43 (product choice) | The ภ.พ.30 has one signature box; no text on a partial split. All-or-nothing per return stays a design choice until a source appears. | partial (Rec A) | open part: confirm Rec A as a design choice |
+| D-14-2 | 62 (pending evidence) | Statute text (ม.65 ตรี(12), กค 0702/2531) says "ห้าปี" (Rec A = years); FR §1 ข้อ 63 says "5 รอบระยะเวลาบัญชี" (CS / MA also periods); no source rules on how a short period counts. | partial (Rec A) | years (Rec A) vs accounting periods, and short-period counting: ask Ham |
+| D-15-1 | 68 (product choice) | The notice lets a company choose one of nine presentations (ข้อ 6); no evidence which SMEs use most; the 2026-10-17 ruling (2.7) is consistent with MA and is not a conflict; it differs from the Rec A pair. | partial (Rec A) | open part: how many of the nine to build beyond 2.7 |
+| D-16-2 | 74 (pending evidence) | Proration by days held to the sale date is a reading of ป.3/2527 ข้อ 3; no explicit disposal text; the start / end day rule must be stated. | partial (Rec A, Weak) | open part: the disposal-day rule |
+| D-17-1 | 35 (pending evidence) | Dates must be kept as separate facts (confirmed); which date to print is not decided (A tax-point date vs B actual date flagged ออกล่าช้า); no reversal of Rec B proven. | partial (Rec B, Weak) | open part: the printed date (A is the literal ruling-941 directive) |
+| D-18-3 | 82 (pending evidence) | 135-character file (SSO sample of 2010) vs the e-Service .xlsx template: neither format confirmed. | partial (Rec B) | open part: Rec B (e-Service template) stands with a live upload test |
+| D-19-2 | 50 (pending evidence) | The ภ.ง.ด.54 form has only หักนำส่ง / ออกภาษีให้; a VAT base under "once" has no source. | partial (Rec B) | open part: whether to open BEAR_ONCE for ภ.ง.ด.54 (Rec B = no); see §2 |
+| D-19-3 | 51 (pending evidence) | Treaty-exempt payment: unclear; case by case, no automatic zero filing. | partial (Rec B; consistent only as an optional prompt) | open part: COR-attachment policy |
+| D-02-1 | 4 (product choice) | Scoping choice, not a tax rule; keep ม.82/16 registrants out of scope. | matches Rec B | confirm Rec B |
+| D-03-1 | 6 (product choice) | No source makes a gap an offence by itself; gap report with each gap explained. | matches Rec B | confirm Rec B |
+| D-04-2 | 8 (settled) | Floor = max of the legal clocks plus legal hold; 10 years is a policy option, not law. | matches Rec A | confirm Rec A |
+| D-05-2 | 11 (settled) | Window is invoice month + 1 to + 6; January invoice accepted in July, rejected in August; no warning at month 5. | matches Rec B | confirm Rec B |
+| D-06-2 | 18 (settled — mock differs) | Apply 1% (กฎกระทรวง 402) to payments 1 Jan 2569 to 31 Dec 2570 via the ม.3 ปัณรส bank channel only, with an e-WHT flag; ท.ป.371/2569 text not opened by the mapper. | matches Rec A | confirm Rec A |
+| D-06-3 | 19 (settled) | No automatic recalculation of Jan–Oct 2569 payments; keep actual withheld / remitted amounts and flag candidates. | matches the Rec (flag only) | confirm Rec (flag only) |
+| D-07-1 | 46 (settled) | ภ.พ.36 input-VAT credit locked to the month of remittance and RD receipt (ป.104 ข้อ 5; ruling กค 0706(กม.07)/พ./868). | matches Rec A | confirm Rec A |
+| D-08-1 | 27 (product choice) | No statutory cap; a cumulative cap is a design rule, soft block with override and reason. | matches Rec A | confirm Rec A |
+| D-08-3 | 29 (product choice) | Event month, or the next when necessary (ม.86/9–10); beyond that warn and require a necessity reason. | matches Rec A | confirm Rec A |
+| D-09-1 | 32 (product choice) | Special tax points exist by transaction type; research supports deferring behind a manual tax-point override. | matches Rec B | confirm Rec B |
+| D-10-1 | 40 (pending evidence) | Register within 30 days of crossing, VAT owed from the crossing; the two unsourced claims are not modelled until sourced (item still pending evidence). | matches Rec B | confirm Rec B |
+| D-11-2 | 38 (product choice) | The result depends on contract type; manual adjustment in v1 with a warning. | matches Rec B | confirm Rec B |
+| D-11-3 | 39 (product choice) | Service VAT timing confirmed (ม.78/1(1)); ใบแจ้งหนี้ default with a warning before an early tax invoice. | matches Rec A (timing rule only; the default-document design stays a product choice) | confirm Rec A |
+| D-13-1 | 53 (pending evidence) | 8 มี.ค. 2570 cannot be confirmed; base is end of ก.พ. 2570 (ประกาศ 2 พ.ย. 2526); keep a dated parameter (item still pending evidence). | matches Rec B | confirm Rec B |
+| D-13-2 | 54 (pending evidence) | ม.47 core amounts confirmed (60,000.00 / 60,000.00 / 30,000.00 / 30,000.00 / 60,000.00); other caps not checked (item still pending evidence). | matches Rec A | confirm Rec A |
+| D-13-3 | 55 (settled — mock differs) | Round per insured person, 50 satang up (ม.46 วรรคห้า): 82.50 → 83, 500.525 → 501, 500.49 → 500. | resolves the Rec "more" (the one-page ม.46 check is done) | confirm: round per insured person, 50 satang up |
+| D-13-4 | 56 (settled — mock differs) | Dated wage-base table (17,500.00 for 2569–2571; 20,000.00 for 2572–2574; 23,000.00 from 2575; floor 1,650.00) plus the 9-province relief at 3% each side, Dec 2568 to May 2569, by registration province. | matches Rec B | confirm Rec B |
+| D-14-1 | 61 (settled — mock differs) | "ภาษีที่ชำระขาด" = ½ × actual annual tax − ภ.ง.ด.51 tax paid, before WHT; 20% only if the estimate is short by more than 25% without reasonable cause. | matches Rec A | confirm Rec A |
+| D-14-3 | 63 (settled) | Ordinary companies: oldest loss first, capped at the period's net profit; BOI exception (separate pool). | matches Rec A | confirm Rec A |
+| D-14-4 | 64 (settled) | Show the statutory 20% plus a hint; ท.ป.81/2542 ข้อ 16 covers only the ม.67 ตรี surcharge. | matches Rec B | confirm Rec B |
+| D-15-2 | 69 (product choice) | Cash flow is optional for NPAEs; whether v1 drafts it is scope. | matches Rec B | confirm Rec B |
+| D-15-3 | 70 (pending evidence) | No newer notice found, DBD index unreadable by tooling; version stamp plus manual check (item still pending evidence). | matches Rec A | confirm Rec A |
+| D-16-1 | 73 (product choice) | Straight line first is scope; the decree also allows other methods; the "over 95%" claim is removed. | matches Rec A | confirm Rec A |
+| D-16-3 | 75 (pending evidence) | Days / 365 capped at the full-year amount (31/365 = 8,493.15; 90/365 = 24,657.53); only a partial period spanning 29 ก.พ. is open (item still pending evidence). | matches Rec A except the 29 ก.พ. case | confirm Rec A; the 29 ก.พ. case stays open |
+| D-16-4 | 76 (product choice) | The allowance is tax-only (fixed assets ≤ 200M, employees ≤ 200); manual ภ.ง.ด.50 adjustment in v1. | matches Rec B | confirm Rec B |
+| D-17-2 | 36 (product choice) | Show only statutory rates; relief depends on tax type, conditions and effective date. | matches Rec B | confirm Rec B |
+| D-18-1 | 80 (pending evidence) | Central format V2.0 files via RD Prep column mapping to .rdx; real templates and an upload test still needed (item still pending evidence). | matches Rec A | confirm Rec A |
+| D-18-2 | 81 (pending evidence) | Two channels; RD publishes no ภ.พ.30 import layout (item still pending evidence). | matches Rec A | confirm Rec A |
+| D-18-4 | 83 (pending evidence) | Form dates settled: สปส.1-10 ฉบับ 2 พ.ศ. 2568 from 1 Jan 2569; new ภ.พ.30 from 1 Mar 2569. The RD Prep minimum version 1.3.2+ for the new forms has no release note (item still pending evidence). | matches Rec A on the dates | confirm Rec A; the RD Prep version stays open |
+| D-19-1 | 49 (product choice) | Never auto-apply a treaty rate or 0%; the user records treaty and residence evidence; fallback 15%, dividends 10%. | matches Rec B | confirm Rec B |
+| D-19-4 | 52 (pending evidence) | Classify per contract (กค 0702/1626: A cloud / SaaS, B and C custom programming); default FOR-SVC 40(8) 15% is unsafe (item still pending evidence). | matches Rec C | confirm Rec C |
+| D-20-1 | 41 (pending evidence) | 7% to 30 Sep 2570 (พ.ร.ฎ. 807); no default row after expiry, block posting until the new decree is entered; the lawful rate with no decree is open (item still pending evidence). | matches Rec B | confirm Rec B |
+| D-20-2 | 42 (settled) | Adjustment notes take the rate of the original transaction; check the transitional clause of any rate decree. | matches Rec A | confirm Rec A |
+
+Not answered by the research (3 of the 56 D-points): D-01-1 and D-01-2 (asked in §3a), D-04-1 (see ผ.16 in §3b).
+
+## 5. Interim items the research answers (not rulings)
+
+The P-items and the group 06 / 07 leftovers are interim defaults, not rulings. Each row says what the research found and what is built today.
+
+| interim item | item(s) | research | built default today | asked of Ham |
+|---|---|---|---|---|
+| P-01 input-VAT claim window | 12 (product choice) | Upper bound invoice month + 6 and the reason are law; the recorded-month floor is a system limit. | claim not before the month recorded; kept; add received date and reason code | keep or drop the floor (§3b) |
+| P-02 expired window | 13 (pending evidence) | VAT to 5170 is the accounting treatment, but check the original-month refund route first; CIT deductibility of expired-window VAT is open. | gross recorded, VAT to cost 5170; kept for booking; add the refund-route check and a CIT flag | nothing now; open part in §6 |
+| P-03 vendor credit note | 14 (settled) | Buyer reduces input VAT in the month the credit note is received (ม.82/10); debit notes keep the window. | reduces input VAT in the month received | confirm the built default |
+| P-04 unclaimable VAT on an asset | 15 (pending evidence) | Capitalising into asset cost (TAS 16) is the accounting treatment; tax depreciation depends on the cause of non-claimability. | capitalised; kept for accounting | nothing now; tax side open (§6) |
+| P-05 expense-claim VAT | 16 (pending evidence) | Normal case: a full tax invoice in the company name (ม.86/4, 86/14); other ม.86/14 documents and employee-name invoices open. | claimable only on a full tax invoice in the company name; kept for the normal case | nothing now; edge documents open (§6) |
+| P-08 settling a bill with WHT-typed lines | 24 (settled — mock differs) | An offset counts as a payment, so WHT applies. | prepayment, netting and write-off of such a bill refused | confirm: the built default changes (netting allowed with WHT) |
+| P-09 bank-fee tolerance | 26 (product choice) | The law sets no tolerance; policy. | 100.00 per document, rounding 1.00; kept | see §3a item 26 |
+| P-10 deposit output VAT | 34 (settled — mock differs), ผ.32 (settled — mock differs) | VAT arises when a deposit or advance tied to the price is received (ป.73/2541 ข้อ 2; ม.78/1(1)); exceptions: returnable containers, qualifying rent deposits; retention taxed on the gross progress payment. | no output VAT posted on a deposit | confirm: the built default is reversed (output VAT and tax invoice at receipt) |
+| P-11 WHT on a vendor prepayment | 25 (settled — mock differs) | An advance that is consideration is withheld at payment; a refundable deposit is not (ป.73/2541 ข้อ 1). | no WHT on the prepayment PV | confirm: the built default changes (WHT when the advance is consideration) |
+| group 06 "Still [SP-R]": ภ.พ.36 gross-up base | 47 (settled — mock differs), ผ.52 (settled — mock differs), ผ.56 (settled) | The base is the gross-up, not the line net; in full: 117,647.06, VAT 8,235.29. | base = line net (100,000.00, VAT 7,000.00) | which formula: §2 |
+| group 06 "Still [SP-R]": donation base / line 17 | 65 (settled — mock differs) | Deduct eligible losses first, then ป.52/2537: one group at the cap → base × 2/102 (600,000.00 → 11,764.71, add back 38,235.29); both groups → 2/104 each (11,538.46). The flat 12,000 is wrong. | spent − 2% × base | confirm: the built default changes |
+| group 06 "Still [SP-R]": OB tax payables | 77 (product choice) | Practice only; no statute. | plain trial-balance lines with no way to clear | choose the clearing path: §3b item 77 |
+| group 06 "Still [SP-R]": CIT journal | 67 (settled — mock differs) | Accepted practice: Dr prepaid CIT / Cr bank on ภ.ง.ด.51 (80,000.00); at year end Dr 5600 200,000.00 / Cr prepaid 80,000.00 + 1180 30,000.00 + CIT payable 90,000.00; pay ภ.ง.ด.50 Dr payable / Cr bank. Account codes and timing are TEAS spec. | no CIT journal; the user books 5600 by JV; no CIT payable account | confirm: the built default changes |
+| group 07 "kept for now": withholding method by issue order | 57 (settled — mock differs) | Method by pay type: regular salary by the annual-estimate method, bonus incremental; not by issue order. | by issue order (m2) | confirm: the built default changes |
+| group 07 "kept for now": 2190 deductions | 59 (product choice) | No legal answer which account. | account 2190 | choose: §3b item 59 |
+| group 07 "kept for now": SSO floor per slip | 58 (pending evidence) | Not proven that the 1,650 floor applies to a mid-month joiner; if it applies it is per month per person, not per slip (1,650.00 × 5% = 82.50 → 83.00). | floor per slip | nothing now; pending evidence (§6) |
+| OB 2153 / 2160 (opening PIT / SSO payables) | 78 (product choice) | Same principle as 77; clear through a payment path with evidence; MA prefers a direct payment over back-filing. | no path clears it | choose the clearing path: §3b item 78 |
+
+Not touched by the research: P-06 and P-07 (self-approval, approval amount).
+
+## 6. Pending evidence — no decision now
+
+42 rows, all with crosswalk status pending evidence. None is treated as decided; each waits for the evidence named.
+
+| id | topic | evidence still missing |
+|---|---|---|
+| 3 | Baht-fraction exemption on returns | a portal test of the e-Filing payment page (is the satang dropped for ภ.พ.30 and ภ.พ.36?) and how the difference is posted |
+| 9 | ภ.อ.11 reminder for electronic-only storage | the ภ.อ.11 process separated from RD 02-2566 and DBD storage rules; applicability per company |
+| 13 | Expired input VAT: expense and CIT deduction | no source puts expired-window VAT into a forbidden or an allowed CIT group (ม.65 ตรี (6 ทวิ), พ.ร.ฎ. 243 by cause) |
+| 15 | Unclaimable VAT on assets: capitalise | tax base and tax depreciation by cause of non-claimability (ม.82/5(2) vs (4) and (6)) |
+| 16 | Expense claim: VAT only on full invoice | other ม.86/14 documents and employee-name invoices |
+| 23 | ช่องลำดับที่และเล่มที่ใน 50 ทวิ | proof that a blank "ลำดับที่" / "เล่มที่" is acceptable; numbering design tied to items 45 / 53 |
+| 28 | Cancel a wrong paper receipt | a primary rule for cancelling a paper receipt (ม.105 ทวิ ff. not read) |
+| 30 | Reason wording printed on CN/DN | MA's extra reasons per ฉบับ 82 (CN 5, DN 2) not checked against the notice |
+| 31 | Mixed correction: one note or CN + DN | contract evidence for a net combined signed note |
+| 33 | Delivery note as use of service | ruling 6743 is fact-specific; no general rule that a delivery note is "use" |
+| 35 | Date printed on late first invoice | which date to print on a late first invoice (ruling 941: tax-point date vs actual date) |
+| 37 | Customer advances outside ป.73/2541 | CIT treatment of advances outside ป.73/2541 by contract type |
+| 40 | Sales over 1.8M before registration | ประกาศ 57 ข้อ 12 not opened: registrant status from the ภ.พ.01 date and full pre-registration input-VAT denial unsourced |
+| 41 | VAT rate after 30 Sep 2570, no decree | the lawful VAT rate after 30 Sep 2570 if no decree is made |
+| 50 | ภ.ง.ด.54 รองรับออกภาษีให้ครั้งเดียว | a VAT base under "once" for ภ.ง.ด.54 has no source |
+| 51 | ยกเว้นตามอนุสัญญา ต้องยื่น ภ.ง.ด.54 ศูนย์หรือไม่ | RD guidance on a zero ภ.ง.ด.54 under a treaty; COR-attachment policy |
+| 52 | SaaS/คลาวด์ต่างประเทศ ประเภทเงินได้ใด | contract-by-contract classification (กค 0702/1626); no general rule for SaaS / cloud |
+| 53 | กำหนดยื่น ภ.ง.ด.1ก ออนไลน์ปี 2569 | confirmation of the online due date of ภ.ง.ด.1ก for tax year 2569 (8 มี.ค. 2570) |
+| 54 | ค่าลดหย่อนที่ v1 ต้องรองรับ | allowance caps beyond ม.47 not checked |
+| 58 | ฐานค่าจ้าง 1,650 ใช้กับเดือนที่จ่ายไม่เต็ม | proof that the 1,650 floor applies to a mid-month joiner |
+| 62 | Loss carry-forward: five years or periods | years vs accounting periods, and short-period counting |
+| 70 | Is the 2566 DBD notice still current | DBD law index unreadable by tooling; "no newer notice" is not proven |
+| 74 | Depreciation in the year of sale | explicit disposal text; start / end day rule |
+| 75 | Day divisor 365 or 366 for depreciation | a partial holding period spanning 29 ก.พ. |
+| 80 | ยื่น ภ.ง.ด.3/53 ออนไลน์ ไฟล์ใด | real RD Prep templates and an upload test of V2.0 files |
+| 81 | ไฟล์ของ ภ.พ.30 | an RD-published ภ.พ.30 import layout; a real template |
+| 82 | ส่ง สปส.1-10 ด้วยไฟล์ใด | acceptance of the 135-character file vs the e-Service .xlsx; a real SSO template and an upload test |
+| 83 | แบบฟอร์มใหม่ปี 2568-2569 | the RD Prep minimum version (1.3.2+) for the new forms: no release note or official notice; the form dates themselves are confirmed |
+| ผ.2 | Buyer claim: lower of printed and computed | materiality under ม.82/5(2) before cutting a claim |
+| ผ.7 | English and baht invoices pre-approved | business type and notice conditions before English becomes the default |
+| ผ.12 | Monthly reset; series by customer or cash/credit | rulings 11941 and 4076 not confirmed from RC's own sources |
+| ผ.17 | 10 years not a minimum; books in Thailand | whether a foreign cloud may hold the books (ม.13 ว.3 alone is not enough) |
+| ผ.26 | หนังสือรับรอง 50 ทวิ และกำหนดยื่น | meaning of "ลำดับที่", the 7 tick boxes and the online due date (tied to items 45 / 53) |
+| ผ.28 | E-signed invoice replacement | the e-tax channel's file-submission and reference-data rules |
+| ผ.36 | Cancel-reissue date: paper vs e-tax | the e-tax channel requirement for the date on a replacement |
+| ผ.46 | Rate decree history 646 to 807 | the continuous date range of every decree other than 646 and 807 |
+| ผ.61 | กำหนดยื่น ภ.ง.ด.1 และ 50 ทวิ ลูกจ้าง | the online due date and the 1ก tick details (tied to items 45 / 53) |
+| ผ.65 | Voluntary-filing surcharge relief ladder | reconciled wording of the ท.ป.369/2569 changes to ข้อ 14, 15, 17 |
+| ผ.70 | VAT on sale of a registrant's used asset | exempt and mixed-use asset cases |
+| ผ.71 | Tax depreciation cap and day proration | a partial period spanning 29 ก.พ. |
+| ผ.76 | นำเข้า ภ.พ.30 ผู้ยื่นรวม | an RD-published ภ.พ.30 import layout; a real template |
+| ผ.77 | ไฟล์ สปส. 135 ตัวอักษร | current acceptance of the 135-character SSO file; a real template and an upload test |

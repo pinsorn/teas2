@@ -73,3 +73,48 @@ Ham to confirm:
   stating VAT is owed from the crossing, not from registration.
 - Threshold and ceiling decree as dated parameters (432 from 2005-04-01); a new decree also starts a 30-day clock.
 - Tests: exactly 1,800,000 → no flag; 1,800,000.01 → flag; zero-rated export counts; exempt rent does not; new period resets.
+
+### Accountant research 2026-12
+
+Research of 2026-12-07/08 on the accountant questions (`คำถามถึงนักบัญชี-TEAS.docx`), mapped on 2026-12-08.
+Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 2026-12-08) · CS = `TEAS2\agy-out\CLOSURE-SUMMARY-9-GROUPS.md` ·
+RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
+MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
+Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
+Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+"D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
+
+| Item | Maps to | Status |
+|---|---|---|
+| 40 | D-10-1 · R-10 | pending evidence |
+| ผ.41 | S-10-1 · R-10 | settled — mock differs |
+| ผ.42 | S-10-2 · R-10 | settled — mock differs |
+| ผ.43 | S-10-3 · R-10 | settled — mock differs |
+
+#### 40 — Sales over 1.8M before registration
+- Finding: Settled core: register within 30 days of the base first exceeding 1,800,000; VAT is owed from the crossing even if registered in time (กค 0702/พ./1315). Gemini's two claims (registrant status starts from the ภ.พ.01 filing date; all input VAT in the unregistered period is denied) rest on ประกาศ 57 ข้อ 12, which was not opened; ruling 7643 confirms only the penalty and surcharge (and RC notes it concerns an individual and late registration).
+- Primary sources: ม.85/1 https://www.rd.go.th/5208.html · กค 0702/พ./1315 https://www.rd.go.th/40589.html · กค 0702/7643 https://www.rd.go.th/54144.html · พ.ร.ฎ. 432 https://www.rd.go.th/22646.html
+- Status: pending evidence
+- Ham: D-10-1 answered: matches Rec B (do not model the two Gemini claims until sourced). MASTER answers A; not used (MASTER's own 40 sits outside the stale list but conflicts with RC).
+
+#### ผ.41 — VAT registration threshold amount
+- Finding: Threshold: taxable base above 1,800,000 baht per year (พ.ร.ฎ. 432 ม.4); exactly 1,800,000 is under; company year = accounting period (ม.5(2)); RC condition: separate exempt from zero-rated activities.
+- Primary sources: พ.ร.ฎ. 432 https://www.rd.go.th/22646.html (same text https://www.rd.go.th/22674.html) · ตารางพ.ร.ฎ. https://www.rd.go.th/1603.html
+- Status: settled — mock differs
+- Ham: none (S-10-1 settled by source; DEC marks S-10-3 "Ham to confirm").
+
+#### ผ.42 — What revenue counts toward threshold
+- Finding: Count at the VAT tax point, zero-rated included, exempt (ม.81) and out-of-scope excluded, all branches together (กค 0702/พ./1315).
+- Primary sources: กค 0702/พ./1315 https://www.rd.go.th/40589.html · ม.81/1 https://www.rd.go.th/5206.html
+- Status: settled — mock differs
+- Ham: none.
+
+#### ผ.43 — Register within 30 days of crossing
+- Finding: Register (ภ.พ.01) within 30 days of the day the base first exceeds the ceiling (ม.85/1(1)(ก)); VAT is owed from the crossing; late registration exposes ม.89(1) and 89/1 (กค 0702/7643). Store the crossing date and show a banner that VAT is owed from the crossing.
+- Primary sources: ม.85/1 https://www.rd.go.th/5208.html · กค 0702/พ./1315 https://www.rd.go.th/40589.html · กค 0702/7643 https://www.rd.go.th/54144.html · ม.87-90 https://www.rd.go.th/5209.html
+- Status: settled — mock differs
+- Ham: none.
+
+**Implementation consequences (mock not changed in this session):**
+- `frontend/src/mocks/engine/vat-threshold.ts` — today the last 12 months ending this month, revenue by document date with no tax-code split; `revenue >= 1,800,000.00` shows level danger → research: accounting-period basis, VAT tax point, zero-rated in and exempt out, strictly above 1,800,000 (exactly 1,800,000 is under) (items ผ.41, ผ.42)
+- same file — today a level and percent only → research: store crossing date, deadline = crossing + 30 days, banner that VAT is owed from the crossing; do not model the two unsourced Gemini claims (items 40, ผ.43)

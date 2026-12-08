@@ -123,3 +123,61 @@ Gemini's manual strike-through rule and penalty amounts are not adopted (unsuppo
 - Export per month/period and on-demand print of retained documents.
 - Loss/damage incident log with a 15-day countdown (ม.15).
 - Spec §6.2 I5 / §7.12: replace "immutability as design choice" wording with the ฉบับ 89 ข้อ 12 / ป.121 ข้อ 6(1)(ค) citation.
+
+### Accountant research 2026-12
+
+Research of 2026-12-07/08 on the accountant questions (`คำถามถึงนักบัญชี-TEAS.docx`), mapped on 2026-12-08.
+Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 2026-12-08) · CS = `TEAS2\agy-out\CLOSURE-SUMMARY-9-GROUPS.md` ·
+RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
+MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
+Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
+Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+"D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
+
+| Item | Maps to | Status |
+|---|---|---|
+| 8 | D-04-2 | settled |
+| 9 | D-04-4 | pending evidence |
+| ผ.14 | S-04-1 | settled |
+| ผ.15 | S-04-2 | settled |
+| ผ.16 | S-04-3 | product choice |
+| ผ.17 | S-04-4 | pending evidence |
+
+#### 8 — Default retention horizon
+- Finding: Accounts and vouchers at least 5 years from the closing date, max 7 if DBD orders (พ.ร.บ.การบัญชี ม.14). VAT reports, invoices, copies at least 5 years from filing or report date, +2 years after cessation, max 7 by RD order (ม.87/3). 10 years is not a legal minimum (กค 0706/4151); keep it as a tenant policy. Test: Dec 2569 invoice filed 15 Jan 2570 → keep until at least 15 Jan 2575; FY2569 ledger closed 31 Dec 2569 → at least 31 Dec 2574.
+- Primary sources: พ.ร.บ.การบัญชี https://www.dbd.go.th/storage/law/9718f7ee-dd9f-463e-aa79-c7157355cec5.pdf · ม.87–90 https://www.rd.go.th/5209.html · กค 0706/4151 https://www.rd.go.th/28312.html · ม.105 ทวิ–จัตวา https://www.rd.go.th/5203.html
+- Status: settled
+- Ham: D-04-2 answered: matches Rec A (floor plus legal hold; 10 years selectable as a policy option).
+
+#### 9 — ภ.อ.11 reminder for electronic-only storage
+- Finding: ป.121/2545 ข้อ 7–8 refer to filing ภ.อ.11 for electronic keeping. RC: separate that process from the RD 02-2566 electronic-document standard and DBD accounting storage before showing a single warning to every company.
+- Primary sources: ป.121/2545 https://www.rd.go.th/13489.html · RD 02-2566 https://www.rd.go.th/fileadmin/user_upload/tortor/standard/STD-02-2566_Data_Retention_V01.00.0000.pdf · พ.ร.บ.การบัญชี https://www.dbd.go.th/storage/law/9718f7ee-dd9f-463e-aa79-c7157355cec5.pdf
+- Status: pending evidence
+- Ham: D-04-4 partial: the form exists, applicability to each tenant unverified; Rec A (cheap reminder, Weak) is not yet confirmed.
+
+#### ผ.14 — Accounts kept 5 years, max 7
+- Finding: ม.14: at least 5 years from closing date, up to 7 if the DBD Director-General orders. Separate from VAT-document clocks.
+- Primary sources: พ.ร.บ.การบัญชี https://www.dbd.go.th/storage/law/9718f7ee-dd9f-463e-aa79-c7157355cec5.pdf
+- Status: settled
+- Ham: none
+
+#### ผ.15 — VAT reports and invoices 5 years
+- Finding: ม.87/3: 5 years from filing or report date, +2 after cessation, max 7 by RD order; stubs, daily small sales records, delivery-note copies at least 5 years (ม.105 ทวิ–จัตวา). RC: keep the VAT clock apart from the accounts clock and the receipt rules. This note keeps the conservative reading of the cessation line.
+- Primary sources: ม.87–90 https://www.rd.go.th/5209.html · ม.105 ทวิ–จัตวา https://www.rd.go.th/5203.html · กค 0706/4151 https://www.rd.go.th/28312.html
+- Status: settled
+- Ham: none
+
+#### ผ.16 — No trace-free edits; correction report
+- Finding: ฉบับ 89 ข้อ 12 and ป.121/2545 ข้อ 6(1)(ค): no deletion or trace-free edit of computerised VAT records or electronic Revenue-Code documents; corrections by adjusting entries plus an automatic correction report (reference, date, time, user, count, amount). RC: backup, access and storage differ by regime; scope beyond the binding regimes (all tenants) is a design decision.
+- Primary sources: ประกาศ VAT 89 https://www.rd.go.th/3374.html · ป.121/2545 https://www.rd.go.th/13489.html · RD 02-2566 https://www.rd.go.th/fileadmin/user_upload/tortor/standard/STD-02-2566_Data_Retention_V01.00.0000.pdf
+- Status: product choice
+- Ham: D-04-1 is excluded from the accountant file; its Rec A (apply to all tenants) is not contradicted.
+
+#### ผ.17 — 10 years not a minimum; books in Thailand
+- Finding: 10 years is assessment exposure, not a retention minimum (กค 0706/4151). ม.13 ว.3: networked books must be on a computer in the Kingdom. RC: do not infer a right to use a foreign cloud from ม.13 alone.
+- Primary sources: กค 0706/4151 https://www.rd.go.th/28312.html · พ.ร.บ.การบัญชี https://www.dbd.go.th/storage/law/9718f7ee-dd9f-463e-aa79-c7157355cec5.pdf · RD 02-2566 https://www.rd.go.th/fileadmin/user_upload/tortor/standard/STD-02-2566_Data_Retention_V01.00.0000.pdf
+- Status: pending evidence
+- Ham: D-04-3 (Thailand hosting, interim, open at SP3 Q6) answered in part: research supports Rec A (Thailand-resident copy or inspector permission), but the foreign-cloud question stays open.
+
+**Implementation consequences (mock not changed in this session):**
+- No mock file named by the research for these items. Retention default = floor (max of the clocks) plus legal hold, 10 years selectable. No single ภ.อ.11 warning for every company until applicability is checked.

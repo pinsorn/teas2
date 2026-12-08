@@ -94,3 +94,68 @@ legends" rule.
 - Tests: invoice to VAT buyer without TIN/branch is rejected; invoice to non-VAT buyer without TIN is accepted; English
   template accepted; non-VAT tenant cannot render the label.
 - Golden fixtures: one full invoice to a registered buyer (branch 00001) and one to an individual.
+
+### Accountant research 2026-12
+
+Research of 2026-12-07/08 on the accountant questions (`คำถามถึงนักบัญชี-TEAS.docx`), mapped on 2026-12-08.
+Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 2026-12-08) · CS = `TEAS2\agy-out\CLOSURE-SUMMARY-9-GROUPS.md` ·
+RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
+MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
+Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
+Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+"D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
+
+| Item | Maps to | Status |
+|---|---|---|
+| 4 | D-02-1 | product choice |
+| 5 | D-02-2 | settled |
+| ผ.5 | S-02-1 | settled |
+| ผ.6 | S-02-2 | settled |
+| ผ.7 | S-02-3 | pending evidence |
+| ผ.8 | S-02-4 | settled |
+| ผ.9 | S-02-5 | settled |
+
+#### 4 — ม.82/16 gross-turnover registrants in scope
+- Finding: ม.82/16 exists and bars such registrants from charging VAT or issuing tax invoices; whether they are TEAS 2 customers is a scoping decision (RC: นโยบาย). MA claims the 1.5% regime was repealed by พ.ร.ฎ. 354 and the threshold raised by พ.ร.ฎ. 432; RC did not verify this.
+- Primary sources: ม.80–82 https://www.rd.go.th/5206.html · ม.85–86 https://www.rd.go.th/5208.html · พ.ร.ฎ. 432 https://www.rd.go.th/22646.html
+- Status: product choice
+- Ham: D-02-1 answered in direction of Rec B (out of scope): matches Rec B; it remains a scope decision.
+
+#### 5 — Original/copy legends and rubber stamp
+- Finding: ประกาศ VAT 39 as amended by 182 bars rubber stamps for two legends ("เอกสารออกเป็นชุด" and the copy legend) in a document set where the tax invoice is not the first document. RC: do not extend the ban automatically to the word "ต้นฉบับ" on every document type. System-printed legends are fine.
+- Primary sources: ประกาศ VAT 182 https://rd.go.th/44941.html · ประกาศ VAT 39 https://www.rd.go.th/3400.html · ม.85–86 https://www.rd.go.th/5208.html
+- Status: settled
+- Ham: D-02-2 partial: a narrow legal rule exists, so the "do not state as law" part of Rec B does not hold for those two legends in a document set; Rec B holds for generic "ต้นฉบับ" and for system-printed legends (partly reverses Rec B).
+
+#### ผ.5 — Full tax invoice: 8 items, branch
+- Finding: Eight ม.86/4 items, "ใบกำกับภาษี" prominent, seller shown as สำนักงานใหญ่/สนญ/HO/HQ/00000 or สาขาที่ NNNNN (ประกาศ 39 ข้อ 8). RC grades ผ.5–6 together: confirmed when the conditions apply (registered buyer).
+- Primary sources: ประกาศ VAT 39 https://www.rd.go.th/3400.html · ม.85–86 https://www.rd.go.th/5208.html · ประกาศ VAT 199 https://www.rd.go.th/27982.html?hc_location=ufi
+- Status: settled
+- Ham: none
+
+#### ผ.6 — Buyer TIN and branch if VAT-registered
+- Finding: Registered buyer: 13-digit TIN and head office or branch per its ภ.พ.20 on invoices from 1 Jan 2558; unregistered buyer: name and address. Store registered yes/no/unknown; unknown must not default to 00000. Test: invoice to a registered buyer without TIN or branch is rejected.
+- Primary sources: ประกาศ VAT 39 https://www.rd.go.th/3400.html · ประกาศ VAT 199 https://www.rd.go.th/27982.html?hc_location=ufi
+- Status: settled
+- Ham: none
+
+#### ผ.7 — English and baht invoices pre-approved
+- Finding: Primary text supports the pre-approval: ประกาศ 92 ข้อ 2 treats English and Thai baht as approved; other language or currency needs DG approval. RC grades จำกัด (check the business type and the notice conditions before using English as the default), so not locked.
+- Primary sources: ประกาศ VAT 92 https://www.rd.go.th/3371.html · ป.86/2542 https://www.rd.go.th/3568.html
+- Status: pending evidence
+- Ham: none
+
+#### ผ.8 — Only entitled registrants issue invoices
+- Finding: ม.86/13: only an entitled VAT registrant issues the label; unauthorised issue: VAT shown plus 2x penalty (ม.89(6)), criminal offence ม.90/4(3). Hard-block the labels for non-VAT tenants.
+- Primary sources: ม.85–86 https://www.rd.go.th/5208.html · ม.87–90 https://www.rd.go.th/5209.html
+- Status: settled
+- Ham: none
+
+#### ผ.9 — E-signed invoice printed on paper
+- Finding: Printed copy of a digitally signed e-tax invoice carries the ประกาศ 39 ข้อ 11 sentence, added by ประกาศ 247 (effective 6 Jan 2566). RC: cite the notice text directly.
+- Primary sources: ประกาศ VAT 247 https://rd.go.th/fileadmin/user_upload/kormor/newlaw/dgvat247A.pdf
+- Status: settled
+- Ham: none
+
+**Implementation consequences (mock not changed in this session):**
+- No mock file named by the research for these items. Item 5: block rubber stamps only for the two legends in a document set; keep system-printed legends. ผ.7: do not make English the default template until the notice conditions are checked.

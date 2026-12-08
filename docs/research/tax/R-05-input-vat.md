@@ -86,3 +86,91 @@ or the refund clock of ม.84/1 (Codex) — recommend showing both and blocking 
 - Three independent flags: VAT-creditable, accounting expense/capitalised, CIT-deductible; forbidden sub-reason drives the CIT flag.
 - Tests: Jan invoice claimed Jul accepted, Aug rejected; non-registered vendor VAT → not creditable, not CIT-deductible;
   entertainment VAT → not creditable, CIT-deductible.
+
+### Accountant research 2026-12
+
+Research of 2026-12-07/08 on the accountant questions (`คำถามถึงนักบัญชี-TEAS.docx`), mapped on 2026-12-08.
+Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 2026-12-08) · CS = `TEAS2\agy-out\CLOSURE-SUMMARY-9-GROUPS.md` ·
+RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
+MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
+Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
+Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+"D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
+
+| Item | Maps to | Status |
+|---|---|---|
+| 10 | D-05-1 · R-05 | settled — mock differs |
+| 11 | D-05-2 · R-05 | settled |
+| 12 | P-01 · R-05 | product choice |
+| 13 | P-02 · R-05 | pending evidence |
+| 14 | P-03 · R-05 | settled |
+| 15 | P-04 · R-05 | pending evidence |
+| 16 | P-05 · R-05 | pending evidence |
+| ผ.18 | S-05-1 · R-05 | settled — mock differs |
+| ผ.19 | S-05-2 · R-05 | settled — mock differs |
+| ผ.20 | S-05-3 · R-05 | settled |
+
+#### 10 — Input VAT beyond M+6: which clock
+- Finding: Two separate rights. (1) Deferral of input VAT into a later ภ.พ.30 for a necessary reason: capped at 6 months counted from the month after the invoice month (ม.82/3 ว.4, ประกาศ 4 as amended by 76); ม.82/3 ว.4 also carries a 3-year-from-invoice-date outer ceiling. (2) Past that: additional return of the original month and refund (ค.10) within 3 years of that month's filing deadline (ม.84/1(1); ruling 941). Closure group 3: show two statuses (deferral expired / refund-additional-return frame) and do NOT make the earlier of the two a single legal deadline. Never into a current ภ.พ.30.
+- Primary sources: ม.82/3 https://www.rd.go.th/5206.html · ม.83/4 and 84/1 https://www.rd.go.th/5207.html · ประกาศ VAT 76 https://www.rd.go.th/3386.html · ประกาศ VAT 4 https://www.rd.go.th/3417.html · กค 0811(กม.06)/พ.941 https://www.rd.go.th/23990.html
+- Status: settled — mock differs
+- Ham: D-05-1 answered: partial. Matches Rec on "show both" and "never into a current ภ.พ.30"; reverses Rec on "block at the earlier" (FR §1 ข้อ 10 and CS group 3 say the two rights keep separate deadlines, so the earlier-of date is not a legal deadline). RC grades 10 แก้ (HB §4 settles it). Option A (3 years from invoice date) is only the ม.82/3 ceiling for deferral, not the refund clock.
+
+#### 11 — Input VAT claim through which month
+- Finding: Claim window = invoice month, then up to 6 months counted from the month after issue (January invoice: accepted in July, rejected in August), only for a ประกาศ 4 ข้อ 1 reason with the endorsement. No source for a hard warning at month 5.
+- Primary sources: ประกาศ VAT 76 https://www.rd.go.th/3386.html · กค 0811(กม.06)/พ.941 https://www.rd.go.th/23990.html
+- Status: settled
+- Ham: D-05-2 answered: matches Rec B (reject the M+5 warning). MASTER cites PEAK for the count; not design evidence, not used.
+
+#### 12 — Late-recorded invoice: which claim month
+- Finding: Legal frame is invoice month to invoice month + 6 with a necessary reason (ประกาศ 4 ข้อ 1) and the endorsement. The lower bound (not before the month the bill is recorded, not into a closed period) is a program limit, not law; RC asks to store the date the document was received and the reason. RC grade จำกัด, so not settled.
+- Primary sources: ม.82/3 https://www.rd.go.th/5206.html · ประกาศ VAT 76 https://www.rd.go.th/3386.html
+- Status: product choice
+- Ham: interim item answered (P-01): upper bound V+6 matches; the floor D is a design rule Ham keeps or drops (product choice).
+
+#### 13 — Expired input VAT: expense and CIT deduction
+- Finding: RC (ยืนยันในหลักการ): expiry of the deferral window affects VAT and the bookkeeping write-off separately from CIT. Check the original-month refund route (ข้อ 10) before writing the VAT off to 5170. CIT: if the VAT falls in a forbidden-expense class, add it back (ม.65 ตรี (6 ทวิ)); พ.ร.ฎ. 243 sets exceptions by type. No research file puts expired-window VAT into either class, so CIT deductibility stays open. MASTER's blanket add-back answer is not used (RC limits it by type).
+- Primary sources: ม.65 ตรี (6 ทวิ) https://www.rd.go.th/5939.html · พ.ร.ฎ. 243 https://www.rd.go.th/2380.html · ม.82/3 https://www.rd.go.th/5206.html
+- Status: pending evidence
+- Ham: interim item answered (P-02): record gross, VAT to cost 5170 stands as accounting; refund-route check and CIT deductibility are open, so partial.
+
+#### 14 — Vendor credit note reduces input VAT when
+- Finding: Buyer reduces input VAT in the month the credit note is received (ม.82/10); seller reports in the issue month. Keep ม.82/9 (debit note) and 82/10 (credit note) apart; vendor debit notes stay inside the six-month window.
+- Primary sources: ม.82/3-82/10 https://www.rd.go.th/5206.html · ป.80/2542 https://www.rd.go.th/3574.html
+- Status: settled
+- Ham: interim item answered (P-03): matches the built default.
+
+#### 15 — Unclaimable VAT on assets: capitalise
+- Finding: Accounting: unclaimable VAT is part of the asset cost (TAS 16 / TFRS for NPAEs). Tax: base and tax depreciation must be checked by the cause of non-claimability; ม.82/5(2) differs from the (4) and (6) exceptions. RC grade จำกัด.
+- Primary sources: TFAC standards https://acpro-std.tfac.or.th/standard/2/-NPAEs · ม.82/3-82/5 https://www.rd.go.th/5206.html · ม.65 ตรี https://www.rd.go.th/5939.html · พ.ร.ฎ. 243 https://www.rd.go.th/2380.html
+- Status: pending evidence
+- Ham: interim item answered (P-04): partial. Capitalising matches; tax depreciation treatment is open.
+
+#### 16 — Expense claim: VAT only on full invoice
+- Finding: Normal case is a full tax invoice in the company name (ม.86/4); ม.86/14 lists other documents treated as tax invoices; abbreviated invoices never (ป.42 ข้อ 2(2)). CIT payee evidence is a separate test from VAT. RC grade จำกัด: other ม.86/14 documents and employee-name invoices are not settled.
+- Primary sources: ม.85-86 https://www.rd.go.th/5208.html · ป.42 consolidated https://www.rd.go.th/3398.html · ม.82/3-82/5 https://www.rd.go.th/5206.html
+- Status: pending evidence
+- Ham: interim item answered (P-05): partial. Matches the normal case; the edge documents are open.
+
+#### ผ.18 — Late input VAT claim: six months and endorsement
+- Finding: Claim in the invoice month; late claim only for ประกาศ 4 ข้อ 1 reasons, up to 6 months counted from the month after issue, with the endorsement text; the right to file an additional return or refund is separate.
+- Primary sources: ประกาศ VAT 4 https://www.rd.go.th/3417.html · ประกาศ VAT 76 https://www.rd.go.th/3386.html · ม.82/3 https://www.rd.go.th/5206.html
+- Status: settled — mock differs
+- Ham: none (S-05-1 settled by source). The Gemini cite to ฉบับ 89 ข้อ 8 for the endorsement is wrong (ข้อ 8 covers the purchase-tax report, https://www.rd.go.th/3374.html).
+
+#### ผ.19 — Unregistered vendor VAT and CIT treatment
+- Finding: Unregistered vendor VAT is forbidden (ม.82/5(5)) and not CIT-deductible; ม.82/5(4) and (6) VAT is deductible (ม.65 ตรี (6 ทวิ), พ.ร.ฎ. 243); (1), (2), (3), (5) are not. RC: split VAT credit from CIT deductibility by type.
+- Primary sources: ม.82/5 https://www.rd.go.th/5206.html · ม.65 ตรี https://www.rd.go.th/5939.html · พ.ร.ฎ. 243 https://www.rd.go.th/2380.html · ป.42 https://www.rd.go.th/3398.html
+- Status: settled — mock differs
+- Ham: none.
+
+#### ผ.20 — Documents that qualify for input VAT
+- Finding: Original full tax invoice or e-tax invoice, debit note, credit note, ใบแทน, RD or Customs receipt (ม.86/14); abbreviated invoices never (ป.42 ข้อ 2(2)).
+- Primary sources: ม.86/14 https://www.rd.go.th/5208.html · ป.42 https://www.rd.go.th/3398.html
+- Status: settled
+- Ham: none.
+
+**Implementation consequences (mock not changed in this session):**
+- `frontend/src/domain/claim-window.ts`, `frontend/src/mocks/engine/purchase-vat.ts` — today a bill recorded after invoice month + 6 is forfeited (VAT to 5170) with no second status and no route to an additional return or refund (`filings/index.ts`: an additional return is outside the system) → research: two separate statuses (deferral expired / refund and additional-return frame of ม.84/1(1)), route to additional return of the invoice month plus refund, never into a current ภ.พ.30 (items 10, 13, ผ.18)
+- same files — today no late-claim reason field, no received date and no endorsement text → research: store received date and reason code (ประกาศ 4 ข้อ 1), print the endorsement; claim floor at the recorded month stays a design rule (items 12, ผ.18)
+- `purchase-vat.ts` — today unclaimable VAT sits in one 5170 bucket with no CIT flag → research: three independent flags (VAT credit, accounting, CIT) driven by the ม.82/5 sub-reason; tax depreciation of capitalised VAT by cause (items 13, 15, ผ.19)
