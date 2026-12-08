@@ -535,7 +535,8 @@ Expected: no differences (Review Focus 4). Any difference = a normaliser gap →
 
 Capture month (2026-12-09): TEAS 1 refuses a payment voucher not dated Bangkok today
 (`PaymentVoucherDtos.cs:102-104`), so a back-dated November 2026 capture is not possible. Run on or after
-16 Dec 2026 (Bangkok), both runs in the same month, and record the capture date in the Step 5 commit message.
+16 Dec 2026 (Bangkok), both runs on the same Bangkok day without crossing midnight (dates are normalised as offsets
+from the run day), and record the capture date in the Step 5 commit message.
 
 - [ ] **Step 5: Stop TEAS 1 and commit**
 

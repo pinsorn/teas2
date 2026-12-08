@@ -96,12 +96,16 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
   own series (`run.mjs`), so a file does not depend on which scenarios ran before it.
 - Capture month (2026-12-09): TEAS 1 refuses a payment voucher not dated Bangkok today
   (`PaymentVoucherDtos.cs:102-104`), so a back-dated November 2026 capture is not possible. The capture runs on or
-  after 16 Dec 2026 (Bangkok; E-002 is hired on day 16 of the run month and the payroll pays on the run day), both
-  runs of Task 9 Step 4 fall in the same month (S-17's month totals), and the Task 9 commit records the capture date.
+  after 16 Dec 2026 (Bangkok; the runner hires E-002 on day 16 of the run month and runs the payroll on the run day),
+  and the Task 9 commit records the capture date. Both runs of Task 9 Step 4 run on the same Bangkok day and neither
+  crosses Bangkok midnight: the normaliser writes dates as offsets from the run day, so month-anchored dates (due
+  dates, month ends, hire day 16, `acquireDay` 10) would shift between days; the runner fixes the run day at start,
+  and TEAS 1 checks today on each payment voucher.
 - S-11, dated note 2026-12-09: TEAS 1's API does not force the in-full mode. An explicit `whtPayerMode` is used as
   sent, and the mode is derived (in-full gross-up for a foreign vendor without Thai VAT-D) only when it is null
-  (`PaymentVoucherService.cs:223-228`); the validator refuses only a self-withhold mode on a payment voucher linked to
-  a vendor invoice (`PaymentVoucherDtos.cs:136-139`). The plan is kept: the runner sends null, TEAS 1 derives the
+  (`PaymentVoucherService.cs:223-228`); the validator refuses an unknown mode, a mode that contradicts
+  `selfWithholdMode`, and a self-withhold mode on a payment voucher linked to a vendor invoice
+  (`PaymentVoucherDtos.cs:126-141`), none of which refuses an explicit `DEDUCT` sent without `selfWithholdMode`. The plan is kept: the runner sends null, TEAS 1 derives the
   in-full mode, and no `teas1/S-11.json` is written.
 - Credentials: the runner loads `TEAS1_ADMIN_USER` and `TEAS1_ADMIN_PASSWORD` from the gitignored
   `tools/golden-capture/.env.local` (generated test values for the local TEAS 1; never printed, never committed).
