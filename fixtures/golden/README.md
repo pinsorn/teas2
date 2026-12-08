@@ -13,8 +13,13 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
   strings in the step (`"payDate": "2026-06-15"`, `"wageMonth": "2026-01"`, `"periodStart"`); Gregorian ISO.
 - `"step-N"` in a step parameter names the document created by step N of the same scenario; `"previous"` is the step
   before; `"S-NN"` is the document of another scenario.
-- S-19 onward are TEAS 2 only: each carries a `teas2Delta` that starts with `TEAS 2 only (no TEAS 1 capture): `.
-  Tasks 8–9 capture S-01…S-18 only.
+- S-19 onward are TEAS 2 only: each carries a `teas2Delta` that starts with `TEAS 2 only (no TEAS 1 capture): `,
+  except S-20.
+- Capture plan (2026-12-09): Tasks 8–9 capture S-01…S-18 except S-11, plus S-20.
+  - S-11 (deduct mode) has no TEAS 1 capture: Task 10 writes its expected values from TEAS 2, with a `because`
+    citing R-07, R-19 and ADR-0010.
+  - S-20 (the payer bears 15% in full) is captured from TEAS 1, which grosses up a foreign vendor without Thai VAT-D
+    in full; its `teas2Delta` names where TEAS 2 differs (Task 10).
 - Citations inside `teas2Delta` are rule, ADR, decision, item and vector ids plus the date of Ham's ruling — no URLs.
 - Party kind `customer-vendor` is one party that is both a customer and a vendor.
 - A step with `"expect": "refused"` must be refused and leave no posting.
@@ -61,7 +66,7 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
 | S-29b | Refundable deposit to a vendor (no WHT) | R-06, ADR-0012 (decision 2), P-11 | yes | the SP4.5 spec (any extension) |
 | S-30 | AR / AP netting with WHT on the payable side | R-06, ADR-0012 (decision 3), P-08 | yes | the SP4.4 / SP4.5 spec (WT document only) |
 | S-31 | CIT year: ภ.ง.ด.51, year-end CIT journal, estimate met | R-14, ADR-0013, item 67 | yes | the ledger spec (who posts the CIT entry) |
-| S-31b | CIT year: estimate short by more than 25% | R-14, ADR-0013, D-14-1, D-14-4 | yes | the ledger spec (who posts the CIT entry); surcharge posting (no ruling; ADR-0013 covers only the CIT legs) |
+| S-31b | CIT year: estimate short by more than 25% | R-14, ADR-0013, D-14-1, D-14-4 | yes | the ledger spec (who posts the CIT entry); the SP4.8 spec (surcharge posting) |
 | S-32 | PV remitted through e-WHT (1%) | R-06, ADR-0010 (decisions 1, 5), D-06-4, D-06-2 | yes | — |
 | S-32b | Same PV by ordinary transfer | R-06, ADR-0010 (decisions 1, 5), D-06-4, D-06-2 | yes | — |
 | S-33 | Foreign payment at a user-entered treaty rate | R-19, S-19-3, S-19-4, ADR-0010 (decision 4), D-19-1 | yes | item 52 (income type only) |
@@ -72,6 +77,12 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
 
 - TEAS 1 forces a self-withhold in-full gross-up for a foreign vendor without Thai VAT-D
   (`docs/discovery/01-ui-feature-inventory.md` line 1087), so S-11 in deduct mode may not be capturable from TEAS 1;
-  record what TEAS 1 does and leave the TEAS 2 expectation to Task 10.
+  record what TEAS 1 does and leave the TEAS 2 expectation to Task 10. Capture plan 2026-12-09: S-11 is not captured
+  (Conventions).
+- S-17's month totals take in S-11's documents. Task 8 decides whether the runner still runs S-11 in TEAS 1 (in its
+  forced in-full mode) for S-17's totals without writing `teas1/S-11.json`, or leaves S-17's ภ.ง.ด.54 / ภ.พ.36 legs
+  to Task 10.
+- S-31b surcharge (เงินเพิ่ม): expected treatment, pending the SP4.8 spec and not a Ham ruling — a non-deductible
+  expense (ม.65 ตรี (6)) posted to its own expense account and added back on ภ.ง.ด.50.
 - S-17 inherits the holds of S-03 (D-01-1) and S-11 (item 52). Its D-07-1 leg shows only when the run also files and remits the ภ.พ.36 (the claim falls on the ภ.พ.30 of the month it is filed and remitted, often the next month), and its V-13 online-date leg only for a legal due date on or before 31 ม.ค. 2570, the end of the confirmed online extension.
 - `wageMonth` (S-22) is the สปส.1-10 wage month of the area relief; `workMonth` (S-24, S-24b) is ADR-0009's work month. A runner maps both.

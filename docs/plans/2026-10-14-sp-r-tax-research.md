@@ -187,18 +187,19 @@ git commit -m "docs(research): batch {BATCH} tri-model research notes"
 - Create (only when a ruling changes SP0): `docs/adr/0002-<slug>.md` (ADR-0001 is reserved for the SP1 rendering
   decision)
 
-- [ ] **Step 1: Prepare one decision list for Ham**
+- [x] **Step 1: Prepare one decision list for Ham** (44eb294, `docs/research/tax/DECISIONS.md`)
 
 For each open rule: the question, each model's answer in one line, the primary source that the spot check found,
 and the consolidator's recommendation. Present them together with AskUserQuestion (one question per rule, options =
 the competing answers + "research more").
 
-- [ ] **Step 2: Record each ruling**
+- [~] **Step 2: Record each ruling** (rounds 1–2 of 2026-12-08 recorded, 28d7e4f..3f5924a; Rev 3 reconciliation
+  cf5f8c6; still open: D-01-1, the item 3 posting and the pending-evidence rows)
 
 Fill "Outcome" with the ruling, date and reason; set status `Ham ruling`. "Research more" → re-run that rule alone
 through Tasks 2–5 Steps 2–4 with the specific doubt added to the prompt.
 
-- [ ] **Step 3: ADR for spec-changing rulings, then commit**
+- [x] **Step 3: ADR for spec-changing rulings, then commit** (ADR-0009..0013: 586c885, b6fb756, 3f5924a)
 
 ```bash
 git add docs/research/tax docs/adr
@@ -217,7 +218,8 @@ git commit -m "docs(research): record Ham rulings on disputed tax rules"
   the file is absent); the golden runs use the same two fictional companies as the mockup.
 - Produces: scenario ids S-01…S-18 consumed by Tasks 8–10 and, later, by TEAS 2 backend tests.
 
-- [ ] **Step 1: Write `fixtures/golden/scenarios.json`**
+- [x] **Step 1: Write `fixtures/golden/scenarios.json`** (ed07835: 43 scenarios, S-01..S-18 from this plan plus
+  S-19..S-34 from the vectors, rulings and ADR-0009..0013; follow-ups 41339ff and the capture plan of 2026-12-09)
 
 ```json
 {
@@ -306,7 +308,7 @@ git commit -m "docs(research): record Ham rulings on disputed tax rules"
 }
 ```
 
-- [ ] **Step 2: Write `fixtures/golden/README.md`**
+- [x] **Step 2: Write `fixtures/golden/README.md`** (ed07835, with the scenario map and notes for Tasks 8–9)
 
 ```markdown
 # Golden fixtures
@@ -318,7 +320,8 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
 (`{TI}#1`), so re-runs produce identical files.
 ```
 
-- [ ] **Step 3: Validate checksums and commit**
+- [x] **Step 3: Validate checksums and commit** (`TINs ok 43 scenarios`; `companies.json` is not yet on this branch:
+  it is on main and feat/sp1ab, see the SDD ledger)
 
 ```bash
 node -e "
