@@ -32,13 +32,14 @@ A source settles nothing here until it is opened. Local paths are on Ham's machi
 | 53 | base date 1 มี.ค. 2570 (28 ก.พ. is a Sunday); the consolidated extension notice reaches only 31 ม.ค. 2570 | the 8 มี.ค. 2570 online date (no announcement yet) |
 | 60 | ม.6 วรรคสาม and ม.47 support งวด ต.ค. for wages paid 5 Oct (agrees with the item 60 ruling); สปส.1-10 ข้อ 6 allows 0/0 rows | the portal month field; whether September needs a 0/0 row |
 | 62 | RD form instructions, manualCost item 19 and กค 0811/10261, 0706/11580, 0811/00023 read "5 รอบระยะเวลาบัญชี" | the opened ม.65 ตรี (12) says "ห้าปี" (rule 4 keeps it pending); a 6th short period |
-| 75 | ป.3/2527 ข้อ 3–4 and rd.go.th/828.html: days ÷ 365; a copy of กค 0702/8308 confirms daily accrual (private host, no divisor) | the divisor for a span over 29 ก.พ. (Rev 3 proposes ÷ 365; for Ham) |
+| 75 | ป.3/2527 ข้อ 3–4 and rd.go.th/828.html: days ÷ 365; a copy of กค 0702/8308 confirms daily accrual (private host, no divisor) | the divisor for a span over 29 ก.พ. (Rev 3 proposes ÷ 365; for Ham) — Ham ruling 2026-12-08 round 3: ÷ 365 (V-14) |
 | 80 | Format กลาง V2.0, RD Prep manual, Open API rules | a real template and an upload test |
 | 82, ผ.77 | accepted types .txt, .dat, .csv, .xls, .xlsx; Text-135 layout (2553 zip); SampleExcel columns A–F, sheet 000000 (surat2.go.th, secondary); the public .xlsx files are corrupt | a current template and an upload test |
 | 83 | the banner above | a release note naming the minimum RD Prep version |
 
 Nothing in Rev 3 bears on rows 9, 13, 15, 16, 23, 28, 30, 31, 33, 35, 37, 40, 41, 54, 70, 74, ผ.2, ผ.7, ผ.12, ผ.17, ผ.26,
-ผ.28, ผ.36, ผ.46, ผ.61, ผ.65, ผ.70 and ผ.71, or on the product choices 1 and ผ.4.
+ผ.28, ผ.36, ผ.46, ผ.61, ผ.65, ผ.70 and ผ.71.
+Dated note 2026-12-08 round 3: Rev 3 item 1 does bear on item 1 / ผ.4: it cites the ETDA e-Tax structure (ETDA Rec. 3-2560 V03; `agy-out\RESEARCH-ACCOUNTANT-QUESTIONS-2026-12-08.md` lines 26 and 363), which carries the tax total per rate at document level. It was not opened for this index; it is used as a Reason in ADR-0014.
 
 ## Not opened — cite when each R-note is next revised
 

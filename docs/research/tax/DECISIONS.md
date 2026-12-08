@@ -51,6 +51,11 @@ D-06-2, D-06-3, D-07-1, D-13-4, D-14-1, D-14-4 and D-20-2; D-08-1 is amended fro
 code. Also recorded in the research bullets of P-03, P-08, P-10, P-11, S-09-2 (deposit and advance part only), S-19-3 and the
 no-D-id items 57, 65, 67. Still open: D-01-1 (Ham's choice) and every point marked pending evidence.
 
+**Ham rulings 2026-12-08, round 3** (Sana's recommendation, research-backed; Ham tapped "Use all three recommendations" on the card
+"ข้อ 1 ใช้ยอดรวมต่ออัตรา · ข้อ 3 เศษสตางค์เข้ารายได้อื่น · ข้อ 75 หาร 365"): recorded as a "Ham ruling 2026-12-08 round 3 (Sana's recommendation,
+research-backed)" line under D-01-1, D-01-3 and D-16-3, and in the research bullets of S-01-4 (ผ.4) and S-16-2 (ผ.71, which follows ข้อ 75). D-01-1, named "still open" in the
+round-2 paragraph above, is ruled here (ADR-0014); that sentence is kept as history. Still open: every point marked pending evidence.
+
 ---
 
 ## R-01 · การปัดเศษ VAT (per line vs total; SP0 §6.2 I2)
@@ -70,6 +75,8 @@ Settled by source:
 - Impact: invoice engine SP0 §6.2 I2, output VAT and ภ.พ.30 totals.
 - **Orchestrator note:** A **changes SP0 I2** (today: per line, header = Σ lines) and needs an ADR + engine rework; the
   SP1ab mock and Ham's CN/DN rule B (2026-10-14) are built on per-line VAT. B keeps everything as built. Both are legal.
+- **Ham ruling 2026-12-08 round 3 (Sana's recommendation, research-backed): A** — VAT is computed once per document per rate: `VAT_r = round_half_away_from_zero(Σ taxable base of the lines at rate r × r, 2)`; line amounts stay rounded per line; per-line VAT is display-only, with `VAT_r` allocated across the rate-r lines in proportion to their base, each rounded half away, and the residual (`VAT_r` − Σ rounded) on the line with the largest base (the first such line on a tie). VAT-inclusive pricing: `VAT_r = round(gross_r × r / (1 + r), 2)` and `base_r = gross_r − VAT_r`, at document level. Invariants: Σ display line VAT = `VAT_r` per rate; document total = Σ line amounts + Σ `VAT_r` (exclusive prices; see the ADR detail below); the output VAT posting, the output VAT register and ภ.พ.30 carry `VAT_r` per document; Dr = Cr. Abbreviated tax invoices follow the same rule. Interaction with D-01-2 rule B (Ham 2026-10-14, confirmed 2026-12-08) and ADR-0011: a CN / DN's VAT per tax code = the original document's `VAT_r` − `VAT_r` recomputed on the proposed values; both are once-rounded totals, so the note total is still the absolute delta, and the cumulative cap per tax code still holds. Example (golden S-03): lines 0.45, 33.33 and 75.64 give 0.03 + 2.33 + 5.29 = 7.65 per line, and 109.42 × 7% = 7.6594 → 7.66 on the total (display allocation 0.03 / 2.33 / 5.30). Reason: both methods are legal (R-01); ruling 691 allows the total method (https://www.rd.go.th/30745.html); Rev 3 item 1 reports that the ETDA e-Tax structure carries the tax total per rate at document level. The orchestrator note above is kept as history: A changes SP0 I2, as it says. ADR-0014.
+  - (ADR detail, not ruling; ADR-0014: per tax code, the exclusive / inclusive branches, posting, allocation, notes after issue, and their open points. Not ruled: the purchase-side ข้อ 10 comparison method — recommendation per rate, or accept either legal printed figure; ผ.2 stays pending evidence — and the base with document-level allowances or an applied deposit.)
 
 **D-01-2** Negative amounts (CN): how to round?
 - A (Claude): round the magnitude, then apply the sign (CN VAT = VAT on its own difference).
@@ -80,22 +87,24 @@ Settled by source:
 - **Already decided by Ham (2026-10-14, SP1b gate): rule B** — each CN/DN line per tax code carries that code's actual
   VAT change (original vs proposed), so note total = |delta|. Confirm or override here.
 - **Ham ruling 2026-12-08 (Sana's ruling pack, research-backed): rule B confirmed** — the 2026-10-14 ruling stands. Reason: the research finds no source that forbids rule B or states how a note is rounded (ม.85–86; ป.80/2542; RC ข้อ 2); the possible 0.01 gap against VAT on the value difference is a known property of rule B.
+- Round 3 note, 2026-12-08 (ADR detail, not ruling; ADR-0014: per tax code, the exclusive / inclusive branches, posting, allocation, notes after issue, and their open points. Not ruled: the purchase-side ข้อ 10 comparison method — recommendation per rate, or accept either legal printed figure; ผ.2 stays pending evidence — and the base with document-level allowances or an applied deposit.) Not a new ruling.
 
 **D-01-3** Does the พ.ร.ฎ. 10 ม.5 baht-fraction exemption ("เศษของบาท") change ภ.พ.30 / ภ.พ.36 payable totals?
 - A: apply it (drop satang in the payable). B: ignore it, pay exact satang. C: research more. No model addressed it.
 - Evidence: exempts "เศษของบาทจากการคำนวณภาษี" (https://www.rd.go.th/2376.html); effect on returns unresearched.
 - Rec: C (Weak) — implement exact satang meanwhile; research before R-12 / R-18 return formats are frozen.
 - Impact: ภ.พ.30 / ภ.พ.36 payable line, export formats §6.7.
+- **Ham ruling 2026-12-08 round 3 (Sana's recommendation, research-backed): the satang a ภ.พ.30 payment drops goes to other income** — e-Filing waives the satang when a ภ.พ.30 is paid; the ภ.พ.36 and the WHT returns (ภ.ง.ด.1, 2, 3, 53, 54) are paid in full, satang included. The ภ.พ.30 payment posts Dr VAT payable the exact amount, Cr bank the amount paid (the exact amount truncated to whole baht; 200.39 → 200), Cr an other-income account set in the posting rules the difference (0.39). Mock consequence (not changed): `frontend/src/mocks/engine/filings/payment.ts:60` accepts only the exact satang; it must accept the truncated amount, for the ภ.พ.30 only. Verification note, not a blocker: Rev 3 still suggests one real-portal payment test before freezing. Reason (ADR detail, from the research; the ruling states none): the RD e-Filing payment page, opened 2026-12-09 (https://efiling.rd.go.th/rd-cms/bank), and พ.ร.ฎ. 10 ม.5 (https://www.rd.go.th/2376.html). (ADR detail) Cr bank = the amount actually paid (an e-Filing ภ.พ.30 payment pays the whole-baht truncation of the exact amount); Cr other income = exact − paid, only for a ภ.พ.30 and only when 0 ≤ difference < 1.00; the payment check accepts paid ∈ {exact, truncation} for a ภ.พ.30 and paid = exact for any other return; the first-line check compares the payable debit with the tax due, not with the amount paid. Not ruled: a payable under 1 baht, a payment with a surcharge, the account code. Rec C (exact satang meanwhile) stays as history; for the ภ.พ.30 the ruling replaces it. ADR-0014.
 
 ### Accountant research 2026-12
 
-- **D-01-1** (ข้อ 1): product choice — both per-line and on-total VAT are legal; no text mandates either; ruling 691 allows total for abbreviated invoices only (2 × 0.50 at 7% = 0.08 per line, 0.07 on total). vs Rec A: not answered (neither matches nor reverses). [ป.86/2542](https://www.rd.go.th/3568.html) · [กค 0706/พ./691](https://www.rd.go.th/30745.html)
+- **D-01-1** (ข้อ 1): Ham ruling (2026-12-08 round 3; research status was product choice) — Rec A: VAT once per document per rate, per-line VAT display-only with a residual line (ADR-0014). Research: both per-line and on-total VAT are legal; no text mandates either; ruling 691 allows total for abbreviated invoices only (2 × 0.50 at 7% = 0.08 per line, 0.07 on total). vs Rec A: not answered (neither matches nor reverses). [ป.86/2542](https://www.rd.go.th/3568.html) · [กค 0706/พ./691](https://www.rd.go.th/30745.html)
 - **D-01-2** (ข้อ 2): Ham ruling (2026-12-08; research status was product choice) — Ham ruling rule B (2026-10-14) stands, confirmed 2026-12-08; research finds no contradiction; ม.86/9–10 value-difference VAT can differ by 0.01 (0.02 vs 0.01). Not answered, not reversed. [ม.85–86](https://www.rd.go.th/5208.html) · [ป.80/2542](https://www.rd.go.th/3574.html)
-- **D-01-3** (ข้อ 3): product choice — พ.ร.ฎ. 10 ม.5 exempts the baht fraction; the RD e-Filing payment page (opened 2026-12-09, Rev 3 ข้อ 3) waives payment satang except WHT returns and ภ.พ.36, so a ภ.พ.30 payment drops it; how the difference is posted is Ham's choice. vs Rec C: partial (keep exact satang meanwhile). [พ.ร.ฎ. 10](https://www.rd.go.th/2376.html) · [e-Filing payment page](https://efiling.rd.go.th/rd-cms/bank)
+- **D-01-3** (ข้อ 3): Ham ruling (2026-12-08 round 3; research status was product choice) — the satang a ภ.พ.30 payment drops is posted to other income (Dr VAT payable exact, Cr bank whole baht, Cr other income the difference; 200.39 → 200 + 0.39); ภ.พ.36 and WHT returns are paid in full. Research: พ.ร.ฎ. 10 ม.5 exempts the baht fraction; the RD e-Filing payment page (opened 2026-12-09, Rev 3 ข้อ 3) waives payment satang except WHT returns and ภ.พ.36, so a ภ.พ.30 payment drops it. vs Rec C: partial (keep exact satang meanwhile); the ruling replaces it for the ภ.พ.30. ADR-0014. [พ.ร.ฎ. 10](https://www.rd.go.th/2376.html) · [e-Filing payment page](https://efiling.rd.go.th/rd-cms/bank)
 - **S-01-1** (ผ.1): settled — 3rd decimal rounding; 7/107 for inclusive prices.
 - **S-01-2** (ผ.2): pending evidence — buyer claims the lower of printed and computed; RC grades จำกัด, and R-01's "block the claim" is stronger than RC allows (warn and ask).
 - **S-01-3** (ผ.3): settled — multi-sheet totals once, on the last sheet.
-- **S-01-4** (ผ.4): product choice — no text mandates per-line or per-total VAT; same open choice as ข้อ 1.
+- **S-01-4** (ผ.4): Ham ruling (2026-12-08 round 3; research status was product choice) — follows ข้อ 1: D-01-1 Rec A, VAT once per document per rate (ADR-0014). Research: no text mandates per-line or per-total VAT; ruling 691 concerns an abbreviated tax invoice only.
 - Detail: R-01 note, section "Accountant research 2026-12".
 
 ## R-02 · เนื้อหาใบกำกับภาษีเต็มรูป (SP0 §6.2 I3)
@@ -369,7 +378,7 @@ Settled by source:
 
 ### Accountant research 2026-12
 
-- **D-08-1** (ข้อ 27): Ham ruling (2026-12-08, amended in round 2; research status was product choice) — no statutory cap; a cumulative cap across notes is a rule of the program. Round 1 ruled a soft block with override and reason; round 2 amends it to a hard block per tax code with no override. vs Rec A: round 1 matched; round 2 drops the override. [ป.80/2542](https://www.rd.go.th/3574.html)
+- **D-08-1** (ข้อ 27): Ham ruling (2026-12-08, amended in round 2; research status was product choice) — no statutory cap; a cumulative cap across notes is a rule of the program. Round 1 ruled a soft block with override and reason; round 2 amends it to a hard block per tax code with no override. vs Rec A: round 1 matched; round 2 drops the override. [ป.80/2542](https://www.rd.go.th/3574.html) 2026-12-09: the VAT cap counts the live CNs net of the live DNs, per tax code; the per-line credit cap is unchanged (Sana's reading of the round-2 ruling, consistent with its stated reason; Ham may veto): ADR-0014.
 - **D-08-2** (ข้อ 28): pending evidence — no primary rule found for cancelling a paper receipt; mirroring the invoice procedure is a control practice. vs Rec A: partial (Weak). [ม.105 ทวิ–จัตวา](https://www.rd.go.th/5203.html)
 - **D-08-3** (ข้อ 29): Ham ruling (2026-12-08; research status was product choice) — settled kernel: issue in the event month or the next when necessary (ม.86/9–10); open: warn with a necessity reason vs hard block. vs Rec A: matches on the kernel. Consistent with "a cross-month revise keeps its number". [ม.85–86](https://www.rd.go.th/5208.html)
 - **S-08-1** (ผ.27): settled — paper cancel and reissue per ป.86/2542 ข้อ 25.
@@ -670,6 +679,7 @@ Settled by source:
 - Evidence: ป.3/2527 ข้อ 3 (31/365) and ข้อ 4 (90/365 → 24,657.53).
 - Rec: A (Medium) — matches the golden figures.
 - Impact: depreciation calc golden tests.
+- **Ham ruling 2026-12-08 round 3 (Sana's recommendation, research-backed): A** — tax depreciation for a partial holding period = days held ÷ 365 × the annual amount, capped at the annual amount; a full year gives the annual amount even in a 366-day year; the same ÷ 365 applies to a period that spans 29 ก.พ. (the case that was open). Vector V-14: cost 500,000.00, straight line 20% (annual 100,000.00), bought 15 ก.พ. 2571 (2028-02-15), year end 31 ธ.ค. 2571; days held 321, counting the purchase day (15 in February + 306 for March–December); 100,000 × 321 / 365 = 87,945.205… → 87,945.21. Reason (ADR detail, from the research; the ruling states none): the RD examples divide by 365 in 366-day years (ป.3/2527 ข้อ 3–4, https://www.rd.go.th/3618.html; https://www.rd.go.th/828.html); no source states the 29 ก.พ. case, so the ruling extends the same divisor.
 
 **D-16-4** SME accelerated allowances (ม.4 จัตวา-ทศ: 40% initial; fixed assets ≤ 200M and employees ≤ 200) in scope?
 - A: in scope v1. B: out, manual adjustment.
@@ -682,10 +692,10 @@ Settled by source:
 
 - **D-16-1** (ข้อ 73): Ham ruling (2026-12-08; research status was product choice) — straight line first is scope; the "over 95%" claim is removed. vs Rec A: matches. https://www.rd.go.th/2369.html
 - **D-16-2** (ข้อ 74): pending evidence — proration by days to the sale date is a reading of ป.3/2527 ข้อ 3; no explicit disposal text. vs Rec A: partial. https://www.rd.go.th/3618.html
-- **D-16-3** (ข้อ 75): pending evidence — days / 365 capped at the full-year amount (31/365 = 8,493.15; 90/365 = 24,657.53); only a partial period spanning 29 ก.พ. is open. vs Rec A: matches except that case. https://www.rd.go.th/3618.html · https://www.rd.go.th/828.html
+- **D-16-3** (ข้อ 75): Ham ruling (2026-12-08 round 3; research status was pending evidence) — days / 365 capped at the full-year amount (31/365 = 8,493.15; 90/365 = 24,657.53), also across 29 ก.พ. (V-14: 321 / 365 × 100,000 = 87,945.21). Research: only a partial period spanning 29 ก.พ. was open. vs Rec A: matches; the ruling closes the 29 ก.พ. case. https://www.rd.go.th/3618.html · https://www.rd.go.th/828.html
 - **D-16-4** (ข้อ 76): Ham ruling (2026-12-08; research status was product choice) — the allowance is tax-only (thresholds fixed assets ≤ 200M / employees ≤ 200 per MA and the question text; RC asks to verify eligibility; 40% machinery / computers, 25% factory buildings per MA); manual ภ.ง.ด.50 adjustment in v1. vs Rec B: matches (partial; the source pass is now done). https://www.rd.go.th/2369.html
 - **S-16-1** (ผ.70): pending evidence — taxable sale at 7%, full tax invoice, no VAT for solely exempt use, deemed sale at deregistration; exempt / mixed-use assets are case by case.
-- **S-16-2** (ผ.71): pending evidence — lower of decree cap and book rate, 31/365 = 8,493.15, at least 1 baht; the 29 ก.พ. case is open.
+- **S-16-2** (ผ.71): Ham ruling (2026-12-08 round 3; research status was pending evidence) — follows ข้อ 75: ÷ 365 also across 29 ก.พ. (V-14); that case was this row's only open point. Research: lower of decree cap and book rate, 31/365 = 8,493.15, at least 1 baht; the 29 ก.พ. case is open.
 - **S-16-3** (ผ.72): settled — car cost cap 1,000,000; sale above it deducts 1,000,000 − depreciation taken.
 - **S-16-4** (ผ.73): settled — the instrument is พ.ร.ฎ. 145, confirmed.
 - Detail: R-16 note, section "Accountant research 2026-12".

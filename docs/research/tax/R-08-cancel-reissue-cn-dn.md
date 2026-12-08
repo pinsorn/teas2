@@ -86,7 +86,7 @@ Still open after round 1: D-08-2 / item 28, items 30, 31 and S-08-2 / ผ.28 (pe
 
 **Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed):**
 
-- D-08-1 (item 27), amending round 1: a hard block per tax code with no override; the cumulative credit notes against an invoice never exceed its value and VAT per tax code; if the original is wrong, fix the invoice reference. Reason: a CN reduces the value of the original supply (ม.82/10, 86/10), so it cannot reduce output VAT beyond what was charged; an override would reopen the defect ADR-0002 closed. ADR-0011.
+- D-08-1 (item 27), amending round 1: a hard block per tax code with no override; the cumulative credit notes against an invoice never exceed its value and VAT per tax code; if the original is wrong, fix the invoice reference. Reason: a CN reduces the value of the original supply (ม.82/10, 86/10), so it cannot reduce output VAT beyond what was charged; an override would reopen the defect ADR-0002 closed. ADR-0011. 2026-12-09: the VAT cap counts the live CNs net of the live DNs, per tax code; the per-line credit cap is unchanged (Sana's reading of the round-2 ruling, consistent with its stated reason; Ham may veto): ADR-0014.
 
 Still open in this note: D-08-2 / item 28, items 30, 31 and S-08-2 / ผ.28 (pending evidence).
 

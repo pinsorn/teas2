@@ -103,7 +103,15 @@ Ham must rule on:
 - D-16-1 (item 73): A, straight line only in v1. Reason: scope; the decree allows other methods (พ.ร.ฎ. 145 ม.4).
 - D-16-4 (item 76): B, the SME 40% allowance is not automated; manual ภ.ง.ด.50 adjustment. Reason: a tax-only allowance with its own test (พ.ร.ฎ. 145 ม.4 จัตวา).
 
-Still open in this note: D-16-2 / item 74 and S-16-1 / ผ.70, S-16-2 / ผ.71 (pending evidence); D-16-3 / item 75 (accountant).
+Still open after round 1: D-16-2 / item 74 and S-16-1 / ผ.70, S-16-2 / ผ.71 (pending evidence); D-16-3 / item 75 (accountant).
+
+**Ham ruling 2026-12-08 round 3 (Sana's recommendation, research-backed):**
+
+- D-16-3 (item 75): A, tax depreciation for a partial holding period = days held ÷ 365 × the annual amount, capped at the annual amount; a full year gives the annual amount even in a 366-day year; the same ÷ 365 applies to a period that spans 29 ก.พ. (the case that was open). Vector V-14: cost 500,000.00, 20%, bought 15 ก.พ. 2571 (2028-02-15), year end 31 ธ.ค. 2571: 321 days (15 in February + 306 for March–December), 100,000 × 321 / 365 = 87,945.205… → 87,945.21. Reason (ADR detail, from the research; the ruling states none): the RD examples divide by 365 in 366-day years (ป.3/2527 ข้อ 3–4); no source states the 29 ก.พ. case, so the ruling extends the same divisor.
+
+- S-16-2 (ผ.71): follows item 75, ÷ 365 also across 29 ก.พ.; its only open point was that case.
+
+Still open in this note: D-16-2 / item 74 and S-16-1 / ผ.70 (pending evidence).
 
 ## Implementation consequences
 - Asset register: tax class + cap, book method/rate, `tax_rate = min(cap, book_rate)`, `depreciable_base` (car: min(cost,
@@ -122,17 +130,17 @@ Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 202
 RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
 MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
 Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
-Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+Ham rulings of 2026-12-08 (rounds 1 and 3 in this note) are recorded in the Outcome and the item blocks; other recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
 "D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
 
 | Item | Maps to | Status |
 |---|---|---|
 | ข้อ 73 accelerated methods in v1 | D-16-1 | Ham ruling |
 | ข้อ 74 depreciation in the year of sale | D-16-2 | pending evidence |
-| ข้อ 75 divisor 365 or 366 | D-16-3 | pending evidence |
+| ข้อ 75 divisor 365 or 366 | D-16-3 | Ham ruling |
 | ข้อ 76 SME 40% allowance | D-16-4 | Ham ruling |
 | ผ.70 VAT on sale of used asset | S-16-1 | pending evidence |
-| ผ.71 tax depreciation cap, proration | S-16-2 | pending evidence |
+| ผ.71 tax depreciation cap, proration | S-16-2 | Ham ruling |
 | ผ.72 passenger-car cap | S-16-3 | settled |
 | ผ.73 instrument is พ.ร.ฎ. 145 | S-16-4 | settled |
 
@@ -151,8 +159,8 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 #### 75 — Day divisor 365 or 366 for depreciation
 - Finding: RD examples for 1 ธ.ค. 2527 and 2539 (both 366-day years) use 31/365 = 8,493.15; the short-period example uses 90/365 = 24,657.53; a full year = 100,000 (500,000 × 20%), never × 366/365. Only a partial period spanning 29 ก.พ. has no direct source. Not urgent.
 - Primary sources: https://www.rd.go.th/3618.html · https://www.rd.go.th/828.html · https://www.rd.go.th/2369.html
-- Status: pending evidence
-- Ham: D-16-3 answered: matches Rec A (365) except the case spanning 29 ก.พ.
+- Status: Ham ruling (2026-12-08 round 3; research status was pending evidence)
+- Ham: ruled 2026-12-08 round 3 (Sana's recommendation) — D-16-3 A: days ÷ 365 capped at the full-year amount, also across 29 ก.พ. (V-14: 87,945.21). Earlier: D-16-3 answered: matches Rec A (365) except the case spanning 29 ก.พ.
 
 #### 76 — SME accelerated wear allowance (40%)
 - Finding: ม.4 จัตวา-ฉ give a tax-only initial allowance (40% for machinery, equipment and computers, 25% for factory buildings, per MA ข้อ 76; RC confirms 40% / 25% by asset class) to taxpayers with fixed assets (excluding land) up to 200M and up to 200 employees (thresholds fixed assets ≤ 200M / employees ≤ 200 per MA and the question text; RC asks to verify eligibility); the test differs from the CIT SME test. Book depreciation stays straight line; the allowance is an ภ.ง.ด.50 adjustment. Whether TEAS 2 automates it is scope.
@@ -169,8 +177,8 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 #### ผ.71 — Tax depreciation cap and day proration
 - Finding: Tax depreciation = lower of the พ.ร.ฎ. 145 cap and the book rate (ป.3/2527 ข้อ 2); 500,000 × 20% × 31/365 = 8,493.15; 90/365 for a short period; at least 1 baht; hire purchase limited to instalments due. The 29 ก.พ.-spanning partial period remains open.
 - Primary sources: https://www.rd.go.th/3618.html · https://www.rd.go.th/2369.html · https://www.rd.go.th/828.html
-- Status: pending evidence
-- Ham: none.
+- Status: Ham ruling (2026-12-08 round 3; research status was pending evidence)
+- Ham: ruled 2026-12-08 round 3 (Sana's recommendation) — follows item 75: ÷ 365 also across 29 ก.พ. (V-14); the 29 ก.พ. case was this row's only open point. Earlier: none.
 
 #### ผ.72 — Passenger-car cap of 1,000,000
 - Finding: Depreciable cost of a passenger car is capped at 1,000,000 (พ.ร.ฎ. 145 ม.5), car-rental excepted. Selling a car above 1M: deductible cost = 1,000,000 − depreciation taken (กค 0706/5270). The old 500,000 in ป.3/2527 is superseded.
@@ -186,6 +194,7 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 
 **Implementation consequences (mock not changed in this session):**
 - `frontend/src/mocks/engine/assets.ts:33-50` — today monthly depreciation, days / days-in-month → research: days / 365 capped at the full-year amount; partial period spanning 29 ก.พ. open (ข้อ 75, ผ.71).
+- Round 3 (2026-12-08; mock not changed): the 29 ก.พ. case is ruled — days ÷ 365 also across it (ข้อ 75, V-14: 100,000 × 321 / 365 = 87,945.21); the mock's monthly days / days-in-month proration differs from the rule for any partial period.
 - `frontend/src/mocks/engine/assets.ts:38` — today the disposal month is prorated to the sale day → research: same direction, day-count rule unproven (ข้อ 74).
 - `frontend/src/mocks/engine/assets.ts` — straight line only → research: same for v1 (ข้อ 73, 76).
 - `docs/specs/SP0-charter.md` §6.5 G4 — fix the "กฎกระทรวง 145" reference (ผ.73).

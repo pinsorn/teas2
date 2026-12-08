@@ -43,6 +43,7 @@ it the same day, before the ADR left the `docs/sp-r` branch; the file was rename
   posting before the tax point; the IV's VAT scope changes, or a separate document type is added.
 - No mock or code changed: the mock already blocks per line with no override, and keeps the IV for non-VAT companies
   only.
+- 2026-12-09: the VAT cap counts the live CNs net of the live DNs, per tax code; the per-line credit cap is unchanged (Sana's reading of the round-2 ruling, consistent with its stated reason; Ham may veto): ADR-0014.
 
 ## Spec changes (to apply when SP0 is next revised; SP0 is not edited here)
 

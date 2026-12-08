@@ -8,9 +8,9 @@ Not every question has a marker; not every marker has a question (see "Excluded"
 
 | ข้อ | source id(s) | note |
 |---|---|---|
-| 1 | D-01-1; `docs/specs/SP0-charter.md:362` | VAT per line (built, I2) vs once on taxable total |
+| 1 | D-01-1; `docs/specs/SP0-charter.md:362` | VAT per line (built, I2) vs once on taxable total (Ham ruling 2026-12-08 round 3: once per rate on the total, ADR-0014) |
 | 2 | D-01-2 | CN/DN rounding; Ham decided rule B 2026-10-14, asked as confirmation |
-| 3 | D-01-3 | baht-fraction exemption (พ.ร.ฎ. 10 ม.5) effect on ภ.พ.30/36 payable |
+| 3 | D-01-3 | baht-fraction exemption (พ.ร.ฎ. 10 ม.5) effect on ภ.พ.30/36 payable (Ham ruling 2026-12-08 round 3: a ภ.พ.30 payment drops the satang to other income, ADR-0014) |
 | 4 | D-02-1 | ม.82/16 gross-turnover registrants: in scope? asked as practice question |
 | 5 | D-02-2 | pre-printed legends / rubber stamp claim (unverified) |
 | 6 | D-03-1 | invoice-number gap: hard error vs month-end report |
@@ -82,7 +82,7 @@ Not every question has a marker; not every marker has a question (see "Excluded"
 | 72 | new (wrong-side balances: overdrawn bank, debit payable); `frontend/src/mocks/engine/reports/balance-sheet.ts:27` | reclassification for the DBD filing |
 | 73 | D-16-1 | accelerated methods |
 | 74 | D-16-2 | depreciation in disposal year |
-| 75 | D-16-3 | 365 vs actual days |
+| 75 | D-16-3 | 365 vs actual days (Ham ruling 2026-12-08 round 3: ÷ 365, also across 29 ก.พ.; V-14) |
 | 76 | D-16-4 | SME 40% initial allowance |
 | 77 | new (opening balances of VAT / WHT payables); `troubles-wiki.md:26`; `frontend/src/mocks/engine/opening.ts:20`; `frontend/src/mocks/engine/opening.test.ts:99`; `frontend/src/mocks/engine/invariants.ts:173`; `frontend/src/mocks/engine/filings/pp30.ts:144`; `frontend/src/mocks/fixtures/specs/accounting.ts:12` | "OB tax payables" (group 06 deferral) |
 | 78 | new (opening balance on 2153 / 2160); `frontend/src/mocks/engine/reconcile.ts:455`; `docs/plans/2026-10-27-sp2-contract-freeze.md:183` | that contract-freeze line also holds the ภ.อ.11 item (row 9) |

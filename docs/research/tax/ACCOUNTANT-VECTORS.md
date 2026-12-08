@@ -12,7 +12,8 @@ catalogue `fixtures/golden/scenarios.json` now exists (SP-R Task 7, 2026-12-09);
 No TEAS 1 capture exists yet (Tasks 8–9 not run).
 
 **Status** uses the crosswalk values. A vector whose item is `pending evidence` or `conflicts with a Ham ruling` must
-not be frozen into a golden fixture until that point closes. Statuses updated for Ham's rulings of 2026-12-08, rounds 1 and 2.
+not be frozen into a golden fixture until that point closes. Statuses updated for Ham's rulings of 2026-12-08, rounds 1 to 3.
+Dated note 2026-12-08 round 3 (recorded 2026-12-09): V-14 was added after Ham's item 75 ruling, so "no vector was added beyond the brief's list" above is true of V-01 to V-13 only; its Check line was recomputed the same way.
 
 ## Summary
 
@@ -25,12 +26,13 @@ not be frozen into a golden fixture until that point closes. Statuses updated fo
 | V-05 | 58 | SSO wage floor 1,650 | settled — mock differs (2026-12-09) | S-21 (full month); S-21b (part month) |
 | V-06 | 56 | SSO wage-base ceiling by year | Ham ruling (2026-12-08 round 2, D-13-4 B); mock differs | S-15 |
 | V-07 | 56 | 9-province SSO relief | Ham ruling (2026-12-08 round 2, D-13-4 B); mock differs | S-22 |
-| V-08 | 75 | Tax depreciation, full year in a 366-day year | settled core of a pending item | S-23 |
-| V-09 | 75 | Tax depreciation, December purchase (31 days) | settled core of a pending item | S-23 |
-| V-10 | 75 | Tax depreciation, short period (90 days) | settled core of a pending item | S-23 |
+| V-08 | 75 | Tax depreciation, full year in a 366-day year | Ham ruling (2026-12-08 round 3); mock differs | S-23 |
+| V-09 | 75 | Tax depreciation, December purchase (31 days) | Ham ruling (2026-12-08 round 3); mock differs | S-23 |
+| V-10 | 75 | Tax depreciation, short period (90 days) | Ham ruling (2026-12-08 round 3); mock differs | S-23 |
 | V-11 | 60 | Late wage across a month end | pending evidence (months ruled 2026-12-08; สปส.1-10 month field open) | S-24 |
 | V-12 | 60 | On-time wage due in the next month | pending evidence (months ruled 2026-12-08; same answer either way) | S-24b |
 | V-13 | 45 | Filing deadline table (base / online) | settled — mock differs; 1ก online 2570 pending (53) | S-17 |
+| V-14 | 75 | Tax depreciation, partial period across 29 ก.พ. | Ham ruling (2026-12-08 round 3); mock differs | S-23 |
 
 ## V-01 — Donation cap, one group (item 65)
 
@@ -133,7 +135,7 @@ not be frozen into a golden fixture until that point closes. Statuses updated fo
 - **Rule:** days / 365, capped at the full-year amount. Both RD examples fall in 366-day years (2527, 2539) and still
   divide by 365 (HB §3).
 - **Status:** these three cases are settled by the official examples; item 75 stays `pending evidence` only for a
-  **partial holding period that spans 29 ก.พ.** — no vector is given for it.
+  **partial holding period that spans 29 ก.พ.** — no vector is given for it. Dated note 2026-12-08 round 3: item 75 is now a Ham ruling (÷ 365, also across 29 ก.พ.); the spanning case is V-14, below.
 - **Sources:** [ป.3/2527 ข้อ 3–4](https://www.rd.go.th/3618.html) ·
   [ตัวอย่างกรมสรรพากร ม.65 ทวิ (2) ข้อ 3](https://www.rd.go.th/828.html) · [พ.ร.ฎ. 145 ม.3–4](https://www.rd.go.th/2369.html)
   (FR §1 ข้อ 75; CR ข้อ 75).
@@ -190,3 +192,18 @@ legal due date falls inside the window the online notice covers (FR §2):
   [กรมสรรพากรเรื่องวันสุดท้ายตรงวันหยุด](https://www.rd.go.th/39808.html) (FR §1 ข้อ 45 / ผ.23 and §2).
 - **Mock today:** `filings/pp30.ts`, `filings/pnd-wht.ts`, `filings/pnd1a.ts` — paper dates only (15th, 7th, end of Feb).
 - **Scenario:** **S-17** (month returns) — the due-date column of each return; plus a unit table per form.
+
+## V-14 — Tax depreciation, partial period across 29 ก.พ. (item 75)
+
+- **Inputs:** cost 500,000.00; straight line 20% (annual 100,000.00); bought 15 ก.พ. 2571 (2028-02-15); accounting year
+  1 ม.ค. – 31 ธ.ค. 2571 (2028-01-01 to 2028-12-31), a 366-day year.
+- **Expected:** 87,945.21.
+- **Rule:** days held ÷ 365 × the annual amount, capped at the annual amount; the purchase day counts. Ham ruling
+  2026-12-08 round 3 (Sana's recommendation, research-backed): the same ÷ 365 applies to a period that spans 29 ก.พ.
+- **Check:** days held = 15 (15 to 29 ก.พ. 2028 inclusive; 2028 is a leap year) + 306 (31 + 30 + 31 + 30 + 31 + 31 + 30 +
+  31 + 30 + 31, March to December) = 321; 100,000 × 321 / 365 = 87,945.205… → 87,945.21. ÷ 366 would give 87,704.92, so the
+  divisor is distinguishable; the full-year cap of 100,000 is not reached.
+- **Sources:** as V-08 to V-10 (ป.3/2527 ข้อ 3–4, https://www.rd.go.th/3618.html; https://www.rd.go.th/828.html); no source states the
+  29 ก.พ. case, so the ruling extends the same divisor (DECISIONS D-16-3).
+- **Mock today:** `frontend/src/mocks/engine/assets.ts:33-50` — book depreciation monthly (days / days-in-month); not changed.
+- **Scenario:** **S-23**, fourth step (`"case": "V-14"`).

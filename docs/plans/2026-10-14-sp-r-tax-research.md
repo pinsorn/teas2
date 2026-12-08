@@ -194,7 +194,7 @@ and the consolidator's recommendation. Present them together with AskUserQuestio
 the competing answers + "research more").
 
 - [~] **Step 2: Record each ruling** (rounds 1–2 of 2026-12-08 recorded, 28d7e4f..3f5924a; Rev 3 reconciliation
-  cf5f8c6; still open: D-01-1, the item 3 posting and the pending-evidence rows)
+  cf5f8c6; round 3 (items 1 / ผ.4, 3, 75; ADR-0014) recorded 2026-12-09; still open: the pending-evidence rows)
 
 Fill "Outcome" with the ruling, date and reason; set status `Ham ruling`. "Research more" → re-run that rule alone
 through Tasks 2–5 Steps 2–4 with the specific doubt added to the prompt.

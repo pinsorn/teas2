@@ -81,7 +81,14 @@ document's figures (Codex);
 
 - D-01-2 (item 2): rule B confirmed; CN/DN VAT = VAT delta, original vs proposed, per tax code. Reason: no source forbids rule B or states how a note is rounded (ม.85–86; ป.80/2542).
 
-Still open in this note: D-01-1 with ผ.4 (Ham will choose); D-01-3 / item 3 (product choice since 2026-12-09: how the satang a ภ.พ.30 payment drops is posted) and S-01-2 / ผ.2 (pending evidence).
+Still open after round 1: D-01-1 with ผ.4 (Ham will choose); D-01-3 / item 3 (product choice since 2026-12-09: how the satang a ภ.พ.30 payment drops is posted) and S-01-2 / ผ.2 (pending evidence).
+
+**Ham ruling 2026-12-08 round 3 (Sana's recommendation, research-backed):**
+
+- D-01-1 (items 1 and ผ.4): A, VAT once per document per rate on the taxable total (`VAT_r = round_half_away_from_zero(Σ taxable base of the lines at rate r × r, 2)`); line amounts stay rounded per line; per-line VAT is display-only, allocated across the rate-r lines in proportion to their base with the residual on the line with the largest base (the first such line on a tie); VAT-inclusive pricing `VAT_r = round(gross_r × r / (1 + r), 2)`, `base_r = gross_r − VAT_r`; abbreviated tax invoices follow the same rule; a CN / DN's VAT per tax code = the original document's `VAT_r` − `VAT_r` on the proposed values, so rule B keeps its form and the ADR-0011 cap per tax code holds. (ADR detail, not ruling; ADR-0014: per tax code, the exclusive / inclusive branches, posting, allocation, notes after issue, and their open points. Not ruled: the purchase-side ข้อ 10 comparison method — recommendation per rate, or accept either legal printed figure; ผ.2 stays pending evidence — and the base with document-level allowances or an applied deposit.) Reason: both methods are legal; ruling 691 allows the total method (https://www.rd.go.th/30745.html), as an abbreviated-invoice ruling; Rev 3 item 1 reports that the ETDA e-Tax structure carries the tax total per rate at document level. ADR-0014.
+- D-01-3 (item 3): the satang a ภ.พ.30 payment drops goes to other income: Dr VAT payable the exact amount, Cr bank the amount paid (truncated to whole baht; 200.39 → 200), Cr an other-income account set in the posting rules the difference; the ภ.พ.36 and the WHT returns (ภ.ง.ด.1, 2, 3, 53, 54) are paid in full. Reason (ADR detail, from the research; the ruling states none): the RD e-Filing payment page, opened 2026-12-09, and พ.ร.ฎ. 10 ม.5. (ADR detail: Cr bank = the amount actually paid (an e-Filing ภ.พ.30 payment pays the whole-baht truncation); Cr other income = exact − paid, only for a ภ.พ.30 and only when 0 ≤ difference < 1.00; the check accepts paid ∈ {exact, truncation} for a ภ.พ.30, paid = exact otherwise.) Verification note, not a blocker: Rev 3 still suggests one real-portal payment test before freezing. ADR-0014.
+
+Still open in this note: S-01-2 / ผ.2 (pending evidence).
 
 ## Implementation consequences
 - Decimal arithmetic only; `round_half_up(abs(x), 2) * sign(x)` pending ruling (b).
@@ -98,24 +105,24 @@ Files: FR = `TEAS2\codex-out\TEAS2-ACCOUNTANT-FINAL-REVIEW.md` (primary, Ham 202
 RC = `TEAS2\codex-out\TEAS2-ACCOUNTANT-REFERENCE-CHECK.md` · CR = `TEAS2\codex-out\TEAS2-GEMINI-RESEARCH-CORRECTIONS-45-53-60-65-75.md` ·
 MA = `TEAS2\agy-out\TEAS2-ACCOUNTANT-FINAL-MASTER.md` · HB = `TEAS2\sana-out\SP-R-ACCOUNTANT-HANDOFF.md` (Sana's review).
 Every row: [ACCOUNTANT-CROSSWALK.md](ACCOUNTANT-CROSSWALK.md). Ham's open list: [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md).
-Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
+Ham rulings of 2026-12-08 (rounds 1 and 3 in this note) are recorded in the Outcome and the item blocks; other recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" line names the Ham decision point the item touches;
 "D-xx answered" means the research answers it, not that Ham has decided. Ham decides in HAM-RULINGS-2026-12.md.
 
 | Item | Maps to | Status |
 |---|---|---|
-| 1 | D-01-1 | product choice |
+| 1 | D-01-1 | Ham ruling |
 | 2 | D-01-2 | Ham ruling |
-| 3 | D-01-3 | product choice |
+| 3 | D-01-3 | Ham ruling |
 | ผ.1 | S-01-1 | settled |
 | ผ.2 | S-01-2 | pending evidence |
 | ผ.3 | S-01-3 | settled |
-| ผ.4 | S-01-4 | product choice |
+| ผ.4 | S-01-4 | Ham ruling |
 
 #### 1 — VAT once on total or per line
 - Finding: Round VAT at the 3rd decimal (below 5 drop, 5 or more up). No text mandates per-line or per-total computation; ruling 691 allows computing on the total, but RC reads it as an abbreviated-invoice ruling only. Example: 2 lines of 0.50 at 7% = 0.08 per line, 0.07 on the total. Neither FlowAccount nor PEAK default is evidence.
 - Primary sources: ป.86/2542 https://www.rd.go.th/3568.html · กค 0706/พ./691 https://www.rd.go.th/30745.html
-- Status: product choice
-- Ham: D-01-1 not answered by research (both options legal); neither confirms nor reverses Rec A. Ham chooses; if total is chosen, per-line VAT becomes display-only with a residual line.
+- Status: Ham ruling (2026-12-08 round 3; research status was product choice)
+- Ham: ruled 2026-12-08 round 3 (Sana's recommendation) — D-01-1 A: VAT once per document per rate, per-line VAT display-only with a residual line (ADR-0014). Earlier: D-01-1 not answered by research (both options legal); neither confirms nor reverses Rec A. Ham chooses; if total is chosen, per-line VAT becomes display-only with a residual line.
 
 #### 2 — CN/DN VAT calculation method
 - Finding: ม.86/9–10 have the note show VAT on the value difference. Rule B (original VAT minus proposed VAT per tax code) is a reconciliation alternative that can differ by 0.01 from computing on the difference (example: 0.04 − 0.02 = 0.02 vs 0.20 × 7% = 0.014 → 0.01). RC will not certify rule B as a substitute for the statute text in every case; no source forbids it; no source states the rounding of a note.
@@ -126,8 +133,8 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 #### 3 — Baht-fraction exemption on returns
 - Finding: พ.ร.ฎ. 10 ม.5 exempts the baht fraction ("เศษของบาท") of computed tax. RC: the claim that e-Filing payment drops satang for both ภ.พ.30 and ภ.พ.36 needs a receipt and payment check per channel; posting the satang difference is accounting policy. 2026-12-09 (Rev 3 ข้อ 3; page opened): the e-Filing payment page waives the satang of the computed tax on payment except WHT returns (ภ.ง.ด.1, 2, 3, 53, 54) and ภ.พ.36, so a ภ.พ.30 payment drops the satang and a ภ.พ.36 payment keeps it; how the dropped satang is posted is a product choice for Ham.
 - Primary sources: e-Filing payment page https://efiling.rd.go.th/rd-cms/bank (note under "ชำระภาษี") · พ.ร.ฎ. 10 ม.5 https://www.rd.go.th/2376.html · แบบ VAT https://www.rd.go.th/7049.html · ภ.พ.36 form https://www.rd.go.th/fileadmin/tax_pdf/vat/2568/pp36_010968.pdf
-- Status: product choice
-- Ham: D-01-3 partial: exemption confirmed, effect on returns unverified; stays at Rec C (exact satang meanwhile, research before R-12 / R-18 formats freeze). (2026-12-09: the e-Filing payment page, opened, settles the effect on ภ.พ.30 / ภ.พ.36 payment; status product choice, the posting stays with Ham.)
+- Status: Ham ruling (2026-12-08 round 3; research status was product choice)
+- Ham: ruled 2026-12-08 round 3 (Sana's recommendation) — D-01-3: the satang a ภ.พ.30 payment drops goes to other income; ภ.พ.36 and the WHT returns are paid in full (ADR-0014). Earlier: D-01-3 partial: exemption confirmed, effect on returns unverified; stays at Rec C (exact satang meanwhile, research before R-12 / R-18 formats freeze). (2026-12-09: the e-Filing payment page, opened, settles the effect on ภ.พ.30 / ภ.พ.36 payment; status product choice, the posting stays with Ham.)
 
 #### ผ.1 — VAT rounding rule and 7/107
 - Finding: 3rd decimal below 5 drop, 5 or more round up; inclusive prices use 7/107 while the total rate is 7% (100 → 6.54; 180 → 11.78). The source is a คำสั่ง, not a ประกาศ.
@@ -150,8 +157,9 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 #### ผ.4 — No mandated per-line or per-total VAT
 - Finding: True for the statute and ป.86. Ruling 691 concerns an abbreviated tax invoice, so it does not prove total computation for every full-invoice case. Same open facet as item 1.
 - Primary sources: กค 0706/พ./691 https://www.rd.go.th/30745.html · ป.86/2542 https://www.rd.go.th/3568.html
-- Status: product choice
-- Ham: follows item 1 / D-01-1; no Ham outcome recorded.
+- Status: Ham ruling (2026-12-08 round 3; research status was product choice)
+- Ham: ruled 2026-12-08 round 3 (Sana's recommendation) — follows item 1 / D-01-1 A (ADR-0014). Earlier: follows item 1 / D-01-1; no Ham outcome recorded.
 
 **Implementation consequences (mock not changed in this session):**
 - No mock file named by the research for items 1–3 and ผ.1–4. Item 2: built per rule B, unchanged; flag the possible 0.01 difference. Item 3: keep exact satang until Ham rules the posting (since 2026-12-09 the e-Filing page settles that a ภ.พ.30 payment drops it). ผ.2: purchase-side compare should warn and ask rather than block the claim (stronger behaviour in the Outcome above is not supported by RC).
+- Round 3 (2026-12-08; mock not changed; read from the main checkout, this branch has no `frontend/`): items 1 and ผ.4 — `frontend/src/mocks/engine/vat.ts:18-39` rounds VAT per line (:25-26) and sums it into the header (:33-37) → research: VAT once per document per rate, the line VAT an allocation (consumers: `ledger.ts:27`, `notes.ts:48-65`, `corrections.ts:56`, `filings/pp30.ts:73`, `reports/sales-summary.ts:55`). Item 3 — `frontend/src/mocks/engine/filings/payment.ts:60` accepts only the exact satang → research and ruling: accept the whole-baht truncation, for the ภ.พ.30 only (the posting-shape checks at :57-59 also assume debit lines and one bank credit). Golden S-03: 0.45 + 33.33 + 75.64 = 109.42; per line 0.03 + 2.33 + 5.29 = 7.65; on the total 109.42 × 7% = 7.6594 → 7.66 (display 0.03 / 2.33 / 5.30); 2 × 0.50 at 7% → 0.07 stays the test.

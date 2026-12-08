@@ -31,7 +31,7 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
 |---|---|---|---|---|
 | S-01 | TI, 1 line, standard 7%, exclusive | R-01 | no | — |
 | S-02 | TI, mixed standard / zero-rated / exempt lines | R-01 | no | — |
-| S-03 | TI rounding edges: half-satang, thirds, line discount | R-01, R-02 | no | D-01-1 (VAT once on the total or per line, Ham's choice) |
+| S-03 | TI rounding edges: half-satang, thirds, line discount | R-01, R-02, ADR-0014, D-01-1 | yes | — |
 | S-04 | TI, VAT-inclusive pricing | R-01, R-02 | no | — |
 | S-05 | Receipt for S-01 with customer WHT 3% | R-06 | no | — |
 | S-06 | Cancel and reissue a TI (same total) | R-08 (I9) | no | — |
@@ -45,7 +45,7 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
 | S-14 | Standalone receipt (TEAS 1 cash-basis path, G1 delta) | R-11, G1 | yes | — |
 | S-15 | Payroll month: full month + mid-month hire | R-13, V-04 (a fraction only in a 31-day month or February), V-06, ADR-0009 | yes | — |
 | S-16 | Fixed asset: buy, depreciate 2 months, dispose | R-16, G4 | yes | — |
-| S-17 | Month returns over S-01..S-12 | R-07, R-12, G2, V-13, D-07-1 | yes | D-01-1 (via S-03); item 52 (via S-11) |
+| S-17 | Month returns over S-01..S-12 | R-07, R-12, G2, V-13, D-07-1, ADR-0014, D-01-1 | yes | item 52 (via S-11) |
 | S-18 | Expense claim with forbidden input VAT | R-05 | no | — |
 | S-19 | CIT year with qualifying donations, one group | R-14, item 65, V-01 | yes | — |
 | S-19b | CIT year with qualifying donations, both groups at the cap | R-14, item 65, V-02 | yes | — |
@@ -53,7 +53,7 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
 | S-21 | Full-month wage below the SSO floor | R-13, D-13-4, D-13-3, V-04, V-05 | yes | — |
 | S-21b | Part-month joiner below the SSO floor | R-13, item 58, V-05, V-04 | yes | — |
 | S-22 | Payroll month for an employer in an SSO relief province | R-13, D-13-4, V-07 | yes | — |
-| S-23 | Tax depreciation day count (ภ.ง.ด.50) | R-16, item 75, V-08, V-09, V-10 | yes | — |
+| S-23 | Tax depreciation day count (ภ.ง.ด.50) | R-16, item 75, V-08, V-09, V-10, V-14 | yes | — |
 | S-24 | Wage paid late across a month end | R-13, ADR-0009, V-11 | yes | item 60 (สปส.1-10 month field only) |
 | S-24b | Wage due early next month, paid on time | R-13, ADR-0009, V-12 | yes | item 60 (สปส.1-10 month field only) |
 | S-25 | Two runs in a month: salary, then a bonus | R-13, item 57 | yes | — |
@@ -86,5 +86,6 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
   belong to TEAS 2-only scenarios and are not created in TEAS 1.
 - S-31b surcharge (เงินเพิ่ม): expected treatment, pending the SP4.8 spec and not a Ham ruling — a non-deductible
   expense (ม.65 ตรี (6)) posted to its own expense account and added back on ภ.ง.ด.50.
-- S-17 inherits the holds of S-03 (D-01-1) and S-11 (item 52). Its D-07-1 leg shows only when the run also files and remits the ภ.พ.36 (the claim falls on the ภ.พ.30 of the month it is filed and remitted, often the next month), and its V-13 online-date leg only for a legal due date on or before 31 ม.ค. 2570, the end of the confirmed online extension.
+- S-17 inherits the holds of S-03 (D-01-1) and S-11 (item 52). Round 3 (2026-12-08): the S-03 hold is lifted, D-01-1 being ruled (ADR-0014); S-17 keeps the item 52 hold via S-11. Its D-07-1 leg shows only when the run also files and remits the ภ.พ.36 (the claim falls on the ภ.พ.30 of the month it is filed and remitted, often the next month), and its V-13 online-date leg only for a legal due date on or before 31 ม.ค. 2570, the end of the confirmed online extension.
 - `wageMonth` (S-22) is the สปส.1-10 wage month of the area relief; `workMonth` (S-24, S-24b) is ADR-0009's work month. A runner maps both.
+- S-03 and S-17 (D-01-1, ADR-0014, Ham 2026-12-08 round 3): the runner captures TEAS 1's per-line VAT; expected from TEAS 1's code (`TaxInvoiceService.cs:850-866`, per line, half away from zero) and not yet captured: S-03 VAT 7.65, document total 117.07, and S-17's output VAT carries the 7.65; Task 10 writes the per-rate figures (7.66, 117.08) with a `because` citing D-01-1. S-03 is the only scenario with two lines at one rate and tax code, so no other scenario's VAT changes.
