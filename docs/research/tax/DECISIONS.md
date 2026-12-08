@@ -42,8 +42,8 @@ Prepared 2026-10-14 from the 20 notes `R-01 … R-20` and the register `README.m
 "Ham ruling 2026-12-08 (Sana's ruling pack, research-backed)" line under D-01-2, D-02-1, D-02-2, D-03-1, D-03-2, D-04-1, D-05-1, D-06-1, D-06-4, D-06-5, D-08-1, D-08-3, D-09-1,
 D-11-2, D-11-3, D-12-1, D-13-3, D-14-3, D-15-1, D-15-2, D-16-1, D-16-4, D-17-2, D-19-1, D-19-2 and D-19-3 (interim), and in
 the research bullets of P-01, P-09, S-03-2, S-04-3, S-07-3 and the no-D-id items 44, 47, 59, 60, 71, 72, 77, 78, 79. The table
-above is the 2026-10-14 count, kept as history. Every point without a ruling line is still open; the next questions are in
-[HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md), "Round 2 candidates".
+above is the 2026-10-14 count, kept as history. After round 1, every point without a ruling line was still open; the next
+questions were listed in [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md), "Round 2 candidates" (round 2 below).
 
 **Ham rulings 2026-12-08, round 2** (Sana's ruling pack, research-backed; Ham tapped "Use all Sana's recommendations" with the note
 "บันทึกทั้งชุดรวมแก้ข้อ 27 เป็น hard block ข้อ 1 กับข้อที่รอหลักฐานยังค้างไว้"): recorded as a "Ham ruling 2026-12-08 round 2 (Sana's ruling pack, research-backed)" line under D-04-2, D-05-2,

@@ -12,7 +12,7 @@
 - SP0 §6.3: `tax_point_date` — "TI: equals `document_date`. Other cases [SP-R]".
 - SP0 §3.1: RC posts "cash / AR / WHT receivable"; WT is issued by the system on payment and "follows its PV /
   payslip". SP0 §7.11: "Issues | PV / PR → WT".
-- The mock's interim defaults (group 05 settlement, `frontend/src/mocks/engine/`):
+- The mock's interim defaults (SP1c group 04 finance, 2026-10-16; `frontend/src/mocks/engine/`):
   - P-10: no output VAT on a customer deposit; `ledger.ts` posts the RC's deposit remainder to `CustomerDeposit` with
     no `OutputVat` on it.
   - P-11: no WHT on a vendor prepayment PV.
@@ -58,7 +58,8 @@ refusal of a write-off stands); refunding or forfeiting a deposit that carried o
   - WHT 120.00 + 180.00 = 300.00 = 3% × 10,000.00; AP clears exactly.
 - A refundable deposit carries no WHT when paid. When it is later applied to the price, decision 3 (an offset counts
   as a payment) is the nearest rule; the SP4.5 spec states it.
-- **Netting with WHT (invariant, Dr = Cr):** AP cleared + WHT receivable credited = AR cleared + WHT payable withheld.
+- **Netting with WHT (invariant, Dr = Cr):** Dr AP cleared + Dr WHT receivable (withheld by the customer) = Cr AR
+  cleared + Cr WHT payable (withheld by us).
   Example: AP 5,000.00 cleared with 3% withheld → `WhtPayable` 150.00, AR cleared 4,850.00.
 - Netting a WHT-typed bill issues a WT. Either the netting document issues it, or the netting runs through a PV; the
   SP4.4 / SP4.5 spec chooses.

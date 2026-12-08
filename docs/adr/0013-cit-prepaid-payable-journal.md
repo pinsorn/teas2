@@ -8,7 +8,8 @@
 
 - Group 06 (Tax) left "CIT journal" as an interim [SP-R] default. The mock books no CIT journal: CIT expense (5600,
   ภ.ง.ด.50 line 8.1) is booked by the user's JV (`frontend/src/mocks/fixtures/coa.ts`).
-- The mock chart has WHT receivable (1180, role `WhtReceivable`) but no prepaid-CIT or CIT-payable account.
+- The mock chart has WHT receivable (1180, role `WhtReceivable`) and CIT expense (5600, no role), but no prepaid-CIT
+  or CIT-payable account.
 - The SP4.1 `AccountingRole` enum (34 roles, `docs/specs/SP4.1-ledger.md`) has `WhtReceivable` but no prepaid-CIT or
   CIT-payable role. The ledger contract is not frozen yet (`frontend/src/contract/FROZEN.json` lists `platform` only),
   so ADR-0003's version bump does not apply.
@@ -35,17 +36,20 @@ Illustration (CIT for the year 200,000.00; ภ.ง.ด.51 paid 80,000.00; WHT cr
 
 - **Invariant:** CIT expense for the year = prepaid CIT applied + WHT credited on the ภ.ง.ด.50 + CIT payable. After the
   ภ.ง.ด.50 is paid, that year's prepaid CIT and CIT payable are zero.
-- The ledger needs a prepaid-CIT role and a CIT-payable role, with accounts in the chart. This ADR names no
-  identifiers, codes or posting date.
-- CIT expense must not be booked twice: the user's 5600 JV of today and the year-end entry are one entry. Whether the
-  system posts it or the user books it is the timing point left to the spec.
+- The chart needs a prepaid-CIT account and a CIT-payable account. This ADR names no identifiers, codes or posting
+  date.
+- Who posts the entries is the timing point the ruling leaves to the spec, to decide before the ledger contract
+  freezes. If the system posts them, the ledger needs a role for every leg it posts, CIT expense included (5600 has
+  none today); if the user books them by JV, the accounts are enough. Either way CIT expense is booked once: today's
+  5600 JV and the year-end entry are the same entry.
 - When prepaid CIT + WHT credited exceed the year's CIT, the difference is a refund claim or a carry-over. The ruling
   does not cover it; the SP4.8 spec states it.
 - No mock or code changed.
 
 ## Spec changes (SP0 is not edited here)
 
-- SP4.1: add the two roles to `AccountingRole` and `ROLE_FIT` before the ledger contract freezes.
+- SP4.1: before the ledger contract freezes, decide whether CIT roles (prepaid CIT, CIT payable, CIT expense) join
+  `AccountingRole` and `ROLE_FIT`, or the entries stay a user JV on plain accounts.
 - SP4.8 (ภ.ง.ด.50 / 51): the CIT journal per this ADR, its timing, and the overpayment case.
 - Mock `fixtures/coa.ts`: the two accounts, when the mock is next changed.
 - SP0 §6.2 I11 (CIT ladder) and I12 (CIT reads the GL): no change.
