@@ -347,7 +347,8 @@ Expected: `TINs ok 18 scenarios`.
 - Produces: `normalize(output, ctx) → object` (pure); `run.mjs` CLI:
   `node tools/golden-capture/run.mjs --base http://localhost:5080 --only S-01,S-02` writing
   `fixtures/golden/teas1/S-NN.json` and `fixtures/golden/teas1/pdf/*.pdf`.
-- Consumes: env `TEAS1_ADMIN_USER`, `TEAS1_ADMIN_PASSWORD` (never committed).
+- Consumes: `TEAS1_ADMIN_USER`, `TEAS1_ADMIN_PASSWORD`, loaded from the gitignored `tools/golden-capture/.env.local`
+  (b8cf101; generated test values, never printed, never committed).
 
 **Order (2026-12-09):** Task 8 Steps 1–4 → Task 9 Steps 1–3 → Task 8 Steps 5–7 → Task 9 Steps 4–5. Step 5 checks each
 route with an authenticated call, so it needs a booted TEAS 1 with an admin. Capture set (2026-12-09,
@@ -355,7 +356,7 @@ route with an authenticated call, so it needs a booted TEAS 1 with an admin. Cap
 forces, only so that S-17's month totals are complete, and no `teas1/S-11.json` is written. The runner creates only
 the parties of the scenarios it runs.
 
-- [ ] **Step 1: Write the failing normaliser test**
+- [x] **Step 1: Write the failing normaliser test** (58cb33b)
 
 ```js
 // tools/golden-capture/normalize.test.mjs
@@ -387,12 +388,12 @@ test('arrays are normalised element-wise and keep order', () => {
 });
 ```
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails** (58cb33b)
 
 Run: `node --test tools/golden-capture/normalize.test.mjs`
 Expected: FAIL — module not found.
 
-- [ ] **Step 3: Implement the normaliser**
+- [x] **Step 3: Implement the normaliser** (58cb33b)
 
 ```js
 // tools/golden-capture/normalize.mjs
@@ -431,12 +432,13 @@ export function normalize(value, ctx) {
 }
 ```
 
-- [ ] **Step 4: Run the tests**
+- [x] **Step 4: Run the tests** (58cb33b, b8cf101)
 
 Run: `node --test tools/golden-capture/normalize.test.mjs`
 Expected: 4 pass.
 
-- [ ] **Step 5: Map the TEAS 1 endpoints**
+- [~] **Step 5: Map the TEAS 1 endpoints** (58cb33b: routes mapped from the TEAS 1 source; the authenticated GET
+  checks wait for Task 9 Steps 1–3)
 
 Write `tools/golden-capture/endpoints.mjs` exporting one object `E` with every route the runner needs. Fill it from
 `Y:\ClaudePlayground\TEAS-Project\backend\src\Accounting.Api\Endpoints\*.cs` and `docs\api\openapi.yaml`. Known
@@ -449,7 +451,9 @@ groups: `/auth`, `/companies`, `/customers`, `/vendors`, `/products`, `/employee
 `/wht-receivable-register`. Verify each GET route with one authenticated call and record the HTTP status in a comment
 next to it.
 
-- [ ] **Step 6: Write the client, scenario runners and CLI**
+- [~] **Step 6: Write the client, scenario runners and CLI** (58cb33b, b8cf101: written and unit-tested; the live
+  run waits for Task 9 Steps 1–3. Dated note 2026-12-09: each output file is normalised with its own series, so
+  placeholders restart per file, not one shared `ctx` as written below; `companies.json` is not yet on this branch)
 
 - `teas1-client.mjs`: `login(base, user, password) → token`; `call(method, path, body?) → json` with
   `Authorization: Bearer`, `Idempotency-Key: crypto.randomUUID()` on POST, throws with status + problem body on ≥ 400.
@@ -512,7 +516,8 @@ applied once, no demo companies.
 - [ ] **Step 3: Create the super-admin through onboarding**
 
 Use the onboarding endpoint (per README: a clean install starts in the onboarding wizard). Store the chosen
-credentials in the shell env (`TEAS1_ADMIN_USER`, `TEAS1_ADMIN_PASSWORD`) only. TEAS 1's API onboarding is
+credentials in the gitignored `tools/golden-capture/.env.local` (`TEAS1_ADMIN_USER`, `TEAS1_ADMIN_PASSWORD`; dated
+note 2026-12-09, replacing "the shell env only": not in chat, a commit or Ham's user environment). TEAS 1's API onboarding is
 `BootstrapAdminEndpoints` (super-admin with no company, then the create-company step) and `InstanceSetupEndpoints`
 (MFA AES key, access-token lifetime); never SQL. The credentials are generated test values: never print them and never
 write them into a committed file.
@@ -527,6 +532,10 @@ node tools/golden-capture/run.mjs --base http://localhost:5080
 diff -r "$SCRATCH/run1" fixtures/golden/teas1 --exclude=pdf
 ```
 Expected: no differences (Review Focus 4). Any difference = a normaliser gap → fix in Task 8 and re-run.
+
+Capture month (2026-12-09): TEAS 1 refuses a payment voucher not dated Bangkok today
+(`PaymentVoucherDtos.cs:102-104`), so a back-dated November 2026 capture is not possible. Run on or after
+16 Dec 2026 (Bangkok), both runs in the same month, and record the capture date in the Step 5 commit message.
 
 - [ ] **Step 5: Stop TEAS 1 and commit**
 

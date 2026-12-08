@@ -89,3 +89,19 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
 - S-17 inherits the holds of S-03 (D-01-1) and S-11 (item 52). Round 3 (2026-12-08): the S-03 hold is lifted, D-01-1 being ruled (ADR-0014); S-17 keeps the item 52 hold via S-11. Its D-07-1 leg shows only when the run also files and remits the ภ.พ.36 (the claim falls on the ภ.พ.30 of the month it is filed and remitted, often the next month), and its V-13 online-date leg only for a legal due date on or before 31 ม.ค. 2570, the end of the confirmed online extension.
 - `wageMonth` (S-22) is the สปส.1-10 wage month of the area relief; `workMonth` (S-24, S-24b) is ADR-0009's work month. A runner maps both.
 - S-03 and S-17 (D-01-1, ADR-0014, Ham 2026-12-08 round 3): the runner captures TEAS 1's per-line VAT; expected from TEAS 1's code (`TaxInvoiceService.cs:850-866`, per line, half away from zero) and not yet captured: S-03 VAT 7.65, document total 117.07, and S-17's output VAT carries the 7.65; Task 10 writes the per-rate figures (7.66, 117.08) with a `because` citing D-01-1. S-03 is the only scenario with two lines at one rate and tax code, so no other scenario's VAT changes.
+- Money (2026-12-09): TEAS 1 writes money as JSON numbers (its only JSON option is the enum converter,
+  `Program.cs:55-57`; there is no decimal converter), so a capture holds `64200` where `scenarios.json` holds
+  `"64200.00"`. Tasks 10–11 compare money numerically, never as strings.
+- Document-number placeholders (`{TI}#1`) restart in each `teas1/S-NN.json`: the runner normalises each file with its
+  own series (`run.mjs`), so a file does not depend on which scenarios ran before it.
+- Capture month (2026-12-09): TEAS 1 refuses a payment voucher not dated Bangkok today
+  (`PaymentVoucherDtos.cs:102-104`), so a back-dated November 2026 capture is not possible. The capture runs on or
+  after 16 Dec 2026 (Bangkok; E-002 is hired on day 16 of the run month and the payroll pays on the run day), both
+  runs of Task 9 Step 4 fall in the same month (S-17's month totals), and the Task 9 commit records the capture date.
+- S-11, dated note 2026-12-09: TEAS 1's API does not force the in-full mode. An explicit `whtPayerMode` is used as
+  sent, and the mode is derived (in-full gross-up for a foreign vendor without Thai VAT-D) only when it is null
+  (`PaymentVoucherService.cs:223-228`); the validator refuses only a self-withhold mode on a payment voucher linked to
+  a vendor invoice (`PaymentVoucherDtos.cs:136-139`). The plan is kept: the runner sends null, TEAS 1 derives the
+  in-full mode, and no `teas1/S-11.json` is written.
+- Credentials: the runner loads `TEAS1_ADMIN_USER` and `TEAS1_ADMIN_PASSWORD` from the gitignored
+  `tools/golden-capture/.env.local` (generated test values for the local TEAS 1; never printed, never committed).
