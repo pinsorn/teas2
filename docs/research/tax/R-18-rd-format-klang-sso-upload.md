@@ -96,7 +96,7 @@ any current SSO statement that the 135-character layout is still accepted.
   outer pipes, CR/LF, one H record + D records, (15,2) amounts with 0.00 for empty, BE ddmmyyyy dates, 6-digit branches,
   forbidden characters, ≤ 3 income items per sequence, filename `TAXTYPE_NID_BRANCH6_YYYY_MM_FT_NN.txt`. It is the SWC/media
   interface; RD Prep can import it through user column mapping, and e-Filing accepts only the resulting .rdx.
-- ภ.พ.30: no RD-published fixed import layout; RD Prep import exists only for consolidated (ยื่นรวม) filers via column mapping.
+- ภ.พ.30: no RD-published fixed import layout; RD Prep import exists only for consolidated (ยื่นรวม) filers via column mapping. Corrected 2026-12-09 (Rev 3, spec opened): RD publishes the RD Prep ภ.พ.30 DataTransfer format V01.00.0001 (24 ก.พ. 2569) for ยื่นรวม filers.
 - SSO: an SSO-hosted 135-character fixed-width layout (2010) exists; the 2026 e-Service accepts .txt/.dat/.csv/.xls/.xlsx/GPG,
   with its own downloadable template; current acceptance of the 135-char layout is unconfirmed.
 
@@ -200,4 +200,4 @@ Recorded Ham outcomes in this note are unchanged. In the item blocks, a "Ham:" l
 **Implementation consequences (mock not changed in this session):**
 - `frontend/src/mocks/engine/filings/index.ts` — today a sample H/D/T export → research: central format V2.0 text via RD Prep mapping to .rdx; real templates and an upload test needed (items 80, ผ.74-75).
 - `frontend/src/mocks/engine/filings/sso.ts` — today a guessed 135-column TIS-620 layout → research: 135-char (2010) vs e-Service .xlsx unconfirmed; pending live tests (items 82, ผ.77).
-- `frontend/src/mocks/engine/filings/pp30.ts` — today boxes 1-12 numbered per the official form → research: matches; no RD-published ภ.พ.30 import layout (items 81, 83, ผ.76).
+- `frontend/src/mocks/engine/filings/pp30.ts` — today boxes 1-12 numbered per the official form → research: matches; no RD-published ภ.พ.30 import layout (items 81, 83, ผ.76; corrected 2026-12-09: RD publishes the DataTransfer format V01.00.0001).

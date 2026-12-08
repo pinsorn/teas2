@@ -222,8 +222,8 @@ Item status is the crosswalk status. "Matches" does not close an item whose own 
 | D-16-4 | 76 (Ham ruling) | The allowance is tax-only (fixed assets ≤ 200M, employees ≤ 200; thresholds per MA and the question text, RC asks to verify eligibility); manual ภ.ง.ด.50 adjustment in v1. | matches Rec B | **Ruled 2026-12-08:** B. Asked: confirm Rec B |
 | D-17-2 | 36 (Ham ruling) | Show only statutory rates; relief depends on tax type, conditions and effective date. | matches Rec B | **Ruled 2026-12-08:** B. Asked: confirm Rec B |
 | D-18-1 | 80 (pending evidence) | Central format V2.0 files via RD Prep column mapping to .rdx; real templates and an upload test still needed (item still pending evidence). | matches Rec A | confirm Rec A |
-| D-18-2 | 81 (pending evidence) | Two channels; RD publishes no ภ.พ.30 import layout (item still pending evidence). | matches Rec A | confirm Rec A |
-| D-18-4 | 83 (pending evidence) | Form dates settled: สปส.1-10 ฉบับ 2 พ.ศ. 2568 from 1 Jan 2569; new ภ.พ.30 from 1 Mar 2569. The RD Prep minimum version 1.3.2+ for the new forms has no release note (item still pending evidence). | matches Rec A on the dates | confirm Rec A; the RD Prep version stays open |
+| D-18-2 | 81 (pending evidence) | Two channels; RD publishes no ภ.พ.30 import layout (item still pending evidence; corrected 2026-12-09, §8: RD publishes the RD Prep DataTransfer format). | matches Rec A | confirm Rec A |
+| D-18-4 | 83 (pending evidence) | Form dates settled: สปส.1-10 ฉบับ 2 พ.ศ. 2568 from 1 Jan 2569; new ภ.พ.30 from 1 Mar 2569. The RD Prep minimum version 1.3.2+ for the new forms has no release note (item still pending evidence; 2026-12-09, §8: the RD e-Filing banner names V.1.3.2, not a minimum). | matches Rec A on the dates | confirm Rec A; the RD Prep version stays open |
 | D-19-1 | 49 (Ham ruling) | Never auto-apply a treaty rate or 0%; the user records treaty and residence evidence; fallback 15%, dividends 10%. | matches Rec B | **Ruled 2026-12-08:** B. Asked: confirm Rec B |
 | D-19-4 | 52 (pending evidence) | Classify per contract (กค 0702/1626: A cloud / SaaS, B and C custom programming); default FOR-SVC 40(8) 15% is unsafe (item still pending evidence). | matches Rec C | confirm Rec C |
 | D-20-1 | 41 (pending evidence) | 7% to 30 Sep 2570 (พ.ร.ฎ. 807); no default row after expiry, block posting until the new decree is entered; the lawful rate with no decree is open (item still pending evidence). | matches Rec B | confirm Rec B |
@@ -259,11 +259,11 @@ Not touched by the research: P-06 and P-07 (self-approval, approval amount).
 
 ## 6. Pending evidence — no decision now
 
-43 rows, all with crosswalk status pending evidence (60 added 2026-12-08: only its สปส.1-10 month field is open). None is treated as decided; each waits for the evidence named.
+43 rows, all with crosswalk status pending evidence (60 added 2026-12-08: only its สปส.1-10 month field is open). None is treated as decided; each waits for the evidence named. After the Rev 3 reconciliation of 2026-12-09 (§8): 41 rows — 3 and 58 left pending evidence (notes on their rows); 81, 83 and ผ.76 gained evidence and stay.
 
 | id | topic | evidence still missing |
 |---|---|---|
-| 3 | Baht-fraction exemption on returns | a portal test of the e-Filing payment page (is the satang dropped for ภ.พ.30 and ภ.พ.36?) and how the difference is posted |
+| 3 | Baht-fraction exemption on returns | a portal test of the e-Filing payment page (is the satang dropped for ภ.พ.30 and ภ.พ.36?) and how the difference is posted (2026-12-09, §8: the e-Filing page, opened, settles that a ภ.พ.30 payment drops the satang and a ภ.พ.36 payment keeps it; now product choice — only the posting is open) |
 | 9 | ภ.อ.11 reminder for electronic-only storage | the ภ.อ.11 process separated from RD 02-2566 and DBD storage rules; applicability per company |
 | 13 | Expired input VAT: expense and CIT deduction | no source puts expired-window VAT into a forbidden or an allowed CIT group (ม.65 ตรี (6 ทวิ), พ.ร.ฎ. 243 by cause) |
 | 15 | Unclaimable VAT on assets: capitalise | tax base and tax depreciation by cause of non-claimability (ม.82/5(2) vs (4) and (6)) |
@@ -282,16 +282,16 @@ Not touched by the research: P-06 and P-07 (self-approval, approval amount).
 | 52 | SaaS/คลาวด์ต่างประเทศ ประเภทเงินได้ใด | contract-by-contract classification (กค 0702/1626); no general rule for SaaS / cloud |
 | 53 | กำหนดยื่น ภ.ง.ด.1ก ออนไลน์ปี 2569 | confirmation of the online due date of ภ.ง.ด.1ก for tax year 2569 (8 มี.ค. 2570) |
 | 54 | ค่าลดหย่อนที่ v1 ต้องรองรับ | allowance caps beyond ม.47 not checked |
-| 58 | ฐานค่าจ้าง 1,650 ใช้กับเดือนที่จ่ายไม่เต็ม | proof that the 1,650 floor applies to a mid-month joiner |
+| 58 | ฐานค่าจ้าง 1,650 ใช้กับเดือนที่จ่ายไม่เต็ม | proof that the 1,650 floor applies to a mid-month joiner (2026-12-09, §8: settled — mock differs on กฎกระทรวง 2568 ข้อ 3 and สปส.1-10 ฉบับ 2 คำชี้แจง ข้อ 1, 4 and 6) |
 | 60 | ภ.ง.ด.1 และ สปส.1-10 งวดเดือนใด | the month field in the สปส.1-10 file (HB §4); the rest of the item was ruled 2026-12-08 (§1) |
 | 62 | Loss carry-forward: five years or periods | years vs accounting periods, and short-period counting |
 | 70 | Is the 2566 DBD notice still current | DBD law index unreadable by tooling; "no newer notice" is not proven |
 | 74 | Depreciation in the year of sale | explicit disposal text; start / end day rule |
 | 75 | Day divisor 365 or 366 for depreciation | a partial holding period spanning 29 ก.พ. |
 | 80 | ยื่น ภ.ง.ด.3/53 ออนไลน์ ไฟล์ใด | real RD Prep templates and an upload test of V2.0 files |
-| 81 | ไฟล์ของ ภ.พ.30 | an RD-published ภ.พ.30 import layout; a real template |
+| 81 | ไฟล์ของ ภ.พ.30 | an RD-published ภ.พ.30 import layout; a real template (2026-12-09, §8: RD publishes the RD Prep ภ.พ.30 DataTransfer format V01.00.0001 (24 ก.พ. 2569) for ยื่นรวม filers; a template and an upload test remain) |
 | 82 | ส่ง สปส.1-10 ด้วยไฟล์ใด | acceptance of the 135-character file vs the e-Service .xlsx; a real SSO template and an upload test |
-| 83 | แบบฟอร์มใหม่ปี 2568-2569 | the RD Prep minimum version (1.3.2+) for the new forms: no release note or official notice; the form dates themselves are confirmed |
+| 83 | แบบฟอร์มใหม่ปี 2568-2569 | the RD Prep minimum version (1.3.2+) for the new forms: no release note or official notice; the form dates themselves are confirmed (2026-12-09, §8: the RD e-Filing banner says V.1.3.2 supports the new ภ.พ.30 from 1 มี.ค. 69; it names no minimum) |
 | ผ.2 | Buyer claim: lower of printed and computed | materiality under ม.82/5(2) before cutting a claim |
 | ผ.7 | English and baht invoices pre-approved | business type and notice conditions before English becomes the default |
 | ผ.12 | Monthly reset; series by customer or cash/credit | rulings 11941 and 4076 not confirmed from RC's own sources |
@@ -304,7 +304,7 @@ Not touched by the research: P-06 and P-07 (self-approval, approval amount).
 | ผ.65 | Voluntary-filing surcharge relief ladder | reconciled wording of the ท.ป.369/2569 changes to ข้อ 14, 15, 17 |
 | ผ.70 | VAT on sale of a registrant's used asset | exempt and mixed-use asset cases |
 | ผ.71 | Tax depreciation cap and day proration | a partial period spanning 29 ก.พ. |
-| ผ.76 | นำเข้า ภ.พ.30 ผู้ยื่นรวม | an RD-published ภ.พ.30 import layout; a real template |
+| ผ.76 | นำเข้า ภ.พ.30 ผู้ยื่นรวม | an RD-published ภ.พ.30 import layout; a real template (2026-12-09, §8: RD publishes the RD Prep ภ.พ.30 DataTransfer format V01.00.0001 (24 ก.พ. 2569) for ยื่นรวม filers; a template and an upload test remain) |
 | ผ.77 | ไฟล์ สปส. 135 ตัวอักษร | current acceptance of the 135-character SSO file; a real template and an upload test |
 
 ## 7. Round 2 candidates

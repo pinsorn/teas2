@@ -127,7 +127,7 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 - Finding: พ.ร.ฎ. 10 ม.5 exempts the baht fraction ("เศษของบาท") of computed tax. RC: the claim that e-Filing payment drops satang for both ภ.พ.30 and ภ.พ.36 needs a receipt and payment check per channel; posting the satang difference is accounting policy. 2026-12-09 (Rev 3 ข้อ 3; page opened): the e-Filing payment page waives the satang of the computed tax on payment except WHT returns (ภ.ง.ด.1, 2, 3, 53, 54) and ภ.พ.36, so a ภ.พ.30 payment drops the satang and a ภ.พ.36 payment keeps it; how the dropped satang is posted is a product choice for Ham.
 - Primary sources: e-Filing payment page https://efiling.rd.go.th/rd-cms/bank (note under "ชำระภาษี") · พ.ร.ฎ. 10 ม.5 https://www.rd.go.th/2376.html · แบบ VAT https://www.rd.go.th/7049.html · ภ.พ.36 form https://www.rd.go.th/fileadmin/tax_pdf/vat/2568/pp36_010968.pdf
 - Status: product choice
-- Ham: D-01-3 partial: exemption confirmed, effect on returns unverified; stays at Rec C (exact satang meanwhile, research before R-12 / R-18 formats freeze).
+- Ham: D-01-3 partial: exemption confirmed, effect on returns unverified; stays at Rec C (exact satang meanwhile, research before R-12 / R-18 formats freeze). (2026-12-09: the e-Filing payment page, opened, settles the effect on ภ.พ.30 / ภ.พ.36 payment; status product choice, the posting stays with Ham.)
 
 #### ผ.1 — VAT rounding rule and 7/107
 - Finding: 3rd decimal below 5 drop, 5 or more round up; inclusive prices use 7/107 while the total rate is 7% (100 → 6.54; 180 → 11.78). The source is a คำสั่ง, not a ประกาศ.

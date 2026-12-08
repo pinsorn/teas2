@@ -728,7 +728,7 @@ Settled by source:
 Settled by source:
 - S-18-1: ภ.ง.ด.3/3ก and 53 have an RD-published layout: Format กลาง V2.0 (16/06/2568) — UTF-8, pipe, H record + D records, (15,2) amounts, BE ddmmyyyy dates, 6-digit branch, ≤ 3 income items per sequence (https://www.rd.go.th/63724.html). Gemini's vendor layouts are contradicted.
 - S-18-2: V2.0 is the SWC / media-filing interface (Codex right); RD Prep imports delimited files by column mapping; the new e-Filing accepts only .rdx (.xml spec not announced, .txt not uploadable).
-- S-18-3: no RD-published ภ.พ.30 import layout; RD Prep imports only ยื่นรวม filers via mapping; Gemini's 7-column file does not match.
+- S-18-3: no RD-published ภ.พ.30 import layout; RD Prep imports only ยื่นรวม filers via mapping; Gemini's 7-column file does not match. (Corrected 2026-12-09, Rev 3, spec opened: RD publishes the RD Prep ภ.พ.30 DataTransfer format V01.00.0001 (24 ก.พ. 2569) for ยื่นรวม filers; see REV3-EVIDENCE-2026-12.md.)
 - S-18-4: SSO 135-char layout exists in an SSO-hosted 2010 file (header totals at 98-111 / 112-123 / 124-135; prefix 003/004/005); Gemini's header totals and prefix codes wrong; current acceptance unconfirmed.
 
 **D-18-1** WHT export target?
@@ -758,12 +758,12 @@ Settled by source:
 ### Accountant research 2026-12
 
 - **D-18-1** (ข้อ 80): pending evidence — central format V2.0 files via RD Prep column mapping to .rdx; real templates and an upload test needed. vs Rec A: matches. https://www.rd.go.th/fileadmin/user_upload/WHT/Download/FormatPND3V2_0.pdf · https://efiling.rd.go.th/content/download/RDPrep.pdf
-- **D-18-2** (ข้อ 81): pending evidence — two channels; RD publishes no ภ.พ.30 import layout. vs Rec A: matches. https://efiling.rd.go.th/rd-cms/ask
+- **D-18-2** (ข้อ 81): pending evidence — two channels; RD publishes no ภ.พ.30 import layout (corrected 2026-12-09: RD publishes the RD Prep ภ.พ.30 DataTransfer format V01.00.0001 (24 ก.พ. 2569) for ยื่นรวม filers; a template and an upload test remain). vs Rec A: matches. https://efiling.rd.go.th/rd-cms/ask
 - **D-18-3** (ข้อ 82): pending evidence — 135-char (2010) vs e-Service .xlsx unconfirmed. vs Rec B: partial. https://www.sso.go.th/eservices/web/UserManual.pdf
-- **D-18-4** (ข้อ 83): pending evidence — form dates settled (สปส.1-10 ฉบับ 2 พ.ศ. 2568 from 1 Jan 2569; new ภ.พ.30 from 1 Mar 2569); open: RD Prep minimum version 1.3.2+ has no release note or official notice. vs Rec A: matches on dates; version open. https://www.rd.go.th/7049.html
+- **D-18-4** (ข้อ 83): pending evidence — form dates settled (สปส.1-10 ฉบับ 2 พ.ศ. 2568 from 1 Jan 2569; new ภ.พ.30 from 1 Mar 2569); open: RD Prep minimum version 1.3.2+ has no release note or official notice (2026-12-09: the RD e-Filing banner says V.1.3.2 supports the new ภ.พ.30 from 1 มี.ค. 69; it names no minimum). vs Rec A: matches on dates; version open. https://www.rd.go.th/7049.html
 - **S-18-1** (ผ.74): settled — central format V2.0 text file (updated 16 Jun 2568); it is the SWC / SWC-UI format, separate from the RD Prep import; the ภ.ง.ด.3 spec has "record ไม่เกิน 3 รายการ" and the 3 and 53 columns are read separately.
 - **S-18-2** (ผ.75): settled — RD Prep imports delimited files by mapping and produces .rdx.
-- **S-18-3** (ผ.76): pending evidence — no RD-published ภ.พ.30 import layout.
+- **S-18-3** (ผ.76): pending evidence — no RD-published ภ.พ.30 import layout (corrected 2026-12-09: RD publishes the RD Prep ภ.พ.30 DataTransfer format V01.00.0001 (24 ก.พ. 2569) for ยื่นรวม filers; a template and an upload test remain).
 - **S-18-4** (ผ.77): pending evidence — 135-char sample is from 2010; current acceptance unconfirmed.
 - Detail: R-18 note, section "Accountant research 2026-12".
 
