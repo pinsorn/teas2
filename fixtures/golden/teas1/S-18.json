@@ -1,0 +1,44 @@
+{
+  "outputs": {
+    "journal": [
+      {
+        "description": "EX {EX}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "lines": [
+          {
+            "accountCode": "5200",
+            "accountNameTh": "ค่าใช้จ่ายค่าบริการ",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 1144.9,
+            "description": "ค่ารับรองลูกค้า",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "credit": 1144.9,
+            "debit": 0,
+            "description": "Cash/Bank {EX}#1",
+            "lineNo": 2,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{EX}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 1144.9,
+        "totalDebit": 1144.9
+      }
+    ]
+  },
+  "scenario": "S-18",
+  "teas1": {
+    "commit": "712db15",
+    "version": "2.4.1-alpha.0.4"
+  }
+}

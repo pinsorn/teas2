@@ -1,0 +1,87 @@
+{
+  "outputs": {
+    "journal": [
+      {
+        "description": "PV {PV}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "lines": [
+          {
+            "accountCode": "5200",
+            "accountNameTh": "ค่าใช้จ่ายค่าบริการ",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 10000,
+            "description": "ค่าจ้างออกแบบภาพประกอบ",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "5200",
+            "accountNameTh": "ค่าใช้จ่ายค่าบริการ",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 309,
+            "description": "Self-withhold gross-up {PV}#1",
+            "lineNo": 2,
+            "reference": null
+          },
+          {
+            "accountCode": "2152",
+            "accountNameTh": "ภาษีหัก ณ ที่จ่ายค้างจ่าย",
+            "businessUnitId": null,
+            "credit": 309,
+            "debit": 0,
+            "description": "WHT payable {PV}#1",
+            "lineNo": 3,
+            "reference": null
+          },
+          {
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "credit": 10000,
+            "debit": 0,
+            "description": "Cash/Bank {PV}#1",
+            "lineNo": 4,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{PV}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 10309,
+        "totalDebit": 10309
+      }
+    ],
+    "wht-certificate": [
+      {
+        "certDate": "D+0",
+        "docNo": "{WT}#1",
+        "formType": "Pnd3",
+        "incomeAmount": 10300,
+        "incomeDescription": "ค่าบริการ (บุคคลธรรมดา)",
+        "incomeTypeCode": "8",
+        "issuedAt": "D+0",
+        "payeeAddress": "",
+        "payeeName": "นางสาวมาลี ศรีสุข",
+        "payeeTaxId": "1102003456781",
+        "payeeType": "Individual",
+        "payerAddress": "88/12 ถนนประดิพัทธ์ แขวงพญาไท เขตพญาไท กรุงเทพมหานคร 10400",
+        "payerBranchCode": "00000",
+        "payerName": "บริษัท มะลิวัลย์ ดีไซน์ เวิร์คส์ จำกัด",
+        "payerTaxId": "0105569012345",
+        "status": "Posted",
+        "whtAmount": 309,
+        "whtCondition": 3,
+        "whtRate": 0.03
+      }
+    ]
+  },
+  "scenario": "S-09",
+  "teas1": {
+    "commit": "712db15",
+    "version": "2.4.1-alpha.0.4"
+  }
+}

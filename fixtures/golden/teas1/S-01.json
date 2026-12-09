@@ -1,0 +1,74 @@
+{
+  "outputs": {
+    "journal": [
+      {
+        "description": "TI {TI}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "lines": [
+          {
+            "accountCode": "1130",
+            "accountNameTh": "ลูกหนี้การค้า",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 64200,
+            "description": "AR {TI}#1",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "4000",
+            "accountNameTh": "รายได้จากการขาย",
+            "businessUnitId": null,
+            "credit": 60000,
+            "debit": 0,
+            "description": "Sales {TI}#1",
+            "lineNo": 2,
+            "reference": null
+          },
+          {
+            "accountCode": "2151",
+            "accountNameTh": "ภาษีขายค้างจ่าย",
+            "businessUnitId": null,
+            "credit": 4200,
+            "debit": 0,
+            "description": "Output VAT {TI}#1",
+            "lineNo": 3,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{TI}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 64200,
+        "totalDebit": 64200
+      }
+    ],
+    "output-vat-register": {
+      "period": 202612,
+      "rows": [
+        {
+          "category": "TAXABLE",
+          "customerName": "บริษัท นาวาพาณิชย์ จำกัด",
+          "customerTaxId": "0105568024684",
+          "docDate": "D+0",
+          "docNo": "{TI}#1",
+          "docType": "TI",
+          "remark": null,
+          "status": "Posted",
+          "subtotal": 60000,
+          "total": 64200,
+          "vat": 4200
+        }
+      ],
+      "subtotalTotal": 60000,
+      "vatTotal": 4200
+    }
+  },
+  "scenario": "S-01",
+  "teas1": {
+    "commit": "712db15",
+    "version": "2.4.1-alpha.0.4"
+  }
+}

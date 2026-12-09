@@ -1,0 +1,140 @@
+{
+  "outputs": {
+    "journal": [
+      {
+        "description": "ค่าเสื่อมราคา 2026-12 / Depreciation 2026-12",
+        "docDate": "D+21",
+        "docNo": "{JV}#1",
+        "lines": [
+          {
+            "accountCode": "5450",
+            "accountNameTh": "ค่าเสื่อมราคา",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 2129.1,
+            "description": null,
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "1690",
+            "accountNameTh": "ค่าเสื่อมราคาสะสม",
+            "businessUnitId": null,
+            "credit": 2129.1,
+            "debit": 0,
+            "description": null,
+            "lineNo": 2,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+21",
+        "reference": "DEP-202612",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 2129.1,
+        "totalDebit": 2129.1
+      },
+      {
+        "description": "จำหน่ายสินทรัพย์ {FA}#1 / Dispose asset {FA}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#2",
+        "lines": [
+          {
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 150000,
+            "description": null,
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "1690",
+            "accountNameTh": "ค่าเสื่อมราคาสะสม",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 2129.1,
+            "description": null,
+            "lineNo": 2,
+            "reference": null
+          },
+          {
+            "accountCode": "1610",
+            "accountNameTh": "อุปกรณ์และเครื่องใช้สำนักงาน",
+            "businessUnitId": null,
+            "credit": 180000,
+            "debit": 0,
+            "description": null,
+            "lineNo": 3,
+            "reference": null
+          },
+          {
+            "accountCode": "5460",
+            "accountNameTh": "ขาดทุนจากการจำหน่ายสินทรัพย์",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 27870.9,
+            "description": null,
+            "lineNo": 4,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{FA}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 180000,
+        "totalDebit": 180000
+      },
+      {
+        "description": "VI {VI}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#3",
+        "lines": [
+          {
+            "accountCode": "1610",
+            "accountNameTh": "อุปกรณ์และเครื่องใช้สำนักงาน",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 180000,
+            "description": "เครื่องพิมพ์ดิจิทัล",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "1170",
+            "accountNameTh": "ภาษีซื้อ",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 12600,
+            "description": "Input VAT {VI}#1",
+            "lineNo": 2,
+            "reference": null
+          },
+          {
+            "accountCode": "2110",
+            "accountNameTh": "เจ้าหนี้การค้า",
+            "businessUnitId": null,
+            "credit": 192600,
+            "debit": 0,
+            "description": "AP {VI}#1 (บริษัท ศิลาเครื่องเขียน จำกัด)",
+            "lineNo": 3,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{VI}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 192600,
+        "totalDebit": 192600
+      }
+    ]
+  },
+  "scenario": "S-16",
+  "teas1": {
+    "commit": "712db15",
+    "version": "2.4.1-alpha.0.4"
+  }
+}
