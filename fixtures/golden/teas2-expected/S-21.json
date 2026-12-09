@@ -1,0 +1,320 @@
+{
+  "scenario": "S-21",
+  "basis": "computed",
+  "outputs": {
+    "journal": [
+      {
+        "description": "PR {PR}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "lines": [
+          {
+            "accountCode": "5400",
+            "accountNameTh": "เงินเดือนและค่าจ้าง",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 1200.0,
+            "description": "Salaries {PR}#1",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "5410",
+            "accountNameTh": "เงินสมทบประกันสังคม-นายจ้าง",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 83.0,
+            "description": "Employer SSO {PR}#1",
+            "lineNo": 2,
+            "reference": null
+          },
+          {
+            "accountCode": "2160",
+            "accountNameTh": "เงินสมทบประกันสังคมค้างนำส่ง",
+            "businessUnitId": null,
+            "credit": 166.0,
+            "debit": 0,
+            "description": "SSO payable {PR}#1",
+            "lineNo": 3,
+            "reference": null
+          },
+          {
+            "accountCode": "2170",
+            "accountNameTh": "เงินเดือนค้างจ่าย",
+            "businessUnitId": null,
+            "credit": 1117.0,
+            "debit": 0,
+            "description": "Net wages payable {PR}#1",
+            "lineNo": 4,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{PR}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 1283.0,
+        "totalDebit": 1283.0
+      },
+      {
+        "description": "Payroll settlement {PR}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#2",
+        "lines": [
+          {
+            "accountCode": "2170",
+            "accountNameTh": "เงินเดือนค้างจ่าย",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 1117.0,
+            "description": null,
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "credit": 1117.0,
+            "debit": 0,
+            "description": null,
+            "lineNo": 2,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{PR}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 1117.0,
+        "totalDebit": 1117.0
+      }
+    ],
+    "sso": {
+      "branchCode": "00000",
+      "employeeCount": 1,
+      "employerAccountNo": "1234567890",
+      "employerName": "บริษัท มะลิวัลย์ ดีไซน์ เวิร์คส์ จำกัด",
+      "lines": [
+        {
+          "employeeContribution": 83.0,
+          "employerContribution": 83.0,
+          "firstName": "สายใจ",
+          "lastName": "บุญมา",
+          "nationalId": "1100400335511",
+          "no": 1,
+          "ssoNumber": "1100400335511",
+          "title": "นางสาว",
+          "wage": 1200.0
+        }
+      ],
+      "periodMonth": 12,
+      "periodYearBE": 2569,
+      "totalEmployeeContribution": 83.0,
+      "totalEmployerContribution": 83.0,
+      "totalWage": 1200.0
+    }
+  },
+  "because": [
+    "R-13",
+    "D-13-3",
+    "D-13-4",
+    "V-04",
+    "V-05",
+    "Ham 2026-12-08",
+    "Ham 2026-12-08 round 2"
+  ],
+  "derivations": [
+    {
+      "path": "outputs.journal[0].lines[0].debit",
+      "value": 1200.0,
+      "formula": "Σ gross = 1,200.00 = 1,200.00",
+      "source": "ม.40(1) ประมวลรัษฎากร; R-13 (see payslip derivations)"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].debit",
+      "value": 83.0,
+      "formula": "employer SSO = Σ per-person = 83 = 83",
+      "source": "D-13-3 (Ham 2026-12-08); พ.ร.บ.ประกันสังคม ม.46 วรรคห้า; กฎกระทรวง 2568 ข้อ 3(1); V-04; V-05; V-06; R-13"
+    },
+    {
+      "path": "outputs.journal[0].lines[2].credit",
+      "value": 166.0,
+      "formula": "employee 83 + employer 83 = 166",
+      "source": "D-13-3 (Ham 2026-12-08); พ.ร.บ.ประกันสังคม ม.46 วรรคห้า; กฎกระทรวง 2568 ข้อ 3(1); V-04; V-05; V-06; R-13"
+    },
+    {
+      "path": "outputs.journal[0].lines[3].credit",
+      "value": 1117.0,
+      "formula": "gross 1,200.00 − employee SSO 83 − PIT 0.00 = 1,117.00",
+      "source": "R-13; D-13-3"
+    },
+    {
+      "path": "outputs.journal[0].totalDebit",
+      "value": 1283.0,
+      "formula": "1,200.00 + 83 = 1,283.00",
+      "source": "Dr = Cr invariant (brief)"
+    },
+    {
+      "path": "outputs.journal[0].totalCredit",
+      "value": 1283.0,
+      "formula": "166 + 0.00 + 1,117.00 = 1,283.00",
+      "source": "Dr = Cr invariant (brief)"
+    },
+    {
+      "path": "outputs.journal[1].lines[0].debit",
+      "value": 1117.0,
+      "formula": "2170 cleared exactly: 1,117.00",
+      "source": "control account clears exactly (brief)"
+    },
+    {
+      "path": "outputs.journal[1].lines[1].credit",
+      "value": 1117.0,
+      "formula": "cash paid = net settlement 1,117.00",
+      "source": "cash paid equals net settlement (brief)"
+    },
+    {
+      "path": "outputs.journal[1].totalDebit",
+      "value": 1117.0,
+      "formula": "1,117.00",
+      "source": "Dr = Cr invariant (brief)"
+    },
+    {
+      "path": "outputs.journal[1].totalCredit",
+      "value": 1117.0,
+      "formula": "1,117.00",
+      "source": "Dr = Cr invariant (brief)"
+    },
+    {
+      "path": "outputs.journal[0].lines[0].accountCode",
+      "value": "5400",
+      "formula": "เงินเดือนและค่าจ้าง",
+      "source": "chart of accounts as teas1/S-15.json (no ruling or note changes the payroll journal mapping; item 59 keeps one account 2190 for other deductions, none here)"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].accountCode",
+      "value": "5410",
+      "formula": "เงินสมทบประกันสังคม-นายจ้าง",
+      "source": "chart of accounts as teas1/S-15.json (no ruling or note changes the payroll journal mapping; item 59 keeps one account 2190 for other deductions, none here)"
+    },
+    {
+      "path": "outputs.journal[0].lines[2].accountCode",
+      "value": "2160",
+      "formula": "เงินสมทบประกันสังคมค้างนำส่ง",
+      "source": "chart of accounts as teas1/S-15.json (no ruling or note changes the payroll journal mapping; item 59 keeps one account 2190 for other deductions, none here)"
+    },
+    {
+      "path": "outputs.journal[0].lines[3].accountCode",
+      "value": "2170",
+      "formula": "เงินเดือนค้างจ่าย",
+      "source": "chart of accounts as teas1/S-15.json (no ruling or note changes the payroll journal mapping; item 59 keeps one account 2190 for other deductions, none here)"
+    },
+    {
+      "path": "outputs.journal[0].docDate",
+      "value": "D+0",
+      "formula": "run day = D+0 (pay on the due date, as teas1/S-15)",
+      "source": "ADR-0009 (on-time pay: due date = pay date); teas1/S-15.json"
+    },
+    {
+      "path": "outputs.journal[0].postingDate",
+      "value": "D+0",
+      "formula": "posting_date defaults to document_date; run day = D+0 (pay on the due date, as teas1/S-15)",
+      "source": "SP0 §6.3; ADR-0009 (on-time pay: due date = pay date); teas1/S-15.json"
+    },
+    {
+      "path": "outputs.journal[1].lines[0].accountCode",
+      "value": "2170",
+      "formula": "เงินเดือนค้างจ่าย",
+      "source": "chart of accounts as teas1/S-15.json (no ruling or note changes the payroll journal mapping; item 59 keeps one account 2190 for other deductions, none here)"
+    },
+    {
+      "path": "outputs.journal[1].lines[1].accountCode",
+      "value": "1110",
+      "formula": "เงินสด",
+      "source": "chart of accounts as teas1/S-15.json (no ruling or note changes the payroll journal mapping; item 59 keeps one account 2190 for other deductions, none here)"
+    },
+    {
+      "path": "outputs.journal[1].docDate",
+      "value": "D+0",
+      "formula": "run day = D+0 (pay on the due date, as teas1/S-15)",
+      "source": "ADR-0009 (on-time pay: due date = pay date); teas1/S-15.json"
+    },
+    {
+      "path": "outputs.journal[1].postingDate",
+      "value": "D+0",
+      "formula": "posting_date defaults to document_date; run day = D+0 (pay on the due date, as teas1/S-15)",
+      "source": "SP0 §6.3; ADR-0009 (on-time pay: due date = pay date); teas1/S-15.json"
+    },
+    {
+      "path": "outputs.sso.lines[0].wage",
+      "value": 1200.0,
+      "formula": "wage paid to the person in the month, as paid (not clamped) = 1,200.00; the floor / ceiling clamp applies to the contribution base only",
+      "source": "กฎกระทรวง 2568 ข้อ 3(1); สปส.1-10 ฉบับ 2 คำชี้แจง ข้อ 1; V-05; V-06"
+    },
+    {
+      "path": "outputs.sso.lines[0].employeeContribution",
+      "value": 83.0,
+      "formula": "clamp(1,200.00, 1,650.00, 17,500.00) = 1,650.00; × 5% = 82.5000; round half up to whole baht (D-13-3) = 83",
+      "source": "D-13-3 (Ham 2026-12-08); พ.ร.บ.ประกันสังคม ม.46 วรรคห้า; กฎกระทรวง 2568 ข้อ 3(1); V-04; V-05; V-06; R-13"
+    },
+    {
+      "path": "outputs.sso.lines[0].employerContribution",
+      "value": 83.0,
+      "formula": "equals the employee side: clamp(1,200.00, 1,650.00, 17,500.00) = 1,650.00; × 5% = 82.5000; round half up to whole baht (D-13-3) = 83",
+      "source": "D-13-3 (Ham 2026-12-08); พ.ร.บ.ประกันสังคม ม.46 วรรคห้า; กฎกระทรวง 2568 ข้อ 3(1); V-04; V-05; V-06; R-13"
+    },
+    {
+      "path": "outputs.sso.totalWage",
+      "value": 1200.0,
+      "formula": "Σ wage = 1,200.00",
+      "source": "R-13"
+    },
+    {
+      "path": "outputs.sso.totalEmployeeContribution",
+      "value": 83.0,
+      "formula": "Σ contribution = 83.0",
+      "source": "D-13-3 (Ham 2026-12-08); พ.ร.บ.ประกันสังคม ม.46 วรรคห้า; กฎกระทรวง 2568 ข้อ 3(1); V-04; V-05; V-06; R-13"
+    },
+    {
+      "path": "outputs.sso.totalEmployerContribution",
+      "value": 83.0,
+      "formula": "Σ contribution = 83.0",
+      "source": "D-13-3 (Ham 2026-12-08); พ.ร.บ.ประกันสังคม ม.46 วรรคห้า; กฎกระทรวง 2568 ข้อ 3(1); V-04; V-05; V-06; R-13"
+    },
+    {
+      "path": "outputs.sso.branchCode",
+      "value": "00000",
+      "formula": "employer branch code copied from companies.json key vat",
+      "source": "frontend/src/mocks/fixtures/companies.json (scenario company vat)"
+    },
+    {
+      "path": "outputs.sso.employerAccountNo",
+      "value": "1234567890",
+      "formula": "employer SSO account number copied from companies.json key vat (ssoEmployerAccountNo); TEAS 1 had null",
+      "source": "frontend/src/mocks/fixtures/companies.json (scenario company vat)"
+    },
+    {
+      "path": "outputs.sso.employeeCount",
+      "value": 1,
+      "formula": "1 insured person(s) in the step",
+      "source": "scenario step"
+    },
+    {
+      "path": "outputs.sso.periodMonth",
+      "value": 12,
+      "formula": "SSO month = month the wage fell due = Dec 2026",
+      "source": "ADR-0009 decision 2; Ham 2026-12-09"
+    },
+    {
+      "path": "outputs.sso.periodYearBE",
+      "value": 2569,
+      "formula": "wage-month Gregorian year + 543",
+      "source": "R-13; teas1/S-15.json (2026 → 2569)"
+    }
+  ],
+  "held": [],
+  "notes": [
+    "Fresh payroll company (vat key), run month December 2026 (D+0 = 2026-12-10); E-003 hired day 1, full month.",
+    "PIT 0.00: first pay of the tax year; no pnd1 output (capture is journal and sso)."
+  ]
+}

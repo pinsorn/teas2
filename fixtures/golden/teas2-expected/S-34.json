@@ -1,0 +1,77 @@
+{
+  "scenario": "S-34",
+  "basis": "computed",
+  "outputs": {
+    "citComputation": {
+      "periodEnd": "2026-12-31",
+      "netProfitBeforeLosses": 600000.0,
+      "lossSetOff": [
+        {
+          "periodEnd": "2023-12-31",
+          "available": 300000.0,
+          "used": 300000.0,
+          "carriedForward": 0.0
+        },
+        {
+          "periodEnd": "2024-12-31",
+          "available": 500000.0,
+          "used": 300000.0,
+          "carriedForward": 200000.0
+        }
+      ],
+      "totalLossesUsed": 600000.0,
+      "netProfitAfterLosses": 0.0
+    }
+  },
+  "because": [
+    "R-14",
+    "D-14-3",
+    "item 63",
+    "D-14-2",
+    "item 62",
+    "Ham 2026-12-08",
+    "Ham 2026-12-09"
+  ],
+  "derivations": [
+    {
+      "path": "outputs.citComputation.lossSetOff[0].used",
+      "value": 300000.0,
+      "formula": "oldest first: min(300,000.00, 600,000.00) = 300,000.00; the 2023 period is within five accounting periods before 2026",
+      "source": "Ham 2026-12-08 item 63 (D-14-3 A); Ham 2026-12-09 item 62 (D-14-2); R-14"
+    },
+    {
+      "path": "outputs.citComputation.lossSetOff[0].carriedForward",
+      "value": 0.0,
+      "formula": "300,000.00 - 300,000.00 = 0.00",
+      "source": "Ham 2026-12-08 item 63 (D-14-3 A); Ham 2026-12-09 item 62 (D-14-2); R-14"
+    },
+    {
+      "path": "outputs.citComputation.lossSetOff[1].used",
+      "value": 300000.0,
+      "formula": "min(500,000.00, 600,000.00 - 300,000.00) = 300,000.00, capped at the period's remaining net profit",
+      "source": "Ham 2026-12-08 item 63 (D-14-3 A); Ham 2026-12-09 item 62 (D-14-2); R-14"
+    },
+    {
+      "path": "outputs.citComputation.lossSetOff[1].carriedForward",
+      "value": 200000.0,
+      "formula": "500,000.00 - 300,000.00 = 200,000.00 stays for later periods",
+      "source": "Ham 2026-12-08 item 63 (D-14-3 A); Ham 2026-12-09 item 62 (D-14-2); R-14"
+    },
+    {
+      "path": "outputs.citComputation.totalLossesUsed",
+      "value": 600000.0,
+      "formula": "300,000.00 + 300,000.00 = 600,000.00",
+      "source": "Ham 2026-12-08 item 63 (D-14-3 A); Ham 2026-12-09 item 62 (D-14-2); R-14"
+    },
+    {
+      "path": "outputs.citComputation.netProfitAfterLosses",
+      "value": 0.0,
+      "formula": "600,000.00 - 600,000.00 = 0.00",
+      "source": "Ham 2026-12-08 item 63 (D-14-3 A); Ham 2026-12-09 item 62 (D-14-2); R-14"
+    }
+  ],
+  "held": [],
+  "notes": [
+    "missing scenario input: no sme flag, so no tax line is captured (profit after losses is 0 at any rate)"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "scenario": "S-29b",
+  "basis": "computed",
+  "outputs": {
+    "journal": [
+      {
+        "description": "Refundable deposit to a vendor",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "postingDate": "D+0",
+        "reference": null,
+        "reversalOfId": null,
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "role": "VendorPrepayment",
+            "accountCode": null,
+            "accountNameTh": null,
+            "businessUnitId": null,
+            "debit": 4000.0,
+            "credit": 0.0,
+            "description": "Vendor prepayment (refundable deposit)",
+            "reference": null
+          },
+          {
+            "lineNo": 2,
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "debit": 0.0,
+            "credit": 4000.0,
+            "description": "Cash/Bank (deposit)",
+            "reference": null
+          }
+        ],
+        "totalDebit": 4000.0,
+        "totalCredit": 4000.0
+      }
+    ],
+    "wht-certificate": []
+  },
+  "because": [
+    "ADR-0012 decision 2",
+    "P-11",
+    "R-06",
+    "Ham 2026-12-08 round 2"
+  ],
+  "derivations": [
+    {
+      "path": "outputs.journal[0].lines[0].debit",
+      "value": 4000.0,
+      "formula": "scenario step 1: deposit 4,000.00",
+      "source": "scenarios.json (scenario input)"
+    },
+    {
+      "path": "outputs.journal[0].lines[0].role",
+      "value": "VendorPrepayment",
+      "formula": "amount goes to the VendorPrepayment role (no TEAS 1 account)",
+      "source": "SP0 §5.5, §5.11; ADR-0012"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].credit",
+      "value": 4000.0,
+      "formula": "4,000.00 × 0% WHT: cash paid 4,000.00 − 0.00 = 4,000.00",
+      "source": "ADR-0012 decision 2 (a refundable deposit is not withheld); ป.73/2541 ข้อ 1; R-06"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].accountCode",
+      "value": "1110",
+      "formula": "role Cash -> 1110 เงินสด (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[0].docDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[0].postingDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[0].totalDebit",
+      "value": 4000.0,
+      "formula": "Σ debits = 4,000.00 = 4,000.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[0].totalCredit",
+      "value": 4000.0,
+      "formula": "Σ credits = 4,000.00 = 4,000.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.wht-certificate",
+      "value": [],
+      "formula": "no WHT on a refundable deposit, so no WT is issued",
+      "source": "ADR-0012 decision 2; R-06"
+    }
+  ],
+  "held": [
+    {
+      "path": "outputs.journal[0].lines[0].accountCode",
+      "item": "SP4.1 chart spec",
+      "note": "code of the CustomerDeposit / VendorPrepayment role is not fixed by SP0 §5.5 or any ADR"
+    },
+    {
+      "path": "outputs.journal[0].reference",
+      "item": "SP4.5 spec",
+      "note": "the document type and number of the refundable-deposit payment are not ruled; reference left null"
+    }
+  ]
+}

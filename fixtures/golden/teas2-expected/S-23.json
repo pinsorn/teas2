@@ -1,0 +1,179 @@
+{
+  "scenario": "S-23",
+  "basis": "computed",
+  "outputs": {
+    "citComputation": {
+      "taxDepreciation": [
+        {
+          "case": "V-08",
+          "cost": 500000.0,
+          "ratePct": 20,
+          "annualAmount": 100000.0,
+          "daysHeld": 366,
+          "divisor": 365,
+          "depreciation": 100000.0
+        },
+        {
+          "case": "V-09",
+          "cost": 500000.0,
+          "ratePct": 20,
+          "annualAmount": 100000.0,
+          "daysHeld": 31,
+          "divisor": 365,
+          "depreciation": 8493.15
+        },
+        {
+          "case": "V-10",
+          "cost": 500000.0,
+          "ratePct": 20,
+          "annualAmount": 100000.0,
+          "daysHeld": 90,
+          "divisor": 365,
+          "depreciation": 24657.53
+        },
+        {
+          "case": "V-14",
+          "cost": 500000.0,
+          "ratePct": 20,
+          "annualAmount": 100000.0,
+          "daysHeld": 321,
+          "divisor": 365,
+          "depreciation": 87945.21
+        }
+      ]
+    }
+  },
+  "because": [
+    "R-16",
+    "item 75",
+    "D-16-3",
+    "V-08",
+    "V-09",
+    "V-10",
+    "V-14",
+    "Ham 2026-12-08 round 3"
+  ],
+  "derivations": [
+    {
+      "path": "outputs.citComputation.taxDepreciation[0].ratePct",
+      "value": 20,
+      "formula": "scenario input: straight line 20",
+      "source": "scenarios.json S-23; R-16; V-08"
+    },
+    {
+      "path": "outputs.citComputation.taxDepreciation[0].annualAmount",
+      "value": 100000.0,
+      "formula": "500,000.00 x 20% = 100,000.00",
+      "source": "Ham 2026-12-08 round 3 item 75 (D-16-3 A); R-16; V-08"
+    },
+    {
+      "path": "outputs.citComputation.taxDepreciation[0].daysHeld",
+      "value": 366,
+      "formula": "held for the whole 2028 accounting year: 366 days",
+      "source": "Ham 2026-12-08 round 3 item 75 (D-16-3 A); R-16; V-08 (purchase day counts)"
+    },
+    {
+      "path": "outputs.citComputation.taxDepreciation[0].divisor",
+      "value": 365,
+      "formula": "always 365, also in 2028 (366 days) and across 29 Feb",
+      "source": "Ham 2026-12-08 round 3 item 75 (D-16-3 A); R-16; V-08"
+    },
+    {
+      "path": "outputs.citComputation.taxDepreciation[0].depreciation",
+      "value": 100000.0,
+      "formula": "min(100,000.00, 100,000.00 x 366 / 365 = 100273.9726) = 100000.00",
+      "source": "Ham 2026-12-08 round 3 item 75 (D-16-3 A); R-16; V-08"
+    },
+    {
+      "path": "outputs.citComputation.taxDepreciation[1].ratePct",
+      "value": 20,
+      "formula": "scenario input: straight line 20",
+      "source": "scenarios.json S-23; R-16; V-09"
+    },
+    {
+      "path": "outputs.citComputation.taxDepreciation[1].annualAmount",
+      "value": 100000.0,
+      "formula": "500,000.00 x 20% = 100,000.00",
+      "source": "Ham 2026-12-08 round 3 item 75 (D-16-3 A); R-16; V-09"
+    },
+    {
+      "path": "outputs.citComputation.taxDepreciation[1].daysHeld",
+      "value": 31,
+      "formula": "1 Dec to 31 Dec 2028 inclusive = 31 days",
+      "source": "Ham 2026-12-08 round 3 item 75 (D-16-3 A); R-16; V-09 (purchase day counts)"
+    },
+    {
+      "path": "outputs.citComputation.taxDepreciation[1].divisor",
+      "value": 365,
+      "formula": "always 365, also in 2028 (366 days) and across 29 Feb",
+      "source": "Ham 2026-12-08 round 3 item 75 (D-16-3 A); R-16; V-09"
+    },
+    {
+      "path": "outputs.citComputation.taxDepreciation[1].depreciation",
+      "value": 8493.15,
+      "formula": "min(100,000.00, 100,000.00 x 31 / 365 = 8493.1507) = 8493.15",
+      "source": "Ham 2026-12-08 round 3 item 75 (D-16-3 A); R-16; V-09"
+    },
+    {
+      "path": "outputs.citComputation.taxDepreciation[2].ratePct",
+      "value": 20,
+      "formula": "scenario input: straight line 20",
+      "source": "scenarios.json S-23; R-16; V-10"
+    },
+    {
+      "path": "outputs.citComputation.taxDepreciation[2].annualAmount",
+      "value": 100000.0,
+      "formula": "500,000.00 x 20% = 100,000.00",
+      "source": "Ham 2026-12-08 round 3 item 75 (D-16-3 A); R-16; V-10"
+    },
+    {
+      "path": "outputs.citComputation.taxDepreciation[2].daysHeld",
+      "value": 90,
+      "formula": "3 Oct to 31 Oct (29) + 30 Nov + 31 Dec = 90 days",
+      "source": "Ham 2026-12-08 round 3 item 75 (D-16-3 A); R-16; V-10 (purchase day counts)"
+    },
+    {
+      "path": "outputs.citComputation.taxDepreciation[2].divisor",
+      "value": 365,
+      "formula": "always 365, also in 2028 (366 days) and across 29 Feb",
+      "source": "Ham 2026-12-08 round 3 item 75 (D-16-3 A); R-16; V-10"
+    },
+    {
+      "path": "outputs.citComputation.taxDepreciation[2].depreciation",
+      "value": 24657.53,
+      "formula": "min(100,000.00, 100,000.00 x 90 / 365 = 24657.5342) = 24657.53",
+      "source": "Ham 2026-12-08 round 3 item 75 (D-16-3 A); R-16; V-10"
+    },
+    {
+      "path": "outputs.citComputation.taxDepreciation[3].ratePct",
+      "value": 20,
+      "formula": "scenario input: straight line 20",
+      "source": "scenarios.json S-23; R-16; V-14"
+    },
+    {
+      "path": "outputs.citComputation.taxDepreciation[3].annualAmount",
+      "value": 100000.0,
+      "formula": "500,000.00 x 20% = 100,000.00",
+      "source": "Ham 2026-12-08 round 3 item 75 (D-16-3 A); R-16; V-14"
+    },
+    {
+      "path": "outputs.citComputation.taxDepreciation[3].daysHeld",
+      "value": 321,
+      "formula": "15 to 29 Feb 2028 = 15 days + 306 days Mar-Dec = 321 days",
+      "source": "Ham 2026-12-08 round 3 item 75 (D-16-3 A); R-16; V-14 (purchase day counts)"
+    },
+    {
+      "path": "outputs.citComputation.taxDepreciation[3].divisor",
+      "value": 365,
+      "formula": "always 365, also in 2028 (366 days) and across 29 Feb",
+      "source": "Ham 2026-12-08 round 3 item 75 (D-16-3 A); R-16; V-14"
+    },
+    {
+      "path": "outputs.citComputation.taxDepreciation[3].depreciation",
+      "value": 87945.21,
+      "formula": "min(100,000.00, 100,000.00 x 321 / 365 = 87945.2055) = 87945.21",
+      "source": "Ham 2026-12-08 round 3 item 75 (D-16-3 A); R-16; V-14"
+    }
+  ],
+  "held": []
+}

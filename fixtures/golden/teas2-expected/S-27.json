@@ -1,0 +1,305 @@
+{
+  "scenario": "S-27",
+  "basis": "computed",
+  "outputs": {
+    "journal": [
+      {
+        "description": "IV {IV}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "postingDate": "D+0",
+        "reference": "{IV}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "accountCode": "1130",
+            "accountNameTh": "ลูกหนี้การค้า",
+            "businessUnitId": null,
+            "debit": 20000.0,
+            "credit": 0.0,
+            "description": "AR {IV}#1",
+            "reference": null
+          },
+          {
+            "lineNo": 2,
+            "accountCode": "4000",
+            "accountNameTh": "รายได้จากการขาย",
+            "businessUnitId": null,
+            "debit": 0.0,
+            "credit": 20000.0,
+            "description": "Sales {IV}#1",
+            "reference": null
+          }
+        ],
+        "totalDebit": 20000.0,
+        "totalCredit": 20000.0
+      },
+      {
+        "description": "RC {RC}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#2",
+        "postingDate": "D+0",
+        "reference": "{RC}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "debit": 21400.0,
+            "credit": 0.0,
+            "description": "Receipt {RC}#1",
+            "reference": null
+          },
+          {
+            "lineNo": 2,
+            "accountCode": "1130",
+            "accountNameTh": "ลูกหนี้การค้า",
+            "businessUnitId": null,
+            "debit": 0.0,
+            "credit": 20000.0,
+            "description": "AR settle {RC}#1",
+            "reference": null
+          },
+          {
+            "lineNo": 3,
+            "accountCode": "2151",
+            "accountNameTh": "ภาษีขายค้างจ่าย",
+            "businessUnitId": null,
+            "debit": 0.0,
+            "credit": 1400.0,
+            "description": "Output VAT {RC}#1",
+            "reference": null
+          }
+        ],
+        "totalDebit": 21400.0,
+        "totalCredit": 21400.0
+      }
+    ],
+    "output-vat-register": {
+      "period": 202612,
+      "rows": [
+        {
+          "category": "TAXABLE",
+          "customerName": "บริษัท นาวาพาณิชย์ จำกัด",
+          "customerTaxId": "0105568024684",
+          "docDate": "D+0",
+          "docNo": null,
+          "docType": null,
+          "remark": null,
+          "status": "Posted",
+          "subtotal": 20000.0,
+          "total": 21400.0,
+          "vat": 1400.0
+        }
+      ],
+      "subtotalTotal": 20000.0,
+      "vatTotal": 1400.0
+    }
+  },
+  "because": [
+    "ADR-0011 decision 2",
+    "D-11-3 A",
+    "R-11",
+    "R-09",
+    "G1",
+    "Ham 2026-12-08"
+  ],
+  "derivations": [
+    {
+      "path": "outputs.journal[0].lines[0].debit",
+      "value": 20000.0,
+      "formula": "scenario step 1: 1 × 20,000.00 = 20,000.00 (no output VAT before the tax point)",
+      "source": "ADR-0011 decision 2; R-11; R-09; ประมวลรัษฎากร ม.78/1(1)"
+    },
+    {
+      "path": "outputs.journal[0].lines[0].accountCode",
+      "value": "1130",
+      "formula": "role AR -> 1130 ลูกหนี้การค้า (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].credit",
+      "value": 20000.0,
+      "formula": "20,000.00 = 20,000.00 (revenue at billing, accrual)",
+      "source": "G1; R-11"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].accountCode",
+      "value": "4000",
+      "formula": "role Revenue -> 4000 รายได้จากการขาย (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[0].docDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[0].postingDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[0].totalDebit",
+      "value": 20000.0,
+      "formula": "Σ debits = 20,000.00 = 20,000.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[0].totalCredit",
+      "value": 20000.0,
+      "formula": "Σ credits = 20,000.00 = 20,000.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[1].lines[0].debit",
+      "value": 21400.0,
+      "formula": "20,000.00 + 1,400.00 = 21,400.00",
+      "source": "ADR-0011 decision 2; R-11; R-09; ประมวลรัษฎากร ม.78/1(1)"
+    },
+    {
+      "path": "outputs.journal[1].lines[0].accountCode",
+      "value": "1110",
+      "formula": "role Cash -> 1110 เงินสด (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[1].lines[1].credit",
+      "value": 20000.0,
+      "formula": "AR cleared exactly: 20,000.00",
+      "source": "SP0 §5.2"
+    },
+    {
+      "path": "outputs.journal[1].lines[1].accountCode",
+      "value": "1130",
+      "formula": "role AR -> 1130 ลูกหนี้การค้า (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[1].lines[2].credit",
+      "value": 1400.0,
+      "formula": "20,000.00 × 7% = 1,400.00",
+      "source": "ADR-0011 decision 2; R-11; R-09; ประมวลรัษฎากร ม.78/1(1); ประมวลรัษฎากร ม.80; พ.ร.ฎ. 807; R-20"
+    },
+    {
+      "path": "outputs.journal[1].lines[2].accountCode",
+      "value": "2151",
+      "formula": "role OutputVat -> 2151 ภาษีขายค้างจ่าย (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[1].docDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[1].postingDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[1].totalDebit",
+      "value": 21400.0,
+      "formula": "Σ debits = 21,400.00 = 21,400.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[1].totalCredit",
+      "value": 21400.0,
+      "formula": "Σ credits = 20,000.00 + 1,400.00 = 21,400.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.output-vat-register.period",
+      "value": 202612,
+      "formula": "run month 2026-12",
+      "source": "README"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[0].category",
+      "value": "TAXABLE",
+      "formula": "TAXABLE (as TEAS 1 register rows)",
+      "source": "TEAS 1 capture S-01"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[0].docDate",
+      "value": "D+0",
+      "formula": "output VAT arises at payment: D+0",
+      "source": "ADR-0011 decision 2; ม.78/1(1)"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[0].subtotal",
+      "value": 20000.0,
+      "formula": "20,000.00 = 20,000.00",
+      "source": "ADR-0011 decision 2; R-11; R-09; ประมวลรัษฎากร ม.78/1(1)"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[0].total",
+      "value": 21400.0,
+      "formula": "20,000.00 + 1,400.00 = 21,400.00",
+      "source": "ADR-0011 decision 2; R-11; R-09; ประมวลรัษฎากร ม.78/1(1)"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[0].vat",
+      "value": 1400.0,
+      "formula": "20,000.00 × 7% = 1,400.00",
+      "source": "ADR-0011 decision 2; R-11; R-09; ประมวลรัษฎากร ม.78/1(1)"
+    },
+    {
+      "path": "outputs.output-vat-register.subtotalTotal",
+      "value": 20000.0,
+      "formula": "20,000.00 = 20,000.00",
+      "source": "ADR-0011 decision 2; R-11; R-09; ประมวลรัษฎากร ม.78/1(1)"
+    },
+    {
+      "path": "outputs.output-vat-register.vatTotal",
+      "value": 1400.0,
+      "formula": "1,400.00 = 1,400.00",
+      "source": "ADR-0011 decision 2; R-11; R-09; ประมวลรัษฎากร ม.78/1(1)"
+    }
+  ],
+  "held": [
+    {
+      "path": "outputs.journal[0]",
+      "item": "SP4.3 spec",
+      "note": "README: do not freeze the IV leg before the SP4.3 spec states posting before the tax point; shown as AR / revenue with no VAT"
+    },
+    {
+      "path": "outputs.journal[1].lines[1]",
+      "item": "SP4.3 spec",
+      "note": "RC leg AR settlement depends on the held IV leg (N7): the AR it clears is the IV leg's; the position of the 2151 line also depends on that design"
+    },
+    {
+      "path": "outputs.journal[1].totalDebit",
+      "item": "SP4.3 spec",
+      "note": "follows the RC leg lines held with the IV leg (N7)"
+    },
+    {
+      "path": "outputs.journal[1].totalCredit",
+      "item": "SP4.3 spec",
+      "note": "follows the RC leg lines held with the IV leg (N7)"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[0].docNo",
+      "item": "SP4.3 spec",
+      "note": "which document carries the tax invoice at payment (TI or RC) and its number are not ruled; left null"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[0].docType",
+      "item": "SP4.3 spec",
+      "note": "TI or RC at payment is not ruled; left null"
+    }
+  ],
+  "layoutInterim": [
+    "outputs.journal"
+  ]
+}

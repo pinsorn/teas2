@@ -1,0 +1,676 @@
+{
+  "scenario": "S-26",
+  "basis": "computed",
+  "outputs": {
+    "journal": [
+      {
+        "description": "TI {TI}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "postingDate": "D+0",
+        "reference": "{TI}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "accountCode": "1130",
+            "accountNameTh": "ลูกหนี้การค้า",
+            "businessUnitId": null,
+            "debit": 15700.0,
+            "credit": 0.0,
+            "description": "AR {TI}#1",
+            "reference": null
+          },
+          {
+            "lineNo": 2,
+            "accountCode": "4000",
+            "accountNameTh": "รายได้จากการขาย",
+            "businessUnitId": null,
+            "debit": 0.0,
+            "credit": 15000.0,
+            "description": "Sales {TI}#1",
+            "reference": null
+          },
+          {
+            "lineNo": 3,
+            "accountCode": "2151",
+            "accountNameTh": "ภาษีขายค้างจ่าย",
+            "businessUnitId": null,
+            "debit": 0.0,
+            "credit": 700.0,
+            "description": "Output VAT {TI}#1",
+            "reference": null
+          }
+        ],
+        "totalDebit": 15700.0,
+        "totalCredit": 15700.0
+      },
+      {
+        "description": "CN {CN}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#2",
+        "postingDate": "D+0",
+        "reference": "{CN}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "accountCode": "4100",
+            "accountNameTh": "รับคืน / ส่วนลด",
+            "businessUnitId": null,
+            "debit": 6000.0,
+            "credit": 0.0,
+            "description": "Sales return {CN}#1",
+            "reference": null
+          },
+          {
+            "lineNo": 2,
+            "accountCode": "2151",
+            "accountNameTh": "ภาษีขายค้างจ่าย",
+            "businessUnitId": null,
+            "debit": 420.0,
+            "credit": 0.0,
+            "description": "Output VAT reverse {CN}#1",
+            "reference": null
+          },
+          {
+            "lineNo": 3,
+            "accountCode": "1130",
+            "accountNameTh": "ลูกหนี้การค้า",
+            "businessUnitId": null,
+            "debit": 0.0,
+            "credit": 6420.0,
+            "description": "AR reverse {CN}#1",
+            "reference": null
+          }
+        ],
+        "totalDebit": 6420.0,
+        "totalCredit": 6420.0
+      },
+      {
+        "description": "CN {CN}#2",
+        "docDate": "D+0",
+        "docNo": "{JV}#3",
+        "postingDate": "D+0",
+        "reference": "{CN}#2",
+        "reversalOfId": null,
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "accountCode": "4100",
+            "accountNameTh": "รับคืน / ส่วนลด",
+            "businessUnitId": null,
+            "debit": 4000.0,
+            "credit": 0.0,
+            "description": "Sales return {CN}#2",
+            "reference": null
+          },
+          {
+            "lineNo": 2,
+            "accountCode": "2151",
+            "accountNameTh": "ภาษีขายค้างจ่าย",
+            "businessUnitId": null,
+            "debit": 280.0,
+            "credit": 0.0,
+            "description": "Output VAT reverse {CN}#2",
+            "reference": null
+          },
+          {
+            "lineNo": 3,
+            "accountCode": "1130",
+            "accountNameTh": "ลูกหนี้การค้า",
+            "businessUnitId": null,
+            "debit": 0.0,
+            "credit": 4280.0,
+            "description": "AR reverse {CN}#2",
+            "reference": null
+          }
+        ],
+        "totalDebit": 4280.0,
+        "totalCredit": 4280.0
+      },
+      {
+        "description": "CN {CN}#3",
+        "docDate": "D+0",
+        "docNo": "{JV}#4",
+        "postingDate": "D+0",
+        "reference": "{CN}#3",
+        "reversalOfId": null,
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "accountCode": "4100",
+            "accountNameTh": "รับคืน / ส่วนลด",
+            "businessUnitId": null,
+            "debit": 5000.0,
+            "credit": 0.0,
+            "description": "Sales return {CN}#3",
+            "reference": null
+          },
+          {
+            "lineNo": 2,
+            "accountCode": "1130",
+            "accountNameTh": "ลูกหนี้การค้า",
+            "businessUnitId": null,
+            "debit": 0.0,
+            "credit": 5000.0,
+            "description": "AR reverse {CN}#3",
+            "reference": null
+          }
+        ],
+        "totalDebit": 5000.0,
+        "totalCredit": 5000.0
+      }
+    ],
+    "output-vat-register": {
+      "period": 202612,
+      "rows": [
+        {
+          "category": "TAXABLE",
+          "customerName": "บริษัท นาวาพาณิชย์ จำกัด",
+          "customerTaxId": "0105568024684",
+          "docDate": "D+0",
+          "docNo": "{CN}#1",
+          "docType": "CN",
+          "remark": null,
+          "status": "Posted",
+          "subtotal": -6000.0,
+          "total": -6420.0,
+          "vat": -420.0
+        },
+        {
+          "category": "TAXABLE",
+          "customerName": "บริษัท นาวาพาณิชย์ จำกัด",
+          "customerTaxId": "0105568024684",
+          "docDate": "D+0",
+          "docNo": "{CN}#2",
+          "docType": "CN",
+          "remark": null,
+          "status": "Posted",
+          "subtotal": -4000.0,
+          "total": -4280.0,
+          "vat": -280.0
+        },
+        {
+          "category": "TAXABLE",
+          "customerName": "บริษัท นาวาพาณิชย์ จำกัด",
+          "customerTaxId": "0105568024684",
+          "docDate": "D+0",
+          "docNo": "{CN}#3",
+          "docType": "CN",
+          "remark": null,
+          "status": "Posted",
+          "subtotal": -5000.0,
+          "total": -5000.0,
+          "vat": 0.0
+        },
+        {
+          "category": "TAXABLE",
+          "customerName": "บริษัท นาวาพาณิชย์ จำกัด",
+          "customerTaxId": "0105568024684",
+          "docDate": "D+0",
+          "docNo": "{TI}#1",
+          "docType": "TI",
+          "remark": null,
+          "status": "Posted",
+          "subtotal": 15000.0,
+          "total": 15700.0,
+          "vat": 700.0
+        }
+      ],
+      "subtotalTotal": 0.0,
+      "vatTotal": 0.0
+    },
+    "refusedSteps": [
+      {
+        "step": 3,
+        "op": "credit-note",
+        "postings": 0,
+        "attemptedCumulativeLine1": 11000.0,
+        "capLine1": 10000.0,
+        "code": null
+      }
+    ]
+  },
+  "because": [
+    "ADR-0011 decision 1",
+    "D-08-1",
+    "R-08",
+    "ADR-0002",
+    "ADR-0014",
+    "D-01-2 rule B",
+    "Ham 2026-12-08 round 2"
+  ],
+  "derivations": [
+    {
+      "path": "outputs.journal[0].lines[0].debit",
+      "value": 15700.0,
+      "formula": "15,000.00 + 700.00 = 15,700.00",
+      "source": "ADR-0014 decision 1; R-01; ประมวลรัษฎากร ม.79; ป.86/2542 ข้อ 4(6)"
+    },
+    {
+      "path": "outputs.journal[0].lines[0].accountCode",
+      "value": "1130",
+      "formula": "role AR -> 1130 ลูกหนี้การค้า (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].credit",
+      "value": 15000.0,
+      "formula": "10,000.00 + 5,000.00 = 15,000.00",
+      "source": "scenarios.json (scenario input)"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].accountCode",
+      "value": "4000",
+      "formula": "role Revenue -> 4000 รายได้จากการขาย (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[0].lines[2].credit",
+      "value": 700.0,
+      "formula": "10,000.00 × 7% = 700.00",
+      "source": "ประมวลรัษฎากร ม.80; พ.ร.ฎ. 807; R-20; ADR-0014 decision 1; R-01; ประมวลรัษฎากร ม.79; ป.86/2542 ข้อ 4(6)"
+    },
+    {
+      "path": "outputs.journal[0].lines[2].accountCode",
+      "value": "2151",
+      "formula": "role OutputVat -> 2151 ภาษีขายค้างจ่าย (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[0].docDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[0].postingDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[0].totalDebit",
+      "value": 15700.0,
+      "formula": "Σ debits = 15,700.00 = 15,700.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[0].totalCredit",
+      "value": 15700.0,
+      "formula": "Σ credits = 15,000.00 + 700.00 = 15,700.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[1].lines[0].debit",
+      "value": 6000.0,
+      "formula": "scenario step 2: amount 6,000.00",
+      "source": "scenarios.json (scenario input)"
+    },
+    {
+      "path": "outputs.journal[1].lines[0].accountCode",
+      "value": "4100",
+      "formula": "role SalesReturn -> 4100 รับคืน / ส่วนลด (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[1].lines[1].debit",
+      "value": 420.0,
+      "formula": "700.00 − (10,000.00 − 6,000.00) × 7% = 420.00",
+      "source": "ADR-0014 decision 1 (CN VAT per tax code); D-01-2 rule B; ADR-0011"
+    },
+    {
+      "path": "outputs.journal[1].lines[1].accountCode",
+      "value": "2151",
+      "formula": "role OutputVat -> 2151 ภาษีขายค้างจ่าย (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[1].lines[2].credit",
+      "value": 6420.0,
+      "formula": "6,000.00 + 420.00 = 6,420.00",
+      "source": "ADR-0014 decision 1 (CN VAT per tax code); D-01-2 rule B; ADR-0011"
+    },
+    {
+      "path": "outputs.journal[1].lines[2].accountCode",
+      "value": "1130",
+      "formula": "role AR -> 1130 ลูกหนี้การค้า (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[1].docDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[1].postingDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[1].totalDebit",
+      "value": 6420.0,
+      "formula": "Σ debits = 6,000.00 + 420.00 = 6,420.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[1].totalCredit",
+      "value": 6420.0,
+      "formula": "Σ credits = 6,420.00 = 6,420.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[2].lines[0].debit",
+      "value": 4000.0,
+      "formula": "scenario step 4: amount 4,000.00 (step 3 was refused, no number used)",
+      "source": "scenarios.json (scenario input)"
+    },
+    {
+      "path": "outputs.journal[2].lines[0].accountCode",
+      "value": "4100",
+      "formula": "role SalesReturn -> 4100 รับคืน / ส่วนลด (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[2].lines[1].debit",
+      "value": 280.0,
+      "formula": "(700.00 − 420.00) − (10,000.00 − 6,000.00 − 4,000.00) × 7% = 280.00",
+      "source": "ADR-0014 decision 1 (CN VAT per tax code); D-01-2 rule B; ADR-0011"
+    },
+    {
+      "path": "outputs.journal[2].lines[1].accountCode",
+      "value": "2151",
+      "formula": "role OutputVat -> 2151 ภาษีขายค้างจ่าย (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[2].lines[2].credit",
+      "value": 4280.0,
+      "formula": "4,000.00 + 280.00 = 4,280.00",
+      "source": "ADR-0014 decision 1 (CN VAT per tax code); D-01-2 rule B; ADR-0011"
+    },
+    {
+      "path": "outputs.journal[2].lines[2].accountCode",
+      "value": "1130",
+      "formula": "role AR -> 1130 ลูกหนี้การค้า (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[2].docDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[2].postingDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[2].totalDebit",
+      "value": 4280.0,
+      "formula": "Σ debits = 4,000.00 + 280.00 = 4,280.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[2].totalCredit",
+      "value": 4280.0,
+      "formula": "Σ credits = 4,280.00 = 4,280.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[3].lines[0].debit",
+      "value": 5000.0,
+      "formula": "scenario step 5: line 2 amount 5,000.00 (zero-rated)",
+      "source": "scenarios.json (scenario input)"
+    },
+    {
+      "path": "outputs.journal[3].lines[0].accountCode",
+      "value": "4100",
+      "formula": "role SalesReturn -> 4100 รับคืน / ส่วนลด (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[3].lines[1].credit",
+      "value": 5000.0,
+      "formula": "5,000.00 + 0.00 = 5,000.00 (zero-rated line: no VAT line, as TEAS 1 S-02)",
+      "source": "ประมวลรัษฎากร ม.80/1; TEAS 1 capture S-02"
+    },
+    {
+      "path": "outputs.journal[3].lines[1].accountCode",
+      "value": "1130",
+      "formula": "role AR -> 1130 ลูกหนี้การค้า (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[3].docDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[3].postingDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[3].totalDebit",
+      "value": 5000.0,
+      "formula": "Σ debits = 5,000.00 = 5,000.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[3].totalCredit",
+      "value": 5000.0,
+      "formula": "Σ credits = 5,000.00 = 5,000.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[0].category",
+      "value": "TAXABLE",
+      "formula": "TAXABLE as the TEAS 1 register shows CN and TI rows (S-07)",
+      "source": "TEAS 1 capture S-07"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[0].docDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[0].docType",
+      "value": "CN",
+      "formula": "CN (document kind)",
+      "source": "SP0 §3.1"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[0].subtotal",
+      "value": -6000.0,
+      "formula": "−6,000.00 = −6,000.00",
+      "source": "ADR-0014 decision 1 (CN VAT per tax code); D-01-2 rule B; ADR-0011"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[0].total",
+      "value": -6420.0,
+      "formula": "−6,000.00 − 420.00 = −6,420.00",
+      "source": "ADR-0014 decision 1 (CN VAT per tax code); D-01-2 rule B; ADR-0011"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[0].vat",
+      "value": -420.0,
+      "formula": "−700.00 + (10,000.00 − 6,000.00) × 7% = −420.00",
+      "source": "ADR-0014 decision 1 (CN VAT per tax code); D-01-2 rule B; ADR-0011"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[1].category",
+      "value": "TAXABLE",
+      "formula": "TAXABLE as the TEAS 1 register shows CN and TI rows (S-07)",
+      "source": "TEAS 1 capture S-07"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[1].docDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[1].docType",
+      "value": "CN",
+      "formula": "CN (document kind)",
+      "source": "SP0 §3.1"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[1].subtotal",
+      "value": -4000.0,
+      "formula": "−4,000.00 = −4,000.00",
+      "source": "ADR-0014 decision 1 (CN VAT per tax code); D-01-2 rule B; ADR-0011"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[1].total",
+      "value": -4280.0,
+      "formula": "−4,000.00 − 280.00 = −4,280.00",
+      "source": "ADR-0014 decision 1 (CN VAT per tax code); D-01-2 rule B; ADR-0011"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[1].vat",
+      "value": -280.0,
+      "formula": "−280.00 = −280.00",
+      "source": "ADR-0014 decision 1 (CN VAT per tax code); D-01-2 rule B; ADR-0011"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[2].category",
+      "value": "TAXABLE",
+      "formula": "TAXABLE as the TEAS 1 register shows CN and TI rows (S-07)",
+      "source": "TEAS 1 capture S-07"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[2].docDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[2].docType",
+      "value": "CN",
+      "formula": "CN (document kind)",
+      "source": "SP0 §3.1"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[2].subtotal",
+      "value": -5000.0,
+      "formula": "−5,000.00 = −5,000.00",
+      "source": "ADR-0014 decision 1 (CN VAT per tax code); D-01-2 rule B; ADR-0011"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[2].total",
+      "value": -5000.0,
+      "formula": "−5,000.00 − 0.00 = −5,000.00",
+      "source": "ADR-0014 decision 1 (CN VAT per tax code); D-01-2 rule B; ADR-0011"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[2].vat",
+      "value": 0.0,
+      "formula": "−5,000.00 × 0% = 0.00",
+      "source": "ADR-0014 decision 1 (CN VAT per tax code); D-01-2 rule B; ADR-0011"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[3].category",
+      "value": "TAXABLE",
+      "formula": "TAXABLE as the TEAS 1 register shows CN and TI rows (S-07)",
+      "source": "TEAS 1 capture S-07"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[3].docDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[3].docType",
+      "value": "TI",
+      "formula": "TI (document kind)",
+      "source": "SP0 §3.1"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[3].subtotal",
+      "value": 15000.0,
+      "formula": "10,000.00 + 5,000.00 = 15,000.00",
+      "source": "ADR-0014 decision 1 (CN VAT per tax code); D-01-2 rule B; ADR-0011"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[3].total",
+      "value": 15700.0,
+      "formula": "15,000.00 + 700.00 = 15,700.00",
+      "source": "ADR-0014 decision 1 (CN VAT per tax code); D-01-2 rule B; ADR-0011"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[3].vat",
+      "value": 700.0,
+      "formula": "10,000.00 × 7% = 700.00",
+      "source": "ADR-0014 decision 1 (CN VAT per tax code); D-01-2 rule B; ADR-0011"
+    },
+    {
+      "path": "outputs.output-vat-register.period",
+      "value": 202612,
+      "formula": "run month 2026-12",
+      "source": "README"
+    },
+    {
+      "path": "outputs.output-vat-register.subtotalTotal",
+      "value": 0.0,
+      "formula": "15,000.00 − 6,000.00 − 4,000.00 − 5,000.00 = 0.00",
+      "source": "ADR-0011 (CNs consume the whole invoice value)"
+    },
+    {
+      "path": "outputs.output-vat-register.vatTotal",
+      "value": 0.0,
+      "formula": "700.00 − 420.00 − 280.00 − 0.00 = 0.00",
+      "source": "ADR-0011 decision 1 (CN VAT per code = the invoice's VAT, not above)"
+    },
+    {
+      "path": "outputs.refusedSteps[0].step",
+      "value": 3,
+      "formula": "scenario step 3 (S-26 steps are numbered from 1)",
+      "source": "scenarios.json (scenario input)"
+    },
+    {
+      "path": "outputs.refusedSteps[0].postings",
+      "value": 0,
+      "formula": "a refused step leaves no posting",
+      "source": "README (expect refused); ADR-0011 decision 1"
+    },
+    {
+      "path": "outputs.refusedSteps[0].attemptedCumulativeLine1",
+      "value": 11000.0,
+      "formula": "6,000.00 + 5,000.00 = 11,000.00",
+      "source": "ADR-0011 decision 1; ADR-0002 (per-line cap)"
+    },
+    {
+      "path": "outputs.refusedSteps[0].capLine1",
+      "value": 10000.0,
+      "formula": "line 1 value 10,000.00 (hard block, no override)",
+      "source": "ADR-0011 decision 1; D-08-1"
+    }
+  ],
+  "held": [
+    {
+      "path": "outputs.refusedSteps[0].code",
+      "item": "SP4.2 spec",
+      "note": "the error code name of the refusal is not ruled; the step, cap and no posting are asserted"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[2].category",
+      "item": "SP4.3 spec",
+      "note": "register category of a CN against a zero-rated line (TEAS 1 shows only TAXABLE rows)"
+    }
+  ]
+}

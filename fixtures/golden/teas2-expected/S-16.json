@@ -1,0 +1,248 @@
+{
+  "scenario": "S-16",
+  "basis": "teas1-delta",
+  "outputs": {
+    "journal": [
+      {
+        "description": "ค่าเสื่อมราคา 2026-12 / Depreciation 2026-12",
+        "docDate": "D+21",
+        "docNo": "{JV}#1",
+        "lines": [
+          {
+            "accountCode": "5450",
+            "accountNameTh": "ค่าเสื่อมราคา",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 2129.1,
+            "description": null,
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "1690",
+            "accountNameTh": "ค่าเสื่อมราคาสะสม",
+            "businessUnitId": null,
+            "credit": 2129.1,
+            "debit": 0,
+            "description": null,
+            "lineNo": 2,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+21",
+        "reference": "DEP-202612",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 2129.1,
+        "totalDebit": 2129.1
+      },
+      {
+        "description": "จำหน่ายสินทรัพย์ {FA}#1 / Dispose asset {FA}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#2",
+        "lines": [
+          {
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 160500.0,
+            "description": null,
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "1690",
+            "accountNameTh": "ค่าเสื่อมราคาสะสม",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 2129.1,
+            "description": null,
+            "lineNo": 2,
+            "reference": null
+          },
+          {
+            "accountCode": "1610",
+            "accountNameTh": "อุปกรณ์และเครื่องใช้สำนักงาน",
+            "businessUnitId": null,
+            "credit": 180000,
+            "debit": 0,
+            "description": null,
+            "lineNo": 3,
+            "reference": null
+          },
+          {
+            "accountCode": "2151",
+            "accountNameTh": "ภาษีขายค้างจ่าย",
+            "businessUnitId": null,
+            "credit": 10500.0,
+            "debit": 0.0,
+            "description": "Output VAT {TI}#1",
+            "lineNo": 4,
+            "reference": null
+          },
+          {
+            "accountCode": "5460",
+            "accountNameTh": "ขาดทุนจากการจำหน่ายสินทรัพย์",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 27870.9,
+            "description": null,
+            "lineNo": 5,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{FA}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 190500.0,
+        "totalDebit": 190500.0
+      },
+      {
+        "description": "VI {VI}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#3",
+        "lines": [
+          {
+            "accountCode": "1610",
+            "accountNameTh": "อุปกรณ์และเครื่องใช้สำนักงาน",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 180000,
+            "description": "เครื่องพิมพ์ดิจิทัล",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "1170",
+            "accountNameTh": "ภาษีซื้อ",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 12600,
+            "description": "Input VAT {VI}#1",
+            "lineNo": 2,
+            "reference": null
+          },
+          {
+            "accountCode": "2110",
+            "accountNameTh": "เจ้าหนี้การค้า",
+            "businessUnitId": null,
+            "credit": 192600,
+            "debit": 0,
+            "description": "AP {VI}#1 (บริษัท ศิลาเครื่องเขียน จำกัด)",
+            "lineNo": 3,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{VI}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 192600,
+        "totalDebit": 192600
+      }
+    ]
+  },
+  "because": [
+    "G4",
+    "SP0 §6.5 G4",
+    "D-24",
+    "R-16",
+    "ADR-0014"
+  ],
+  "derivations": [
+    {
+      "path": "outputs.journal[1].lines[0].debit",
+      "value": 160500.0,
+      "formula": "150,000.00 + 10,500.00 = 160,500.00 (price plus output VAT; cash received equals the TI total)",
+      "source": "R-16; SP0 §6.5 G4; ม.77/1(9), 77/2, 78(1), 86"
+    },
+    {
+      "path": "outputs.journal[1].lines[3].credit",
+      "value": 10500.0,
+      "formula": "150,000.00 × 7% = 10,500.00 (the price 150,000.00 is VAT-exclusive: the asset-dispose step carries no priceIncludesVat, and only S-04 states VAT-inclusive pricing)",
+      "source": "R-16; SP0 §6.5 G4; ม.79; พ.ร.ฎ. 807; R-20 (output VAT on the price, TI at the tax point); scenarios.json S-16 step 3 and S-04"
+    },
+    {
+      "path": "outputs.journal[1].lines[3].accountCode",
+      "value": "2151",
+      "formula": "role OutputVat -> 2151 (as S-01 TI)",
+      "source": "TEAS 1 capture S-01"
+    },
+    {
+      "path": "outputs.journal[1].lines[4].debit",
+      "value": 27870.9,
+      "formula": "180,000.00 − 2,129.10 − 150,000.00 = 27,870.90",
+      "source": "loss on the book value; output VAT is not part of the gain or loss; R-16"
+    },
+    {
+      "path": "outputs.journal[1].totalDebit",
+      "value": 190500.0,
+      "formula": "160,500.00 + 2,129.10 + 27,870.90 = 190,500.00",
+      "source": "SP0 §5.2"
+    },
+    {
+      "path": "outputs.journal[1].totalCredit",
+      "value": 190500.0,
+      "formula": "180,000.00 + 10,500.00 = 190,500.00",
+      "source": "SP0 §5.2"
+    }
+  ],
+  "held": [
+    {
+      "path": "outputs.journal[1].docDate",
+      "item": "74",
+      "note": "D-16-2: depreciation in the period of sale is not ruled; the scenario runs depreciation (posted on the month's last day, D+21) before a disposal dated on the run day (D+0), as TEAS 1 did; date and run order wait for item 74"
+    },
+    {
+      "path": "outputs.journal[0].docDate",
+      "item": "74",
+      "note": "Dec run 2,129.10 is the TEAS 1 value (22/31 rounded to 4 dp × 3,000.00); exact days give 2,129.03; the book proration basis is not ruled (item 74)"
+    },
+    {
+      "path": "outputs.journal[0].postingDate",
+      "item": "74",
+      "note": "Dec run 2,129.10 is the TEAS 1 value (22/31 rounded to 4 dp × 3,000.00); exact days give 2,129.03; the book proration basis is not ruled (item 74)"
+    },
+    {
+      "path": "outputs.journal[0].lines[0].debit",
+      "item": "74",
+      "note": "Dec run 2,129.10 is the TEAS 1 value (22/31 rounded to 4 dp × 3,000.00); exact days give 2,129.03; the book proration basis is not ruled (item 74)"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].credit",
+      "item": "74",
+      "note": "Dec run 2,129.10 is the TEAS 1 value (22/31 rounded to 4 dp × 3,000.00); exact days give 2,129.03; the book proration basis is not ruled (item 74)"
+    },
+    {
+      "path": "outputs.journal[0].totalDebit",
+      "item": "74",
+      "note": "Dec run 2,129.10 is the TEAS 1 value (22/31 rounded to 4 dp × 3,000.00); exact days give 2,129.03; the book proration basis is not ruled (item 74)"
+    },
+    {
+      "path": "outputs.journal[0].totalCredit",
+      "item": "74",
+      "note": "Dec run 2,129.10 is the TEAS 1 value (22/31 rounded to 4 dp × 3,000.00); exact days give 2,129.03; the book proration basis is not ruled (item 74)"
+    },
+    {
+      "path": "outputs.journal[1].lines[1].debit",
+      "item": "74",
+      "note": "Dec run 2,129.10 is the TEAS 1 value (22/31 rounded to 4 dp × 3,000.00); exact days give 2,129.03; the book proration basis is not ruled (item 74); the disposal line follows the run amount"
+    },
+    {
+      "path": "outputs.journal[1].lines[4].debit",
+      "item": "74",
+      "note": "Dec run 2,129.10 is the TEAS 1 value (22/31 rounded to 4 dp × 3,000.00); exact days give 2,129.03; the book proration basis is not ruled (item 74); the disposal line follows the run amount"
+    },
+    {
+      "path": "outputs.journal[1].reference",
+      "item": "SP4.6 spec",
+      "note": "the document reference of the sale posting is the SP4.6 spec's (one entry vs TI + receipt)"
+    }
+  ],
+  "notes": "The asset is taxable-use, the settled part of ผ.70 (ม.77/2), so the 10,500.00 output VAT is asserted. Whether the sale is one journal entry or a TI plus a receipt is the SP4.6 spec's; the amounts are asserted either way. Disposal totals do not depend on the December run amount (accumulated depreciation and loss move together).",
+  "layoutInterim": [
+    "outputs.journal"
+  ]
+}

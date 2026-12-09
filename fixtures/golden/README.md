@@ -102,7 +102,7 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
   normaliser writes dates as offsets from the run day, so month-anchored dates (due dates, month ends, hire day 2,
   `acquireDay` 10) would shift between days; the runner fixes the run day at start, and TEAS 1 checks today on each
   payment voucher.
-- S-16, dated note 2026-12-10: S-16 depreciates the run month only. TEAS 1 refuses a posting to a month with no period row unless it is the current Bangkok month (`PeriodCloseService.cs` `IsOpenAsync`; the depreciation run posts on the month's last day, `FixedAssetService.cs:306-308`), so month 2 (2027-01) answers 422 `period.closed`; a second month is a TEAS 2 expectation (Task 10).
+- S-16, dated note 2026-12-10: S-16 depreciates the run month only. TEAS 1 refuses a posting to a month with no period row unless it is the current Bangkok month (`PeriodCloseService.cs` `IsOpenAsync`; the depreciation run posts on the month's last day, `FixedAssetService.cs:306-308`), so month 2 (2027-01) answers 422 `period.closed`; TEAS 2 expects the same steps (2026-12-10: no run after the sale; depreciation in the period of sale is item 74, held).
 - S-11, dated note 2026-12-09: TEAS 1's API does not force the in-full mode. An explicit `whtPayerMode` is used as
   sent, and the mode is derived (in-full gross-up for a foreign vendor without Thai VAT-D) only when it is null
   (`PaymentVoucherService.cs:223-228`); the validator refuses an unknown mode, a mode that contradicts
@@ -117,3 +117,51 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
   TEAS 1 at 712db15 connects as the app role `accounting` (NOSUPERUSER NOBYPASSRLS) and needs `-p:NuGetAudit=false` to
   build; each capture run gets a new database and a new instance-secrets file. Commands and traps: plan Task 9
   Steps 1–5. A smoke test (boot plus API onboarding) passed on 2026-12-09.
+
+## Notes for Task 10 (TEAS 2 expected values, `teas2-expected/`)
+
+Dated 2026-12-10 (orchestrator decision, reported to Ham):
+
+- **Run model.** S-01..S-18 and S-20 run in one shared company per key, in TEAS 1's capture order, as captured: a
+  later capture carries the rows of earlier scenarios in the same company (S-06 and S-07 carry S-03's row; S-17
+  totals the vat company's month; S-20's ภ.พ.36 total includes S-11). So a delta in one scenario also changes every
+  later file of the same company that shows its value, and each such file gets its own `teas2-expected` file.
+  S-19 and S-21..S-34 exist only in TEAS 2; each starts in a fresh company of its key, with the run month
+  December 2026 (D+0 = 2026-12-10) unless its steps name another month.
+- **`held`.** A held path is one JSON path (no wildcards or lists) to a value whose rule is genuinely open: an
+  item whose status is `pending evidence` in `docs/research/tax/ACCOUNTANT-CROSSWALK.md`, or a TEAS 2 spec point
+  (SP4.x) that no ruling or ADR decides. A value that a Ham ruling, an ADR or a settled item decides is never held;
+  it is asserted with a derivation citing that source. A missing scenario input (for example no SME flag) is noted
+  in the file's `notes`, not held. The comparator skips held paths and asserts every other value.
+- **Shape changes from TEAS 1.** `filingDueDate` becomes `dueDates` {base, online, baseHolidayShifted,
+  onlineHolidayShifted} (V-13: the base and the e-filing dates are separate values; shifted for weekends only,
+  ป.117/2545). A ภ.ง.ด.54 row with no 50 ทวิ has `paymentDate` in place of `certDate` and `certNo` null.
+- **More shape changes (2026-12-10, round 2).** A journal line whose TEAS 2 account is a role with no code yet carries a `role` key and `accountCode` null (S-14, S-28, S-28b, S-29, S-29b, S-31, S-31b; the code is held under SP4.1). `sso.baseDueDate` (S-24, S-24b) is the single base due date of the สปส.1-10 before any holiday shift or e-Payment extension. `refusedSteps` (S-26) lists the steps TEAS 2 refuses, with no posting. S-25 and S-25b capture `sso` so the month total is asserted.
+- **Free text is not compared.** `description`, `accountNameTh`, `remark` and pnd30 `warnings` are copied or illustrative (some carry an absolute capture date, such as `ลงวันที่ 10/12/2569`); the comparator ignores them. Every other value is compared unless held.
+- **Interim layout (2026-12-10, round 3; orchestrator decision).** SP4.3–SP4.8 have not designed the entries yet, so a
+  file may list journal paths in a top-level `layoutInterim` array. For each listed path the comparator does not
+  compare entry boundaries, line positions or order, zero sides, `reference` or `role` labels. It compares the net
+  movement per account (Dr − Cr, by `accountCode`, or by `role` where the code is null) over the listed entries, and
+  the set of entry dates. The amounts, accounts, dates and derivations are what Task 10 fixes; the layout follows the
+  spec when it lands.
+- **Open questions for Ham (2026-12-10).** These ids may be cited as a held item, like a `pending evidence` item:
+  - HQ-T10-1: S-14, what TEAS 2 does with a standalone receipt carrying goods lines (cash sale on delivery / unapplied
+    receipt to CustomerDeposit, SP0 §5.11 / refused, G1).
+  - HQ-T10-2: whether a bonus is SSO wage (พ.ร.บ.ประกันสังคม ม.5 "ค่าจ้าง"); S-25 / S-25b `sso` wage.
+  - HQ-T10-3: S-25 / S-25b do not exercise item 57 (E-001 joins in the run month, so PIT is 0 in both orders); add a
+    full-year employee?
+  - HQ-T10-4: S-31b applies D-14-1's shortfall formula (½ × actual annual tax − ภ.ง.ด.51 tax) literally to an SME;
+    the profit-based reading gives 75,000 / 15,000 instead of 97,500 / 19,500.
+- **Payroll run month.** A `payroll-run` step that names `wageMonth` and no `payDate` runs in that month (S-22 runs
+  in January 2026, dated the last day of the month, 2026-01-31; S-24 / S-24b pay on their `payDate`); the PIT annual estimate counts the periods left from that month.
+- **Interim layout, comparison detail (2026-12-10, round 4; orchestrator decision).** For a `layoutInterim` path the
+  comparator compares, per account (code, or role where the code is null), the gross debit total and the gross
+  credit total over the listed entries, not only the net: S-32's 2152 Cr 100.00 asserts the 1% e-WHT rate, and the
+  CustomerDeposit / VendorPrepayment routing of S-28 / S-29 stays checked. A held amount, account code or whole entry
+  inside a `layoutInterim` path removes that account from the comparison on both sides; a held `docDate` removes
+  that entry's date from the date set.
+- **Interim layout, gross only where listed (2026-12-10, round 4 refinement; orchestrator decision).** The gross
+  comparison above applies only to the accounts a file lists in a top-level `layoutGross` array (S-32 `2152`, S-28
+  `CustomerDeposit`, S-29 `VendorPrepayment`); every other account in a `layoutInterim` path is compared on its net
+  movement. An account that appears only in the actual output and nets to 0 is ignored (an AR leg of a TI + receipt
+  design, an undue-VAT account, an AP line netted inside one entry).

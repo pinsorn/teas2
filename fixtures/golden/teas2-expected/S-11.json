@@ -1,0 +1,325 @@
+{
+  "scenario": "S-11",
+  "basis": "computed",
+  "outputs": {
+    "journal": [
+      {
+        "description": "VI {VI}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "postingDate": "D+0",
+        "reference": "{VI}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "accountCode": "5200",
+            "accountNameTh": "ค่าใช้จ่ายค่าบริการ",
+            "businessUnitId": null,
+            "debit": 12000.0,
+            "credit": 0.0,
+            "description": "Design software subscription",
+            "reference": null
+          },
+          {
+            "lineNo": 2,
+            "accountCode": "2110",
+            "accountNameTh": "เจ้าหนี้การค้า",
+            "businessUnitId": null,
+            "debit": 0.0,
+            "credit": 12000.0,
+            "description": "AP {VI}#1 (CloudNine Software Inc.)",
+            "reference": null
+          }
+        ],
+        "totalDebit": 12000.0,
+        "totalCredit": 12000.0
+      },
+      {
+        "description": "PV {PV}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#2",
+        "postingDate": "D+0",
+        "reference": "{PV}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "accountCode": "2110",
+            "accountNameTh": "เจ้าหนี้การค้า",
+            "businessUnitId": null,
+            "debit": 12000.0,
+            "credit": 0.0,
+            "description": "AP settle VI via {PV}#1",
+            "reference": null
+          },
+          {
+            "lineNo": 2,
+            "accountCode": "2152",
+            "accountNameTh": "ภาษีหัก ณ ที่จ่ายค้างจ่าย",
+            "businessUnitId": null,
+            "debit": 0.0,
+            "credit": 1800.0,
+            "description": "WHT payable {PV}#1",
+            "reference": null
+          },
+          {
+            "lineNo": 3,
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "debit": 0.0,
+            "credit": 10200.0,
+            "description": "Cash/Bank {PV}#1",
+            "reference": null
+          }
+        ],
+        "totalDebit": 12000.0,
+        "totalCredit": 12000.0
+      }
+    ],
+    "wht-certificate": [],
+    "pp36": {
+      "acknowledgedAt": null,
+      "acknowledgedByUserId": null,
+      "dueDates": {
+        "base": "D+28",
+        "online": "D+36",
+        "baseHolidayShifted": "D+28",
+        "onlineHolidayShifted": "D+36"
+      },
+      "period": 202612,
+      "reverseChargeJournalId": null,
+      "rows": [
+        {
+          "paymentDate": "D+0",
+          "refDoc": "{PV}#1",
+          "serviceAmountThb": 12000.0,
+          "vatAmount": 840.0,
+          "vatRate": 0.07,
+          "vendorCountry": "US",
+          "vendorName": "CloudNine Software Inc."
+        }
+      ],
+      "status": "Preview",
+      "submissionMode": "manual",
+      "totalService": 12000.0,
+      "totalVat": 840.0,
+      "unreconciled": {
+        "entries": [],
+        "outstandingForeignInvoices": [],
+        "requiresAcknowledgement": false,
+        "unexplainedApDebit": 0
+      }
+    }
+  },
+  "because": [
+    "R-07",
+    "R-19",
+    "ADR-0010 decision 3",
+    "D-19-2 B",
+    "S-19-3",
+    "S-19-4",
+    "D-19-1",
+    "ผ.57",
+    "Ham 2026-12-08"
+  ],
+  "derivations": [
+    {
+      "path": "outputs.journal[0].lines[0].debit",
+      "value": 12000.0,
+      "formula": "scenario step 1: amount 12,000.00, VAT 0%, not recoverable (no input VAT on the invoice)",
+      "source": "scenarios.json (scenario input)"
+    },
+    {
+      "path": "outputs.journal[0].lines[0].accountCode",
+      "value": "5200",
+      "formula": "role Expense (service) -> 5200 ค่าใช้จ่ายค่าบริการ (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].credit",
+      "value": 12000.0,
+      "formula": "AP = invoice amount 12,000.00",
+      "source": "scenarios.json (scenario input)"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].accountCode",
+      "value": "2110",
+      "formula": "role AP -> 2110 เจ้าหนี้การค้า (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[0].docDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[0].postingDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[0].totalDebit",
+      "value": 12000.0,
+      "formula": "Σ debits = 12,000.00 = 12,000.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[0].totalCredit",
+      "value": 12000.0,
+      "formula": "Σ credits = 12,000.00 = 12,000.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[1].lines[0].debit",
+      "value": 12000.0,
+      "formula": "AP cleared exactly: 12,000.00",
+      "source": "SP0 §5.2"
+    },
+    {
+      "path": "outputs.journal[1].lines[0].accountCode",
+      "value": "2110",
+      "formula": "role AP -> 2110 เจ้าหนี้การค้า (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[1].lines[1].credit",
+      "value": 1800.0,
+      "formula": "12,000.00 × 15% = 1,800.00",
+      "source": "ประมวลรัษฎากร ม.70; บัญชีอัตราภาษี (2)(ข) 15%; ADR-0010 decision 3 (deduct); S-19-1; R-19"
+    },
+    {
+      "path": "outputs.journal[1].lines[1].accountCode",
+      "value": "2152",
+      "formula": "role WhtPayable -> 2152 ภาษีหัก ณ ที่จ่ายค้างจ่าย (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[1].lines[2].credit",
+      "value": 10200.0,
+      "formula": "12,000.00 − 1,800.00 = 10,200.00",
+      "source": "cash paid = net settlement; ADR-0010 decision 3 (the payee bears the tax)"
+    },
+    {
+      "path": "outputs.journal[1].lines[2].accountCode",
+      "value": "1110",
+      "formula": "role Cash -> 1110 เงินสด (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[1].docDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[1].postingDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[1].totalDebit",
+      "value": 12000.0,
+      "formula": "Σ debits = 12,000.00 = 12,000.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[1].totalCredit",
+      "value": 12000.0,
+      "formula": "Σ credits = 1,800.00 + 10,200.00 = 12,000.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.wht-certificate",
+      "value": [],
+      "formula": "ม.50 ทวิ omits ม.70: no 50 ทวิ for a ภ.ง.ด.54 payment; the capture expects none issued",
+      "source": "ประมวลรัษฎากร ม.50 ทวิ; S-19-4 (ผ.57); R-19"
+    },
+    {
+      "path": "outputs.pp36.dueDates.base",
+      "value": "D+28",
+      "formula": "filed 7 days after the end of the payment month: 2026-12-31 + 7 = 2027-01-07 = D+28",
+      "source": "ม.83/6; ป.104/2544 ข้อ 3; ฉบับ 7 ข้อ 1.6(2); V-13; R-07"
+    },
+    {
+      "path": "outputs.pp36.dueDates.online",
+      "value": "D+36",
+      "formula": "online 15 days after the end of the payment month: 2026-12-31 + 15 = 2027-01-15 = D+36",
+      "source": "ม.83/6; ป.104/2544 ข้อ 3; ฉบับ 7 ข้อ 1.6(2); V-13; R-07"
+    },
+    {
+      "path": "outputs.pp36.dueDates.baseHolidayShifted",
+      "value": "D+28",
+      "formula": "filed 7 days after the end of the payment month: 2026-12-31 + 7 = 2027-01-07 = D+28; not a weekend, no shift (ป.117/2545)",
+      "source": "ม.83/6; ป.104/2544 ข้อ 3; ฉบับ 7 ข้อ 1.6(2); V-13; R-07"
+    },
+    {
+      "path": "outputs.pp36.dueDates.onlineHolidayShifted",
+      "value": "D+36",
+      "formula": "online 15 days after the end of the payment month: 2026-12-31 + 15 = 2027-01-15 = D+36; not a weekend, no shift",
+      "source": "ม.83/6; ป.104/2544 ข้อ 3; ฉบับ 7 ข้อ 1.6(2); V-13; R-07"
+    },
+    {
+      "path": "outputs.pp36.rows[0].paymentDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative); tax point = payment of the fee",
+      "source": "ประมวลรัษฎากร ม.78/1(3); R-07"
+    },
+    {
+      "path": "outputs.pp36.rows[0].serviceAmountThb",
+      "value": 12000.0,
+      "formula": "12,000.00 + 0.00 = 12,000.00 (full fee before WHT; deduct mode, no borne tax to add)",
+      "source": "ป.104/2544 ข้อ 4; S-19-3; R-07"
+    },
+    {
+      "path": "outputs.pp36.rows[0].vatAmount",
+      "value": 840.0,
+      "formula": "12,000.00 × 7% = 840.0000 → 840.00",
+      "source": "ประมวลรัษฎากร ม.80; พ.ร.ฎ. 807; R-20; ป.104/2544 ข้อ 4; R-07"
+    },
+    {
+      "path": "outputs.pp36.rows[0].vatRate",
+      "value": 0.07,
+      "formula": "7% to 30 ก.ย. 2570",
+      "source": "พ.ร.ฎ. 807; R-20"
+    },
+    {
+      "path": "outputs.pp36.period",
+      "value": 202612,
+      "formula": "payment month 2026-12 (D+0 = 2026-12-10)",
+      "source": "ม.83/6; ป.104/2544 ข้อ 3"
+    },
+    {
+      "path": "outputs.pp36.unreconciled.unexplainedApDebit",
+      "value": 0,
+      "formula": "AP debit on the foreign vendor − foreign invoice = 0.00 − 0.00 = 0.00 (nothing unexplained; the payment settles its own invoice or no AP is involved)",
+      "source": "TEAS 1 capture S-17, S-20 (pp36.unreconciled); R-07"
+    },
+    {
+      "path": "outputs.pp36.totalService",
+      "value": 12000.0,
+      "formula": "12,000.00 = 12,000.00",
+      "source": "R-07"
+    },
+    {
+      "path": "outputs.pp36.totalVat",
+      "value": 840.0,
+      "formula": "840.00 = 840.00",
+      "source": "R-07"
+    },
+    {
+      "path": "outputs.journal[1].totalDebit",
+      "value": 12000.0,
+      "formula": "12,000.00 = 12,000.00 (AP, WHT and cash lines only: item 46 puts the ภ.พ.36 VAT 840.00 in the month it is filed and remitted, and G3 dates this journal in the payment month, so no VAT line is posted here)",
+      "source": "R-07 item 46 (D-07-1 A); SP0 §6.5 G3; ADR-0010"
+    }
+  ],
+  "held": [],
+  "notes": "The scenario states whtType foreign-royalty-15 explicitly, so the 15% WHT amount follows ม.70 and is asserted. Item 52 (software income type, D-19-4) would change only the income type classification, which this output does not carry."
+}

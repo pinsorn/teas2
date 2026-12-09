@@ -1,0 +1,243 @@
+{
+  "scenario": "S-20",
+  "basis": "teas1-delta",
+  "outputs": {
+    "journal": [
+      {
+        "description": "VI {VI}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "lines": [
+          {
+            "accountCode": "5200",
+            "accountNameTh": "ค่าใช้จ่ายค่าบริการ",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 100000,
+            "description": "Design software subscription",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "2110",
+            "accountNameTh": "เจ้าหนี้การค้า",
+            "businessUnitId": null,
+            "credit": 100000,
+            "debit": 0,
+            "description": "AP {VI}#1 (CloudNine Software Inc.)",
+            "lineNo": 2,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{VI}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 100000,
+        "totalDebit": 100000
+      },
+      {
+        "description": "PV {PV}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#2",
+        "lines": [
+          {
+            "accountCode": "2110",
+            "accountNameTh": "เจ้าหนี้การค้า",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 100000,
+            "description": "AP settle VI via {PV}#1",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "5200",
+            "accountNameTh": "ค่าใช้จ่ายค่าบริการ",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 17647.06,
+            "description": "Self-withhold gross-up {PV}#1",
+            "lineNo": 2,
+            "reference": null
+          },
+          {
+            "accountCode": "2152",
+            "accountNameTh": "ภาษีหัก ณ ที่จ่ายค้างจ่าย",
+            "businessUnitId": null,
+            "credit": 17647.06,
+            "debit": 0,
+            "description": "WHT payable {PV}#1",
+            "lineNo": 3,
+            "reference": null
+          },
+          {
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "credit": 100000,
+            "debit": 0,
+            "description": "Cash/Bank {PV}#1",
+            "lineNo": 4,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{PV}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 117647.06,
+        "totalDebit": 117647.06
+      }
+    ],
+    "pp36": {
+      "acknowledgedAt": null,
+      "acknowledgedByUserId": null,
+      "period": 202612,
+      "reverseChargeJournalId": null,
+      "rows": [
+        {
+          "paymentDate": "D+0",
+          "refDoc": "{PV}#2",
+          "serviceAmountThb": 12000,
+          "vatAmount": 840,
+          "vatRate": 0.07,
+          "vendorCountry": "US",
+          "vendorName": "CloudNine Software Inc."
+        },
+        {
+          "paymentDate": "D+0",
+          "refDoc": "{PV}#1",
+          "serviceAmountThb": 117647.06,
+          "vatAmount": 8235.29,
+          "vatRate": 0.07,
+          "vendorCountry": "US",
+          "vendorName": "CloudNine Software Inc."
+        }
+      ],
+      "status": "Preview",
+      "submissionMode": "manual",
+      "totalService": 129647.06,
+      "totalVat": 9075.29,
+      "unreconciled": {
+        "entries": [],
+        "outstandingForeignInvoices": [],
+        "requiresAcknowledgement": false,
+        "unexplainedApDebit": 0
+      },
+      "dueDates": {
+        "base": "D+28",
+        "online": "D+36",
+        "baseHolidayShifted": "D+28",
+        "onlineHolidayShifted": "D+36"
+      }
+    },
+    "wht-certificate": []
+  },
+  "because": [
+    "D-19-2 B",
+    "S-19-3",
+    "S-19-4",
+    "ADR-0010 decision 3",
+    "R-07",
+    "R-19",
+    "V-03",
+    "Ham 2026-12-08",
+    "ผ.56",
+    "ผ.57"
+  ],
+  "derivations": [
+    {
+      "path": "outputs.pp36.dueDates.base",
+      "value": "D+28",
+      "formula": "filed 7 days after the end of the payment month: 2026-12-31 + 7 = 2027-01-07 = D+28",
+      "source": "ม.83/6; ป.104/2544 ข้อ 3; ฉบับ 7 ข้อ 1.6(2); V-13; R-07"
+    },
+    {
+      "path": "outputs.pp36.dueDates.online",
+      "value": "D+36",
+      "formula": "online 15 days after the end of the payment month: 2026-12-31 + 15 = 2027-01-15 = D+36",
+      "source": "ม.83/6; ป.104/2544 ข้อ 3; ฉบับ 7 ข้อ 1.6(2); V-13; R-07"
+    },
+    {
+      "path": "outputs.pp36.dueDates.baseHolidayShifted",
+      "value": "D+28",
+      "formula": "filed 7 days after the end of the payment month: 2026-12-31 + 7 = 2027-01-07 = D+28; not a weekend, no shift (ป.117/2545)",
+      "source": "ม.83/6; ป.104/2544 ข้อ 3; ฉบับ 7 ข้อ 1.6(2); V-13; R-07"
+    },
+    {
+      "path": "outputs.pp36.dueDates.onlineHolidayShifted",
+      "value": "D+36",
+      "formula": "online 15 days after the end of the payment month: 2026-12-31 + 15 = 2027-01-15 = D+36; not a weekend, no shift",
+      "source": "ม.83/6; ป.104/2544 ข้อ 3; ฉบับ 7 ข้อ 1.6(2); V-13; R-07"
+    },
+    {
+      "path": "outputs.pp36.rows[1].serviceAmountThb",
+      "value": 117647.06,
+      "formula": "100,000.00 / (1 − 15%) = 117,647.0588 → 117,647.06",
+      "source": "ป.104/2544 ข้อ 4; ADR-0010 decision 3; S-19-3; V-03"
+    },
+    {
+      "path": "outputs.pp36.rows[1].vatAmount",
+      "value": 8235.29,
+      "formula": "117,647.06 × 7% = 8,235.2942 → 8,235.29",
+      "source": "ป.104/2544 ข้อ 4; V-03; พ.ร.ฎ. 807 (R-20)"
+    },
+    {
+      "path": "outputs.pp36.totalService",
+      "value": 129647.06,
+      "formula": "12,000.00 + 117,647.06 = 129,647.06",
+      "source": "R-07; row 0 is S-11 (deduct: base 12,000.00, VAT 840.00, unchanged)"
+    },
+    {
+      "path": "outputs.pp36.totalVat",
+      "value": 9075.29,
+      "formula": "840.00 + 8,235.29 = 9,075.29",
+      "source": "R-07"
+    },
+    {
+      "path": "outputs.wht-certificate",
+      "value": [],
+      "formula": "ม.50 ทวิ omits ม.70: no 50 ทวิ for a ภ.ง.ด.54 payment; the capture expects none issued",
+      "source": "ประมวลรัษฎากร ม.50 ทวิ; S-19-4 (ผ.57); R-19"
+    },
+    {
+      "path": "outputs.journal[1].lines[0].debit",
+      "value": 100000,
+      "formula": "AP cleared exactly: 100,000.00 = 100,000.00",
+      "source": "ADR-0010 decision 3 (in full only); D-19-2 B; G3 (SP0 §6.5, journal in the payment month); R-07 item 46 (the ภ.พ.36 VAT is claimed in the month filed and remitted, so no VAT line is posted here); ป.104/2544 ข้อ 4"
+    },
+    {
+      "path": "outputs.journal[1].lines[1].debit",
+      "value": 17647.06,
+      "formula": "100,000.00 / (1 − 15%) − 100,000.00 = 17,647.0588 → 17,647.06",
+      "source": "ADR-0010 decision 3 (in full only); D-19-2 B; G3 (SP0 §6.5, journal in the payment month); R-07 item 46 (the ภ.พ.36 VAT is claimed in the month filed and remitted, so no VAT line is posted here); ป.104/2544 ข้อ 4; V-03"
+    },
+    {
+      "path": "outputs.journal[1].lines[2].credit",
+      "value": 17647.06,
+      "formula": "100,000.00 / (1 − 15%) × 15% = 17,647.0588 → 17,647.06",
+      "source": "ADR-0010 decision 3 (in full only); D-19-2 B; G3 (SP0 §6.5, journal in the payment month); R-07 item 46 (the ภ.พ.36 VAT is claimed in the month filed and remitted, so no VAT line is posted here); ป.104/2544 ข้อ 4; V-03"
+    },
+    {
+      "path": "outputs.journal[1].lines[3].credit",
+      "value": 100000,
+      "formula": "cash paid = the net 100,000.00 the vendor is guaranteed = 100,000.00",
+      "source": "ADR-0010 decision 3 (in full only); D-19-2 B; G3 (SP0 §6.5, journal in the payment month); R-07 item 46 (the ภ.พ.36 VAT is claimed in the month filed and remitted, so no VAT line is posted here); ป.104/2544 ข้อ 4"
+    },
+    {
+      "path": "outputs.journal[1].totalDebit",
+      "value": 117647.06,
+      "formula": "100,000.00 + 17,647.06 = 117,647.06",
+      "source": "SP0 §5.2"
+    },
+    {
+      "path": "outputs.journal[1].totalCredit",
+      "value": 117647.06,
+      "formula": "17,647.06 + 100,000.00 = 117,647.06",
+      "source": "SP0 §5.2"
+    }
+  ],
+  "held": [],
+  "notes": "The scenario states whtType foreign-royalty-15 and mode gross-up-forever explicitly, so 117,647.06 / 17,647.06 follow ม.70 and V-03 and are asserted. Item 52 (software income type, D-19-4) would change only the income type classification, which this output does not carry."
+}

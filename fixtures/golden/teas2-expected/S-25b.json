@@ -1,0 +1,881 @@
+{
+  "scenario": "S-25b",
+  "basis": "computed",
+  "outputs": {
+    "journal": [
+      {
+        "description": "PR {PR}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "lines": [
+          {
+            "accountCode": "5400",
+            "accountNameTh": "เงินเดือนและค่าจ้าง",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 45000.0,
+            "description": "Salaries {PR}#1",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "2170",
+            "accountNameTh": "เงินเดือนค้างจ่าย",
+            "businessUnitId": null,
+            "credit": 45000.0,
+            "debit": 0,
+            "description": "Net wages payable {PR}#1",
+            "lineNo": 2,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{PR}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 45000.0,
+        "totalDebit": 45000.0
+      },
+      {
+        "description": "Payroll settlement {PR}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#2",
+        "lines": [
+          {
+            "accountCode": "2170",
+            "accountNameTh": "เงินเดือนค้างจ่าย",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 45000.0,
+            "description": null,
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "credit": 45000.0,
+            "debit": 0,
+            "description": null,
+            "lineNo": 2,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{PR}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 45000.0,
+        "totalDebit": 45000.0
+      },
+      {
+        "description": "PR {PR}#2",
+        "docDate": "D+0",
+        "docNo": "{JV}#3",
+        "lines": [
+          {
+            "accountCode": "5400",
+            "accountNameTh": "เงินเดือนและค่าจ้าง",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 45000.0,
+            "description": "Salaries {PR}#2",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "5410",
+            "accountNameTh": "เงินสมทบประกันสังคม-นายจ้าง",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 875.0,
+            "description": "Employer SSO {PR}#2",
+            "lineNo": 2,
+            "reference": null
+          },
+          {
+            "accountCode": "2160",
+            "accountNameTh": "เงินสมทบประกันสังคมค้างนำส่ง",
+            "businessUnitId": null,
+            "credit": 1750.0,
+            "debit": 0,
+            "description": "SSO payable {PR}#2",
+            "lineNo": 3,
+            "reference": null
+          },
+          {
+            "accountCode": "2170",
+            "accountNameTh": "เงินเดือนค้างจ่าย",
+            "businessUnitId": null,
+            "credit": 44125.0,
+            "debit": 0,
+            "description": "Net wages payable {PR}#2",
+            "lineNo": 4,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{PR}#2",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 45875.0,
+        "totalDebit": 45875.0
+      },
+      {
+        "description": "Payroll settlement {PR}#2",
+        "docDate": "D+0",
+        "docNo": "{JV}#4",
+        "lines": [
+          {
+            "accountCode": "2170",
+            "accountNameTh": "เงินเดือนค้างจ่าย",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 44125.0,
+            "description": null,
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "credit": 44125.0,
+            "debit": 0,
+            "description": null,
+            "lineNo": 2,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{PR}#2",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 44125.0,
+        "totalDebit": 44125.0
+      }
+    ],
+    "pnd1": [
+      {
+        "approvedAt": "D+0",
+        "docNo": "{PR}#1",
+        "notes": null,
+        "paidAt": "D+0",
+        "payDate": "D+0",
+        "payslips": [
+          {
+            "employeeCode": "E-001",
+            "employeeName": "นายวีระ ทองดี",
+            "grossNonTaxable": 0,
+            "grossTaxable": 45000.0,
+            "nationalId": "1100500222336",
+            "netPay": 45000.0,
+            "otherDeductions": 0,
+            "otherDeductionsReason": null,
+            "pitWithheld": 0.0,
+            "ssoEmployee": 0.0,
+            "ssoEmployer": 0.0,
+            "ytdIncome": 45000.0,
+            "ytdPit": 0
+          }
+        ],
+        "periodYearMonth": "202612",
+        "status": "POSTED",
+        "totalGrossNonTaxable": 0,
+        "totalGrossTaxable": 45000.0,
+        "totalNet": 45000.0,
+        "totalOtherDeductions": 0,
+        "totalPit": 0.0,
+        "totalSsoEmployee": 0.0,
+        "totalSsoEmployer": 0.0
+      },
+      {
+        "approvedAt": "D+0",
+        "docNo": "{PR}#2",
+        "notes": null,
+        "paidAt": "D+0",
+        "payDate": "D+0",
+        "payslips": [
+          {
+            "employeeCode": "E-001",
+            "employeeName": "นายวีระ ทองดี",
+            "grossNonTaxable": 0,
+            "grossTaxable": 45000.0,
+            "nationalId": "1100500222336",
+            "netPay": 44125.0,
+            "otherDeductions": 0,
+            "otherDeductionsReason": null,
+            "pitWithheld": 0.0,
+            "ssoEmployee": 875.0,
+            "ssoEmployer": 875.0,
+            "ytdIncome": 90000.0,
+            "ytdPit": 0
+          }
+        ],
+        "periodYearMonth": "202612",
+        "status": "POSTED",
+        "totalGrossNonTaxable": 0,
+        "totalGrossTaxable": 45000.0,
+        "totalNet": 44125.0,
+        "totalOtherDeductions": 0,
+        "totalPit": 0.0,
+        "totalSsoEmployee": 875.0,
+        "totalSsoEmployer": 875.0
+      }
+    ],
+    "sso": {
+      "branchCode": "00000",
+      "employeeCount": 1,
+      "employerAccountNo": "1234567890",
+      "employerName": "บริษัท มะลิวัลย์ ดีไซน์ เวิร์คส์ จำกัด",
+      "lines": [
+        {
+          "employeeContribution": 875.0,
+          "employerContribution": 875.0,
+          "firstName": "วีระ",
+          "lastName": "ทองดี",
+          "nationalId": "1100500222336",
+          "no": 1,
+          "ssoNumber": "1100500222336",
+          "title": "นาย",
+          "wage": 90000.0
+        }
+      ],
+      "periodMonth": 12,
+      "periodYearBE": 2569,
+      "totalEmployeeContribution": 875.0,
+      "totalEmployerContribution": 875.0,
+      "totalWage": 90000.0,
+      "baseDueDate": "2027-01-15"
+    }
+  },
+  "because": [
+    "R-13",
+    "item 57",
+    "item 58",
+    "item 56",
+    "D-13-4",
+    "ป.96/2543 ข้อ 1(5)",
+    "D-13-3",
+    "S-25",
+    "Ham 2026-12-08 round 2"
+  ],
+  "derivations": [
+    {
+      "path": "outputs.journal[0].lines[0].debit",
+      "value": 45000.0,
+      "formula": "Σ gross = 45,000.00 = 45,000.00",
+      "source": "ม.40(1) ประมวลรัษฎากร; R-13 (see payslip derivations)"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].credit",
+      "value": 45000.0,
+      "formula": "gross 45,000.00 − employee SSO 0 − PIT 0.00 = 45,000.00",
+      "source": "R-13; D-13-3"
+    },
+    {
+      "path": "outputs.journal[0].totalDebit",
+      "value": 45000.0,
+      "formula": "45,000.00 + 0 = 45,000.00",
+      "source": "Dr = Cr invariant (brief)"
+    },
+    {
+      "path": "outputs.journal[0].totalCredit",
+      "value": 45000.0,
+      "formula": "0 + 0.00 + 45,000.00 = 45,000.00",
+      "source": "Dr = Cr invariant (brief)"
+    },
+    {
+      "path": "outputs.journal[1].lines[0].debit",
+      "value": 45000.0,
+      "formula": "2170 cleared exactly: 45,000.00",
+      "source": "control account clears exactly (brief)"
+    },
+    {
+      "path": "outputs.journal[1].lines[1].credit",
+      "value": 45000.0,
+      "formula": "cash paid = net settlement 45,000.00",
+      "source": "cash paid equals net settlement (brief)"
+    },
+    {
+      "path": "outputs.journal[1].totalDebit",
+      "value": 45000.0,
+      "formula": "45,000.00",
+      "source": "Dr = Cr invariant (brief)"
+    },
+    {
+      "path": "outputs.journal[1].totalCredit",
+      "value": 45000.0,
+      "formula": "45,000.00",
+      "source": "Dr = Cr invariant (brief)"
+    },
+    {
+      "path": "outputs.journal[0].lines[0].accountCode",
+      "value": "5400",
+      "formula": "เงินเดือนและค่าจ้าง",
+      "source": "chart of accounts as teas1/S-15.json (no ruling or note changes the payroll journal mapping; item 59 keeps one account 2190 for other deductions, none here)"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].accountCode",
+      "value": "2170",
+      "formula": "เงินเดือนค้างจ่าย",
+      "source": "chart of accounts as teas1/S-15.json (no ruling or note changes the payroll journal mapping; item 59 keeps one account 2190 for other deductions, none here)"
+    },
+    {
+      "path": "outputs.journal[0].docDate",
+      "value": "D+0",
+      "formula": "run day = D+0 (pay on the due date, as teas1/S-15)",
+      "source": "ADR-0009 (on-time pay: due date = pay date); teas1/S-15.json"
+    },
+    {
+      "path": "outputs.journal[0].postingDate",
+      "value": "D+0",
+      "formula": "posting_date defaults to document_date; run day = D+0 (pay on the due date, as teas1/S-15)",
+      "source": "SP0 §6.3; ADR-0009 (on-time pay: due date = pay date); teas1/S-15.json"
+    },
+    {
+      "path": "outputs.journal[1].lines[0].accountCode",
+      "value": "2170",
+      "formula": "เงินเดือนค้างจ่าย",
+      "source": "chart of accounts as teas1/S-15.json (no ruling or note changes the payroll journal mapping; item 59 keeps one account 2190 for other deductions, none here)"
+    },
+    {
+      "path": "outputs.journal[1].lines[1].accountCode",
+      "value": "1110",
+      "formula": "เงินสด",
+      "source": "chart of accounts as teas1/S-15.json (no ruling or note changes the payroll journal mapping; item 59 keeps one account 2190 for other deductions, none here)"
+    },
+    {
+      "path": "outputs.journal[1].docDate",
+      "value": "D+0",
+      "formula": "run day = D+0 (pay on the due date, as teas1/S-15)",
+      "source": "ADR-0009 (on-time pay: due date = pay date); teas1/S-15.json"
+    },
+    {
+      "path": "outputs.journal[1].postingDate",
+      "value": "D+0",
+      "formula": "posting_date defaults to document_date; run day = D+0 (pay on the due date, as teas1/S-15)",
+      "source": "SP0 §6.3; ADR-0009 (on-time pay: due date = pay date); teas1/S-15.json"
+    },
+    {
+      "path": "outputs.pnd1[0].payslips[0].grossTaxable",
+      "value": 45000.0,
+      "formula": "bonus amount 45,000.00 (step amount)",
+      "source": "scenario step amount"
+    },
+    {
+      "path": "outputs.pnd1[0].payslips[0].netPay",
+      "value": 45000.0,
+      "formula": "45,000.00 − SSO 0 − PIT 0.00 = 45,000.00",
+      "source": "R-13; D-13-3"
+    },
+    {
+      "path": "outputs.pnd1[0].payslips[0].ssoEmployee",
+      "value": 0.0,
+      "formula": "month total per person = clamp(salary 45,000.00 + bonus 45,000.00 = 90,000.00, 1,650.00, 17,500.00) = 17,500.00 × 5% = 875 (item 58); SSO follows the month's wage and is put on the salary run, so this bonus run carries 0 (month wage is above the ceiling whether or not the bonus counts as SSO wage)",
+      "source": "D-13-3 (Ham 2026-12-08); พ.ร.บ.ประกันสังคม ม.46 วรรคห้า; กฎกระทรวง 2568 ข้อ 3(1); V-04; V-05; V-06; R-13; item 58 (per person per month, pays in one month aggregated); ADR-0009"
+    },
+    {
+      "path": "outputs.pnd1[0].payslips[0].ssoEmployer",
+      "value": 0.0,
+      "formula": "employer side equals the employee side (5% / 5%; 3% / 3% in relief): month total per person = clamp(salary 45,000.00 + bonus 45,000.00 = 90,000.00, 1,650.00, 17,500.00) = 17,500.00 × 5% = 875 (item 58); SSO follows the month's wage and is put on the salary run, so this bonus run carries 0 (month wage is above the ceiling whether or not the bonus counts as SSO wage)",
+      "source": "D-13-3 (Ham 2026-12-08); พ.ร.บ.ประกันสังคม ม.46 วรรคห้า; กฎกระทรวง 2568 ข้อ 3(1); V-04; V-05; V-06; R-13; item 58 (per person per month, pays in one month aggregated); ADR-0009"
+    },
+    {
+      "path": "outputs.pnd1[0].payslips[0].pitWithheld",
+      "value": 0.0,
+      "formula": "bonus by the incremental method: tax(annual income incl. bonus) − tax(annual income excl. bonus); annual income with bonus = 45,000.00 salary + 45,000.00 bonus = 90,000.00; less 50% expenses (cap 100,000) → ≤ 45,000.00; less allowances ≥ 0 → < 150,000 exempt band (ม.48(1)) → tax 0.00; tax without bonus 0.00 → increment 0.00; same result whichever run is issued first (item 57)",
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2)"
+    },
+    {
+      "path": "outputs.pnd1[0].payslips[0].ytdIncome",
+      "value": 45000.0,
+      "formula": "year-to-date taxable income after this run = 45,000.00",
+      "source": "R-13; ป.96/2543 ข้อ 1"
+    },
+    {
+      "path": "outputs.pnd1[0].payslips[0].ytdPit",
+      "value": 0,
+      "formula": "no PIT withheld earlier in the tax year: bonus by the incremental method: tax(annual income incl. bonus) − tax(annual income excl. bonus); annual income with bonus = 45,000.00 salary + 45,000.00 bonus = 90,000.00; less 50% expenses (cap 100,000) → ≤ 45,000.00; less allowances ≥ 0 → < 150,000 exempt band (ม.48(1)) → tax 0.00; tax without bonus 0.00 → increment 0.00; same result whichever run is issued first (item 57)",
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2)"
+    },
+    {
+      "path": "outputs.pnd1[0].payslips[0].grossNonTaxable",
+      "value": 0,
+      "formula": "no non-taxable pay in the scenario step: 0.00",
+      "source": "scenario step (salary / bonus only); R-13"
+    },
+    {
+      "path": "outputs.pnd1[0].payslips[0].otherDeductions",
+      "value": 0,
+      "formula": "no other employee deduction in the scenario step (item 59: one account 2190 would hold any): 0.00",
+      "source": "scenario step; item 59 (Ham 2026-12-08)"
+    },
+    {
+      "path": "outputs.pnd1[0].totalGrossNonTaxable",
+      "value": 0,
+      "formula": "Σ grossNonTaxable = 0.00",
+      "source": "scenario step; R-13"
+    },
+    {
+      "path": "outputs.pnd1[0].totalOtherDeductions",
+      "value": 0,
+      "formula": "Σ otherDeductions = 0.00",
+      "source": "scenario step; item 59 (Ham 2026-12-08)"
+    },
+    {
+      "path": "outputs.pnd1[0].totalGrossTaxable",
+      "value": 45000.0,
+      "formula": "Σ grossTaxable = 45,000.00 = 45,000.00",
+      "source": "R-13"
+    },
+    {
+      "path": "outputs.pnd1[0].totalNet",
+      "value": 45000.0,
+      "formula": "Σ netPay = 45,000.00",
+      "source": "R-13"
+    },
+    {
+      "path": "outputs.pnd1[0].totalSsoEmployee",
+      "value": 0.0,
+      "formula": "Σ per-person SSO = 0 = 0",
+      "source": "D-13-3 (Ham 2026-12-08); พ.ร.บ.ประกันสังคม ม.46 วรรคห้า; กฎกระทรวง 2568 ข้อ 3(1); V-04; V-05; V-06; R-13"
+    },
+    {
+      "path": "outputs.pnd1[0].totalSsoEmployer",
+      "value": 0.0,
+      "formula": "Σ per-person SSO = 0 = 0",
+      "source": "D-13-3 (Ham 2026-12-08); พ.ร.บ.ประกันสังคม ม.46 วรรคห้า; กฎกระทรวง 2568 ข้อ 3(1); V-04; V-05; V-06; R-13"
+    },
+    {
+      "path": "outputs.pnd1[0].totalPit",
+      "value": 0.0,
+      "formula": "Σ pitWithheld = 0.00",
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2)"
+    },
+    {
+      "path": "outputs.pnd1[0].periodYearMonth",
+      "value": "202612",
+      "formula": "ภ.ง.ด.1 month = month of the actual transfer = run month Dec 2026 → \"202612\"",
+      "source": "ADR-0009 decision 1; ม.50(1), 52 ประมวลรัษฎากร; Ham 2026-12-08"
+    },
+    {
+      "path": "outputs.pnd1[0].payDate",
+      "value": "D+0",
+      "formula": "pay date = run day D+0",
+      "source": "scenario step (no payDate given); teas1/S-15.json"
+    },
+    {
+      "path": "outputs.pnd1[0].paidAt",
+      "value": "D+0",
+      "formula": "pay date = run day D+0",
+      "source": "scenario step (no payDate given); teas1/S-15.json"
+    },
+    {
+      "path": "outputs.pnd1[0].approvedAt",
+      "value": "D+0",
+      "formula": "approved on the run day D+0",
+      "source": "teas1/S-15.json"
+    },
+    {
+      "path": "outputs.journal[2].lines[0].debit",
+      "value": 45000.0,
+      "formula": "Σ gross = 45,000.00 = 45,000.00",
+      "source": "ม.40(1) ประมวลรัษฎากร; R-13 (see payslip derivations)"
+    },
+    {
+      "path": "outputs.journal[2].lines[1].debit",
+      "value": 875.0,
+      "formula": "employer SSO = Σ per-person = 875 = 875",
+      "source": "D-13-3 (Ham 2026-12-08); พ.ร.บ.ประกันสังคม ม.46 วรรคห้า; กฎกระทรวง 2568 ข้อ 3(1); V-04; V-05; V-06; R-13"
+    },
+    {
+      "path": "outputs.journal[2].lines[2].credit",
+      "value": 1750.0,
+      "formula": "employee 875 + employer 875 = 1750",
+      "source": "D-13-3 (Ham 2026-12-08); พ.ร.บ.ประกันสังคม ม.46 วรรคห้า; กฎกระทรวง 2568 ข้อ 3(1); V-04; V-05; V-06; R-13"
+    },
+    {
+      "path": "outputs.journal[2].lines[3].credit",
+      "value": 44125.0,
+      "formula": "gross 45,000.00 − employee SSO 875 − PIT 0.00 = 44,125.00",
+      "source": "R-13; D-13-3"
+    },
+    {
+      "path": "outputs.journal[2].totalDebit",
+      "value": 45875.0,
+      "formula": "45,000.00 + 875 = 45,875.00",
+      "source": "Dr = Cr invariant (brief)"
+    },
+    {
+      "path": "outputs.journal[2].totalCredit",
+      "value": 45875.0,
+      "formula": "1750 + 0.00 + 44,125.00 = 45,875.00",
+      "source": "Dr = Cr invariant (brief)"
+    },
+    {
+      "path": "outputs.journal[3].lines[0].debit",
+      "value": 44125.0,
+      "formula": "2170 cleared exactly: 44,125.00",
+      "source": "control account clears exactly (brief)"
+    },
+    {
+      "path": "outputs.journal[3].lines[1].credit",
+      "value": 44125.0,
+      "formula": "cash paid = net settlement 44,125.00",
+      "source": "cash paid equals net settlement (brief)"
+    },
+    {
+      "path": "outputs.journal[3].totalDebit",
+      "value": 44125.0,
+      "formula": "44,125.00",
+      "source": "Dr = Cr invariant (brief)"
+    },
+    {
+      "path": "outputs.journal[3].totalCredit",
+      "value": 44125.0,
+      "formula": "44,125.00",
+      "source": "Dr = Cr invariant (brief)"
+    },
+    {
+      "path": "outputs.journal[2].lines[0].accountCode",
+      "value": "5400",
+      "formula": "เงินเดือนและค่าจ้าง",
+      "source": "chart of accounts as teas1/S-15.json (no ruling or note changes the payroll journal mapping; item 59 keeps one account 2190 for other deductions, none here)"
+    },
+    {
+      "path": "outputs.journal[2].lines[1].accountCode",
+      "value": "5410",
+      "formula": "เงินสมทบประกันสังคม-นายจ้าง",
+      "source": "chart of accounts as teas1/S-15.json (no ruling or note changes the payroll journal mapping; item 59 keeps one account 2190 for other deductions, none here)"
+    },
+    {
+      "path": "outputs.journal[2].lines[2].accountCode",
+      "value": "2160",
+      "formula": "เงินสมทบประกันสังคมค้างนำส่ง",
+      "source": "chart of accounts as teas1/S-15.json (no ruling or note changes the payroll journal mapping; item 59 keeps one account 2190 for other deductions, none here)"
+    },
+    {
+      "path": "outputs.journal[2].lines[3].accountCode",
+      "value": "2170",
+      "formula": "เงินเดือนค้างจ่าย",
+      "source": "chart of accounts as teas1/S-15.json (no ruling or note changes the payroll journal mapping; item 59 keeps one account 2190 for other deductions, none here)"
+    },
+    {
+      "path": "outputs.journal[2].docDate",
+      "value": "D+0",
+      "formula": "run day = D+0 (pay on the due date, as teas1/S-15)",
+      "source": "ADR-0009 (on-time pay: due date = pay date); teas1/S-15.json"
+    },
+    {
+      "path": "outputs.journal[2].postingDate",
+      "value": "D+0",
+      "formula": "posting_date defaults to document_date; run day = D+0 (pay on the due date, as teas1/S-15)",
+      "source": "SP0 §6.3; ADR-0009 (on-time pay: due date = pay date); teas1/S-15.json"
+    },
+    {
+      "path": "outputs.journal[3].lines[0].accountCode",
+      "value": "2170",
+      "formula": "เงินเดือนค้างจ่าย",
+      "source": "chart of accounts as teas1/S-15.json (no ruling or note changes the payroll journal mapping; item 59 keeps one account 2190 for other deductions, none here)"
+    },
+    {
+      "path": "outputs.journal[3].lines[1].accountCode",
+      "value": "1110",
+      "formula": "เงินสด",
+      "source": "chart of accounts as teas1/S-15.json (no ruling or note changes the payroll journal mapping; item 59 keeps one account 2190 for other deductions, none here)"
+    },
+    {
+      "path": "outputs.journal[3].docDate",
+      "value": "D+0",
+      "formula": "run day = D+0 (pay on the due date, as teas1/S-15)",
+      "source": "ADR-0009 (on-time pay: due date = pay date); teas1/S-15.json"
+    },
+    {
+      "path": "outputs.journal[3].postingDate",
+      "value": "D+0",
+      "formula": "posting_date defaults to document_date; run day = D+0 (pay on the due date, as teas1/S-15)",
+      "source": "SP0 §6.3; ADR-0009 (on-time pay: due date = pay date); teas1/S-15.json"
+    },
+    {
+      "path": "outputs.pnd1[1].payslips[0].grossTaxable",
+      "value": 45000.0,
+      "formula": "salary 45,000.00 × full month (hired day 1)",
+      "source": "scenarios.json E-001"
+    },
+    {
+      "path": "outputs.pnd1[1].payslips[0].netPay",
+      "value": 44125.0,
+      "formula": "45,000.00 − SSO 875 − PIT 0.00 = 44,125.00",
+      "source": "R-13; D-13-3"
+    },
+    {
+      "path": "outputs.pnd1[1].payslips[0].ssoEmployee",
+      "value": 875.0,
+      "formula": "month total per person = clamp(90,000.00 incl. bonus, 1,650.00, 17,500.00) = 17,500.00 × 5% = 875 (item 58); salary 45,000.00 alone is already above the ceiling so the bonus adds nothing; the 875 sits on the salary run in both issue orders",
+      "source": "D-13-3 (Ham 2026-12-08); พ.ร.บ.ประกันสังคม ม.46 วรรคห้า; กฎกระทรวง 2568 ข้อ 3(1); V-04; V-05; V-06; R-13; item 58 (per person per month, pays in one month aggregated); ADR-0009"
+    },
+    {
+      "path": "outputs.pnd1[1].payslips[0].ssoEmployer",
+      "value": 875.0,
+      "formula": "employer side equals the employee side (5% / 5%; 3% / 3% in relief): month total per person = clamp(90,000.00 incl. bonus, 1,650.00, 17,500.00) = 17,500.00 × 5% = 875 (item 58); salary 45,000.00 alone is already above the ceiling so the bonus adds nothing; the 875 sits on the salary run in both issue orders",
+      "source": "D-13-3 (Ham 2026-12-08); พ.ร.บ.ประกันสังคม ม.46 วรรคห้า; กฎกระทรวง 2568 ข้อ 3(1); V-04; V-05; V-06; R-13; item 58 (per person per month, pays in one month aggregated); ADR-0009"
+    },
+    {
+      "path": "outputs.pnd1[1].payslips[0].pitWithheld",
+      "value": 0.0,
+      "formula": "regular salary by the annual estimate: annual estimate = 45,000.00 × 1 remaining period (hired day 1 of Dec 2026) = 45,000.00; less 50% expenses (cap 100,000) → ≤ 45,000.00; less allowances ≥ 0 → < 150,000 exempt band (ม.48(1)) → tax 0.00; same result whichever run is issued first (item 57)",
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2)"
+    },
+    {
+      "path": "outputs.pnd1[1].payslips[0].ytdIncome",
+      "value": 90000.0,
+      "formula": "year-to-date taxable income after this run = 90,000.00",
+      "source": "R-13; ป.96/2543 ข้อ 1"
+    },
+    {
+      "path": "outputs.pnd1[1].payslips[0].ytdPit",
+      "value": 0,
+      "formula": "no PIT withheld earlier in the tax year: regular salary by the annual estimate: annual estimate = 45,000.00 × 1 remaining period (hired day 1 of Dec 2026) = 45,000.00; less 50% expenses (cap 100,000) → ≤ 45,000.00; less allowances ≥ 0 → < 150,000 exempt band (ม.48(1)) → tax 0.00; same result whichever run is issued first (item 57)",
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2)"
+    },
+    {
+      "path": "outputs.pnd1[1].payslips[0].grossNonTaxable",
+      "value": 0,
+      "formula": "no non-taxable pay in the scenario step: 0.00",
+      "source": "scenario step (salary / bonus only); R-13"
+    },
+    {
+      "path": "outputs.pnd1[1].payslips[0].otherDeductions",
+      "value": 0,
+      "formula": "no other employee deduction in the scenario step (item 59: one account 2190 would hold any): 0.00",
+      "source": "scenario step; item 59 (Ham 2026-12-08)"
+    },
+    {
+      "path": "outputs.pnd1[1].totalGrossNonTaxable",
+      "value": 0,
+      "formula": "Σ grossNonTaxable = 0.00",
+      "source": "scenario step; R-13"
+    },
+    {
+      "path": "outputs.pnd1[1].totalOtherDeductions",
+      "value": 0,
+      "formula": "Σ otherDeductions = 0.00",
+      "source": "scenario step; item 59 (Ham 2026-12-08)"
+    },
+    {
+      "path": "outputs.pnd1[1].totalGrossTaxable",
+      "value": 45000.0,
+      "formula": "Σ grossTaxable = 45,000.00 = 45,000.00",
+      "source": "R-13"
+    },
+    {
+      "path": "outputs.pnd1[1].totalNet",
+      "value": 44125.0,
+      "formula": "Σ netPay = 44,125.00",
+      "source": "R-13"
+    },
+    {
+      "path": "outputs.pnd1[1].totalSsoEmployee",
+      "value": 875.0,
+      "formula": "Σ per-person SSO = 875 = 875",
+      "source": "D-13-3 (Ham 2026-12-08); พ.ร.บ.ประกันสังคม ม.46 วรรคห้า; กฎกระทรวง 2568 ข้อ 3(1); V-04; V-05; V-06; R-13"
+    },
+    {
+      "path": "outputs.pnd1[1].totalSsoEmployer",
+      "value": 875.0,
+      "formula": "Σ per-person SSO = 875 = 875",
+      "source": "D-13-3 (Ham 2026-12-08); พ.ร.บ.ประกันสังคม ม.46 วรรคห้า; กฎกระทรวง 2568 ข้อ 3(1); V-04; V-05; V-06; R-13"
+    },
+    {
+      "path": "outputs.pnd1[1].totalPit",
+      "value": 0.0,
+      "formula": "Σ pitWithheld = 0.00",
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2)"
+    },
+    {
+      "path": "outputs.pnd1[1].periodYearMonth",
+      "value": "202612",
+      "formula": "ภ.ง.ด.1 month = month of the actual transfer = run month Dec 2026 → \"202612\"",
+      "source": "ADR-0009 decision 1; ม.50(1), 52 ประมวลรัษฎากร; Ham 2026-12-08"
+    },
+    {
+      "path": "outputs.pnd1[1].payDate",
+      "value": "D+0",
+      "formula": "pay date = run day D+0",
+      "source": "scenario step (no payDate given); teas1/S-15.json"
+    },
+    {
+      "path": "outputs.pnd1[1].paidAt",
+      "value": "D+0",
+      "formula": "pay date = run day D+0",
+      "source": "scenario step (no payDate given); teas1/S-15.json"
+    },
+    {
+      "path": "outputs.pnd1[1].approvedAt",
+      "value": "D+0",
+      "formula": "approved on the run day D+0",
+      "source": "teas1/S-15.json"
+    },
+    {
+      "path": "outputs.sso.lines[0].wage",
+      "value": 90000.0,
+      "formula": "wage paid to the person in the month, as paid (not clamped) = 90,000.00; the floor / ceiling clamp applies to the contribution base only",
+      "source": "กฎกระทรวง 2568 ข้อ 3(1); สปส.1-10 ฉบับ 2 คำชี้แจง ข้อ 1; V-05; V-06"
+    },
+    {
+      "path": "outputs.sso.lines[0].employeeContribution",
+      "value": 875.0,
+      "formula": "month total for E-001 = clamp(wage, 1,650.00, 17,500.00) × 5% = 17,500.00 × 5% = 875.00 → 875 (the wage is above the ceiling with salary 45,000.00 alone, so the result is the same whether or not the 45,000.00 bonus counts as SSO wage)",
+      "source": "item 58 (per person per month, pays in one month aggregated); item 56 / D-13-4 B (dated ceiling 17,500, floor 1,650); D-13-3 (whole baht, ม.46 วรรคห้า)"
+    },
+    {
+      "path": "outputs.sso.lines[0].employerContribution",
+      "value": 875.0,
+      "formula": "month total for E-001 = clamp(wage, 1,650.00, 17,500.00) × 5% = 17,500.00 × 5% = 875.00 → 875 (the wage is above the ceiling with salary 45,000.00 alone, so the result is the same whether or not the 45,000.00 bonus counts as SSO wage)",
+      "source": "item 58 (per person per month, pays in one month aggregated); item 56 / D-13-4 B (dated ceiling 17,500, floor 1,650); D-13-3 (whole baht, ม.46 วรรคห้า)"
+    },
+    {
+      "path": "outputs.sso.totalWage",
+      "value": 90000.0,
+      "formula": "Σ wage = 90,000.00",
+      "source": "R-13"
+    },
+    {
+      "path": "outputs.sso.totalEmployeeContribution",
+      "value": 875.0,
+      "formula": "one insured person: month total for E-001 = clamp(wage, 1,650.00, 17,500.00) × 5% = 17,500.00 × 5% = 875.00 → 875 (the wage is above the ceiling with salary 45,000.00 alone, so the result is the same whether or not the 45,000.00 bonus counts as SSO wage)",
+      "source": "item 58 (per person per month, pays in one month aggregated); item 56 / D-13-4 B (dated ceiling 17,500, floor 1,650); D-13-3 (whole baht, ม.46 วรรคห้า)"
+    },
+    {
+      "path": "outputs.sso.totalEmployerContribution",
+      "value": 875.0,
+      "formula": "one insured person: month total for E-001 = clamp(wage, 1,650.00, 17,500.00) × 5% = 17,500.00 × 5% = 875.00 → 875 (the wage is above the ceiling with salary 45,000.00 alone, so the result is the same whether or not the 45,000.00 bonus counts as SSO wage)",
+      "source": "item 58 (per person per month, pays in one month aggregated); item 56 / D-13-4 B (dated ceiling 17,500, floor 1,650); D-13-3 (whole baht, ม.46 วรรคห้า)"
+    },
+    {
+      "path": "outputs.sso.branchCode",
+      "value": "00000",
+      "formula": "employer branch code copied from companies.json key vat",
+      "source": "frontend/src/mocks/fixtures/companies.json (scenario company vat)"
+    },
+    {
+      "path": "outputs.sso.employerAccountNo",
+      "value": "1234567890",
+      "formula": "employer SSO account number copied from companies.json key vat (ssoEmployerAccountNo); TEAS 1 had null",
+      "source": "frontend/src/mocks/fixtures/companies.json (scenario company vat)"
+    },
+    {
+      "path": "outputs.sso.employeeCount",
+      "value": 1,
+      "formula": "1 insured person(s) in the step",
+      "source": "scenario step"
+    },
+    {
+      "path": "outputs.sso.periodMonth",
+      "value": 12,
+      "formula": "SSO month = month the wage fell due: both runs fall due on the run day D+0 = 2026-12-10 → Dec 2026",
+      "source": "item 60 (Ham 2026-12-09); ADR-0009 decision 2; พ.ร.บ.ประกันสังคม ม.47 วรรคสาม"
+    },
+    {
+      "path": "outputs.sso.periodYearBE",
+      "value": 2569,
+      "formula": "wage-month Gregorian year + 543",
+      "source": "R-13; teas1/S-15.json (2026 → 2569)"
+    },
+    {
+      "path": "outputs.sso.baseDueDate",
+      "value": "2027-01-15",
+      "formula": "wage due 2026-12-10 (run day), paid on time → base due date = 15th of the next month = 2027-01-15",
+      "source": "พ.ร.บ.ประกันสังคม ม.47; ADR-0009; V-12 pattern; before any holiday shift and before the e-Payment +7 working days"
+    }
+  ],
+  "held": [
+    {
+      "path": "outputs.pnd1[0].payslips[0].ssoEmployee",
+      "item": "SP4.7 spec",
+      "note": "per-run allocation of the month's SSO (875 each side for the month is asserted in sso, item 58): interim = all of it on the salary run, 0 on the bonus run, in both issue orders. How a per-person-per-month contribution is split across several pay runs is a payroll spec point"
+    },
+    {
+      "path": "outputs.pnd1[0].payslips[0].ssoEmployer",
+      "item": "SP4.7 spec",
+      "note": "per-run allocation of the month's SSO (875 each side for the month is asserted in sso, item 58): interim = all of it on the salary run, 0 on the bonus run, in both issue orders. How a per-person-per-month contribution is split across several pay runs is a payroll spec point"
+    },
+    {
+      "path": "outputs.pnd1[0].payslips[0].netPay",
+      "item": "SP4.7 spec",
+      "note": "per-run allocation of the month's SSO (875 each side for the month is asserted in sso, item 58): interim = all of it on the salary run, 0 on the bonus run, in both issue orders. How a per-person-per-month contribution is split across several pay runs is a payroll spec point"
+    },
+    {
+      "path": "outputs.pnd1[0].totalNet",
+      "item": "SP4.7 spec",
+      "note": "per-run allocation of the month's SSO (875 each side for the month is asserted in sso, item 58): interim = all of it on the salary run, 0 on the bonus run, in both issue orders. How a per-person-per-month contribution is split across several pay runs is a payroll spec point"
+    },
+    {
+      "path": "outputs.pnd1[0].totalSsoEmployee",
+      "item": "SP4.7 spec",
+      "note": "per-run allocation of the month's SSO (875 each side for the month is asserted in sso, item 58): interim = all of it on the salary run, 0 on the bonus run, in both issue orders. How a per-person-per-month contribution is split across several pay runs is a payroll spec point"
+    },
+    {
+      "path": "outputs.pnd1[0].totalSsoEmployer",
+      "item": "SP4.7 spec",
+      "note": "per-run allocation of the month's SSO (875 each side for the month is asserted in sso, item 58): interim = all of it on the salary run, 0 on the bonus run, in both issue orders. How a per-person-per-month contribution is split across several pay runs is a payroll spec point"
+    },
+    {
+      "path": "outputs.pnd1[1].payslips[0].ssoEmployee",
+      "item": "SP4.7 spec",
+      "note": "per-run allocation of the month's SSO (875 each side for the month is asserted in sso, item 58): interim = all of it on the salary run, 0 on the bonus run, in both issue orders. How a per-person-per-month contribution is split across several pay runs is a payroll spec point"
+    },
+    {
+      "path": "outputs.pnd1[1].payslips[0].ssoEmployer",
+      "item": "SP4.7 spec",
+      "note": "per-run allocation of the month's SSO (875 each side for the month is asserted in sso, item 58): interim = all of it on the salary run, 0 on the bonus run, in both issue orders. How a per-person-per-month contribution is split across several pay runs is a payroll spec point"
+    },
+    {
+      "path": "outputs.pnd1[1].payslips[0].netPay",
+      "item": "SP4.7 spec",
+      "note": "per-run allocation of the month's SSO (875 each side for the month is asserted in sso, item 58): interim = all of it on the salary run, 0 on the bonus run, in both issue orders. How a per-person-per-month contribution is split across several pay runs is a payroll spec point"
+    },
+    {
+      "path": "outputs.pnd1[1].totalNet",
+      "item": "SP4.7 spec",
+      "note": "per-run allocation of the month's SSO (875 each side for the month is asserted in sso, item 58): interim = all of it on the salary run, 0 on the bonus run, in both issue orders. How a per-person-per-month contribution is split across several pay runs is a payroll spec point"
+    },
+    {
+      "path": "outputs.pnd1[1].totalSsoEmployee",
+      "item": "SP4.7 spec",
+      "note": "per-run allocation of the month's SSO (875 each side for the month is asserted in sso, item 58): interim = all of it on the salary run, 0 on the bonus run, in both issue orders. How a per-person-per-month contribution is split across several pay runs is a payroll spec point"
+    },
+    {
+      "path": "outputs.pnd1[1].totalSsoEmployer",
+      "item": "SP4.7 spec",
+      "note": "per-run allocation of the month's SSO (875 each side for the month is asserted in sso, item 58): interim = all of it on the salary run, 0 on the bonus run, in both issue orders. How a per-person-per-month contribution is split across several pay runs is a payroll spec point"
+    },
+    {
+      "path": "outputs.sso.lines[0].wage",
+      "item": "HQ-T10-2",
+      "note": "the month's wage shown for E-001: interim 90,000.00 (salary + bonus); 45,000.00 if the bonus is not SSO wage. Whether a bonus is SSO wage (พ.ร.บ.ประกันสังคม ม.5 ค่าจ้าง) is not researched; raised with Ham. The contributions (875 each side) do not depend on it"
+    },
+    {
+      "path": "outputs.sso.totalWage",
+      "item": "HQ-T10-2",
+      "note": "equals lines[0].wage (one insured person); same open point"
+    },
+    {
+      "path": "outputs.journal[0].lines[0].accountCode",
+      "item": "SP4.1 chart spec",
+      "note": "5400 used for the bonus as for salary; the chart of accounts spec does not yet name a bonus expense account"
+    }
+  ],
+  "notes": [
+    "Fresh payroll company (vat key), run month December 2026 (D+0 = 2026-12-10); E-001 hired on day 1 of the run month (a full month, 45,000.00); the bonus run is the step's payType bonus, amount 45,000.00.",
+    "PIT is 0 in both orders because E-001 is hired in the run month; this scenario does not yet exercise item 57's order-independence. A full-year employee needs the v1 allowance scope (item 54, pending evidence); raised with Ham.",
+    "Item 57 (Ham 2026-12-08 round 2) decides the method: salary by the annual estimate, bonus by the incremental method; PIT 0.00 on both runs. Item 58 decides the SSO month total (875 each side). Held: the per-run pnd1 payslip fields (SP4.7 spec), the sso wage shown (HQ-T10-2) and the bonus account (SP4.1 chart spec). The journal is compared by layoutInterim: net per account over both runs is independent of the SSO allocation: 5400 Dr 90,000.00; 5410 Dr 875.00; 2160 Cr 1,750.00; 2170 Cr 89,125.00 then Dr 89,125.00 (net 0); 1110 Cr 89,125.00.",
+    "Whether a bonus is SSO wage (พ.ร.บ.ประกันสังคม ม.5 ค่าจ้าง) is not researched and has been raised with Ham; the 875 does not depend on it.",
+    "sso output: สปส.1-10 for Dec 2026 (item 60), one line for E-001; baseDueDate is an added key, as in S-24."
+  ],
+  "layoutInterim": [
+    "outputs.journal"
+  ]
+}

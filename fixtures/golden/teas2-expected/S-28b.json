@@ -1,0 +1,134 @@
+{
+  "scenario": "S-28b",
+  "basis": "computed",
+  "outputs": {
+    "journal": [
+      {
+        "description": "Returnable-container deposit received",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "postingDate": "D+0",
+        "reference": null,
+        "reversalOfId": null,
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "debit": 100.0,
+            "credit": 0.0,
+            "description": "Cash/Bank (deposit)",
+            "reference": null
+          },
+          {
+            "lineNo": 2,
+            "role": "CustomerDeposit",
+            "accountCode": null,
+            "accountNameTh": null,
+            "businessUnitId": null,
+            "debit": 0.0,
+            "credit": 100.0,
+            "description": "Customer deposit (returnable container)",
+            "reference": null
+          }
+        ],
+        "totalDebit": 100.0,
+        "totalCredit": 100.0
+      }
+    ],
+    "output-vat-register": {
+      "period": 202612,
+      "rows": [],
+      "subtotalTotal": 0.0,
+      "vatTotal": 0.0
+    }
+  },
+  "because": [
+    "ADR-0012 decision 1 exception",
+    "P-10",
+    "R-09",
+    "Ham 2026-12-08 round 2"
+  ],
+  "derivations": [
+    {
+      "path": "outputs.journal[0].lines[0].debit",
+      "value": 100.0,
+      "formula": "scenario step 1: deposit 100.00; no VAT on receipt: 100.00 + 0.00 = 100.00",
+      "source": "ADR-0012 decision 1 exception; P-10; R-09"
+    },
+    {
+      "path": "outputs.journal[0].lines[0].accountCode",
+      "value": "1110",
+      "formula": "role Cash -> 1110 เงินสด (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].credit",
+      "value": 100.0,
+      "formula": "100.00 = 100.00 (stays in CustomerDeposit until applied or refunded)",
+      "source": "ADR-0012 decision 1 exception"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].role",
+      "value": "CustomerDeposit",
+      "formula": "amount goes to the CustomerDeposit role (no TEAS 1 account)",
+      "source": "SP0 §5.5, §5.11; ADR-0012"
+    },
+    {
+      "path": "outputs.journal[0].docDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[0].postingDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[0].totalDebit",
+      "value": 100.0,
+      "formula": "Σ debits = 100.00 = 100.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[0].totalCredit",
+      "value": 100.0,
+      "formula": "Σ credits = 100.00 = 100.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.output-vat-register.period",
+      "value": 202612,
+      "formula": "run month 2026-12",
+      "source": "README"
+    },
+    {
+      "path": "outputs.output-vat-register.subtotalTotal",
+      "value": 0.0,
+      "formula": "no VAT document: 0.00",
+      "source": "ADR-0012 decision 1 exception"
+    },
+    {
+      "path": "outputs.output-vat-register.vatTotal",
+      "value": 0.0,
+      "formula": "100.00 × 0% = 0.00 (returnable-container deposit)",
+      "source": "ADR-0012 decision 1 exception; R-09"
+    }
+  ],
+  "held": [
+    {
+      "path": "outputs.journal[0].lines[1].accountCode",
+      "item": "SP4.1 chart spec",
+      "note": "code of the CustomerDeposit / VendorPrepayment role is not fixed by SP0 §5.5 or any ADR"
+    },
+    {
+      "path": "outputs.journal[0].reference",
+      "item": "SP4.3 / SP4.5 spec",
+      "note": "the deposit document type and number are not ruled"
+    }
+  ]
+}

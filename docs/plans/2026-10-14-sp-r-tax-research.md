@@ -113,7 +113,7 @@ Rules:
 {RULES}  ← paste the rows of this batch from docs/research/tax/README.md, one per line: "R-NN — question"
 ```
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit** — 2026-12-10, this commit.
 
 ```bash
 git add docs/research/tax/README.md docs/research/tax/PROMPT.md
@@ -297,7 +297,7 @@ git commit -m "docs(research): record Ham rulings on disputed tax rules"
       "steps": [{ "op": "asset-acquire", "party": "V-001", "desc": "เครื่องพิมพ์ดิจิทัล", "cost": "180000.00", "lifeYears": 5, "acquireDay": 10 },
                 { "op": "depreciation-run", "months": 1 },
                 { "op": "asset-dispose", "price": "150000.00" }],
-      "capture": ["journal"], "teas2Delta": "G4: the sale issues a TI with output VAT; TEAS 1 posts only in the current Bangkok month (period.closed for 2027-01, PeriodCloseService.IsOpenAsync), so the capture covers the run month only; a second month is a TEAS 2 expectation (Task 10)" },
+      "capture": ["journal"], "teas2Delta": "G4: the sale issues a TI with output VAT; TEAS 1 posts only in the current Bangkok month (period.closed for 2027-01, PeriodCloseService.IsOpenAsync), so the capture covers the run month only; TEAS 2 expects the same steps, and depreciation in the period of sale is item 74 (held)" },
     { "id": "S-17", "company": "vat", "title": "Month returns over S-01..S-12",
       "steps": [{ "op": "preview-filings", "forms": ["pnd30", "pnd3", "pnd53", "pnd54", "pp36"] }],
       "capture": ["pnd30", "pnd3", "pnd53", "pnd54", "pp36"], "teas2Delta": "G2: ภ.พ.36 VAT appears as input VAT" },
@@ -571,7 +571,7 @@ the run month (Bangkok): E-002 is hired on day 2 at a salary of 15,000 (S-15, am
 on day 10, while the payroll and the disposal fall on the run day. Both runs on the same Bangkok day without
 crossing midnight (dates are normalised as offsets from the run day); record the capture date in the Step 5 commit
 message.
-Dated note 2026-12-10: S-16 depreciates the run month only. TEAS 1 refuses a posting to a month with no period row unless it is the current Bangkok month (`PeriodCloseService.cs` `IsOpenAsync`; the depreciation run posts on the month's last day, `FixedAssetService.cs:306-308`), so month 2 (2027-01) answers 422 `period.closed`; a second month is a TEAS 2 expectation (Task 10).
+Dated note 2026-12-10: S-16 depreciates the run month only. TEAS 1 refuses a posting to a month with no period row unless it is the current Bangkok month (`PeriodCloseService.cs` `IsOpenAsync`; the depreciation run posts on the month's last day, `FixedAssetService.cs:306-308`), so month 2 (2027-01) answers 422 `period.closed`; TEAS 2 expects the same steps (2026-12-10: no run after the sale; depreciation in the period of sale is item 74, held).
 
 - [x] **Step 5: Stop TEAS 1 and the cluster, and commit** (2026-12-10: TEAS 1 and the cluster stopped, data dir kept; DBs run1–run5 remain in it)
 
@@ -591,13 +591,13 @@ version 2.4.1-alpha.0.4 (Step 2), and the capture set is S-01..S-18 without S-11
 - Create: `fixtures/golden/teas2-expected/S-NN.json` for every scenario whose expected TEAS 2 output differs
   (at least S-14, S-16, S-17; plus any scenario a research note changes)
 
-- [ ] **Step 1: List the deltas**
+- [x] **Step 1: List the deltas** — 2026-12-10: 33 files in `fixtures/golden/teas2-expected/` (deltas S-03, S-06, S-07, S-14..S-17, S-20; computed S-11, S-19..S-34), every value with a formula and a source (`derivations`), open points `held` (pending-evidence items 54 / 74, SP4.x spec points, Ham questions HQ-T10-1..4). Rules in `fixtures/golden/README.md` "Notes for Task 10" (run model, held, interim layout).
 
 For each scenario with `teas2Delta`, and for each research note whose "Implementation consequences" names a
 scenario, write the TEAS 2 expected output in the same shape as the TEAS 1 file, with a `"because"` field citing
 `G1`–`G4` or `R-NN`.
 
-- [ ] **Step 2: Review with a fresh agent**
+- [x] **Step 2: Review with a fresh agent** — 2026-12-10: three fresh `opus-reviewer` rounds (REJECT 12 / 9 / 11 blocking), each finding verified and fixed; the round-3 reviewer confirmed its findings closed. Gate: `t10check` 33 files, 62 entries, Dr = Cr, derivations recompute; only S-14 (held whole for HQ-T10-1).
 
 Dispatch `opus-reviewer`: "Check every file in `fixtures/golden/teas2-expected/` against the cited research note and
 SP0 §6.5. Dr = Cr per entry; VAT and WHT arithmetic; dates and forms. Report mismatches; do not edit." Fix what it
