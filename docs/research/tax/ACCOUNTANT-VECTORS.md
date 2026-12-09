@@ -70,6 +70,7 @@ Dated note 2026-12-08 round 3 (recorded 2026-12-09): V-14 was added after Ham's 
   (ภ.ง.ด.54 / ภ.พ.36) is "in full" only (D-19-2 Rec B), and that for domestic WHT the mode is chosen per contract with no
   default (D-06-1) — see [HAM-RULINGS-2026-12.md](HAM-RULINGS-2026-12.md) §2. The income-type classification of the payment
   itself is item 52 (per contract, pending).
+- **Fact check 2026-12-09 (FC):** §1 ข้อ 50 confirms 117,647.06 (100,000 ÷ 0.85), WHT 17,647.06, ภ.พ.36 base 117,647.06 ([ป.104/2544 ข้อ 4](https://www.rd.go.th/3549.html)); the 115,000 figure adds the absorbed tax only once and is not the base for this case.
 - **Sources:** [ป.104/2544](https://www.rd.go.th/3549.html) (DECISIONS D-07-1; RC ผ.51–52 ยืนยัน).
 - **Mock today:** `frontend/src/mocks/engine/filings/pp36.ts` — base = line net.
 - **Scenario:** **S-11** is the same transaction with mode `deduct` (the payee bears the tax) →
@@ -189,6 +190,7 @@ legal due date falls inside the window the online notice covers (FR §2):
 - **Caveats:** base, online and holiday are three separate parameters. The consolidated online notice covers legal due
   dates up to 31 ม.ค. 2570, so **8 มี.ค. 2570 for the ภ.ง.ด.1ก of tax year 2569 is not confirmed** (item 53,
   `pending evidence`) — keep it as a pending dated value.
+- **Fact check 2026-12-09 (FC):** do not use 8 มี.ค. 2570 for the ภ.ง.ด.1ก of tax year 2569: notice no. 9's 8 มี.ค. extension covers only due dates 1 ก.พ. 2567 – 31 ม.ค. 2570; the FC reference date is 1 มี.ค. 2570 (28 ก.พ. 2570 is a Sunday, next working day, ป.117/2545). The table row above ("8 March of the next year") is the general online column; for the 2569 return use 1 มี.ค. 2570 as FC reference (item 53 stays pending evidence).
 - **Sources:** [ม.58](https://www.rd.go.th/5937.html) · [ประกาศ 2 พ.ย. 2526 ข้อ 1](https://www.rd.go.th/2619.html) ·
   [ม.70 และ 70 ทวิ](https://www.rd.go.th/5939.html) · [ประกาศ 24 ก.ค. 2544 ข้อ 2–3](https://www.rd.go.th/2625.html) ·
   [ประกาศออนไลน์ฉบับรวม](https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mofexpandfornet7A.pdf) ·
@@ -210,3 +212,5 @@ legal due date falls inside the window the online notice covers (FR §2):
   29 ก.พ. case, so the ruling extends the same divisor (DECISIONS D-16-3).
 - **Mock today:** `frontend/src/mocks/engine/assets.ts:33-50` — book depreciation monthly (days / days-in-month); not changed.
 - **Scenario:** **S-23**, fourth step (`"case": "V-14"`).
+
+- **Fact check 2026-12-09 (FC):** §1 ข้อ 75 confirms ÷ 365 (ป.3/2527 ข้อ 3–4): 15 ก.พ. – 31 ธ.ค. 2571 = 321 days, 100,000 × 321 / 365 = 87,945.21, matching this vector ([ป.3/2527](https://www.rd.go.th/3618.html)).

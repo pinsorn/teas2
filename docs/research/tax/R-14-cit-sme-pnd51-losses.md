@@ -153,7 +153,7 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 | Item | Maps to | Status |
 |---|---|---|
 | ข้อ 61 surcharge base | D-14-1 | Ham ruling |
-| ข้อ 62 five years or periods | D-14-2 | pending evidence |
+| ข้อ 62 five years or periods | D-14-2 | settled — mock differs |
 | ข้อ 63 oldest loss first | D-14-3 | Ham ruling |
 | ข้อ 64 surcharge reduction | D-14-4 | Ham ruling |
 | ข้อ 65 donation 2% base | none | Ham ruling |
@@ -174,8 +174,9 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 #### 62 — Loss carry-forward: five years or periods
 - Finding: ม.65 ตรี(12) says "ไม่เกินห้าปีก่อนรอบระยะเวลาบัญชีปีปัจจุบัน" (five years) and กค 0702/2531 repeats it. FR §1 ข้อ 63 says "5 รอบระยะเวลาบัญชี" (five accounting periods); CS group 5 and MA ข้อ 62 say the same and count a short period as one. RC: core confirmed, a short period needs its own ruling or example. No source rules on short periods.
 - Primary sources: https://www.rd.go.th/5939.html · https://www.rd.go.th/26854.html · https://www.rd.go.th/fileadmin/tax_pdf/cit/2566/CIT50_attach2_010267.pdf#page=2
-- Status: pending evidence
+- Status: settled — mock differs (2026-12-09 FC; was pending evidence)
 - Ham: D-14-2 answered: partial. The statute text supports Rec A (years); FR / CS / MA wording points to periods; short-period counting unresolved. On Ham's list.
+- Fact check 2026-12-09 (FC) §1 ข้อ 62: five accounting periods before the current one; a first or changed period under 12 months that is a ม.65 accounting period counts as one (FC table: loss 2566, then periods 1–5 ending 30 มิ.ย. 2571); count from the entity's real period sequence. Sources: [ม.65 ตรี (12)](https://www.rd.go.th/5939.html) · [ใบแนบ ภ.ง.ด.50](https://www.rd.go.th/fileadmin/tax_pdf/cit/2568/CIT50_attach2_050369.pdf) · [รอบบัญชี](https://www.rd.go.th/830.html) · [กค 0702/6605](https://www.rd.go.th/48579.html). Settles the short-period point; the mock counts Y+1..Y+5 (differs).
 
 #### 63 — Oldest loss first (FIFO)
 - Finding: Ordinary companies set off earlier losses first, in order, within 5 years, never above that period's net profit (ใบแนบ ภ.ง.ด.50 หน้า 2 ข้อ 3-4). BOI: exempt-period losses usable within 5 years from the end of the exemption, year(s) freely chosen; separate pool. The order comes from the form instructions, not the statute.

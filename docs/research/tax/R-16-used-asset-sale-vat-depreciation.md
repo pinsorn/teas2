@@ -161,6 +161,7 @@ Ham rulings of 2026-12-08 (rounds 1 and 3 in this note) are recorded in the Outc
 - Primary sources: https://www.rd.go.th/3618.html · https://www.rd.go.th/828.html · https://www.rd.go.th/2369.html
 - Status: Ham ruling (2026-12-08 round 3; research status was pending evidence)
 - Ham: ruled 2026-12-08 round 3 (Sana's recommendation) — D-16-3 A: days ÷ 365 capped at the full-year amount, also across 29 ก.พ. (V-14: 87,945.21). Earlier: D-16-3 answered: matches Rec A (365) except the case spanning 29 ก.พ.
+- Fact check 2026-12-09 (FC) §1 ข้อ 75: ÷ 365 confirmed (ป.3/2527 ข้อ 3: 31/365; ข้อ 4: 90/365); 15 ก.พ. – 31 ธ.ค. 2571 = 321 days, 100,000 × 321 / 365 = 87,945.21, matching V-14; a full 12-month period uses the annual rate of the method the business uses under the tax cap ([ป.3/2527](https://www.rd.go.th/3618.html) · [พ.ร.ฎ. 145 ม.4](https://www.rd.go.th/2369.html)). Agrees with the ruling.
 
 #### 76 — SME accelerated wear allowance (40%)
 - Finding: ม.4 จัตวา-ฉ give a tax-only initial allowance (40% for machinery, equipment and computers, 25% for factory buildings, per MA ข้อ 76; RC confirms 40% / 25% by asset class) to taxpayers with fixed assets (excluding land) up to 200M and up to 200 employees (thresholds fixed assets ≤ 200M / employees ≤ 200 per MA and the question text; RC asks to verify eligibility); the test differs from the CIT SME test. Book depreciation stays straight line; the allowance is an ภ.ง.ด.50 adjustment. Whether TEAS 2 automates it is scope.

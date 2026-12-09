@@ -18,3 +18,4 @@
 | 2026-12-09 | Review Task 8 golden-capture tool | sonnet-reviewer (fresh) | normal-risk tooling diff: it records TEAS 1's output and computes no money |
 | 2026-12-09 | Read ETDA Rec. 3-2560 English V03 (PDF) | web-fetch | PDF reading kept off the orchestrator's context; the worker could not read the PDF, so the orchestrator extracted it locally with pdftotext |
 | 2026-12-09 | SP-R Task 9 Steps 1–3 (disposable PG 18 cluster, TEAS 1 boot, API onboarding smoke test) | orchestrator, no dispatch | ops on a running local stack with generated credentials: no source code, and the secrets stay with one session |
+| 2026-12-09 | Record Ham's tax fact check 2026-12-09 into SP-R (crosswalk, R-notes, vectors, dated pointers) | sonnet-implementer | docs-only bulk edit across 9 files with gate scripts; scope set by the orchestrator, no ruling reworded |

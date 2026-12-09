@@ -16,6 +16,8 @@ contribution rate and wage floor/ceiling for 2026 (a ceiling increase was schedu
 | Codex | Same ป.96/2543 method (dated 7 Feb 2543), adds bonus incremental method and progressive gross-up for employer-borne tax. Full 2026 allowance table: statute amounts plus life 100k / health 25k (combined 100k), parents' health 15k, mortgage 100k, PVD 15%, RMF 30%, pension 15%/200k, retirement pool 500k, **Thai ESG 30%/300k shared with ESGX**, ESGX carry-forward 50k/yr 2569-2572, political donation 10k, **new solar deduction up to 200,000 (พ.ร.ฎ. 805 / ประกาศ 470, 3 Mar 2569 – 31 Dec 2571)**. SSO 5%/5%, ceiling 17,500 from 2026, max 875 — ceiling PDF **"could not be read"**; disaster 3% Dec 2568 – May 2569 via secondary. ภ.ง.ด.1 7th / 15th; **2026 ภ.ง.ด.1ก (due Feb 2570) is outside the online window ending 31 Jan 2570 — do not promise 8 Mar**. | ม.40, 42 ทวิ, 47-50, 50 ทวิ, 52, 58-59; ป.96/2543; MR 394, 395, 398; พ.ร.ฎ. 805; ประกาศ 470; SSO rate MR 2565; MoF ฉบับ 8, 9 | Medium |
 | Gemini (Ham, Gemini app) | Same method incl. joiner ×9, bonus incremental, year-end true-up, employer-borne iteration; severance 400 days / 600,000. Allowance table like Codex but **Thai ESG "separate from" the 500k pool**, NSF 30,000, social-enterprise 100,000, 2× donations; no solar. **SSO ceiling 17,500 from 1 Jan 2569 citing gazette "142 ตอนที่ 80 ก"** and a tax-ez.info link; 5%/5%, govt 2.75%; SSO **rounding to whole baht (ม.46 วรรคสาม)**; SSO due 15th (ม.47). **No disaster-area reduction mentioned.** ภ.ง.ด.1 7th / 15th, "not required in a zero-tax month"; ภ.ง.ด.1ก end Feb / **8 Mar online** without caveat; e-filing mandatory since ฉบับ 438 / 451. ป.96/2543 dated "7 June 2000". | ม.40, 42(17), 42 ทวิ, 47, 48, 50(1), 50 ทวิ, 52, 58; ป.96/2543; MR 126/390/394/395/398; ประกาศ 45, 438, 451; SSO Act ม.33, 46, 47; SSO ceiling MR 2568; PND94-2569 instructions | High |
 
+Dated note 2026-12-09 (FC): the table above states 8 Mar online for the ภ.ง.ด.1ก; do not use 8 มี.ค. 2570 for the ภ.ง.ด.1ก of tax year 2569: notice no. 9's 8 มี.ค. extension covers only due dates 1 ก.พ. 2567 – 31 ม.ค. 2570; the FC reference date is 1 มี.ค. 2570 (28 ก.พ. 2570 is a Sunday, next working day, ป.117/2545). See item 53 and [FC](FACT-CHECK-2026-12-09.md) §1 ข้อ 53. Pointer only, no ruling reworded.
+
 ## Agreement
 **Partial.** All three agree: ม.50(1) annualisation per ป.96/2543 (× periods per year, joiner × remaining periods, allowances
 as declared on ล.ย.01 from the start of the year except donations, remainder added to the last withholding of the year);
@@ -41,6 +43,7 @@ within one month of leaving. They differ on:
    **Unresolved:** if the window is read on the Code date (January 2570), the 2026 ภ.ง.ด.1ก is inside it and 8 Mar 2570 applies;
    if read on the extended February date, it is outside (Codex). No model raised this reading; Ham to decide (or wait for a new
    MoF notice).
+   Dated note 2026-12-09 (FC): do not use 8 มี.ค. 2570 for the ภ.ง.ด.1ก of tax year 2569: notice no. 9's 8 มี.ค. extension covers only due dates 1 ก.พ. 2567 – 31 ม.ค. 2570; the FC reference date is 1 มี.ค. 2570 (28 ก.พ. 2570 is a Sunday, next working day, ป.117/2545). See item 53 and [FC](FACT-CHECK-2026-12-09.md) §1 ข้อ 53. Pointer only, no ruling reworded.
 4. **2026 allowance table beyond ม.47 (amounts + conditions).** Claude: not opened. Codex vs Gemini differ on (i) Thai ESG —
    shared with ESGX (Codex) vs separate from the 500k pool (Gemini, which says nothing on ESGX sharing); (ii) solar deduction
    (Codex only); (iii) NSF 30,000 and social-enterprise 100,000 (Gemini only). Spot check: RD ภ.ง.ด.94-2569 instructions p.11 —
@@ -80,6 +83,7 @@ read as text. Law stated as of 2026-10-14. gemini.md URLs unwrapped from `google
   16 Dec 2568, in force the next day, https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mofexpandfornet9A.pdf — rewrites ข้อ 1.4
   of ฉบับ 7 (8 March for ภ.ง.ด.1ก / 1ก พิเศษ). Window text in ฉบับ 7 (consolidated):
   https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mofexpandfornet7A.pdf.
+  Dated note 2026-12-09 (FC): do not use 8 มี.ค. 2570 for the ภ.ง.ด.1ก of tax year 2569: notice no. 9's 8 มี.ค. extension covers only due dates 1 ก.พ. 2567 – 31 ม.ค. 2570; the FC reference date is 1 มี.ค. 2570 (28 ก.พ. 2570 is a Sunday, next working day, ป.117/2545). See item 53 and [FC](FACT-CHECK-2026-12-09.md) §1 ข้อ 53. Pointer only, no ruling reworded.
 - **ประกาศอธิบดีกรมสรรพากร เกี่ยวกับภาษีเงินได้ (ฉบับที่ ๔๗๐)** (solar), under พ.ร.ฎ. ฉบับที่ 805 พ.ศ. 2569,
   https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/dg470A.pdf — as in Agreement 4. Confirms Codex.
 - **คำแนะนำการกรอกแบบ ภ.ง.ด.94 ปีภาษี 2569**, RD, https://www.rd.go.th/fileadmin/tax_pdf/pit/2569/Ins94_160669.pdf — p.11 Thai ESG
@@ -101,6 +105,7 @@ read as text. Law stated as of 2026-10-14. gemini.md URLs unwrapped from `google
 Ham must rule on:
 (a) the online date for the 2026 ภ.ง.ด.1ก — 8 Mar 2570 (window read on the ม.58 January date) or end of Feb 2570 until a new
    MoF notice (Codex);
+   Dated note 2026-12-09 (FC): do not use 8 มี.ค. 2570 for the ภ.ง.ด.1ก of tax year 2569: notice no. 9's 8 มี.ค. extension covers only due dates 1 ก.พ. 2567 – 31 ม.ค. 2570; the FC reference date is 1 มี.ค. 2570 (28 ก.พ. 2570 is a Sunday, next working day, ป.117/2545). See item 53 and [FC](FACT-CHECK-2026-12-09.md) §1 ข้อ 53. Pointer only, no ruling reworded.
 (b) the 2026 allowance set beyond ม.47 the payroll must support (insurance, PVD/RMF/pension pool, Thai ESG/ESGX sharing, NSF,
    social enterprise, solar) — needs a dedicated source pass before caps are coded;
 (c) SSO rounding rule (Gemini's ม.46 whole-baht claim, unverified) and whether to compute the disaster-area rate automatically
@@ -129,6 +134,7 @@ Still open in this note: D-13-1 / item 53 and the สปส.1-10 month field of 
   December true-up; employer-borne tax (ตลอดไป iterate, ครั้งเดียว add once).
 - Allowance profile per employee per tax year with legal-cap table as data; donation only when paid.
 - Deadline table as data: ภ.ง.ด.1 7th/15th; ภ.ง.ด.1ก end Feb / 8 Mar (pending (a)); 50 ทวิ 15 Feb and leaver +1 month; SSO 15th.
+  Dated note 2026-12-09 (FC): do not use 8 มี.ค. 2570 for the ภ.ง.ด.1ก of tax year 2569: notice no. 9's 8 มี.ค. extension covers only due dates 1 ก.พ. 2567 – 31 ม.ค. 2570; the FC reference date is 1 มี.ค. 2570 (28 ก.พ. 2570 is a Sunday, next working day, ป.117/2545). See item 53 and [FC](FACT-CHECK-2026-12-09.md) §1 ข้อ 53. Pointer only, no ruling reworded.
 - Spec §6.2 I11: replace any hard-coded 15,000 / 750 with the dated table.
 
 ### Accountant research 2026-12
@@ -163,6 +169,7 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; the 2
 - Status: pending evidence
 - Mock: frontend/src/mocks/engine/filings/pnd1a.ts:62 — today สิ้น ก.พ. → research: รอยืนยันวันออนไลน์
 - Ham: D-13-1 answered: matches Rec B (parameter)
+- Fact check 2026-12-09 (FC): do not use 8 มี.ค. 2570 for the ภ.ง.ด.1ก of tax year 2569: notice no. 9's 8 มี.ค. extension covers only due dates 1 ก.พ. 2567 – 31 ม.ค. 2570; the FC reference date is 1 มี.ค. 2570 (28 ก.พ. 2570 is a Sunday, next working day, ป.117/2545). See item 53 and [FC](FACT-CHECK-2026-12-09.md) §1 ข้อ 53. Pointer only, no ruling reworded. Status unchanged (pending evidence; FC date is a reference as of 9 ธ.ค. 2569, no renewal notice found).
 
 #### 54 — ค่าลดหย่อนที่ v1 ต้องรองรับ
 - Finding: จำนวนหลัก ม.47: ส่วนตัว/คู่สมรส 60,000; บุตร 30,000; บิดามารดา 30,000; ผู้พิการ 60,000. เพดานอื่นไม่ได้ตรวจ.
@@ -212,6 +219,7 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; the 2
 - Status: pending evidence (2026-12-08; was conflicts with a Ham ruling, resolved by the Ham ruling; the สปส.1-10 month field stays pending)
 - Mock: frontend/src/mocks/engine/filings/pnd1.ts — today `runsOf` ใช้ `documentDate` (เดือนวันจ่าย) → research: ภ.ง.ด.1 ตามเดือนโอนจริง; SSO ตามเดือนค่าจ้างถึงกำหนด
 - Ham: ruled 2026-12-08 — ภ.ง.ด.1 by the month of the actual transfer; SSO by the month the wage fell due (ม.47 วรรคสาม); store work month, wage due date and actual pay date; supersedes the 2026-10-18 group 07 approval. The สปส.1-10 month field stays pending (accountant). Earlier: CONFLICT — needs Ham re-ruling: work period = pay-date month (keep), Ham 2026-10-18 group 07
+- Fact check 2026-12-09 (FC) §1 ข้อ 60: September wages paid and deducted 5 ต.ค. are due 15 พ.ย. (ม.47); default period = month paid and deducted (ต.ค.), editable until the export format is confirmed; e-Service + e-Payment adds 7 working days. FC agrees with the Ham ruling of 2026-10-18 (work period = pay-date month) and with the 2026-12-08 ภ.ง.ด.1 rule and the 15 พ.ย. date; its pay-month default for the สปส.1-10 period can differ from "month the wage fell due" when the months differ (V-11) — flagged for Ham, not applied. Status unchanged.
 
 #### ผ.58 — ภาษีเงินเดือนตามวิธีประมาณปี
 - Finding: ป.96/2543: ประมาณเงินได้ทั้งปี ผู้เข้าใหม่คูณงวดที่เหลือ ใช้ ล.ย.01 ตั้งแต่ ม.ค.; บริจาคเมื่อจ่ายจริง; โบนัสคิดส่วนเพิ่ม.
@@ -253,4 +261,5 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; the 2
 - `frontend/src/mocks/engine/payroll.ts` — today SSO rounded per slip (`ssoOf`), second run by issue order ("m2"), 2190 account → research: round per insured person, 50 satang up (item 55); method by pay type (item 57); 2190 is a product choice (item 59).
 - `frontend/src/mocks/fixtures/payroll-tables.ts` — today ssoRateBp 500, floor 1650, ceiling 17500 single values → research: dated wage-base table and the 9-province relief (items 56, ผ.60); the 1,650 floor with no part-month exception (item 58, settled 2026-12-09 on the opened texts); applying it per month per person is inferred from the สปส.1-10 layout and Rev 3, not stated in the statute or the form instructions.
 - `frontend/src/mocks/engine/filings/pnd1a.ts` — today due = end of February → research: online date parameter, 8 มี.ค. 2570 unconfirmed (item 53).
+  Dated note 2026-12-09 (FC): do not use 8 มี.ค. 2570 for the ภ.ง.ด.1ก of tax year 2569: notice no. 9's 8 มี.ค. extension covers only due dates 1 ก.พ. 2567 – 31 ม.ค. 2570; the FC reference date is 1 มี.ค. 2570 (28 ก.พ. 2570 is a Sunday, next working day, ป.117/2545). See item 53 and [FC](FACT-CHECK-2026-12-09.md) §1 ข้อ 53. Pointer only, no ruling reworded.
 - Opening PIT / SSO payables 2153 / 2160 (item 78): `frontend/src/mocks/engine/reconcile.ts` — no payment path → add one (ruled 2026-12-08: direct payment with evidence, no back-filing).
