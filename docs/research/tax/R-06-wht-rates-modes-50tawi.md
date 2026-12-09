@@ -304,6 +304,7 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 - Mock: frontend/src/mocks/engine/opening.ts:20 and filings/pp30.ts:144 — today plain trial-balance lines with no way to clear → research: add a clearing workflow.
 - Ham: ruled 2026-12-08 (Sana's ruling pack) — opening VAT / WHT payables are cleared by direct payment with evidence; no back-filing inside the program. Earlier: product choice; interim item answered (2026-10-17 group 06 "OB tax payables", direction only)
 - Dated note 2026-12-09: **Orchestrator interim default (not a Ham ruling)**: "no back-filing in the program" stays. If an original return was never filed or was wrong, filing or correcting it for its own period happens outside TEAS 2. Whether TEAS 2 only warns at opening-balance import or supports that correction is open for Ham.
+- Dated note 2026-12-09 (10:56): **Ham ruling 2026-12-09** — supersedes the interim "warn or support is open" of f7d91c9: the system only warns and records a payment that clears the opening balance; it does not support correcting the original period's return. Status stays `Ham ruling`.
 
 **Implementation consequences (mock not changed in this session):**
 - `frontend/src/mocks/engine/wht.ts` — today `grossup_once` = round(B x (1+r)) only; no e-WHT 1% flag → research: field A for "once" (items 17, ผ.24); 1% e-WHT with channel flag and category scope (items 18, ผ.25).

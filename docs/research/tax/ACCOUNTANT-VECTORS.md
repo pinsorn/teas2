@@ -29,8 +29,8 @@ Dated note 2026-12-08 round 3 (recorded 2026-12-09): V-14 was added after Ham's 
 | V-08 | 75 | Tax depreciation, full year in a 366-day year | Ham ruling (2026-12-08 round 3); mock differs | S-23 |
 | V-09 | 75 | Tax depreciation, December purchase (31 days) | Ham ruling (2026-12-08 round 3); mock differs | S-23 |
 | V-10 | 75 | Tax depreciation, short period (90 days) | Ham ruling (2026-12-08 round 3); mock differs | S-23 |
-| V-11 | 60 | Late wage across a month end | pending evidence (months ruled 2026-12-08; สปส.1-10 month field open) | S-24 |
-| V-12 | 60 | On-time wage due in the next month | pending evidence (months ruled 2026-12-08; same answer either way) | S-24b |
+| V-11 | 60 | Late wage across a month end | Ham ruling (2026-12-09 10:56; mock differs) | S-24 |
+| V-12 | 60 | On-time wage due in the next month | Ham ruling (2026-12-09 10:56; same answer either way) | S-24b |
 | V-13 | 45 | Filing deadline table (base / online) | settled — mock differs; 1ก online 2570 pending (53) | S-17 |
 | V-14 | 75 | Tax depreciation, partial period across 29 ก.พ. | Ham ruling (2026-12-08 round 3); mock differs | S-23 |
 
@@ -160,6 +160,8 @@ Dated note 2026-12-08 round 3 (recorded 2026-12-09): V-14 was added after Ham's 
   rule above, with the three fields (ADR-0009). The mock uses the scheduled pay date for both forms: V-12 already comes out
   the same; V-11 puts ภ.ง.ด.1 in ก.ย. today. The month field of the สปส.1-10 file stays `pending evidence`, so the vector is not
   frozen yet.
+
+- Dated note 2026-12-09 (10:56): **Ham ruling 2026-12-09** — supersedes the "month field stays `pending evidence`, vector not frozen" wording above: the สปส.1-10 month field is the month the wage fell due (ม.47 วรรคสาม), editable by the user. V-11 (due 30 ก.ย., paid late 3 ต.ค.): field ก.ย.; ภ.ง.ด.1 ต.ค.; SSO due 15 ต.ค. V-12 (due 5 ต.ค., paid on time): field ต.ค.; ภ.ง.ด.1 ต.ค.; SSO due 15 พ.ย. Status `Ham ruling`; the mock still differs (one pay-date month).
 - **Not in the base date:** the SSO e-Payment extension of 7 working days (wage months ม.ค. 2568 – ธ.ค. 2572) is a
   separate parameter, and holidays shift the date.
 - **Sources:** [ม.50(1) และ 52](https://www.rd.go.th/5937.html) · [ประกาศ 24 ก.ค. 2544 ข้อ 2](https://www.rd.go.th/2625.html) ·
