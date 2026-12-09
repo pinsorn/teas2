@@ -44,7 +44,7 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
 | S-13 | Invoice (accrual) + receipt | R-11 | no | — |
 | S-14 | Standalone receipt (TEAS 1 cash-basis path, G1 delta) | R-11, G1 | yes | — |
 | S-15 | Payroll month: full month + mid-month hire | R-13, V-04 (since 2026-12-09 E-002 is hired on day 2 at 15,000: a fraction in a 31-day month or February; December 14,516.13 → SSO 726, TEAS 1 725.81), V-06, ADR-0009 | yes | — |
-| S-16 | Fixed asset: buy, depreciate 2 months, dispose | R-16, G4 | yes | — |
+| S-16 | Fixed asset: buy, depreciate the run month, dispose | R-16, G4 | yes | — |
 | S-17 | Month returns over S-01..S-12 | R-07, R-12, G2, V-13, D-07-1, ADR-0014, D-01-1 | yes | item 52 (via S-11) |
 | S-18 | Expense claim with forbidden input VAT | R-05 | no | — |
 | S-19 | CIT year with qualifying donations, one group | R-14, item 65, V-01 | yes | — |
@@ -102,6 +102,7 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
   normaliser writes dates as offsets from the run day, so month-anchored dates (due dates, month ends, hire day 2,
   `acquireDay` 10) would shift between days; the runner fixes the run day at start, and TEAS 1 checks today on each
   payment voucher.
+- S-16, dated note 2026-12-10: S-16 depreciates the run month only. TEAS 1 refuses a posting to a month with no period row unless it is the current Bangkok month (`PeriodCloseService.cs` `IsOpenAsync`; the depreciation run posts on the month's last day, `FixedAssetService.cs:306-308`), so month 2 (2027-01) answers 422 `period.closed`; a second month is a TEAS 2 expectation (Task 10).
 - S-11, dated note 2026-12-09: TEAS 1's API does not force the in-full mode. An explicit `whtPayerMode` is used as
   sent, and the mode is derived (in-full gross-up for a foreign vendor without Thai VAT-D) only when it is null
   (`PaymentVoucherService.cs:223-228`); the validator refuses an unknown mode, a mode that contradicts

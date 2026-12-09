@@ -293,11 +293,11 @@ git commit -m "docs(research): record Ham rulings on disputed tax rules"
     { "id": "S-15", "company": "vat", "title": "Payroll month: full month + mid-month hire",
       "steps": [{ "op": "payroll-run", "employees": ["E-001", "E-002"] }],
       "capture": ["journal", "pnd1", "sso"] },
-    { "id": "S-16", "company": "vat", "title": "Fixed asset: buy, depreciate 2 months, dispose",
+    { "id": "S-16", "company": "vat", "title": "Fixed asset: buy, depreciate the run month, dispose",
       "steps": [{ "op": "asset-acquire", "party": "V-001", "desc": "เครื่องพิมพ์ดิจิทัล", "cost": "180000.00", "lifeYears": 5, "acquireDay": 10 },
-                { "op": "depreciation-run", "months": 2 },
+                { "op": "depreciation-run", "months": 1 },
                 { "op": "asset-dispose", "price": "150000.00" }],
-      "capture": ["journal"], "teas2Delta": "G4: the sale issues a TI with output VAT" },
+      "capture": ["journal"], "teas2Delta": "G4: the sale issues a TI with output VAT; TEAS 1 posts only in the current Bangkok month (period.closed for 2027-01, PeriodCloseService.IsOpenAsync), so the capture covers the run month only; a second month is a TEAS 2 expectation (Task 10)" },
     { "id": "S-17", "company": "vat", "title": "Month returns over S-01..S-12",
       "steps": [{ "op": "preview-filings", "forms": ["pnd30", "pnd3", "pnd53", "pnd54", "pp36"] }],
       "capture": ["pnd30", "pnd3", "pnd53", "pnd54", "pp36"], "teas2Delta": "G2: ภ.พ.36 VAT appears as input VAT" },
@@ -437,7 +437,7 @@ export function normalize(value, ctx) {
 Run: `node --test tools/golden-capture/normalize.test.mjs`
 Expected: 4 pass.
 
-- [~] **Step 5: Map the TEAS 1 endpoints** (58cb33b: routes mapped from the TEAS 1 source; the authenticated GET
+- [x] **Step 5: Map the TEAS 1 endpoints** (live authenticated GETs answered as mapped on 2026-12-10, non-VAT pnd30 pdf 422 as expected; 58cb33b: routes mapped from the TEAS 1 source; the authenticated GET
   checks wait for Task 9 Steps 1–3)
 
 Write `tools/golden-capture/endpoints.mjs` exporting one object `E` with every route the runner needs. Fill it from
@@ -451,7 +451,7 @@ groups: `/auth`, `/companies`, `/customers`, `/vendors`, `/products`, `/employee
 `/wht-receivable-register`. Verify each GET route with one authenticated call and record the HTTP status in a comment
 next to it.
 
-- [~] **Step 6: Write the client, scenario runners and CLI** (58cb33b, b8cf101: written and unit-tested; the live
+- [x] **Step 6: Write the client, scenario runners and CLI** (live run 2026-12-10, no tool change; 58cb33b, b8cf101: written and unit-tested; the live
   run waits for the capture day: Task 9 Steps 1–3 passed as a smoke test on 2026-12-09, and Steps 5–7 run from
   10 December. Dated note 2026-12-09: each output file is normalised with its own series, so placeholders restart per
   file, not one shared `ctx` as written below; `companies.json` was copied from main the same day, 4671c9d)
@@ -471,7 +471,7 @@ next to it.
   `{ "scenario": "S-NN", "teas1": { "version": "<from /system/info>", "commit": "712db15" }, "outputs": { ... } }`,
   and save RD PDFs (`pnd30`, `pnd3`, `pnd53`, `pp36`, WT certificate, payslip) to `fixtures/golden/teas1/pdf/`.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit** (tool already in 58cb33b, b8cf101; unchanged by the live run, nothing new to commit)
 
 ```bash
 git add tools/golden-capture
@@ -486,7 +486,7 @@ git commit -m "test(golden): TEAS 1 capture tool with normaliser"
 - Create: `fixtures/golden/teas1/S-01.json` … `S-18.json` without `S-11.json`, plus `S-20.json` (capture set,
   Task 8), `fixtures/golden/teas1/pdf/*.pdf`
 
-- [~] **Step 1: Create an empty database** (smoke test passed 2026-12-09 on `teas_golden`; repeat on the capture day)
+- [x] **Step 1: Create an empty database** (2026-12-10: final pair `teas_golden_run4`, `teas_golden_run5`; smoke test passed 2026-12-09 on `teas_golden`; repeat on the capture day)
 
 Changed 2026-12-09 (Ham supplies no Postgres passwords): the capture runs on its own disposable PostgreSQL 18
 cluster, not the existing one on port 5432. Data directory `Y:\ClaudePlayground\_scratch\teas1-golden\pg18-5433`
@@ -510,7 +510,7 @@ echo "CREATE DATABASE $DB OWNER $TEAS1_DB_USER;" | PGPASSWORD="$TEAS1_PG_SU_PASS
 ```
 Expected: `CREATE DATABASE`. Never reuse a populated database.
 
-- [~] **Step 2: Boot TEAS 1 against it** (smoke test passed 2026-12-09 at 712db15)
+- [x] **Step 2: Boot TEAS 1 against it** (2026-12-10 with `instance-run4`, `instance-run5`; smoke test passed 2026-12-09 at 712db15)
 
 Read `Y:\ClaudePlayground\TEAS-Project\README.md` §การติดตั้ง and `troubles-wiki.md` (grep `boot`, `seed`, `onboard`,
 `SeedDemoData`, `role`) first. A known trap: TEAS 1 must create its role templates and permissions on the **first**
@@ -540,7 +540,7 @@ applied once, no demo companies. Smoke test 2026-12-09: health 200 after about 4
 - `GET /system/info` reports version `2.4.1-alpha.0.4` at 712db15, whose release commit says backend 2.5.0: name the
   capture by the commit (the runner records `TEAS1_COMMIT` = 712db15).
 
-- [~] **Step 3: Create the super-admin through onboarding** (smoke test passed 2026-12-09)
+- [x] **Step 3: Create the super-admin through onboarding** (2026-12-10 via `run.mjs --onboard`; smoke test passed 2026-12-09)
 
 Use the onboarding endpoint (per README: a clean install starts in the onboarding wizard). Store the chosen
 credentials in the gitignored `tools/golden-capture/.env.local` (`TEAS1_ADMIN_USER`, `TEAS1_ADMIN_PASSWORD`; dated
@@ -551,7 +551,7 @@ write them into a committed file. Smoke test 2026-12-09, through the API only: `
 `needs_setup: true`, bootstrap-admin, login, instance-keys, `GET /system/info` 200, then `needs_setup: false`. On the
 capture day `run.mjs --onboard` does the same on each new database (it refuses one that already has users).
 
-- [ ] **Step 4: Run the capture twice and compare**
+- [x] **Step 4: Run the capture twice and compare** (2026-12-10: run4 vs run5 `diff -r --exclude=pdf` empty; 18 files S-01..S-10, S-12..S-18, S-20 + 13 pdf; run1 stopped at S-16 month 2, see the dated note below; S-17 holds one free-text absolute date, "Last day of filing: 2027-01-15", which the normaliser leaves as is)
 
 ```bash
 node tools/golden-capture/run.mjs --base http://localhost:5080 --onboard
@@ -571,8 +571,9 @@ the run month (Bangkok): E-002 is hired on day 2 at a salary of 15,000 (S-15, am
 on day 10, while the payroll and the disposal fall on the run day. Both runs on the same Bangkok day without
 crossing midnight (dates are normalised as offsets from the run day); record the capture date in the Step 5 commit
 message.
+Dated note 2026-12-10: S-16 depreciates the run month only. TEAS 1 refuses a posting to a month with no period row unless it is the current Bangkok month (`PeriodCloseService.cs` `IsOpenAsync`; the depreciation run posts on the month's last day, `FixedAssetService.cs:306-308`), so month 2 (2027-01) answers 422 `period.closed`; a second month is a TEAS 2 expectation (Task 10).
 
-- [ ] **Step 5: Stop TEAS 1 and the cluster, and commit**
+- [x] **Step 5: Stop TEAS 1 and the cluster, and commit** (2026-12-10: TEAS 1 and the cluster stopped, data dir kept; DBs run1–run5 remain in it)
 
 ```bash
 "$PG/pg_ctl.exe" -D "$TEAS1_PG_DATA" -m fast -w stop   # keep the data directory until Sana says to delete it
