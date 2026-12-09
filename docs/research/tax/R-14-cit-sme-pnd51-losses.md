@@ -177,6 +177,7 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; other
 - Status: settled — mock differs (2026-12-09 FC; was pending evidence)
 - Ham: D-14-2 answered: partial. The statute text supports Rec A (years); FR / CS / MA wording points to periods; short-period counting unresolved. On Ham's list.
 - Fact check 2026-12-09 (FC) §1 ข้อ 62: five accounting periods before the current one; a first or changed period under 12 months that is a ม.65 accounting period counts as one (FC table: loss 2566, then periods 1–5 ending 30 มิ.ย. 2571); count from the entity's real period sequence. Sources: [ม.65 ตรี (12)](https://www.rd.go.th/5939.html) · [ใบแนบ ภ.ง.ด.50](https://www.rd.go.th/fileadmin/tax_pdf/cit/2568/CIT50_attach2_050369.pdf) · [รอบบัญชี](https://www.rd.go.th/830.html) · [กค 0702/6605](https://www.rd.go.th/48579.html). Settles the short-period point; the mock counts Y+1..Y+5 (differs).
+- Dated note 2026-12-09: **Ham ruling 2026-12-09** (D-14-2): count five accounting periods; a short first or changed ม.65 period counts as one. Status stays `settled — mock differs`.
 
 #### 63 — Oldest loss first (FIFO)
 - Finding: Ordinary companies set off earlier losses first, in order, within 5 years, never above that period's net profit (ใบแนบ ภ.ง.ด.50 หน้า 2 ข้อ 3-4). BOI: exempt-period losses usable within 5 years from the end of the exemption, year(s) freely chosen; separate pool. The order comes from the form instructions, not the statute.

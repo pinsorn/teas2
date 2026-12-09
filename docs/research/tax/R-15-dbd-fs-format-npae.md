@@ -166,6 +166,7 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; the 2
 - Primary sources: https://www.dbd.go.th/storage/law/63ed8d68-5f29-46c3-94e8-669f0cea5438.pdf · https://acpro-std.tfac.or.th/standard/2/-NPAEs
 - Status: Ham ruling (2026-12-08; research status was conflicts with a Ham ruling)
 - Ham: ruled 2026-12-08 (Sana's ruling pack) — the ledger stays as built; wrong-side balances are reclassified only in statement presentation, no netting (overdraft as a liability; debit-balance payable as an asset when a prepayment or claim); supersedes the 2026-10-18 group 08 "kept as built" for presentation. Earlier: CONFLICT — needs Ham re-ruling: wrong-side balances kept as built, 2026-10-18 (group 08).
+- Dated note 2026-12-09: **Ham ruling 2026-12-09**: correct-at-origin rule — a mis-recorded balance is corrected at its originating entry; reclassification in the working paper is only for a correct balance whose presentation changes (for example an overdraft shown as a current liability).
 
 #### ผ.66 — DBD notice 2566 and form 2
 - Finding: The notice (RG 140 ตอนพิเศษ 288 ง, 17 พ.ย. 2566) applies to periods from 1 ม.ค. 2567; ข้อ 2(2): limited companies use form 2.

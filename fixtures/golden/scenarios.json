@@ -206,6 +206,6 @@
     { "id": "S-34", "company": "vat", "title": "CIT year using earlier tax losses",
       "steps": [{ "op": "cit-year", "netProfitBeforeLosses": "600000.00", "lossesBroughtForward": [{ "periodEnd": "2023-12-31", "amount": "300000.00" }, { "periodEnd": "2024-12-31", "amount": "500000.00" }], "periodEnd": "2026-12-31" }],
       "capture": ["cit-computation"],
-      "teas2Delta": "TEAS 2 only (no TEAS 1 capture): D-14-3 A (item 63, R-14, Ham 2026-12-08): oldest loss first, capped at the period's net profit; all periods here are 12 months — the short-period count is item 62 (D-14-2, pending evidence)" }
+      "teas2Delta": "TEAS 2 only (no TEAS 1 capture): D-14-3 A (item 63, R-14, Ham 2026-12-08): oldest loss first, capped at the period's net profit; all periods here are 12 months — the short-period count is item 62 (D-14-2, Ham 2026-12-09: five accounting periods, a short period counts as one)" }
   ]
 }

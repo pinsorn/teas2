@@ -135,6 +135,7 @@ Ham rulings of 2026-12-08 (rounds 1 and 3 in this note) are recorded in the Outc
 - Primary sources: e-Filing payment page https://efiling.rd.go.th/rd-cms/bank (note under "ชำระภาษี") · พ.ร.ฎ. 10 ม.5 https://www.rd.go.th/2376.html · แบบ VAT https://www.rd.go.th/7049.html · ภ.พ.36 form https://www.rd.go.th/fileadmin/tax_pdf/vat/2568/pp36_010968.pdf
 - Status: Ham ruling (2026-12-08 round 3; research status was product choice)
 - Ham: ruled 2026-12-08 round 3 (Sana's recommendation) — D-01-3: the satang a ภ.พ.30 payment drops goes to other income; ภ.พ.36 and the WHT returns are paid in full (ADR-0014). Earlier: D-01-3 partial: exemption confirmed, effect on returns unverified; stays at Rec C (exact satang meanwhile, research before R-12 / R-18 formats freeze). (2026-12-09: the e-Filing payment page, opened, settles the effect on ภ.พ.30 / ภ.พ.36 payment; status product choice, the posting stays with Ham.)
+- Dated note 2026-12-09: **Ham ruling 2026-12-09** (D-01-3): ADR-0014 and the round-3 truncation stand. Open action: test one real ภ.พ.30 payment through e-Filing to the receipt before the rule is locked. Status is not changed to settled.
 
 #### ผ.1 — VAT rounding rule and 7/107
 - Finding: 3rd decimal below 5 drop, 5 or more round up; inclusive prices use 7/107 while the total rate is 7% (100 → 6.54; 180 → 11.78). The source is a คำสั่ง, not a ประกาศ.

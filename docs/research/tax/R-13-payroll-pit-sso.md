@@ -170,6 +170,7 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; the 2
 - Mock: frontend/src/mocks/engine/filings/pnd1a.ts:62 — today สิ้น ก.พ. → research: รอยืนยันวันออนไลน์
 - Ham: D-13-1 answered: matches Rec B (parameter)
 - Fact check 2026-12-09 (FC): do not use 8 มี.ค. 2570 for the ภ.ง.ด.1ก of tax year 2569: notice no. 9's 8 มี.ค. extension covers only due dates 1 ก.พ. 2567 – 31 ม.ค. 2570; the FC reference date is 1 มี.ค. 2570 (28 ก.พ. 2570 is a Sunday, next working day, ป.117/2545). See item 53 and [FC](FACT-CHECK-2026-12-09.md) §1 ข้อ 53. Pointer only, no ruling reworded. Status unchanged (pending evidence; FC date is a reference as of 9 ธ.ค. 2569, no renewal notice found).
+- Dated note 2026-12-09: **Ham ruling 2026-12-09** (D-13-1): the ภ.ง.ด.1ก deadline is the end of ก.พ. of the following year, moved to the next working day when it falls on a holiday (ป.117/2545); the online extension applies only while a notice in force covers that due date. As of 2026-12-09 that gives 1 มี.ค. 2570 for tax year 2569, because notice no. 9 covers due dates only up to 31 ม.ค. 2570. The mock (end of Feb, no shift) is to be fixed in the spec, not now. Status stays pending evidence (a renewal notice is not ruled out).
 
 #### 54 — ค่าลดหย่อนที่ v1 ต้องรองรับ
 - Finding: จำนวนหลัก ม.47: ส่วนตัว/คู่สมรส 60,000; บุตร 30,000; บิดามารดา 30,000; ผู้พิการ 60,000. เพดานอื่นไม่ได้ตรวจ.
@@ -220,6 +221,7 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; the 2
 - Mock: frontend/src/mocks/engine/filings/pnd1.ts — today `runsOf` ใช้ `documentDate` (เดือนวันจ่าย) → research: ภ.ง.ด.1 ตามเดือนโอนจริง; SSO ตามเดือนค่าจ้างถึงกำหนด
 - Ham: ruled 2026-12-08 — ภ.ง.ด.1 by the month of the actual transfer; SSO by the month the wage fell due (ม.47 วรรคสาม); store work month, wage due date and actual pay date; supersedes the 2026-10-18 group 07 approval. The สปส.1-10 month field stays pending (accountant). Earlier: CONFLICT — needs Ham re-ruling: work period = pay-date month (keep), Ham 2026-10-18 group 07
 - Fact check 2026-12-09 (FC) §1 ข้อ 60: September wages paid and deducted 5 ต.ค. are due 15 พ.ย. (ม.47); default period = month paid and deducted (ต.ค.), editable until the export format is confirmed; e-Service + e-Payment adds 7 working days. FC agrees with the Ham ruling of 2026-10-18 (work period = pay-date month) and with the 2026-12-08 ภ.ง.ด.1 rule and the 15 พ.ย. date; its pay-month default for the สปส.1-10 period can differ from "month the wage fell due" when the months differ (V-11) — flagged for Ham, not applied. Status unchanged.
+- Dated note 2026-12-09: **Orchestrator interim default (not a Ham ruling)**: FC's case (wage due 5 ต.ค., paid on time) is V-12, where the 2026-12-08 ruling gives the same answer (period ต.ค., SSO due 15 พ.ย.); nothing in the 12-08 ruling changes and V-11's SSO due date stays. The สปส.1-10 month field, left pending on 12-08, gets FC's interim default: the month the wage was paid and deducted, editable by the user until the export format is confirmed. In the late-pay case (V-11) that default (ต.ค.) differs from the wage-due month (ก.ย.); that case stays pending evidence, open for Ham.
 
 #### ผ.58 — ภาษีเงินเดือนตามวิธีประมาณปี
 - Finding: ป.96/2543: ประมาณเงินได้ทั้งปี ผู้เข้าใหม่คูณงวดที่เหลือ ใช้ ล.ย.01 ตั้งแต่ ม.ค.; บริจาคเมื่อจ่ายจริง; โบนัสคิดส่วนเพิ่ม.
@@ -255,6 +257,7 @@ Ham rulings of 2026-12-08 are recorded in the Outcome and the item blocks; the 2
 - Status: Ham ruling (2026-12-08; research status was product choice)
 - Mock: frontend/src/mocks/engine/reconcile.ts:455 — today an opening balance on 2153 / 2160 cannot be cleared by any path → research: add the payment path.
 - Ham: ruled 2026-12-08 (Sana's ruling pack) — opening PIT (2153) and SSO (2160) payables are cleared by direct payment with evidence; no back-filing inside the program. Earlier: product choice; interim item answered (2026-10-18 group 07 "OB 2153 / 2160 deferred to SP-R", direction only)
+- Dated note 2026-12-09: **Orchestrator interim default (not a Ham ruling)**: "no back-filing in the program" stays. If an original return was never filed or was wrong, filing or correcting it for its own period happens outside TEAS 2. Whether TEAS 2 only warns at opening-balance import or supports that correction is open for Ham.
 
 **Implementation consequences (mock not changed in this session):**
 - `frontend/src/mocks/engine/filings/pnd1.ts` — today `runsOf` keys on `documentDate` (pay-date month) → research: ภ.ง.ด.1 follows the actual-transfer month, SSO the month the wage fell due; store work month, wage due date, actual pay date (item 60 — conflicts with Ham 2026-10-18).

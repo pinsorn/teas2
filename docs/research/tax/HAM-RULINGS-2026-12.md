@@ -311,6 +311,8 @@ Not touched by the research: P-06 and P-07 (self-approval, approval amount).
 | ผ.76 | นำเข้า ภ.พ.30 ผู้ยื่นรวม | an RD-published ภ.พ.30 import layout; a real template (2026-12-09, §8: RD publishes the RD Prep ภ.พ.30 DataTransfer format V01.00.0001 (24 ก.พ. 2569) for ยื่นรวม filers; a template and an upload test remain) |
 | ผ.77 | ไฟล์ สปส. 135 ตัวอักษร | current acceptance of the 135-character SSO file; a real template and an upload test |
 
+Dated note 2026-12-09: item 62 is closed by **Ham ruling 2026-12-09** (see "Ham rulings 2026-12-09 (FC flags)" below); the row above is kept as recorded.
+
 Dated pointer 2026-12-09 (FC): item 53: do not use 8 มี.ค. 2570 for the ภ.ง.ด.1ก of tax year 2569: notice no. 9's 8 มี.ค. extension covers only due dates 1 ก.พ. 2567 – 31 ม.ค. 2570; the FC reference date is 1 มี.ค. 2570 (28 ก.พ. 2570 is a Sunday, next working day, ป.117/2545). See item 53 and [FC](FACT-CHECK-2026-12-09.md) §1 ข้อ 53. Pointer only, no ruling reworded. Item 62 in this list is settled (see the D-14-2 row above). Items 50, 51, 52, 60: FC §1 notes are on the crosswalk rows; FC's pay-month default for the สปส.1-10 period (item 60) and its "file or correct the original" point for items 77 / 78 are flagged there for Ham, not applied.
 
 ## 7. Round 2 candidates
@@ -374,3 +376,14 @@ SP0 text.
 - ผ.71 (S-16-2): follows item 75 — its only open point, the 29 ก.พ. case, is the item 75 question; ruled with it (÷ 365).
 - Counts: crosswalk Ham ruling 59 (was 54), pending evidence 39 (was 41), product choice 0 (was 3).
 - Fixtures: S-03 gains a `teas2Delta` (7.66 against TEAS 1's 7.65) and S-17 notes it; neither is held on D-01-1 any more; S-23 gains V-14.
+
+## Ham rulings 2026-12-09 (FC flags)
+
+Ham, 2026-12-09 10:44 Bangkok, answering the six flags of the fact-check report (FACT-CHECK-2026-12-09.md, recorded in commit cef2256): "เอาตามที่เสนอเลย" (go with what was proposed). The outcomes below are those proposals; each is tagged as a Ham ruling or as an orchestrator interim default.
+
+- 62 / D-14-2 — **Ham ruling 2026-12-09**. Count five accounting periods; a short first or changed ม.65 period counts as one. Status stays `settled — mock differs`.
+- 53 / D-13-1 — **Ham ruling 2026-12-09**. The ภ.ง.ด.1ก deadline is the end of ก.พ. of the following year, moved to the next working day when it falls on a holiday (ป.117/2545). The online extension applies only while a notice in force covers that due date. As of 2026-12-09 that gives 1 มี.ค. 2570 for tax year 2569, because notice no. 9 covers due dates only up to 31 ม.ค. 2570. The mock (end of Feb, no shift) is to be fixed in the spec, not now. Status stays pending evidence (a renewal notice is not ruled out).
+- 3 / D-01-3 — **Ham ruling 2026-12-09**. ADR-0014 and the round-3 truncation stand. Open action: test one real ภ.พ.30 payment through e-Filing to the receipt before the rule is locked. Status is not changed to settled.
+- 72 — **Ham ruling 2026-12-09**. Correct-at-origin rule: a mis-recorded balance is corrected at its originating entry; reclassification in the working paper is only for a correct balance whose presentation changes, for example an overdraft shown as a current liability.
+- 60 — **Orchestrator interim default (not a Ham ruling)**. FC's case (wage due 5 ต.ค., paid on time) is V-12; the 2026-12-08 ruling gives the same answer there (period ต.ค., SSO due 15 พ.ย.), so nothing in it changes and V-11's SSO due date stays. The สปส.1-10 month field, left pending on 12-08, gets FC's interim default: the month the wage was paid and deducted, editable until the export format is confirmed. In the late-pay case (V-11) the default (ต.ค.) differs from the wage-due month (ก.ย.); that case stays pending evidence, open for Ham.
+- 77 / 78 — **Orchestrator interim default (not a Ham ruling)**. "No back-filing in the program" stays. If an original return was never filed or was wrong, filing or correcting it for its own period happens outside TEAS 2. Whether TEAS 2 only warns at opening-balance import or supports that correction is open for Ham.
