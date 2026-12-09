@@ -110,3 +110,9 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
   in-full mode, and no `teas1/S-11.json` is written.
 - Credentials: the runner loads `TEAS1_ADMIN_USER` and `TEAS1_ADMIN_PASSWORD` from the gitignored
   `tools/golden-capture/.env.local` (generated test values for the local TEAS 1; never printed, never committed).
+- Local TEAS 1 for the capture (dated 2026-12-09, replacing the existing cluster on port 5432 and Ham's passwords): a
+  disposable PostgreSQL 18 cluster in `Y:\ClaudePlayground\_scratch\teas1-golden\pg18-5433`, 127.0.0.1:5433 only,
+  with generated passwords kept only in the same `.env.local` (`TEAS1_PG_*`, `TEAS1_DB_*`, `TEAS1_INSTANCE_SECRETS`).
+  TEAS 1 at 712db15 connects as the app role `accounting` (NOSUPERUSER NOBYPASSRLS) and needs `-p:NuGetAudit=false` to
+  build; each capture run gets a new database and a new instance-secrets file. Commands and traps: plan Task 9
+  Steps 1–5. A smoke test (boot plus API onboarding) passed on 2026-12-09.

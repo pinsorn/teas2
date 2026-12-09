@@ -321,7 +321,7 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
 ```
 
 - [x] **Step 3: Validate checksums and commit** (`TINs ok 43 scenarios`; `companies.json` is not yet on this branch:
-  it is on main and feat/sp1ab, see the SDD ledger)
+  it is on main and feat/sp1ab, see the SDD ledger; dated note 2026-12-09: copied from main in 4671c9d)
 
 ```bash
 node -e "
@@ -452,8 +452,9 @@ groups: `/auth`, `/companies`, `/customers`, `/vendors`, `/products`, `/employee
 next to it.
 
 - [~] **Step 6: Write the client, scenario runners and CLI** (58cb33b, b8cf101: written and unit-tested; the live
-  run waits for Task 9 Steps 1–3. Dated note 2026-12-09: each output file is normalised with its own series, so
-  placeholders restart per file, not one shared `ctx` as written below; `companies.json` is not yet on this branch)
+  run waits for the capture day: Task 9 Steps 1–3 passed as a smoke test on 2026-12-09, and Steps 5–7 run from
+  10 December. Dated note 2026-12-09: each output file is normalised with its own series, so placeholders restart per
+  file, not one shared `ctx` as written below; `companies.json` was copied from main the same day, 4671c9d)
 
 - `teas1-client.mjs`: `login(base, user, password) → token`; `call(method, path, body?) → json` with
   `Authorization: Bearer`, `Idempotency-Key: crypto.randomUUID()` on POST, throws with status + problem body on ≥ 400.
@@ -485,53 +486,84 @@ git commit -m "test(golden): TEAS 1 capture tool with normaliser"
 - Create: `fixtures/golden/teas1/S-01.json` … `S-18.json` without `S-11.json`, plus `S-20.json` (capture set,
   Task 8), `fixtures/golden/teas1/pdf/*.pdf`
 
-- [ ] **Step 1: Create an empty database**
+- [~] **Step 1: Create an empty database** (smoke test passed 2026-12-09 on `teas_golden`; repeat on the capture day)
 
-```powershell
-$env:PGPASSWORD = $env:TEAS1_PG_ADMIN_PASSWORD   # non-interactive: without it psql waits for a password prompt
-& "S:\Program Files\PostgreSQL\18\bin\psql.exe" -h localhost -U postgres -w -c "CREATE DATABASE teas_golden OWNER accounting;"
+Changed 2026-12-09 (Ham supplies no Postgres passwords): the capture runs on its own disposable PostgreSQL 18
+cluster, not the existing one on port 5432. Data directory `Y:\ClaudePlayground\_scratch\teas1-golden\pg18-5433`
+(outside every repo and the TEAS 1 tree), listening on 127.0.0.1:5433 only, scram-sha-256, superuser `golden_su`.
+The app role `accounting` is LOGIN CREATEDB NOSUPERUSER NOBYPASSRLS (TEAS 1's production role shape, so RLS applies)
+and owns the database. The generated passwords and the settings live only in the gitignored
+`tools/golden-capture/.env.local` (`TEAS1_PG_HOST`, `TEAS1_PG_PORT`, `TEAS1_PG_DATA`, `TEAS1_PG_SU_USER`,
+`TEAS1_PG_SU_PASSWORD`, `TEAS1_DB_NAME`, `TEAS1_DB_USER`, `TEAS1_DB_PASSWORD`, `TEAS1_INSTANCE_SECRETS`); never
+print them. Created once on 2026-12-09: `initdb -A scram-sha-256 -E UTF8 --locale=C` with the superuser password
+read from a temporary file (deleted after), `listen_addresses = '127.0.0.1'` and `port = 5433` appended to
+`postgresql.conf`, then the role. Each capture run gets a new database: `teas_golden` holds the smoke test's admin
+and is not reused.
+
+```bash
+set -a; . tools/golden-capture/.env.local; set +a   # Git Bash, from the T2-spr worktree; values are never echoed
+PG="/s/Program Files/PostgreSQL/18/bin"
+"$PG/pg_ctl.exe" -D "$TEAS1_PG_DATA" -l "$TEAS1_PG_DATA/../pg.log" -w start
+DB=teas_golden_run1   # teas_golden_run2 for the second run
+echo "CREATE DATABASE $DB OWNER $TEAS1_DB_USER;" | PGPASSWORD="$TEAS1_PG_SU_PASSWORD" "$PG/psql.exe" \
+  -h "$TEAS1_PG_HOST" -p "$TEAS1_PG_PORT" -U "$TEAS1_PG_SU_USER" -d postgres -w -v ON_ERROR_STOP=1
 ```
-Use `postgres` or any local role with CREATEDB; if neither password is known, ask Ham — do not reset passwords.
-Expected: `CREATE DATABASE`. Use a new name if it exists (`teas_golden2`) — never reuse a populated database.
+Expected: `CREATE DATABASE`. Never reuse a populated database.
 
-- [ ] **Step 2: Boot TEAS 1 against it**
+- [~] **Step 2: Boot TEAS 1 against it** (smoke test passed 2026-12-09 at 712db15)
 
 Read `Y:\ClaudePlayground\TEAS-Project\README.md` §การติดตั้ง and `troubles-wiki.md` (grep `boot`, `seed`, `onboard`,
 `SeedDemoData`, `role`) first. A known trap: TEAS 1 must create its role templates and permissions on the **first**
 boot of an **empty** database — get the flags wrong and nobody can log in. Confirm from the wiki which settings
 create the role templates without demo companies, and set them below (the values shown are the starting guess):
 
-```powershell
-cd "Y:\ClaudePlayground\TEAS-Project\backend"
-$env:ASPNETCORE_ENVIRONMENT='Development'; $env:ASPNETCORE_URLS='http://localhost:5080'
-$env:ConnectionStrings__Postgres="Host=localhost;Port=5432;Database=teas_golden;Username=accounting;Password=$env:TEAS1_DEV_DB_PASSWORD"
-# TEAS1_DEV_DB_PASSWORD = the local dev password documented in TEAS-Project/README.md step 1
-$env:Database__SeedDemoData='false'   # config key Database:SeedDemoData (default already false); not SeedDemoData
-$env:InstanceSecrets__Path='<scratch folder outside the TEAS 1 tree>\appsettings.Secrets.json'   # set before boot: keeps onboarding secrets out of the TEAS 1 tree
-dotnet run --project src\Accounting.Api
+```bash
+# same shell as Step 1 (.env.local loaded, DB set); a new secrets file per run (Step 4), outside the TEAS 1 tree
+# Database__SeedDemoData = config key Database:SeedDemoData (default already false)
+SECRETS="${TEAS1_INSTANCE_SECRETS%/*}-${DB##*_}/appsettings.Secrets.json"; mkdir -p "${SECRETS%/*}"
+cd /y/ClaudePlayground/TEAS-Project/backend
+ASPNETCORE_ENVIRONMENT=Development ASPNETCORE_URLS=http://localhost:5080 Database__SeedDemoData=false \
+InstanceSecrets__Path="$SECRETS" \
+ConnectionStrings__Postgres="Host=$TEAS1_PG_HOST;Port=$TEAS1_PG_PORT;Database=$DB;Username=$TEAS1_DB_USER;Password=$TEAS1_DB_PASSWORD;Include Error Detail=true" \
+dotnet run --project src/Accounting.Api -p:NuGetAudit=false
 ```
 Run it in the background; poll `http://localhost:5080/health` until 200. Expected: migrations and bootstrap scripts
-applied once, no demo companies.
+applied once, no demo companies. Smoke test 2026-12-09: health 200 after about 40 s; one `fail:` line for
+`SELECT … FROM sys.__ef_migrations` on the empty database (the history table does not exist yet; expected); 20
+`Skip DEMO … SeedDemoData=false` lines. Dated notes 2026-12-09:
+- At 712db15 the build fails with NU1902 / NU1903 (known vulnerabilities in System.Security.Cryptography.Pkcs and
+  .Xml, warnings as errors). `-p:NuGetAudit=false` skips the audit for this local loopback build only; no TEAS 1 file
+  changes.
+- `InstanceSecrets__Path` only moves where `POST /system/setup/instance-keys` writes: `Program.cs:37-38` still reads
+  `appsettings.Secrets.json` from the content root, so the written MFA key and token lifetime are not read back.
+  Harmless here: the admin has no MFA, and the Development `Jwt:AccessTokenMinutes` is already 60.
+- `GET /system/info` reports version `2.4.1-alpha.0.4` at 712db15, whose release commit says backend 2.5.0: name the
+  capture by the commit (the runner records `TEAS1_COMMIT` = 712db15).
 
-- [ ] **Step 3: Create the super-admin through onboarding**
+- [~] **Step 3: Create the super-admin through onboarding** (smoke test passed 2026-12-09)
 
 Use the onboarding endpoint (per README: a clean install starts in the onboarding wizard). Store the chosen
 credentials in the gitignored `tools/golden-capture/.env.local` (`TEAS1_ADMIN_USER`, `TEAS1_ADMIN_PASSWORD`; dated
 note 2026-12-09, replacing "the shell env only": not in chat, a commit or Ham's user environment). TEAS 1's API onboarding is
 `BootstrapAdminEndpoints` (super-admin with no company, then the create-company step) and `InstanceSetupEndpoints`
 (MFA AES key, access-token lifetime); never SQL. The credentials are generated test values: never print them and never
-write them into a committed file.
+write them into a committed file. Smoke test 2026-12-09, through the API only: `GET /system/setup/status` →
+`needs_setup: true`, bootstrap-admin, login, instance-keys, `GET /system/info` 200, then `needs_setup: false`. On the
+capture day `run.mjs --onboard` does the same on each new database (it refuses one that already has users).
 
 - [ ] **Step 4: Run the capture twice and compare**
 
 ```bash
-node tools/golden-capture/run.mjs --base http://localhost:5080
+node tools/golden-capture/run.mjs --base http://localhost:5080 --onboard
 cp -r fixtures/golden/teas1 "$SCRATCH/run1"
-# drop and recreate teas_golden, reboot TEAS 1, repeat onboarding, then:
-node tools/golden-capture/run.mjs --base http://localhost:5080
+# stop TEAS 1, then Steps 1–2 with DB=teas_golden_run2 (a new database and a new secrets file), then:
+node tools/golden-capture/run.mjs --base http://localhost:5080 --onboard
 diff -r "$SCRATCH/run1" fixtures/golden/teas1 --exclude=pdf
 ```
 Expected: no differences (Review Focus 4). Any difference = a normaliser gap → fix in Task 8 and re-run.
+Dated note 2026-12-09: onboarding against a secrets file that already holds an MFA key fails with 409
+`already_configured` (`InstanceSetupEndpoints.cs:134-143`), so the second run needs a new secrets file as well as a
+new database; dropping only the database is not enough.
 
 Capture day (2026-12-09): TEAS 1 refuses a payment voucher not dated Bangkok today
 (`PaymentVoucherDtos.cs:102-104`), so a back-dated November 2026 capture is not possible. Run on day 10 or later of
@@ -540,12 +572,15 @@ on day 10, while the payroll and the disposal fall on the run day. Both runs on 
 crossing midnight (dates are normalised as offsets from the run day); record the capture date in the Step 5 commit
 message.
 
-- [ ] **Step 5: Stop TEAS 1 and commit**
+- [ ] **Step 5: Stop TEAS 1 and the cluster, and commit**
 
 ```bash
+"$PG/pg_ctl.exe" -D "$TEAS1_PG_DATA" -m fast -w stop   # keep the data directory until Sana says to delete it
 git add fixtures/golden/teas1
 git commit -m "test(golden): capture TEAS 1 v2.5.0 outputs for S-01..S-18"
 ```
+Dated note 2026-12-09: name TEAS 1 by its commit (712db15) and the capture date in the message; the instance reports
+version 2.4.1-alpha.0.4 (Step 2), and the capture set is S-01..S-18 without S-11, plus S-20.
 
 ---
 
