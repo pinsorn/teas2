@@ -332,8 +332,8 @@
     {
       "path": "outputs.pnd1.payslips[0].pitWithheld",
       "value": 0.0,
-      "formula": "annual estimate = 45,000.00 × 1 remaining period = 45,000.00 (hired on day 1 / the run month is the last pay period of the tax year); less 50% expenses 22,500.00 (cap 100,000) = 22,500.00; less allowances ≥ 0 → ≤ 22,500.00 < 150,000 exempt band (ม.48(1)) → tax 0.00",
-      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2)"
+      "formula": "annual estimate = 45,000.00 × 1 remaining period = 45,000.00 (hired on day 1 / the run month is the last pay period of the tax year); less 50% expenses 22,500.00 (cap 100,000); less personal allowance 60,000.00 (ม.47(1)(ก)); less the employee's SSO 875.00 × 1 period (ม.47(1)(ฌ); Ham 2026-12-10 §11); taxable = 45,000.00 − 22,500.00 − 60,000.00 − 875.00 = -38,375.00, below the 150,000 exempt band (ม.48(1)) → tax 0.00",
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); ม.47(1)(ฌ) (employee SSO paid); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HAM-RULINGS-2026-12.md §11: personal 60,000, expense 50% capped at 100,000 and the employee's SSO contributions; the rest of the allowance set stays out, item 54 open)"
     },
     {
       "path": "outputs.pnd1.payslips[0].ytdIncome",
@@ -344,8 +344,8 @@
     {
       "path": "outputs.pnd1.payslips[0].ytdPit",
       "value": 0,
-      "formula": "no PIT withheld earlier in the tax year: annual estimate = 45,000.00 × 1 remaining period = 45,000.00 (hired on day 1 / the run month is the last pay period of the tax year); less 50% expenses 22,500.00 (cap 100,000) = 22,500.00; less allowances ≥ 0 → ≤ 22,500.00 < 150,000 exempt band (ม.48(1)) → tax 0.00",
-      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2)"
+      "formula": "no PIT withheld earlier in the tax year: annual estimate = 45,000.00 × 1 remaining period = 45,000.00 (hired on day 1 / the run month is the last pay period of the tax year); less 50% expenses 22,500.00 (cap 100,000); less personal allowance 60,000.00 (ม.47(1)(ก)); less the employee's SSO 875.00 × 1 period (ม.47(1)(ฌ); Ham 2026-12-10 §11); taxable = 45,000.00 − 22,500.00 − 60,000.00 − 875.00 = -38,375.00, below the 150,000 exempt band (ม.48(1)) → tax 0.00",
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); ม.47(1)(ฌ) (employee SSO paid); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HAM-RULINGS-2026-12.md §11: personal 60,000, expense 50% capped at 100,000 and the employee's SSO contributions; the rest of the allowance set stays out, item 54 open)"
     },
     {
       "path": "outputs.pnd1.payslips[1].grossTaxable",
@@ -374,8 +374,8 @@
     {
       "path": "outputs.pnd1.payslips[1].pitWithheld",
       "value": 0.0,
-      "formula": "annual estimate = 14,516.13 × 1 remaining period = 14,516.13 (hired on day 1 / the run month is the last pay period of the tax year); less 50% expenses 7,258.06 (cap 100,000) = 7,258.06; less allowances ≥ 0 → ≤ 7,258.06 < 150,000 exempt band (ม.48(1)) → tax 0.00",
-      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2)"
+      "formula": "annual estimate = 14,516.13 × 1 remaining period = 14,516.13 (hired on day 1 / the run month is the last pay period of the tax year); less 50% expenses 7,258.06 (cap 100,000); less personal allowance 60,000.00 (ม.47(1)(ก)); less the employee's SSO 726.00 × 1 period (ม.47(1)(ฌ); Ham 2026-12-10 §11); taxable = 14,516.13 − 7,258.06 − 60,000.00 − 726.00 = -53,467.93, below the 150,000 exempt band (ม.48(1)) → tax 0.00",
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); ม.47(1)(ฌ) (employee SSO paid); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HAM-RULINGS-2026-12.md §11: personal 60,000, expense 50% capped at 100,000 and the employee's SSO contributions; the rest of the allowance set stays out, item 54 open)"
     },
     {
       "path": "outputs.pnd1.payslips[1].ytdIncome",
@@ -386,8 +386,8 @@
     {
       "path": "outputs.pnd1.payslips[1].ytdPit",
       "value": 0,
-      "formula": "no PIT withheld earlier in the tax year: annual estimate = 14,516.13 × 1 remaining period = 14,516.13 (hired on day 1 / the run month is the last pay period of the tax year); less 50% expenses 7,258.06 (cap 100,000) = 7,258.06; less allowances ≥ 0 → ≤ 7,258.06 < 150,000 exempt band (ม.48(1)) → tax 0.00",
-      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2)"
+      "formula": "no PIT withheld earlier in the tax year: annual estimate = 14,516.13 × 1 remaining period = 14,516.13 (hired on day 1 / the run month is the last pay period of the tax year); less 50% expenses 7,258.06 (cap 100,000); less personal allowance 60,000.00 (ม.47(1)(ก)); less the employee's SSO 726.00 × 1 period (ม.47(1)(ฌ); Ham 2026-12-10 §11); taxable = 14,516.13 − 7,258.06 − 60,000.00 − 726.00 = -53,467.93, below the 150,000 exempt band (ม.48(1)) → tax 0.00",
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); ม.47(1)(ฌ) (employee SSO paid); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HAM-RULINGS-2026-12.md §11: personal 60,000, expense 50% capped at 100,000 and the employee's SSO contributions; the rest of the allowance set stays out, item 54 open)"
     },
     {
       "path": "outputs.pnd1.payslips[0].grossNonTaxable",
@@ -453,7 +453,7 @@
       "path": "outputs.pnd1.totalPit",
       "value": 0.0,
       "formula": "Σ pitWithheld = 0.00",
-      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2)"
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); ม.47(1)(ฌ) (employee SSO paid); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HAM-RULINGS-2026-12.md §11: personal 60,000, expense 50% capped at 100,000 and the employee's SSO contributions; the rest of the allowance set stays out, item 54 open)"
     },
     {
       "path": "outputs.pnd1.periodYearMonth",

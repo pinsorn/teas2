@@ -147,13 +147,14 @@ Dated 2026-12-10 (orchestrator decision, reported to Ham):
 - **Ham answers (2026-12-10).** The run model, the interim layout and the payroll run month are Ham rulings
   (`docs/research/tax/HAM-RULINGS-2026-12.md` §10). HQ-T10-1: S-14 is a cash sale (input `delivered: true`).
   HQ-T10-3: S-25 / S-25b run in January 2026 with E-005, a full-year employee (`hiredOn`, an absolute hire date
-  before the tax year); every fixture PIT uses only the personal allowance 60,000 and the expense deduction 50%
-  capped at 100,000 (item 54 stays open; S-22 follows the same rule). HQ-T10-4: every CIT scenario states `sme`; the
+  before the tax year); every fixture PIT uses the personal allowance 60,000, the expense deduction 50%
+  capped at 100,000 and the employee's SSO contributions (ม.47(1)(ฌ); Ham 2026-12-10, HAM-RULINGS §11); the rest of
+  the allowance set stays out (item 54 stays open; S-22 follows the same rule). HQ-T10-4: every CIT scenario states `sme`; the
   tax and the ภ.ง.ด.51 surcharge use that status's rates, the shortfall on half the actual net profit. HQ-T10-2
   (bonus as SSO wage) stays open as accountant question ข้อ 84; it may still be cited as a held item; no asserted
   value depends on it (the shown SSO wage and the per-run SSO split of S-25 / S-25b are held under it).
 - **Payroll run month.** A `payroll-run` step that names `wageMonth` and no `payDate` runs in that month (S-22 runs
-  in January 2026, dated the last day of the month, 2026-01-31; S-24 / S-24b pay on their `payDate`); the PIT annual estimate counts the periods left from that month. The bonus `amount` of a `payroll-run` step is paid to each listed employee.
+  in January 2026, dated the last day of the month, 2026-01-31; S-24 / S-24b pay on their `payDate`); the PIT annual estimate counts the periods left from that month and holds that month's values constant over them: the pay, and the employee's SSO contribution alike (S-22 projects its 3% relief month, 525 × 12 = 6,300; whether a known later rate change, 5% from June 2026, enters the projection is not decided: gap, raised with Ham). The bonus `amount` of a `payroll-run` step is paid to each listed employee.
 - **Interim layout, comparison detail (2026-12-10, round 4; orchestrator decision).** For a `layoutInterim` path the
   comparator compares, per account (code, or role where the code is null), the gross debit total and the gross
   credit total over the listed entries, not only the net: S-32's 2152 Cr 100.00 asserts the 1% e-WHT rate, and the

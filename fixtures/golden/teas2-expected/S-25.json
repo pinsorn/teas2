@@ -42,7 +42,7 @@
             "accountCode": "2153",
             "accountNameTh": "ภาษีเงินได้หัก ณ ที่จ่ายค้างนำส่ง",
             "businessUnitId": null,
-            "credit": 4333.34,
+            "credit": 4114.59,
             "debit": 0,
             "description": "PIT payable {PR}#1",
             "lineNo": 4,
@@ -52,7 +52,7 @@
             "accountCode": "2170",
             "accountNameTh": "เงินเดือนค้างจ่าย",
             "businessUnitId": null,
-            "credit": 98916.66,
+            "credit": 99135.41,
             "debit": 0,
             "description": "Net wages payable {PR}#1",
             "lineNo": 5,
@@ -76,7 +76,7 @@
             "accountNameTh": "เงินเดือนค้างจ่าย",
             "businessUnitId": null,
             "credit": 0,
-            "debit": 98916.66,
+            "debit": 99135.41,
             "description": null,
             "lineNo": 1,
             "reference": null
@@ -85,7 +85,7 @@
             "accountCode": "1110",
             "accountNameTh": "เงินสด",
             "businessUnitId": null,
-            "credit": 98916.66,
+            "credit": 99135.41,
             "debit": 0,
             "description": null,
             "lineNo": 2,
@@ -96,8 +96,8 @@
         "reference": "{PR}#1",
         "reversalOfId": null,
         "status": "Posted",
-        "totalCredit": 98916.66,
-        "totalDebit": 98916.66
+        "totalCredit": 99135.41,
+        "totalDebit": 99135.41
       },
       {
         "description": "PR {PR}#2",
@@ -191,14 +191,14 @@
             "grossNonTaxable": 0,
             "grossTaxable": 45000.0,
             "nationalId": "1100500222336",
-            "netPay": 42833.33,
+            "netPay": 42920.83,
             "otherDeductions": 0,
             "otherDeductionsReason": null,
-            "pitWithheld": 1291.67,
+            "pitWithheld": 1204.17,
             "ssoEmployee": 875.0,
             "ssoEmployer": 875.0,
             "ytdIncome": 45000.0,
-            "ytdPit": 1291.67
+            "ytdPit": 1204.17
           },
           {
             "employeeCode": "E-005",
@@ -206,23 +206,23 @@
             "grossNonTaxable": 0,
             "grossTaxable": 60000.0,
             "nationalId": "3101234567893",
-            "netPay": 56083.33,
+            "netPay": 56214.58,
             "otherDeductions": 0,
             "otherDeductionsReason": null,
-            "pitWithheld": 3041.67,
+            "pitWithheld": 2910.42,
             "ssoEmployee": 875.0,
             "ssoEmployer": 875.0,
             "ytdIncome": 60000.0,
-            "ytdPit": 3041.67
+            "ytdPit": 2910.42
           }
         ],
         "periodYearMonth": "202601",
         "status": "POSTED",
         "totalGrossNonTaxable": 0,
         "totalGrossTaxable": 105000.0,
-        "totalNet": 98916.66,
+        "totalNet": 99135.41,
         "totalOtherDeductions": 0,
-        "totalPit": 4333.34,
+        "totalPit": 4114.59,
         "totalSsoEmployee": 1750.0,
         "totalSsoEmployer": 1750.0
       },
@@ -246,7 +246,7 @@
             "ssoEmployee": 0.0,
             "ssoEmployer": 0.0,
             "ytdIncome": 90000.0,
-            "ytdPit": 5791.67
+            "ytdPit": 5704.17
           },
           {
             "employeeCode": "E-005",
@@ -261,7 +261,7 @@
             "ssoEmployee": 0.0,
             "ssoEmployer": 0.0,
             "ytdIncome": 105000.0,
-            "ytdPit": 9791.67
+            "ytdPit": 9660.42
           }
         ],
         "periodYearMonth": "202601",
@@ -345,14 +345,14 @@
     },
     {
       "path": "outputs.journal[0].lines[3].credit",
-      "value": 4333.34,
+      "value": 4114.59,
       "formula": "PIT payable = Σ PIT of the run's employees (Ham 2026-12-10 allowance rule); see payslip derivations",
-      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HQ-T10-3: personal allowance 60,000 and expense deduction 50% capped at 100,000 only; item 54 open)"
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); ม.47(1)(ฌ) (employee SSO paid); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HAM-RULINGS-2026-12.md §11: personal 60,000, expense 50% capped at 100,000 and the employee's SSO contributions; the rest of the allowance set stays out, item 54 open)"
     },
     {
       "path": "outputs.journal[0].lines[4].credit",
-      "value": 98916.66,
-      "formula": "gross 105,000.00 − employee SSO 1750 − PIT 4,333.34 = 98,916.66",
+      "value": 99135.41,
+      "formula": "gross 105,000.00 − employee SSO 1750 − PIT 4,114.59 = 99,135.41",
       "source": "R-13; D-13-3"
     },
     {
@@ -364,31 +364,31 @@
     {
       "path": "outputs.journal[0].totalCredit",
       "value": 106750.0,
-      "formula": "3500 + 4,333.34 + 98,916.66 = 106,750.00",
+      "formula": "3500 + 4,114.59 + 99,135.41 = 106,750.00",
       "source": "Dr = Cr invariant (brief)"
     },
     {
       "path": "outputs.journal[1].lines[0].debit",
-      "value": 98916.66,
-      "formula": "2170 cleared exactly: 98,916.66",
+      "value": 99135.41,
+      "formula": "2170 cleared exactly: 99,135.41",
       "source": "control account clears exactly (brief)"
     },
     {
       "path": "outputs.journal[1].lines[1].credit",
-      "value": 98916.66,
-      "formula": "cash paid = net settlement 98,916.66",
+      "value": 99135.41,
+      "formula": "cash paid = net settlement 99,135.41",
       "source": "cash paid equals net settlement (brief)"
     },
     {
       "path": "outputs.journal[1].totalDebit",
-      "value": 98916.66,
-      "formula": "98,916.66",
+      "value": 99135.41,
+      "formula": "99,135.41",
       "source": "Dr = Cr invariant (brief)"
     },
     {
       "path": "outputs.journal[1].totalCredit",
-      "value": 98916.66,
-      "formula": "98,916.66",
+      "value": 99135.41,
+      "formula": "99,135.41",
       "source": "Dr = Cr invariant (brief)"
     },
     {
@@ -465,8 +465,8 @@
     },
     {
       "path": "outputs.pnd1[0].payslips[0].netPay",
-      "value": 42833.33,
-      "formula": "45,000.00 − SSO 875 − PIT 1,291.67 = 42,833.33",
+      "value": 42920.83,
+      "formula": "45,000.00 − SSO 875 − PIT 1,204.17 = 42,920.83",
       "source": "R-13; D-13-3"
     },
     {
@@ -483,9 +483,9 @@
     },
     {
       "path": "outputs.pnd1[0].payslips[0].pitWithheld",
-      "value": 1291.67,
-      "formula": "annual estimate = 45,000.00 × 12 periods (full-year employee, January run, no year-to-date) = 540,000.00; less 50% expenses capped at 100,000 = 100,000.00; less personal allowance 60,000.00 (ม.47(1)(ก)); no other allowance (Ham 2026-12-10); taxable = 540,000.00 − 100,000.00 − 60,000.00 = 380,000.00; tax (ม.48(1) scale) = first 150,000.00 exempt + 150,000.00 × 5% = 7,500.00 + 80,000.00 × 10% = 8,000.00 = 15,500.00; ÷ 12 = 1291.6667 → 1,291.67; same whichever run is issued first (item 57, Ham 2026-12-08 round 2)",
-      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HQ-T10-3: personal allowance 60,000 and expense deduction 50% capped at 100,000 only; item 54 open)"
+      "value": 1204.17,
+      "formula": "annual estimate = 45,000.00 × 12 periods (full-year employee, January run, no year-to-date) = 540,000.00; less 50% expenses capped at 100,000 = 100,000.00; less personal allowance 60,000.00 (ม.47(1)(ก)); less the employee's SSO 875 × 12 periods = 10,500.00 (ม.47(1)(ฌ); Ham 2026-12-10 §11); no other allowance; taxable = 540,000.00 − 100,000.00 − 60,000.00 − 10,500.00 = 369,500.00; tax (ม.48(1) scale) = first 150,000.00 exempt + 150,000.00 × 5% = 7,500.00 + 69,500.00 × 10% = 6,950.00 = 14,450.00; ÷ 12 = 1204.1667 → 1,204.17; same whichever run is issued first (item 57, Ham 2026-12-08 round 2)",
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); ม.47(1)(ฌ) (employee SSO paid); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HAM-RULINGS-2026-12.md §11: personal 60,000, expense 50% capped at 100,000 and the employee's SSO contributions; the rest of the allowance set stays out, item 54 open)"
     },
     {
       "path": "outputs.pnd1[0].payslips[0].ytdIncome",
@@ -495,9 +495,9 @@
     },
     {
       "path": "outputs.pnd1[0].payslips[0].ytdPit",
-      "value": 1291.67,
-      "formula": "PIT withheld in the tax year to date including this run = 1,291.67",
-      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HQ-T10-3: personal allowance 60,000 and expense deduction 50% capped at 100,000 only; item 54 open)"
+      "value": 1204.17,
+      "formula": "PIT withheld in the tax year to date including this run = 1,204.17",
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); ม.47(1)(ฌ) (employee SSO paid); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HAM-RULINGS-2026-12.md §11: personal 60,000, expense 50% capped at 100,000 and the employee's SSO contributions; the rest of the allowance set stays out, item 54 open)"
     },
     {
       "path": "outputs.pnd1[0].payslips[1].grossTaxable",
@@ -507,8 +507,8 @@
     },
     {
       "path": "outputs.pnd1[0].payslips[1].netPay",
-      "value": 56083.33,
-      "formula": "60,000.00 − SSO 875 − PIT 3,041.67 = 56,083.33",
+      "value": 56214.58,
+      "formula": "60,000.00 − SSO 875 − PIT 2,910.42 = 56,214.58",
       "source": "R-13; D-13-3"
     },
     {
@@ -525,9 +525,9 @@
     },
     {
       "path": "outputs.pnd1[0].payslips[1].pitWithheld",
-      "value": 3041.67,
-      "formula": "annual estimate = 60,000.00 × 12 periods (full-year employee, January run, no year-to-date) = 720,000.00; less 50% expenses capped at 100,000 = 100,000.00; less personal allowance 60,000.00 (ม.47(1)(ก)); no other allowance (Ham 2026-12-10); taxable = 720,000.00 − 100,000.00 − 60,000.00 = 560,000.00; tax (ม.48(1) scale) = first 150,000.00 exempt + 150,000.00 × 5% = 7,500.00 + 200,000.00 × 10% = 20,000.00 + 60,000.00 × 15% = 9,000.00 = 36,500.00; ÷ 12 = 3041.6667 → 3,041.67; same whichever run is issued first (item 57, Ham 2026-12-08 round 2)",
-      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HQ-T10-3: personal allowance 60,000 and expense deduction 50% capped at 100,000 only; item 54 open)"
+      "value": 2910.42,
+      "formula": "annual estimate = 60,000.00 × 12 periods (full-year employee, January run, no year-to-date) = 720,000.00; less 50% expenses capped at 100,000 = 100,000.00; less personal allowance 60,000.00 (ม.47(1)(ก)); less the employee's SSO 875 × 12 periods = 10,500.00 (ม.47(1)(ฌ); Ham 2026-12-10 §11); no other allowance; taxable = 720,000.00 − 100,000.00 − 60,000.00 − 10,500.00 = 549,500.00; tax (ม.48(1) scale) = first 150,000.00 exempt + 150,000.00 × 5% = 7,500.00 + 200,000.00 × 10% = 20,000.00 + 49,500.00 × 15% = 7,425.00 = 34,925.00; ÷ 12 = 2910.4167 → 2,910.42; same whichever run is issued first (item 57, Ham 2026-12-08 round 2)",
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); ม.47(1)(ฌ) (employee SSO paid); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HAM-RULINGS-2026-12.md §11: personal 60,000, expense 50% capped at 100,000 and the employee's SSO contributions; the rest of the allowance set stays out, item 54 open)"
     },
     {
       "path": "outputs.pnd1[0].payslips[1].ytdIncome",
@@ -537,9 +537,9 @@
     },
     {
       "path": "outputs.pnd1[0].payslips[1].ytdPit",
-      "value": 3041.67,
-      "formula": "PIT withheld in the tax year to date including this run = 3,041.67",
-      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HQ-T10-3: personal allowance 60,000 and expense deduction 50% capped at 100,000 only; item 54 open)"
+      "value": 2910.42,
+      "formula": "PIT withheld in the tax year to date including this run = 2,910.42",
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); ม.47(1)(ฌ) (employee SSO paid); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HAM-RULINGS-2026-12.md §11: personal 60,000, expense 50% capped at 100,000 and the employee's SSO contributions; the rest of the allowance set stays out, item 54 open)"
     },
     {
       "path": "outputs.pnd1[0].payslips[0].grossNonTaxable",
@@ -585,8 +585,8 @@
     },
     {
       "path": "outputs.pnd1[0].totalNet",
-      "value": 98916.66,
-      "formula": "Σ netPay = 98,916.66",
+      "value": 99135.41,
+      "formula": "Σ netPay = 99,135.41",
       "source": "R-13"
     },
     {
@@ -603,9 +603,9 @@
     },
     {
       "path": "outputs.pnd1[0].totalPit",
-      "value": 4333.34,
-      "formula": "Σ pitWithheld = 4,333.34",
-      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HQ-T10-3: personal allowance 60,000 and expense deduction 50% capped at 100,000 only; item 54 open)"
+      "value": 4114.59,
+      "formula": "Σ pitWithheld = 4,114.59",
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); ม.47(1)(ฌ) (employee SSO paid); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HAM-RULINGS-2026-12.md §11: personal 60,000, expense 50% capped at 100,000 and the employee's SSO contributions; the rest of the allowance set stays out, item 54 open)"
     },
     {
       "path": "outputs.pnd1[0].periodYearMonth",
@@ -641,7 +641,7 @@
       "path": "outputs.journal[2].lines[1].credit",
       "value": 11250.0,
       "formula": "PIT payable = Σ PIT of the run's employees (Ham 2026-12-10 allowance rule); see payslip derivations",
-      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HQ-T10-3: personal allowance 60,000 and expense deduction 50% capped at 100,000 only; item 54 open)"
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); ม.47(1)(ฌ) (employee SSO paid); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HAM-RULINGS-2026-12.md §11: personal 60,000, expense 50% capped at 100,000 and the employee's SSO contributions; the rest of the allowance set stays out, item 54 open)"
     },
     {
       "path": "outputs.journal[2].lines[2].credit",
@@ -766,8 +766,8 @@
     {
       "path": "outputs.pnd1[1].payslips[0].pitWithheld",
       "value": 4500.0,
-      "formula": "bonus by the incremental method: annual income with bonus = 45,000.00 × 12 + 45,000.00 = 585,000.00; less 50% expenses capped at 100,000 = 100,000.00; less personal allowance 60,000.00; taxable = 425,000.00; tax with bonus = first 150,000.00 exempt + 150,000.00 × 5% = 7,500.00 + 125,000.00 × 10% = 12,500.00 = 20,000.00; tax without bonus (annual estimate of the salary) = 15,500.00; increment = 20,000.00 − 15,500.00 = 4,500.00 → 4,500.00; same whichever run is issued first (item 57, Ham 2026-12-08 round 2)",
-      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HQ-T10-3: personal allowance 60,000 and expense deduction 50% capped at 100,000 only; item 54 open)"
+      "formula": "bonus by the incremental method: annual income with bonus = 45,000.00 × 12 + 45,000.00 = 585,000.00; less 50% expenses capped at 100,000 = 100,000.00; less personal allowance 60,000.00; less the employee's SSO 875 × 12 = 10,500.00 (ม.47(1)(ฌ); Ham 2026-12-10 §11; the bonus does not change it, the month is at the ceiling); taxable = 414,500.00; tax with bonus = first 150,000.00 exempt + 150,000.00 × 5% = 7,500.00 + 114,500.00 × 10% = 11,450.00 = 18,950.00; tax without bonus (annual estimate of the salary) = 14,450.00; increment = 18,950.00 − 14,450.00 = 4,500.00 → 4,500.00; same whichever run is issued first (item 57, Ham 2026-12-08 round 2)",
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); ม.47(1)(ฌ) (employee SSO paid); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HAM-RULINGS-2026-12.md §11: personal 60,000, expense 50% capped at 100,000 and the employee's SSO contributions; the rest of the allowance set stays out, item 54 open)"
     },
     {
       "path": "outputs.pnd1[1].payslips[0].ytdIncome",
@@ -777,9 +777,9 @@
     },
     {
       "path": "outputs.pnd1[1].payslips[0].ytdPit",
-      "value": 5791.67,
-      "formula": "PIT withheld in the tax year to date including this run = 5,791.67",
-      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HQ-T10-3: personal allowance 60,000 and expense deduction 50% capped at 100,000 only; item 54 open)"
+      "value": 5704.17,
+      "formula": "PIT withheld in the tax year to date including this run = 5,704.17",
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); ม.47(1)(ฌ) (employee SSO paid); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HAM-RULINGS-2026-12.md §11: personal 60,000, expense 50% capped at 100,000 and the employee's SSO contributions; the rest of the allowance set stays out, item 54 open)"
     },
     {
       "path": "outputs.pnd1[1].payslips[1].grossTaxable",
@@ -808,8 +808,8 @@
     {
       "path": "outputs.pnd1[1].payslips[1].pitWithheld",
       "value": 6750.0,
-      "formula": "bonus by the incremental method: annual income with bonus = 60,000.00 × 12 + 45,000.00 = 765,000.00; less 50% expenses capped at 100,000 = 100,000.00; less personal allowance 60,000.00; taxable = 605,000.00; tax with bonus = first 150,000.00 exempt + 150,000.00 × 5% = 7,500.00 + 200,000.00 × 10% = 20,000.00 + 105,000.00 × 15% = 15,750.00 = 43,250.00; tax without bonus (annual estimate of the salary) = 36,500.00; increment = 43,250.00 − 36,500.00 = 6,750.00 → 6,750.00; same whichever run is issued first (item 57, Ham 2026-12-08 round 2)",
-      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HQ-T10-3: personal allowance 60,000 and expense deduction 50% capped at 100,000 only; item 54 open)"
+      "formula": "bonus by the incremental method: annual income with bonus = 60,000.00 × 12 + 45,000.00 = 765,000.00; less 50% expenses capped at 100,000 = 100,000.00; less personal allowance 60,000.00; less the employee's SSO 875 × 12 = 10,500.00 (ม.47(1)(ฌ); Ham 2026-12-10 §11; the bonus does not change it, the month is at the ceiling); taxable = 594,500.00; tax with bonus = first 150,000.00 exempt + 150,000.00 × 5% = 7,500.00 + 200,000.00 × 10% = 20,000.00 + 94,500.00 × 15% = 14,175.00 = 41,675.00; tax without bonus (annual estimate of the salary) = 34,925.00; increment = 41,675.00 − 34,925.00 = 6,750.00 → 6,750.00; same whichever run is issued first (item 57, Ham 2026-12-08 round 2)",
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); ม.47(1)(ฌ) (employee SSO paid); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HAM-RULINGS-2026-12.md §11: personal 60,000, expense 50% capped at 100,000 and the employee's SSO contributions; the rest of the allowance set stays out, item 54 open)"
     },
     {
       "path": "outputs.pnd1[1].payslips[1].ytdIncome",
@@ -819,9 +819,9 @@
     },
     {
       "path": "outputs.pnd1[1].payslips[1].ytdPit",
-      "value": 9791.67,
-      "formula": "PIT withheld in the tax year to date including this run = 9,791.67",
-      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HQ-T10-3: personal allowance 60,000 and expense deduction 50% capped at 100,000 only; item 54 open)"
+      "value": 9660.42,
+      "formula": "PIT withheld in the tax year to date including this run = 9,660.42",
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); ม.47(1)(ฌ) (employee SSO paid); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HAM-RULINGS-2026-12.md §11: personal 60,000, expense 50% capped at 100,000 and the employee's SSO contributions; the rest of the allowance set stays out, item 54 open)"
     },
     {
       "path": "outputs.pnd1[1].payslips[0].grossNonTaxable",
@@ -887,7 +887,7 @@
       "path": "outputs.pnd1[1].totalPit",
       "value": 11250.0,
       "formula": "Σ pitWithheld = 11,250.00",
-      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HQ-T10-3: personal allowance 60,000 and expense deduction 50% capped at 100,000 only; item 54 open)"
+      "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); ม.47(1)(ฌ) (employee SSO paid); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HAM-RULINGS-2026-12.md §11: personal 60,000, expense 50% capped at 100,000 and the employee's SSO contributions; the rest of the allowance set stays out, item 54 open)"
     },
     {
       "path": "outputs.pnd1[1].periodYearMonth",
@@ -1119,10 +1119,9 @@
   ],
   "notes": [
     "Fresh payroll company (vat key), no SSO relief area. January 2026 run, dated its last day 2026-01-31 (README payroll run month rule); E-001 hired day 1 of January and E-005 hired 2025-03-01, so both are full-year by the annual estimate: 12 periods, no year-to-date, no year-end adjustment (HQ-T10-3). The bonus amount 45,000.00 is paid to each listed employee.",
-    "PIT uses only the personal allowance 60,000 and the 50% expense deduction capped at 100,000 (Ham 2026-12-10, HQ-T10-3; item 54 open): salary PIT E-001 1,291.67, E-005 3,041.67; bonus PIT (incremental, item 57) E-001 4,500.00, E-005 6,750.00 in either issue order.",
-    "Research ผ.59 / R-13 Outcome / ม.47(1)(ฌ) treat the employee SSO paid as a deductible allowance; Ham 2026-12-10 fixes the fixture allowance rule without it (a Ham ruling outranks research), so the fixture omits it. Adding it would lower every PIT value here.",
+    "PIT uses the personal allowance 60,000, the 50% expense deduction capped at 100,000 and the employee's SSO contributions, 875 × 12 = 10,500 each (ม.47(1)(ฌ); Ham 2026-12-10, HAM-RULINGS §11; HQ-T10-3; the rest of the allowance set stays out, item 54 open): salary PIT E-001 1,204.17, E-005 2,910.42; bonus PIT (incremental, item 57) E-001 4,500.00, E-005 6,750.00 in either issue order.",
     "SSO: 875 each side per employee for the month (item 58, ceiling 17,500 item 56). Held: the per-run pnd1 payslip fields (SP4.7 spec), the sso wage shown (HQ-T10-2: the wage shown depends on it, the contributions do not) and the bonus account (SP4.1 chart spec).",
-    "The journal is compared by layoutInterim: net per account over both runs is independent of the SSO allocation: 5400 Dr 105,000.00; BonusExpense (role) Dr 90,000.00; 5410 Dr 1,750.00; 2160 Cr 3,500.00; 2153 Cr 15,583.34; 2170 Cr 177,666.66 then Dr 177,666.66 (net 0); 1110 Cr 177,666.66.",
+    "The journal is compared by layoutInterim: net per account over both runs is independent of the SSO allocation: 5400 Dr 105,000.00; BonusExpense (role) Dr 90,000.00; 5410 Dr 1,750.00; 2160 Cr 3,500.00; 2153 Cr 15,364.59; 2170 Cr 177,885.41 then Dr 177,885.41 (net 0); 1110 Cr 177,885.41.",
     "sso output: สปส.1-10 for Jan 2026 (item 60), two lines; baseDueDate is an added key, as in S-24."
   ],
   "layoutInterim": [
