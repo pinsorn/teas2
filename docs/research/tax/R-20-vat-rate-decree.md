@@ -2,7 +2,7 @@
 
 | Status | Spec refs | Effective date checked |
 |---|---|---|
-| Partial → Ham | SP0 §6.6 | 2026-10-14 |
+| Ham ruling; carried: 41, ผ.46 | SP0 §6.6 | 2026-10-14 |
 
 ## Question
 What VAT rate applies on 2026-10-14, which royal decree sets it, when does it expire, and how are rate changes

@@ -2,7 +2,7 @@
 
 | Status | Spec refs | Effective date checked |
 |---|---|---|
-| Partial → Ham | SP0 §6.5 G1, §5.12 | 2026-10-14 |
+| Ham ruling; carried: 37 | SP0 §6.5 G1, §5.12 | 2026-10-14 |
 
 ## Question
 Must a company or juristic partnership recognise revenue and expenses on the accrual basis (ม.65 and related rules)? What

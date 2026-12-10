@@ -2,7 +2,7 @@
 
 | Status | Spec refs | Effective date checked |
 |---|---|---|
-| Partial → Ham | SP0 §5.4 | 2026-10-14 |
+| Ham ruling; carried: 70 | SP0 §5.4 | 2026-10-14 |
 
 ## Question
 Which DBD notice currently prescribes the line items (รายการย่อ) of an NPAE limited company's financial statements, what the

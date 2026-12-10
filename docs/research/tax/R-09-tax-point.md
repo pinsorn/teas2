@@ -2,7 +2,7 @@
 
 | Status | Spec refs | Effective date checked |
 |---|---|---|
-| Partial → Ham | SP0 §6.3, §5.11 | 2026-10-14 |
+| Ham ruling; carried: 33 | SP0 §6.3, §5.11 | 2026-10-14 |
 
 ## Question
 When does VAT liability arise for goods and services, for deposits/advances and for instalments, and when must the

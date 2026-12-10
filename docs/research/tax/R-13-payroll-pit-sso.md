@@ -2,7 +2,7 @@
 
 | Status | Spec refs | Effective date checked |
 |---|---|---|
-| Partial → Ham | SP0 §6.2 I11 | 2026-10-14 |
+| Ham ruling; carried: 53, 54, 84, ผ.61 | SP0 §6.2 I11 | 2026-10-14 |
 
 ## Question
 How the employer computes monthly PIT withholding under ม.50(1); the personal allowances for tax year 2569 (2026); the SSO

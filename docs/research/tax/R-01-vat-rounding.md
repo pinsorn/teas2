@@ -2,7 +2,7 @@
 
 | Status | Spec refs | Effective date checked |
 |---|---|---|
-| Partial → Ham | SP0 §6.2 I2 | 2026-10-14 |
+| Ham ruling; carried: ผ.2 | SP0 §6.2 I2 | 2026-10-14 |
 
 ## Question
 Is VAT on a tax invoice computed per line or on the invoice total, how is it rounded to satang, and is per-line

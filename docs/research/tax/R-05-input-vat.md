@@ -2,7 +2,7 @@
 
 | Status | Spec refs | Effective date checked |
 |---|---|---|
-| Partial → Ham | SP0 §6.2 I6 | 2026-10-14 |
+| Ham ruling; carried: 13, 15, 16 | SP0 §6.2 I6 | 2026-10-14 |
 
 ## Question
 In which month is input VAT claimed and how late may it be claimed; what if the vendor is not VAT-registered; which

@@ -2,7 +2,7 @@
 
 | Status | Spec refs | Effective date checked |
 |---|---|---|
-| Partial → Ham | SP0 §6.2 I4, §5.14 | 2026-10-14 |
+| Ham ruling; carried: ผ.12 | SP0 §6.2 I4, §5.14 | 2026-10-14 |
 
 ## Question
 What does the law require of tax-invoice and receipt numbering: is a gap allowed, what happens to cancelled numbers,

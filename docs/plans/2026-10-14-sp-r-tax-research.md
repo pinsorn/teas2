@@ -622,12 +622,14 @@ git commit -m "test(golden): TEAS 2 expected values for G1-G4 and research delta
 - Modify: `docs/specs/SP0-charter.md` (§6.2 "Source" column: add the R-ids; remove each resolved `[SP-R]` marker
   or replace it with a link to its note), `STATUS.md`, `docs/research/tax/README.md`
 
-- [ ] **Step 1: Link the spec to the notes**
+- [~] **Step 1: Link the spec to the notes**
+  Partial 2026-12-10: 13 of 17 `[SP-R]` linked (R-NN + ADR links, "(open: item N)" on carried points); left as `[SP-R]`: line 407 (G1 threshold, R-10, awaits Ham) and the legend lines 20, 399, 922 (kept while a marker remains). I2 / I7 / I11 text still contradicts ADR-0014 / ADR-0010 / ADR-0009 (SP0 wording frozen).
 
 Every `[SP-R]` in SP0 becomes `[R-NN](../research/tax/R-NN-<slug>.md)` once its note is `Consensus` or
 `Ham ruling`. A marker whose rule changed the spec gets the ADR link as well.
 
 - [ ] **Step 2: Verify nothing is left open**
+  Not done 2026-12-10: 2 notes await Ham (R-10 D-10-1 / S-10-3, R-18 D-18-1..4); their README rows still match Partial / Disagree.
 
 ```bash
 grep -c "\[SP-R" docs/specs/SP0-charter.md     # expected: 0

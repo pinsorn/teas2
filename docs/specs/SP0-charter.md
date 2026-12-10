@@ -250,7 +250,7 @@ tie-out impossible (04 lesson 7).
   non-current liability, equity, revenue from sales / services, other income, cost of sales, selling and
   administrative expense, other expense, finance cost, income tax. Financial statements are built from classes.
 - **Statutory mapping as data**: each account maps to its line in the DBD financial-statement format and to the
-  ภ.ง.ด.50 schedule boxes [SP-R]. TEAS 1 classified ภ.ง.ด.50 boxes by hard-coded account-code ranges (02 §0.2).
+  ภ.ง.ด.50 schedule boxes [R-15](../research/tax/R-15-dbd-fs-format-npae.md). TEAS 1 classified ภ.ง.ด.50 boxes by hard-coded account-code ranges (02 §0.2).
 - Editing: add, rename, move, deactivate. The code and class are editable until the account is first used.
   Accounts mapped by a posting profile cannot be deactivated until unmapped.
 
@@ -316,7 +316,7 @@ depreciation; payroll year-to-date per employee. The batch must balance; differe
 
 - One receipt or payment can settle **many** open items (IV, TI, PB, deposits, credit notes), fully or partly.
 - **Deposits and advances**: unapplied receipts and payments become `CustomerDeposit` / `VendorPrepayment`
-  and are applied later. The VAT treatment of deposits follows the tax-point rules [SP-R].
+  and are applied later. The VAT treatment of deposits follows the tax-point rules [R-09](../research/tax/R-09-tax-point.md) · [ADR-0012](../adr/0012-deposits-advances-netting-vat-wht.md).
 - **Netting**: AR and AP of the same party can be offset (หักกลบ) with a settlement document.
 - **Differences**: bank fees, satang rounding within a company tolerance, and small write-offs post to their
   roles; anything beyond tolerance needs a decision.
@@ -359,16 +359,16 @@ lives outside the core (§5.5). TEAS 1 evidence: 02 §7.
 | # | Invariant | Source |
 |---|---|---|
 | I1 | VAT rate and code are derived on the server from company status, tax code and product; client values are ignored. Non-VAT company ⇒ zero VAT and no TI / CN / DN | ม.86/4, ม.85 |
-| I2 | Rounding: per line, half away from zero, 2 decimals; header = Σ lines | TEAS 1 behaviour; [SP-R] confirm |
-| I3 | Tax invoice contains the ม.86/4 elements; supplier and buyer snapshots are frozen at issue; buyer TIN + branch required when the buyer is VAT-registered; VAT shown separately; the label "ใบกำกับภาษี" only for VAT-registered companies | ม.86/4 |
-| I4 | Legal series are sequential and gap-free; numbers allocated at issue in the issue transaction; cancelled numbers kept, never reused; gap and duplicate audit for all legal series | ม.86/4 (serial), RD practice |
-| I5 | Issued legal documents are immutable (DB trigger + application); the only legal transition after issue is to Cancelled; the audit log is append-only and covers every command | ม.86/4, ม.86/9–10, Accounting Act retention [SP-R] |
-| I6 | Input VAT: claim window of 6 months; vendor not VAT-registered ⇒ no input VAT; non-recoverable VAT is added to cost | ม.82/4, ม.82/5, ม.82/3 [SP-R] |
-| I7 | WHT: three payer modes (deduct, gross-up once, gross-up always); one WT per income type per payment; routing to ภ.ง.ด.2 / 3 / 53 / 54; payer TIN must be real; WT PDF frozen at first render | ม.50, ม.69 ทวิ, ม.70 [SP-R] |
-| I8 | Reverse charge: ภ.พ.36 at the payment month; self-assessed VAT is claimable input VAT in ภ.พ.30 (G2) | ม.83/6 [SP-R] |
-| I9 | Cancel + reissue for TI and RC: the replacement keeps the original date and total and references the original. A different total requires CN / DN for a TI, or cancelling the receipt and issuing a new one for an RC. (IV is class L and is corrected by revision, §7.3) | Ham 2026-08-06, 2026-08-12; ม.86/9–10 [SP-R] |
+| I2 | Rounding: per line, half away from zero, 2 decimals; header = Σ lines | TEAS 1 behaviour; [R-01](../research/tax/R-01-vat-rounding.md) · [ADR-0014](../adr/0014-vat-once-per-rate-pp30-satang-other-income.md) |
+| I3 | Tax invoice contains the ม.86/4 elements; supplier and buyer snapshots are frozen at issue; buyer TIN + branch required when the buyer is VAT-registered; VAT shown separately; the label "ใบกำกับภาษี" only for VAT-registered companies | ม.86/4; [R-02](../research/tax/R-02-tax-invoice-contents.md) |
+| I4 | Legal series are sequential and gap-free; numbers allocated at issue in the issue transaction; cancelled numbers kept, never reused; gap and duplicate audit for all legal series | ม.86/4 (serial), RD practice; [R-03](../research/tax/R-03-serial-numbering.md) |
+| I5 | Issued legal documents are immutable (DB trigger + application); the only legal transition after issue is to Cancelled; the audit log is append-only and covers every command | ม.86/4, ม.86/9–10, Accounting Act retention [R-04](../research/tax/R-04-retention-immutability-corrections.md) (open: items 9, ผ.17) |
+| I6 | Input VAT: claim window of 6 months; vendor not VAT-registered ⇒ no input VAT; non-recoverable VAT is added to cost | ม.82/4, ม.82/5, ม.82/3 [R-05](../research/tax/R-05-input-vat.md) (open: items 13, 15, 16) |
+| I7 | WHT: three payer modes (deduct, gross-up once, gross-up always); one WT per income type per payment; routing to ภ.ง.ด.2 / 3 / 53 / 54; payer TIN must be real; WT PDF frozen at first render | ม.50, ม.69 ทวิ, ม.70 [R-06](../research/tax/R-06-wht-rates-modes-50tawi.md) · [R-19](../research/tax/R-19-payments-abroad-pnd54.md) · [ADR-0010](../adr/0010-wht-ewht-payer-borne-treaty-rate.md) · [ADR-0012](../adr/0012-deposits-advances-netting-vat-wht.md) (open: items 23, 50, 51, 52, ผ.26) |
+| I8 | Reverse charge: ภ.พ.36 at the payment month; self-assessed VAT is claimable input VAT in ภ.พ.30 (G2) | ม.83/6 [R-07](../research/tax/R-07-reverse-charge-pp36.md) |
+| I9 | Cancel + reissue for TI and RC: the replacement keeps the original date and total and references the original. A different total requires CN / DN for a TI, or cancelling the receipt and issuing a new one for an RC. (IV is class L and is corrected by revision, §7.3) | Ham 2026-08-06, 2026-08-12; ม.86/9–10 [R-08](../research/tax/R-08-cancel-reissue-cn-dn.md) · [ADR-0002](../adr/0002-tax-invoice-adjustment-notes.md) · [ADR-0011](../adr/0011-cn-cap-hard-block-service-billing.md) (open: items 28, 31, ผ.28, ผ.36) |
 | I10 | One finalized filing per company × form × period; every form and export refuses a placeholder TIN | TEAS 1 behaviour |
-| I11 | Payroll: PIT by the ม.50(1) projected method with day proration; SSO with ceiling; filing month = pay-date month. CIT: ภ.ง.ด.50/51 ladder, SME relief, 5-year loss carry-forward | ม.50(1), ม.65, ม.65 ทวิ [SP-R] |
+| I11 | Payroll: PIT by the ม.50(1) projected method with day proration; SSO with ceiling; filing month = pay-date month. CIT: ภ.ง.ด.50/51 ladder, SME relief, 5-year loss carry-forward | ม.50(1), ม.65, ม.65 ทวิ [R-13](../research/tax/R-13-payroll-pit-sso.md) · [R-14](../research/tax/R-14-cit-sme-pnd51-losses.md) · [ADR-0009](../adr/0009-payroll-filing-months.md) (open: items 53, 54, 84, ผ.61, ผ.65) |
 | I12 | Source of truth: VAT, WHT and payroll returns read **documents**; CIT and financial statements read the **GL**. A tie-out screen compares each register with its GL control account | 02 §7.3 |
 
 ### 6.3 Date model
@@ -376,11 +376,11 @@ lives outside the core (§5.5). TEAS 1 evidence: 02 §7.
 | Field | Meaning | Rule |
 |---|---|---|
 | `document_date` | Date printed on the document | Settable by the user **inside an open period, never in the future** (Ham 2026-08-12) |
-| `tax_point_date` | When the tax liability arises | TI: equals `document_date`. Other cases [SP-R] |
+| `tax_point_date` | When the tax liability arises | TI: equals `document_date`. Other cases [R-09](../research/tax/R-09-tax-point.md) · [ADR-0012](../adr/0012-deposits-advances-netting-vat-wht.md) (open: item 33) |
 | `posting_date` | Date of the journal entry | Defaults to `document_date`; corrections in closed periods use the current open period (§5.8) |
 | `due_date` | Payment due | From party payment terms; editable |
 | `payment_date` | Date money moved | On RC / PV / settlement |
-| `vat_claim_period` | Month in which input VAT is claimed | Within the ม.82/4 window [SP-R] |
+| `vat_claim_period` | Month in which input VAT is claimed | Within the ม.82/4 window [R-05](../research/tax/R-05-input-vat.md) |
 
 The series month comes from `document_date`. One `IClock` / `BusinessDate` (Asia/Bangkok) is used everywhere;
 direct `DateTime.Now` / `UtcNow` / `Today` is banned by an analyzer. TEAS 1 evidence: 41 "today" pins
@@ -405,7 +405,7 @@ direct `DateTime.Now` / `UtcNow` / `Today` is banned by an analyzer. TEAS 1 evid
 | Group | TEAS 1 behaviour (evidence) | TEAS 2 behaviour |
 |---|---|---|
 | **G1** Non-VAT correct | K1: some non-VAT paths recognise revenue only on receipt. C-4: the ม.85 threshold watch counts tax invoices only, so it never fires for non-VAT companies (02 §8.C) | Accrual always (§5.12). The threshold watch counts revenue from all sales documents and warns a non-VAT company approaching the registration threshold [SP-R: threshold amount] |
-| **G2** Complete ภ.พ.30 | C-1: a standalone PV with input VAT posts to the GL but never reaches ภ.พ.30. C-2: ภ.พ.36 self-assessed VAT never becomes input VAT. C-3: no credit carry-forward | A payment with input VAT must carry a purchase bill (PB) — created inline from the PV editor — so the tax invoice enters the input register. ภ.พ.36 VAT enters ภ.พ.30 input VAT. Excess input VAT carries forward [SP-R: carry-forward vs refund choice] |
+| **G2** Complete ภ.พ.30 | C-1: a standalone PV with input VAT posts to the GL but never reaches ภ.พ.30. C-2: ภ.พ.36 self-assessed VAT never becomes input VAT. C-3: no credit carry-forward | A payment with input VAT must carry a purchase bill (PB) — created inline from the PV editor — so the tax invoice enters the input register. ภ.พ.36 VAT enters ภ.พ.30 input VAT. Excess input VAT carries forward [R-12](../research/tax/R-12-excess-input-vat.md) |
 | **G3** Precision | C-5: CN / DN have no cap against the original TI and use a lump amount. C-6: PV WHT rate is free-typed. C-7: ภ.พ.36 uses a literal 7 %, banker's rounding, and dates the journal at finalize day | CN / DN reference the original lines; Σ credit notes ≤ original. WHT rate comes from the WHT type in force on the payment date. ภ.พ.36 uses the VAT-rate table, half-away-from-zero rounding, and the payment month |
 | **G4** Audit and GL match the returns | C-9: output VAT from asset disposals and manual journals bypasses the returns. C-10: partial audit coverage, no DB freeze for PV / WT. C-11: a draft TI cannot be deleted and blocks month close | Selling an asset issues a TI. Manual journals cannot touch VAT / WHT control accounts. Every command is audited; every issued legal document is DB-frozen. Drafts of every type can be deleted |
 
@@ -587,7 +587,7 @@ Rules:
 2. Append-only: database triggers block UPDATE, DELETE and TRUNCATE; the app role can only INSERT and SELECT.
 3. Coverage: every registered command writes an audit record — enforced by a test over the command registry.
    TEAS 1 evidence: 8+ services wrote no audit record (02 M1).
-4. Retention of at least 5 years; the application never purges logs [SP-R: retention periods].
+4. Retention of at least 5 years; the application never purges logs [R-04](../research/tax/R-04-retention-immutability-corrections.md).
 5. The ledger trail complements the logs: journal entries are immutable, corrections appear as reversal + new entry
    pairs labelled with the revision number, and the series report lists every issued and cancelled number with its
    reason.

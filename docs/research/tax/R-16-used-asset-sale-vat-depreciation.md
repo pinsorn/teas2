@@ -2,7 +2,7 @@
 
 | Status | Spec refs | Effective date checked |
 |---|---|---|
-| Partial → Ham | SP0 §6.5 G4 | 2026-10-14 |
+| Ham ruling; carried: 74, ผ.70 | SP0 §6.5 G4 | 2026-10-14 |
 
 ## Question
 Does a VAT-registered company charge VAT and issue a tax invoice when it sells a used fixed asset (incl. a passenger car whose

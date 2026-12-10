@@ -4,6 +4,8 @@
 |---|---|---|
 | Partial → Ham | SP0 §6.5 G1 | 2026-10-14 |
 
+Awaiting Ham ruling (2026-12-10): D-10-1 / S-10-3
+
 ## Question
 What is the VAT registration threshold, which revenue counts toward it, when must a company register, and what should a
 non-VAT company monitor? Answers: `raw/B2/claude.md`, `codex.md`, `gemini.md`.

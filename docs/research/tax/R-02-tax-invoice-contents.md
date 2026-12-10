@@ -2,7 +2,7 @@
 
 | Status | Spec refs | Effective date checked |
 |---|---|---|
-| Partial → Ham | SP0 §6.2 I3 | 2026-10-14 |
+| Ham ruling; carried: ผ.7 | SP0 §6.2 I3 | 2026-10-14 |
 
 ## Question
 What must a full tax invoice (ใบกำกับภาษีแบบเต็มรูป) contain under ม.86/4? When must the buyer TIN and the buyer's

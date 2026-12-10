@@ -2,7 +2,7 @@
 
 | Status | Spec refs | Effective date checked |
 |---|---|---|
-| Partial → Ham | SP0 §6.2 I11 | 2026-10-14 |
+| Ham ruling; carried: ผ.65 | SP0 §6.2 I11 | 2026-10-14 |
 
 ## Question
 Corporate income tax rate; SME eligibility and brackets; how the ภ.ง.ด.51 half-year tax is computed, its deadline and the

@@ -2,7 +2,7 @@
 
 | Status | Spec refs | Effective date checked |
 |---|---|---|
-| Partial → Ham | SP0 §6.2 I7 | 2026-10-14 |
+| Ham ruling; carried: 23, ผ.26 | SP0 §6.2 I7 | 2026-10-14 |
 
 ## Question
 Domestic withholding tax: rates by income type for company vs individual payees, the payer modes on the certificate

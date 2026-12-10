@@ -2,7 +2,7 @@
 
 | Status | Spec refs | Effective date checked |
 |---|---|---|
-| Partial → Ham | SP0 §6.2 I9, §6.5 G3 | 2026-10-14 |
+| Ham ruling; carried: 28, 30, 31, ผ.28 | SP0 §6.2 I9, §6.5 G3 | 2026-10-14 |
 
 ## Question
 How is a wrong tax invoice or receipt cancelled and reissued (what may change, date of the new one, reference

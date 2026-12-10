@@ -2,7 +2,7 @@
 
 | Status | Spec refs | Effective date checked |
 |---|---|---|
-| Disagree → Ham | SP0 §6.3 | 2026-10-14 |
+| Ham ruling; carried: 35, ผ.36 | SP0 §6.3 | 2026-10-14 |
 
 ## Question
 May a tax invoice carry a date earlier than the day it is actually produced? What are the rules and consequences of

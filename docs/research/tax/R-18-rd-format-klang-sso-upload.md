@@ -4,6 +4,8 @@
 |---|---|---|
 | Disagree → Ham | SP0 §6.7 | 2026-10-14 |
 
+Awaiting Ham ruling (2026-12-10): D-18-1..4
+
 ## Question
 What are the current machine-readable layouts TEAS 2 must export for ภ.ง.ด.3, ภ.ง.ด.53 and ภ.พ.30 (RD "Format กลาง" / RD Prep
 import) and for the SSO contribution upload (สปส.1-10)? These are file formats: record exact field lists and versions, or say

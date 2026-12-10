@@ -2,7 +2,7 @@
 
 | Status | Spec refs | Effective date checked |
 |---|---|---|
-| Partial → Ham | SP0 §6.2 I7 | 2026-10-14 |
+| Ham ruling; carried: 50, 51, 52 | SP0 §6.2 I7 | 2026-10-14 |
 
 ## Question
 When a Thai company pays a foreign company abroad: when ม.70 withholding applies, the ภ.ง.ด.54 rates, how treaty relief is

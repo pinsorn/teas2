@@ -2,7 +2,7 @@
 
 | Status | Spec refs | Effective date checked |
 |---|---|---|
-| Partial → Ham | SP0 §6.2 I5, §7.12 | 2026-10-14 |
+| Ham ruling; carried: 9, ผ.17, D-04-3 | SP0 §6.2 I5, §7.12 | 2026-10-14 |
 
 ## Question
 How long accounting records and tax documents must be kept, and from which date (พ.ร.บ.การบัญชี พ.ศ. 2543 vs ประมวลรัษฎากร);
