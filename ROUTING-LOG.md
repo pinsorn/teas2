@@ -126,3 +126,10 @@
 | 2026-10-27 | SP2 master plan + SP3 platform spec (contract freeze) | opus-designer | Ham: start with SP3 / SP4.1 / SP4.2 (not SP-R blocked); contract + task list depth; footgun design (schema, RLS, auth) |
 | 2026-10-27 | SP3 task P0 (freeze platform contract + set-password mock) | sonnet-implementer (fresh) | worktree T2-sp3; parallel with docs-only designer |
 | 2026-10-27 | SP4.1 ledger + SP4.2 masters/documents specs | opus-designer | footgun design (posting kernel, schema, document engine); docs only |
+| 2026-12-10 | Q1 SSO deduction in fixture PIT (Ham ruling 04:41Z) | sonnet-implementer (warm, payroll fixtures) | same area as its previous task; warm worker over cold re-spawn |
+| 2026-12-10 | Close SP-R 20/20: R-10 / R-18 rulings, last SP0 markers, STATUS | sonnet-implementer (warm, Task 11) | continues its own audit; docs only |
+| 2026-12-10 | Delete the rest of _scratch/teas1-golden | haiku-laborer | mechanical; guarded brief (reparse points, .git, processes) |
+| 2026-12-10 | Delivery-history measurement for the roadmap | Explore | read-only table; keeps the designer's input measured |
+| 2026-12-10 | Q4 reword SP0 I2 / I7 / I11 from ADR-0014 / 0010 / 0012 / 0009 | sonnet-implementer (warm, Task 11) | same file it just edited; 3-row blast cap |
+| 2026-12-10 | Review SP0 I2 / I7 / I11 against the ADRs | opus-reviewer (fresh) | money / tax invariants in the charter; reviewer never touched the rows |
+| 2026-12-10 | Fix SP0 I7 no-default scope + I2 VAT rounding (review REJECT) | sonnet-implementer (warm, Task 11) | same rows; findings verified by Fable against ADR-0010 / 0014 text |
