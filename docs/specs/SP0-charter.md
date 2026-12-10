@@ -17,7 +17,7 @@ core, the document framework (including editing after approval), agent posting, 
 platform, and the delivery process.
 
 - Module-level detail (tables, endpoints, screen specs) belongs to the SP2 module plans.
-- **[SP-R]** marks a behaviour whose exact legal rule is confirmed by the tri-model tax research (§6.4)
+- **[R-NN](../research/tax/README.md)** links a behaviour whose exact legal rule is confirmed by the tri-model tax research (§6.4)
   before its module freezes. The direction is decided here; the precise rule is not invented here.
 - "TEAS 1 evidence" references point into `docs/discovery/`. TEAS 1 itself lives at
   `Y:\ClaudePlayground\TEAS-Project` and stays untouched.
@@ -396,7 +396,7 @@ direct `DateTime.Now` / `UtcNow` / `Today` is banned by an analyzer. TEAS 1 evid
 2. **Golden fixtures** — a scenario set is run on a local TEAS 1 instance; outputs (journal lines, VAT and WHT
    amounts, ภ.พ.30 / ภ.ง.ด. figures) are stored as fixtures. TEAS 2 must reproduce them exactly, **except** where
    §6.5 deliberately changes behaviour — those cases carry new expected values from the research notes.
-3. Research items are listed in the SP-R plan; at minimum: every [SP-R] in this spec, G1–G4, cancel and reissue,
+3. Research items are listed in the SP-R plan; at minimum: every R-NN link in this spec, G1–G4, cancel and reissue,
    deposit tax point, ภ.พ.36 tax point, the 50 ทวิ "ลำดับที่" box, DBD statement format, ภ.ง.ด.50 schedule
    mapping.
 
@@ -404,7 +404,7 @@ direct `DateTime.Now` / `UtcNow` / `Today` is banned by an analyzer. TEAS 1 evid
 
 | Group | TEAS 1 behaviour (evidence) | TEAS 2 behaviour |
 |---|---|---|
-| **G1** Non-VAT correct | K1: some non-VAT paths recognise revenue only on receipt. C-4: the ม.85 threshold watch counts tax invoices only, so it never fires for non-VAT companies (02 §8.C) | Accrual always (§5.12). The threshold watch counts revenue from all sales documents and warns a non-VAT company approaching the registration threshold [SP-R: threshold amount] |
+| **G1** Non-VAT correct | K1: some non-VAT paths recognise revenue only on receipt. C-4: the ม.85 threshold watch counts tax invoices only, so it never fires for non-VAT companies (02 §8.C) | Accrual always (§5.12). The threshold watch counts revenue from all sales documents and warns a non-VAT company approaching the registration threshold [R-10](../research/tax/R-10-vat-registration-threshold.md) (open: item 40) |
 | **G2** Complete ภ.พ.30 | C-1: a standalone PV with input VAT posts to the GL but never reaches ภ.พ.30. C-2: ภ.พ.36 self-assessed VAT never becomes input VAT. C-3: no credit carry-forward | A payment with input VAT must carry a purchase bill (PB) — created inline from the PV editor — so the tax invoice enters the input register. ภ.พ.36 VAT enters ภ.พ.30 input VAT. Excess input VAT carries forward [R-12](../research/tax/R-12-excess-input-vat.md) |
 | **G3** Precision | C-5: CN / DN have no cap against the original TI and use a lump amount. C-6: PV WHT rate is free-typed. C-7: ภ.พ.36 uses a literal 7 %, banker's rounding, and dates the journal at finalize day | CN / DN reference the original lines; Σ credit notes ≤ original. WHT rate comes from the WHT type in force on the payment date. ภ.พ.36 uses the VAT-rate table, half-away-from-zero rounding, and the payment month |
 | **G4** Audit and GL match the returns | C-9: output VAT from asset disposals and manual journals bypasses the returns. C-10: partial audit coverage, no DB freeze for PV / WT. C-11: a draft TI cannot be deleted and blocks month close | Selling an asset issues a TI. Manual journals cannot touch VAT / WHT control accounts. Every command is audited; every issued legal document is DB-frozen. Drafts of every type can be deleted |
@@ -919,7 +919,7 @@ date. TEAS 1 remains available read-only for history (statutory retention).
 | Visual direction | SP1a — Ham picks a style tile |
 | PDF renderer (Gotenberg vs QuestPDF fallback) | SP1b spike |
 | Line-grid implementation (custom on TanStack vs a grid library) | SP1b |
-| Exact legal rules marked [SP-R] | SP-R research notes |
+| Exact legal rules (R-NN links) | SP-R research notes |
 | Module schemas, endpoints, screen details | SP2 module plans |
 | Job platform implementation details | SP3 plan |
 

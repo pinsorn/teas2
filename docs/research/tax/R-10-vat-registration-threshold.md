@@ -2,9 +2,7 @@
 
 | Status | Spec refs | Effective date checked |
 |---|---|---|
-| Partial → Ham | SP0 §6.5 G1 | 2026-10-14 |
-
-Awaiting Ham ruling (2026-12-10): D-10-1 / S-10-3
+| Ham ruling; carried: 40 | SP0 §6.5 G1 | 2026-10-14 |
 
 ## Question
 What is the VAT registration threshold, which revenue counts toward it, when must a company register, and what should a
@@ -55,24 +53,26 @@ gemini.md URLs unwrapped from `google.com/search?q=`.
   Confirms Claude's citation and Gemini's penalty grounds.
 
 ## Outcome
-**Partial → Ham** (differences are small and the primary sources resolve them; recommended rulings below). Settled:
+**Ham ruling 2026-12-10** (HAM-RULINGS §11, second batch). Settled by source:
 
 - Threshold: tax base of VAT-taxable supplies (standard and zero-rated) > 1,800,000 baht per year; exactly 1,800,000 is under.
 - Year: company = accounting period (start-up: commencement to period end); no rolling 12 months.
 - Counting: at the VAT tax point (ม.78/78/1/79/3), all branches; exempt (ม.81) and out-of-scope receipts excluded.
-- Register (ภ.พ.01) within 30 days of the day the base first exceeds the ceiling; VAT is owed on supplies from the crossing
-  regardless (ruling 1315); late registration adds ม.89(1)/89/1 exposure.
+- Register (ภ.พ.01) within 30 days of the day the base first exceeds the ceiling; the research (ruling 1315)
+  says VAT is owed from the crossing, but Ham ruled otherwise (below); late registration adds ม.89(1)/89/1 exposure.
 
-Ham to confirm:
-(a) adopt the tax-point counting basis and the "VAT owed from crossing" warning (Codex; ruling 1315) over Claude's open point;
-(b) whether TEAS 2 models Gemini's unverified claims (registrant date = ภ.พ.01 filing date; input VAT disallowed pre-registration)
-— recommend not until sourced.
+Ham ruling 2026-12-10 (HAM-RULINGS §11), verbatim:
+"Q2 R-10 Ham ruling: ต้องจด VAT ภายใน 30 วันนับจากวันที่ยอดเกินเกณฑ์ (ม.85/1(1)) ระบบเก็บวันที่ถึงเกณฑ์ กำหนดจด และเตือนล่วงหน้า (S-10-3) เริ่มคิด VAT และออกใบกำกับภาษีตั้งแต่วันที่ในใบ ภ.พ.20 (ม.85 วรรคสี่) กรณีจดช้าที่อาจถูกประเมินย้อนหลังใส่ held รอหลักฐานข้อ 40"
+
+- Register within 30 days of the day the base exceeds the threshold (ม.85/1(1)); the system stores the crossing date and the deadline and warns ahead (S-10-3).
+- Differs from Rec B: VAT and tax invoices start from the date on the ภ.พ.20 (ม.85 วรรคสี่), not from the crossing date.
+- A late registration that may be assessed back is held under item 40 (evidence pending: ประกาศ 57 ข้อ 12 not opened). Gemini's two claims stay unmodelled.
 
 ## Implementation consequences
 - Non-VAT company: per-period running total of the taxable base on tax-point dates, by revenue line tagged taxable /
   zero-rated / exempt / out-of-scope; branches aggregated.
 - Crossing detection `> 1,800,000.00`; store crossing date and transactions; deadline = crossing date + 30 days; banner
-  stating VAT is owed from the crossing, not from registration.
+  with the deadline; VAT and tax invoices start from the ภ.พ.20 date (Ham 2026-12-10), the back-assessment case is held (item 40).
 - Threshold and ceiling decree as dated parameters (432 from 2005-04-01); a new decree also starts a 30-day clock.
 - Tests: exactly 1,800,000 → no flag; 1,800,000.01 → flag; zero-rated export counts; exempt rent does not; new period resets.
 

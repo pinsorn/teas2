@@ -11,7 +11,7 @@
 | R-07 | Reverse charge ม.83/6: when VAT on imported services is due, ภ.พ.36 filing, whether and in which month it is claimable as input VAT in ภ.พ.30 | §6.2 I8, §6.5 G2 | B2 | Ham ruling |
 | R-08 | Cancelling and reissuing a wrong tax invoice / receipt (what may change, date of the new one, reference wording); CN/DN conditions ม.86/9–86/10 (reasons, contents, caps vs the original, timing) | §6.2 I9, §6.5 G3 | B1 | Ham ruling; carried: 28, 30, 31, ผ.28 |
 | R-09 | Tax point (ม.78, ม.78/1) for goods and services, deposits and advance payments, instalments; when the tax invoice must be issued | §6.3, §5.11 | B1 | Ham ruling; carried: 33 |
-| R-10 | VAT registration threshold (ม.85/1): amount, which revenue counts, when to register; what a non-VAT company should monitor | §6.5 G1 | B2 | Partial → Ham |
+| R-10 | VAT registration threshold (ม.85/1): amount, which revenue counts, when to register; what a non-VAT company should monitor | §6.5 G1 | B2 | Ham ruling; carried: 40 |
 | R-11 | Must a juristic person recognise revenue and expenses on an accrual basis (ม.65 and related rules)? Consequences for invoice-time revenue | §6.5 G1, §5.12 | B4 | Ham ruling; carried: 37 |
 | R-12 | Excess input VAT in ภ.พ.30: carry forward vs cash refund, how the next month's return shows it | §6.5 G2 | B2 | Ham ruling |
 | R-13 | Payroll: PIT withholding method under ม.50(1), 2026 personal allowances, SSO contribution rate and wage ceiling in 2026, ภ.ง.ด.1/1ก deadlines, 50 ทวิ for employees | §6.2 I11 | B3 | Ham ruling; carried: 53, 54, 84, ผ.61 |
@@ -19,7 +19,7 @@
 | R-15 | DBD prescribed financial-statement format for NPAEs (line items) and its relation to the ภ.ง.ด.50 schedules; account classes needed | §5.4 | B4 | Ham ruling; carried: 70 |
 | R-16 | Selling a used fixed asset: VAT and tax-invoice duty for a VAT-registered company; depreciation rules (ม.65 ทวิ(2), rate caps) and first-month proration | §6.5 G4 | B4 | Ham ruling; carried: 74, ผ.70 |
 | R-17 | May a tax invoice be dated earlier than the day it is issued? Back-dating / late-issue rules and consequences; relation to the tax point | §6.3 | B1 | Ham ruling; carried: 35, ผ.36 |
-| R-18 | Current RD Prep "Format กลาง" layouts for ภ.ง.ด.3, ภ.ง.ด.53, ภ.พ.30 and the SSO e-Service upload format (สปส.1-10) | §6.7 | B4 | Disagree → Ham |
+| R-18 | Current RD Prep "Format กลาง" layouts for ภ.ง.ด.3, ภ.ง.ด.53, ภ.พ.30 and the SSO e-Service upload format (สปส.1-10) | §6.7 | B4 | Ham ruling (interim); carried: 80, 81, 82, 83, ผ.76, ผ.77 |
 | R-19 | Payments abroad (ม.70): ภ.ง.ด.54 rates, treaty relief, gross-up; interaction with ภ.พ.36 | §6.2 I7 | B3 | Ham ruling; carried: 50, 51, 52 |
 | R-20 | Current VAT rate, the decree that sets it and its expiry; how rate changes are announced (for effective-dated tax tables) | §6.6 | B2 | Ham ruling; carried: 41, ผ.46 |
 
@@ -49,10 +49,5 @@ Item numbers are accountant-question numbers (ข้อ N, ผ.N): see [ACCOUNTA
 | 35, ผ.36 | R-17 | evidence pending: date printed on a late first invoice; e-tax replacement date | crosswalk 35, ผ.36 |
 | 50, 51, 52 | R-19 | 50, 51: ruled; evidence pending (accountant). 52: evidence pending, SaaS / cloud income type is per contract | crosswalk 50, 51, 52 |
 | ผ.2, ผ.7, ผ.12 | R-01, R-02, R-03 | evidence pending: materiality of a printed-vs-computed VAT gap; English invoice conditions; series by customer type | crosswalk ผ.2, ผ.7, ผ.12 |
-| 40 | R-10 | evidence pending: ประกาศ 57 ข้อ 12 not opened (see Awaiting Ham) | crosswalk 40 |
-| 80, 81, 82, 83, ผ.76, ผ.77 | R-18 | evidence pending: real RD Prep / SSO templates and upload tests (see Awaiting Ham) | crosswalk 80-83, ผ.76, ผ.77 |
-
-### Awaiting Ham (no ruling yet)
-
-- R-10: D-10-1 (item 40, Rec B research-confirmed) and S-10-3 ("Ham to confirm"). Status stays Partial → Ham.
-- R-18: D-18-1..4 (items 80-83, decisions (a)-(d) of the note's Outcome). Status stays Disagree → Ham.
+| 40 | R-10 | ruled 2026-12-10; late-registration back-assessment held, evidence pending (ประกาศ 57 ข้อ 12 not opened) | crosswalk 40 |
+| 80, 81, 82, 83, ผ.76, ผ.77 | R-18 | ruled (interim) 2026-12-10; evidence pending: confirm against real templates + upload test before the export feature | crosswalk 80-83, ผ.76, ผ.77 |

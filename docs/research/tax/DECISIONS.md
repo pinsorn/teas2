@@ -437,10 +437,10 @@ Settled by source:
 
 ### Accountant research 2026-12
 
-- **D-10-1** (ข้อ 40): pending evidence — settled core: register within 30 days of crossing, VAT owed from crossing; Gemini's two claims (status from the ภ.พ.01 date, all pre-registration input VAT denied) remain unsourced. vs Rec B: matches. https://www.rd.go.th/54144.html · https://www.rd.go.th/40589.html
+- **D-10-1** (ข้อ 40): **Ham ruling 2026-12-10 (§11)**: VAT and tax invoices start from the ภ.พ.20 date (ม.85 วรรคสี่), not from the crossing (differs from Rec B); late-registration back-assessment held, evidence pending — settled core: register within 30 days of crossing; Gemini's two claims (status from the ภ.พ.01 date, all pre-registration input VAT denied) remain unsourced. vs Rec B: matches. https://www.rd.go.th/54144.html · https://www.rd.go.th/40589.html
 - **S-10-1** (ผ.41): settled — mock differs — confirmed; mock uses rolling 12 months and flags exactly 1,800,000.00 as danger.
 - **S-10-2** (ผ.42): settled — mock differs — confirmed; mock counts all taxed nets by document date.
-- **S-10-3** (ผ.43): settled — mock differs — confirmed; mock has no crossing date or deadline.
+- **S-10-3** (ผ.43): settled — mock differs — confirmed; **Ham ruling 2026-12-10 (§11)**: the system stores the crossing date and deadline and warns ahead; mock has no crossing date or deadline.
 - Detail: R-10 note, section "Accountant research 2026-12".
 
 ## R-11 · เกณฑ์สิทธิ / รายได้ตอนออกใบแจ้งหนี้ (SP0 §6.5 G1, §5.12)
@@ -769,10 +769,10 @@ Settled by source:
 
 ### Accountant research 2026-12
 
-- **D-18-1** (ข้อ 80): pending evidence — central format V2.0 files via RD Prep column mapping to .rdx; real templates and an upload test needed. vs Rec A: matches. https://www.rd.go.th/fileadmin/user_upload/WHT/Download/FormatPND3V2_0.pdf · https://efiling.rd.go.th/content/download/RDPrep.pdf
-- **D-18-2** (ข้อ 81): pending evidence — two channels; RD publishes no ภ.พ.30 import layout (corrected 2026-12-09: RD publishes the RD Prep ภ.พ.30 DataTransfer format V01.00.0001 (24 ก.พ. 2569) for ยื่นรวม filers; a template and an upload test remain). vs Rec A: matches. https://efiling.rd.go.th/rd-cms/ask
-- **D-18-3** (ข้อ 82): pending evidence — 135-char (2010) vs e-Service .xlsx unconfirmed. vs Rec B: partial. https://www.sso.go.th/eservices/web/UserManual.pdf
-- **D-18-4** (ข้อ 83): pending evidence — form dates settled (สปส.1-10 ฉบับ 2 พ.ศ. 2568 from 1 Jan 2569; new ภ.พ.30 from 1 Mar 2569); open: RD Prep minimum version 1.3.2+ has no release note or official notice (2026-12-09: the RD e-Filing banner says V.1.3.2 supports the new ภ.พ.30 from 1 มี.ค. 69; it names no minimum). vs Rec A: matches on dates; version open. https://www.rd.go.th/7049.html
+- **D-18-1** (ข้อ 80): **Ham ruling (interim) 2026-12-10 (§11): A**, confirm against real templates + an upload test first; evidence pending — central format V2.0 files via RD Prep column mapping to .rdx; real templates and an upload test needed. vs Rec A: matches. https://www.rd.go.th/fileadmin/user_upload/WHT/Download/FormatPND3V2_0.pdf · https://efiling.rd.go.th/content/download/RDPrep.pdf
+- **D-18-2** (ข้อ 81): **Ham ruling (interim) 2026-12-10 (§11): A**, confirm against real templates + an upload test first; evidence pending — two channels; RD publishes no ภ.พ.30 import layout (corrected 2026-12-09: RD publishes the RD Prep ภ.พ.30 DataTransfer format V01.00.0001 (24 ก.พ. 2569) for ยื่นรวม filers; a template and an upload test remain). vs Rec A: matches. https://efiling.rd.go.th/rd-cms/ask
+- **D-18-3** (ข้อ 82): **Ham ruling (interim) 2026-12-10 (§11): B**, confirm against real templates + an upload test first; evidence pending — 135-char (2010) vs e-Service .xlsx unconfirmed. vs Rec B: partial. https://www.sso.go.th/eservices/web/UserManual.pdf
+- **D-18-4** (ข้อ 83): **Ham ruling (interim) 2026-12-10 (§11): A**, confirm against real templates + an upload test first; evidence pending — form dates settled (สปส.1-10 ฉบับ 2 พ.ศ. 2568 from 1 Jan 2569; new ภ.พ.30 from 1 Mar 2569); open: RD Prep minimum version 1.3.2+ has no release note or official notice (2026-12-09: the RD e-Filing banner says V.1.3.2 supports the new ภ.พ.30 from 1 มี.ค. 69; it names no minimum). vs Rec A: matches on dates; version open. https://www.rd.go.th/7049.html
 - **S-18-1** (ผ.74): settled — central format V2.0 text file (updated 16 Jun 2568); it is the SWC / SWC-UI format, separate from the RD Prep import; the ภ.ง.ด.3 spec has "record ไม่เกิน 3 รายการ" and the 3 and 53 columns are read separately.
 - **S-18-2** (ผ.75): settled — RD Prep imports delimited files by mapping and produces .rdx.
 - **S-18-3** (ผ.76): pending evidence — no RD-published ภ.พ.30 import layout (corrected 2026-12-09: RD publishes the RD Prep ภ.พ.30 DataTransfer format V01.00.0001 (24 ก.พ. 2569) for ยื่นรวม filers; a template and an upload test remain).

@@ -2,9 +2,7 @@
 
 | Status | Spec refs | Effective date checked |
 |---|---|---|
-| Disagree → Ham | SP0 §6.7 | 2026-10-14 |
-
-Awaiting Ham ruling (2026-12-10): D-18-1..4
+| Ham ruling (interim); carried: 80, 81, 82, 83, ผ.76, ผ.77 | SP0 §6.7 | 2026-10-14 |
 
 ## Question
 What are the current machine-readable layouts TEAS 2 must export for ภ.ง.ด.3, ภ.ง.ด.53 and ภ.พ.30 (RD "Format กลาง" / RD Prep
@@ -92,7 +90,7 @@ upload spec (not announced); the new ภ.พ.30 form box list (from 1 Mar 2569) 
 any current SSO statement that the 135-character layout is still accepted.
 
 ## Outcome
-**Disagree → Ham.** Settled by the sources:
+**Ham ruling (interim) 2026-12-10** (HAM-RULINGS §11, second batch). Settled by the sources:
 
 - ภ.ง.ด.3/3ก and ภ.ง.ด.53 have an RD-published, versioned layout: Format กลาง V2.0 (16/06/2568) — UTF-8, pipe-delimited, no
   outer pipes, CR/LF, one H record + D records, (15,2) amounts with 0.00 for empty, BE ddmmyyyy dates, 6-digit branches,
@@ -102,14 +100,14 @@ any current SSO statement that the 135-character layout is still accepted.
 - SSO: an SSO-hosted 135-character fixed-width layout (2010) exists; the 2026 e-Service accepts .txt/.dat/.csv/.xls/.xlsx/GPG,
   with its own downloadable template; current acceptance of the 135-char layout is unconfirmed.
 
-Ham must rule on:
-(a) TEAS 2's WHT export target: RD Format กลาง V2.0 files (recommended — the only primary spec) used via RD Prep mapping, vs
-   vendor-style RD Prep column layouts (Gemini) — reject the vendor layouts;
-(b) ภ.พ.30: in-app return + printable worksheet only, plus an optional ยื่นรวม CSV after the RD Prep target list is captured from
-   the program itself;
-(c) SSO: ship the 135-char exporter (with the SSO-file offsets above, not Gemini's) behind a "verify with SSO template" gate,
-   or export the e-Service's own downloaded template (.xlsx) — needs a live upload test either way;
-(d) whether to chase the 2568 SSO form notice and the 2569 ภ.พ.30 form notice before §6.7 is frozen.
+Ham ruling (interim) 2026-12-10 (HAM-RULINGS §11), verbatim:
+"Q3 R-18 รับ D-18-1 A, D-18-2 A, D-18-3 B, D-18-4 A เป็นค่าชั่วคราว ต้องยืนยันกับแม่แบบจริงก่อนทำฟีเจอร์ส่งออก / ปิด SP-R ให้ครบ 20 ข้อ"
+
+- D-18-1 A: WHT export = RD Format กลาง V2.0 files, used via RD Prep mapping.
+- D-18-2 A: ภ.พ.30 = in-app return + printable worksheet only for v1.
+- D-18-3 B: SSO = export the e-Service's own downloaded template (.xlsx).
+- D-18-4 A: chase the 2568 SSO form notice and the 2569 ภ.พ.30 form notice before §6.7 is frozen.
+- Precondition: confirm against the real templates and an upload test before the export feature is built (items 80-83, ผ.76, ผ.77 stay carried).
 
 ## Implementation consequences
 - WHT exporter per V2.0: one H row then D rows; header totals = sums of details; sanitise forbidden characters (with a warning,
