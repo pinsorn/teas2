@@ -418,3 +418,13 @@ Ham, 2026-12-10 04:41Z (recorded by the coordinator, verbatim):
 - Q1 — **Ham ruling 2026-12-10**. The SSO contribution is also a PIT allowance (ม.47(1)(ฌ)). Supersedes §10 HQ-T10-3 "two allowances only" for the SSO deduction. Item 54 stays carried for the rest of the v1 allowance scope.
 - Q2 — **Ham ruling 2026-12-10** (R-10, D-10-1 / S-10-3). Differs from Rec B: VAT and tax invoices start from the date on the ภ.พ.20 (ม.85 วรรคสี่), NOT from the date sales crossed the threshold. The system stores the crossing date, the registration deadline (30 days) and warns ahead. A late registration that may be assessed back is held under item 40 (evidence pending).
 - Q3 — **Ham ruling (interim) 2026-12-10** (R-18). D-18-1 A, D-18-2 A, D-18-3 B, D-18-4 A, as interim values; confirm against the real templates and an upload test before the export feature is built.
+
+## 12. 2026-12-10, third batch
+
+Ham, 2026-12-10 05:34Z (recorded by the coordinator, verbatim):
+
+- "เงินสมทบประมาณการทั้งปีใช้ยอดเดือนปัจจุบันคงที่ (6,300)"
+- "แก้ SP0 อีก 4 จุด (G3, แถว WT ใน §3.1, §7.11, payment_date ใน §6.3) ให้ตรงกับ ADR บน docs/sp-r"
+
+- First quote — **Ham ruling 2026-12-10**. The PIT annual estimate holds the current month's SSO contribution constant over the projection; a known later rate change does not enter the projection. This closes the S-22 gap.
+- Second quote — **Ham ruling 2026-12-10**. SP0 lines G3 (§6.5), the §3.1 WT row, §7.11 "Issues | PV / PR → WT" and §6.3 `payment_date` are edited to match ADR-0010, ADR-0012 and ADR-0009.
