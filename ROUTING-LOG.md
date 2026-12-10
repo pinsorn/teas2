@@ -28,3 +28,101 @@
 | 2026-12-10 | Record the rulings: HAM-RULINGS §10, fixtures README, accountant question ข้อ 84 (HQ-T10-2) | haiku-laborer | verbatim text from the orchestrator spec, zero judgment |
 | 2026-12-10 | Fix the hook that broke the Bash tool (Codex plugin SessionStart appended to CLAUDE_ENV_FILE on every start) | sonnet-implementer (fresh) | user config, different area from the fixtures; ran in parallel |
 | 2026-12-10 | Review of the ruling changes (money files only) | opus-reviewer, warm (Task 10 round-3 reviewer) | scoped re-check; knows the fixture conventions |
+| 2026-10-14 | SP1c plan draft | opus-designer | plan for every remaining screen (Appendix C + SP0 §11.2) is architecture-level, large-context synthesis — design work, Fable reviews before execution |
+| 2026-10-15 | SP1c S3 review (IV ledger, I1 company-aware VAT, BL) | opus-reviewer | money diff: posting, invariants, VAT across every calc caller — CLAUDE.md money → Opus review |
+| 2026-10-16 | SP1c S4 review (receipts, WHT, deposits, reissue bank) | opus-reviewer | money diff — CLAUDE.md money → Opus |
+| 2026-10-16 | SP1c S5 review (CN/DN, rule B, cap, ม.86/10) | opus-reviewer | money + tax compliance diff — CLAUDE.md money → Opus |
+| 2026-10-16 | SP1c P2 review (PB / PCN / PDN, input VAT, claim period) | opus-reviewer | money + tax compliance diff — CLAUDE.md money → Opus |
+| 2026-10-16 | SP1c P3 review (PV, WHT certificates, gross-up, settlement) | opus-reviewer | money + WHT compliance diff — CLAUDE.md money → Opus |
+| 2026-10-16 | SP1c P4 review (EX posting, 2180, approval gate) | opus-reviewer | money + control (approval) diff — CLAUDE.md money → Opus; fresh reviewer (new area) |
+| 2026-10-16 | SP1c FN2 review (reconciliation, inline journals, locks) | opus-reviewer | money + lock diff — plan marks Opus |
+| 2026-10-16 | SP1c FN3 review (deposits, prepayments, netting, write-offs) | opus-reviewer | money diff — plan marks Opus |
+| 2026-10-16 | SP1c AC1 review (JV, reversals, accruals) | opus-reviewer | money / ledger — plan marks Opus for all AC tasks |
+| 2026-10-17 | SP1c AC3 review (opening balances, bank go-live) | opus-reviewer | money / ledger — plan marks Opus |
+| 2026-10-17 | SP1c AC4 review (schedules, amortisation runs, source lock) | opus-reviewer | money diff (GL runs on prepaid) — plan marks Opus; warm reviewer |
+| 2026-10-17 | SP1c AC5 review (fixed assets, disposals with TI, depreciation runs) | opus-reviewer | money + tax-invoice diff — plan marks Opus; warm reviewer |
+| 2026-10-17 | SP1c AC6 review (period close / reopen, year-end close, closing entry) | opus-reviewer | money + control (period locks, closing entry) diff — plan marks Opus; warm reviewer |
+| 2026-10-17 | SP1c AC7a review (late registration catch-up, fa-car, asset-register report) | opus-reviewer | money diff (depreciation math, invariants, GL tie) — warm reviewer |
+| 2026-10-17 | SP1c AC7b review (recurring schedule template editor, template re-freeze) | opus-reviewer | frozen money data a run turns into a draft — warm reviewer |
+| 2026-10-17 | SP1c TX1 review (PP30 filing kit, registers, frozen finalize, filing lock) | opus-reviewer (fresh) | tax + lock diff — plan marks Opus; warm reviewer context full, new area |
+| 2026-10-17 | SP1c TX2 implement (WHT returns, PP36, WHT receivable, missing 50 ทวิ, pay-to-RD) | sonnet-implementer | default implementer; Opus review after |
+| 2026-10-17 | SP1c TX2a review (PND returns, PP36, voucher filing lock) | opus-reviewer (warm TX1) | tax + lock diff; reviewer holds the TX1 filing kit |
+| 2026-10-17 | SP1c TX2c design (pay finalized returns to RD; PP30 netting vs GL tie-outs) | opus-designer | footgun: ledger netting, liability clearing, invariants — design before Sonnet implements |
+| 2026-10-17 | SP1c TX2b implement (WHT hub UI, PP36 screen, WHT receivable, missing 50 ทวิ, WT list) | sonnet-implementer | UI + reports on the approved TX2a engine |
+| 2026-10-17 | SP1c TX2b review (WHT hub UI, receivable / missing-cert reports) | sonnet-reviewer | UI + read-only money reports; one small engine change (PP36 ack) |
+| 2026-10-17 | SP1c TX2c implement (PP30 netting at finalize, pay tax from a bank line) | sonnet-implementer | airtight Opus design spec; Opus review after |
+| 2026-10-17 | SP1c TX2c review (PP30 netting, payTax / reverse, payable invariants) | opus-reviewer (fresh) | money + ledger diff; warm reviewer context ~320k |
+| 2026-10-17 | SP1c TX3a implement (CIT PND50/51 engine, adjustments, loss carry, credits) | sonnet-implementer | default implementer; Opus review after |
+| 2026-10-17 | SP1c TX3a review (CIT PND50/51, profit-loss refactor of close.ts) | opus-reviewer (fresh) | tax + money; touches AC6 closing entry |
+| 2026-10-17 | SP1c TX3b implement (tax summary, VAT threshold watch, forms catalogue + history) | sonnet-implementer | UI + read models |
+| 2026-10-17 | SP1c TX3a fix1 (PND51 after PND50, loss used once, frozen mapping, tampers) | sonnet-implementer | fix round from Opus REJECT |
+| 2026-10-17 | SP1c TX3b review (tax summary, VAT threshold, forms) | sonnet-reviewer | read models + UI |
+| 2026-10-17 | SP1c GTX consolidated gate | haiku-gate-runner | Tier 3 run-and-report |
+| 2026-10-17 | SP1c TX4 implement (50 ทวิ RD layout, PP30 official boxes 8-12) | sonnet-implementer | Ham gate follow-ups; Opus review after (filing kit) |
+| 2026-10-17 | SP1c TX4 review (PP30 official boxes, 50 ทวิ layout) | opus-reviewer (fresh) | filing kit money: carry / cap / netting consumers |
+| 2026-10-17 | SP1c PY1 implement (employees, payroll runs, PIT / SSO, posting) | sonnet-implementer | default implementer; Opus review after (money) |
+| 2026-10-18 | SP1c PY1 review (payroll engine: PIT / SSO, frozen slips, YTD chain, posting) | opus-reviewer (fresh) | money + payroll tax engine; reviewer never touched it |
+| 2026-10-18 | SP1c PY1a fix (Opus REJECT: freeze on revise, OB vs runs, whole-slip invariant, 2190 deductions) | sonnet-implementer (fresh) | fix round from a written brief; Opus re-review after |
+| 2026-10-18 | SP1c PY1a re-review | opus-reviewer (warm) | round 2 of the PY1 money review |
+| 2026-10-18 | SP1c PY1b fix (2190 clearable; plan refuses PR / OB problems up front) | sonnet-implementer (fresh) | small fix from a written brief; Opus round 3 after |
+| 2026-10-18 | SP1c PY1b re-review | opus-reviewer (warm) | round 3 of the PY1 money review |
+| 2026-10-18 | SP1c PY2 implement (pay the run, unpay, payslip drawer, payslip paper) | sonnet-implementer (fresh) | default implementer; Opus review after (money) |
+| 2026-10-18 | SP1c PY2 review (pay / unpay, payslips) | opus-reviewer (fresh) | money: payment, reversal, settlement invariants |
+| 2026-10-18 | SP1c PY3 implement (ภ.ง.ด.1, 1ก, สปส.1-10, employee 50 ทวิ, pay PND1 / SSO; PY2 minors) | sonnet-implementer (fresh) | default implementer; Opus review after (tax) |
+| 2026-10-18 | SP1c PY3 review (PND1 / PND1A / SSO 1-10 filings, filing lock, payTax PND1 / SSO, employee 50 tawi, PY2 minors) | opus-reviewer | tax + money diff (frozen returns, payable clearing) — plan marks Opus; fresh reviewer |
+| 2026-10-18 | SP1c PY3a fix round (1ก year-end blocker, filing fingerprint, OB lock by filed 1ก, SSO minors) | sonnet-implementer (warm, PY3 worker) | same-area follow-up after Opus REJECT; warm re-review after |
+| 2026-10-18 | SP1c PY3b fix (SSO wage base ceiling, v49, fp required) | sonnet-implementer (warm, PY3 worker) | Opus round 2 REJECT on one major; warm re-review after |
+| 2026-10-18 | SP1c GPY consolidated gate (typecheck, lint, unit, build, Playwright --workers=1) | haiku-gate-runner | Tier 3 run-and-report |
+| 2026-10-18 | SP1c CI1: CI-only e2e reds (screens walk ERR_ABORTED/timeout, ti-loop F4 axe contrast) | sonnet-implementer (fresh) | blocks PR #14 merge; different area from payroll worker |
+| 2026-10-18 | SP1c RP1 implement (P&L, balance sheet, GL, dimension columns, comparatives) | sonnet-implementer (fresh) | default implementer; Opus review after (financial statements) |
+| 2026-10-18 | SP1c RP1 review (P&L, BS, GL, dimension columns, comparatives) | opus-reviewer | financial statements tie-outs; fresh reviewer |
+| 2026-10-18 | SP1c RP1a fix round (partyId on posted lines, honest tie-outs, TB dimension drill) | sonnet-implementer (warm, RP1 worker) | Opus REJECT on M1; warm re-review after |
+| 2026-10-18 | SP1c RP2 implement (AR/AP aging, statements, summaries, outstanding PO, asset register tab) | sonnet-implementer (fresh) | new area (RP1 worker context large); Opus review after |
+| 2026-10-18 | SP1c RP2 review (aging as-of, tie-outs by partyId, statements, summaries, PO, asset register) | opus-reviewer | money reports with GL tie-outs; fresh reviewer |
+| 2026-10-18 | SP1c RP2a design (item-tagged AR/AP control lines, journal-derived as-of aging) | opus-designer | posting-core change after Opus REJECT (B1/M1/M2); footgun zone -> Opus design, Sonnet implements |
+| 2026-10-18 | SP1c RP2a implement (from task-RP2a-design.md) | sonnet-implementer (fresh) | spec airtight, Opus-designed; RP2 worker context too large to stay warm; Opus re-review after |
+| 2026-10-18 | SP1c RP3 implement (number gaps, audit-log viewer, reopen history; RP2 minors) | sonnet-implementer (fresh) | new area; Opus review after (audit/compliance) |
+| 2026-10-18 | SP1c RP3 review (number gaps, audit viewer, append-only, reopen history) | opus-reviewer | audit/compliance diff; fresh reviewer |
+| 2026-10-18 | SP1c RP3a fix round (audit time clamp removed, malformed numbers, table focus scope, dated tax rate) | sonnet-implementer (warm, RP3 worker) | Opus REJECT (B1 falsified audit times); warm re-review after |
+| 2026-10-18 | SP1c RP3b fix (same-date rate change replaces; month-mismatched numbers) | sonnet-implementer (warm, RP3 worker) | Opus round 2 REJECT on two majors |
+| 2026-10-18 | SP1c GRP consolidated gate (typecheck, lint, unit, build, Playwright --workers=1) | haiku-gate-runner | Tier 3 run-and-report |
+| 2026-10-18 | SP1c ST1 implement (company settings, users, roles) | sonnet-implementer (fresh) | default implementer; Opus review after (auth/permissions) |
+| 2026-10-18 | SP1c ST1 review (company settings, users, roles) | opus-reviewer | auth/permissions + identity snapshot; fresh reviewer |
+| 2026-10-18 | SP1c ST1a fix round (role edit last-admin, pending invites, payslip/50 tawi frozen seller, corrections effective perms) | sonnet-implementer (warm, ST1 worker) | Opus REJECT (B1 last admin via role edit); warm re-review after |
+| 2026-10-18 | SP1c ST1b (rest of ST1a after the cap stop) | sonnet-implementer (warm, ST1 worker) | same area; Opus re-review of ST1a+ST1b together |
+| 2026-10-18 | SP1c ST2 implement (posting rules, preview, dimensions + account rules, expense categories; ST1 carries) | sonnet-implementer (fresh) | new area (ST1 worker context large); Opus review after (ledger rules) |
+| 2026-10-18 | SP1c ST2 review (posting rules, preview, dimensions, account rules, expense categories) | opus-reviewer | ledger rules / money; fresh reviewer, read-only on commit a9668d8 |
+| 2026-10-18 | SP1c ST2a (ST1 carries r2-m1/m3/m4, reconcile dims from master, item-form categories) | sonnet-implementer (fresh) | ST2 worker stopped at cap; its context 466k — fresh is cheaper; parallel with read-only review |
+| 2026-10-18 | SP1c ST2b fix round (control roles default-only, control account per role, schedules/asset register read stored posting, note tags, per-line revise) | sonnet-implementer (warm, ST2a worker) | Opus REJECT ST2 (B1-B4); warm Opus re-review after |
+| 2026-10-18 | SP1c ST2 round-2 review (ST2a + ST2b) | opus-reviewer (warm, ST2 reviewer) | re-check B1-B4 / M1-M3 + postedDebit amount heuristic |
+| 2026-10-18 | SP1c ST2c fix round (postedAccount frozen per line, no accessor in state) | sonnet-implementer (warm, ST2a worker) | Opus round-2 REJECT (N1 amount guess, N2 toolbar role persisted) |
+| 2026-10-19 | SP1c ST2 round-3 review (ST2c) | opus-reviewer (warm, ST2 reviewer) | postedAccount freeze + N2 |
+| 2026-10-19 | SP1c ST2e (correction plan sameBody uses sameLines) | sonnet-implementer (warm) | Opus R4 APPROVE minor |
+| 2026-10-19 | SP1c ST3 implement (tax / numbering / approvals + policy + tolerance snapshots) | sonnet-implementer (fresh) | new area; Opus review after (numbering / approvals) |
+| 2026-10-19 | SP1c ST3 review (numbering frozen format, approval / tolerance snapshots, WHT) | opus-reviewer (fresh) | numbering / approvals / tax compliance |
+| 2026-10-19 | SP1c ST3a fix round (WHT row in use, one scope per year + unambiguous parse, stricter revise approval, per-settlement tolerance) | sonnet-implementer (warm, ST3 worker) | Opus REJECT ST3 (B1, M1, M2) |
+| 2026-10-19 | SP1c ST3 round-2 review (ST3a) | opus-reviewer (warm, ST3 reviewer) | re-check B1 / M1 / M2 / m1 |
+| 2026-10-19 | SP1c ST4 implement (templates + seller / logo / signature / stamp frozen at issue on every paper) | sonnet-implementer (fresh) | new area; parallel with read-only review; Opus review after (freeze rule) |
+| 2026-10-19 | SP1c ST3b (WHT row in use by frozen rate; numbering existing-number ambiguity) | sonnet-implementer (warm, ST3 worker) | Opus r2 REJECT R2-B1; parallel with ST4 (disjoint files, no e2e) |
+| 2026-10-19 | SP1c ST4 review (templates + paper snapshot at issue) | opus-reviewer (fresh) | freeze rule on papers |
+| 2026-10-19 | SP1c ST4a fix round (signature only on issuer line, stamp never on counterparty line, issueLook invariant, PR labels, stamp independent, 50 tawi actor) | sonnet-implementer (warm, ST4 worker) | Opus REJECT ST4 (M1) |
+| 2026-10-19 | SP1c GST consolidated gate (typecheck, lint, unit, build, Playwright --workers=1) | haiku-gate-runner | Tier 3 run-and-report |
+| 2026-10-19 | SP1c flaky templates e2e (CI run 39180806907) | sonnet-implementer (fresh) | root-cause a flaky test in new ST4 code before merge |
+| 2026-10-26 | SP1c HC1 implement (axe settle + role-aware Home, inbox, alerts, KPIs) | sonnet-implementer (fresh) | new group; Opus review after (approval actions, KPI identities) |
+| 2026-10-26 | SP1c HC1 review (KPI identities, approval inbox, role-aware sections, axe settle) | opus-reviewer (fresh) | approval actions + money figures |
+| 2026-10-26 | SP1c HC1a fix round (tile gates, agent digest, agent rows, cash COA, deadlines, axe bound) | sonnet-implementer (warm, HC1 worker) | Opus REJECT HC1 |
+| 2026-10-26 | SP1c HC2 implement (API keys, OAuth, agent policy, frozen agent review reports) | sonnet-implementer (fresh) | new area; Opus review after (auth / secrets / agent limits) |
+| 2026-10-26 | SP1c HC2 review (secrets, scopes, agent policy, frozen review reports) | opus-reviewer (fresh) | auth / secrets / agent limits |
+| 2026-10-26 | SP1c HC2a fix round (agent limits, report bound to version, member-owned keys / consent, activity link, check gaps) | sonnet-implementer (warm, HC2 worker) | Opus REJECT HC2 |
+| 2026-10-26 | SP1c HC2b fix round (agent allowlist choke point, issue gate expiry + current policy, owner-only rotate, own drafts only) | sonnet-implementer (warm, HC2 worker) | Opus r2 REJECT HC2 |
+| 2026-10-26 | SP1c HC2c (unlisted types Off, agent create refused when Off; docs-write passes the real actor) | sonnet-implementer (warm, HC2 worker) | Opus r3 REJECT B1 |
+| 2026-10-26 | SP1c HC3 implement (login, TOTP, onboarding, session expiry, profile, public link) | sonnet-implementer (fresh) | new area; Opus review after (auth / public links) |
+| 2026-10-26 | SP1c HC3 review (credentials, public links, onboarding, session expiry) | opus-reviewer (fresh) | auth / public links |
+| 2026-10-26 | SP1c GHC parity checklist (docs only) | sonnet-implementer (fresh) | read-heavy audit, parallel with read-only review |
+| 2026-10-26 | SP1c HC3a fix round (anchored session gate, extend / relogin states, public links counterparty types + type check, minors) | sonnet-implementer (warm, HC3 worker) | Opus REJECT HC3 |
+| 2026-10-26 | SP1c GHC consolidated gate | haiku-gate-runner | Tier 3 run-and-report |
+| 2026-10-27 | SP1c CI axe failures root cause (payroll run new contrast, outstanding PO title) | sonnet-implementer (fresh, systematic-debugging) | recurring CI-only failures block PR #17 merge |
+| 2026-10-27 | Next.js 16.4.0 → 16.4.1 security upgrade (3 advisories) | sonnet-implementer (fresh) | Ham approved 2026-10-26; full gate |
+| 2026-10-27 | SP2 master plan + SP3 platform spec (contract freeze) | opus-designer | Ham: start with SP3 / SP4.1 / SP4.2 (not SP-R blocked); contract + task list depth; footgun design (schema, RLS, auth) |
+| 2026-10-27 | SP3 task P0 (freeze platform contract + set-password mock) | sonnet-implementer (fresh) | worktree T2-sp3; parallel with docs-only designer |
+| 2026-10-27 | SP4.1 ledger + SP4.2 masters/documents specs | opus-designer | footgun design (posting kernel, schema, document engine); docs only |
