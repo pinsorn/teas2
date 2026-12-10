@@ -415,7 +415,7 @@ direct `DateTime.Now` / `UtcNow` / `Today` is banned by an analyzer. TEAS 1 evid
 
 VAT rates, WHT types and rates, PIT bands and deductions, SSO rate and ceiling, CIT bands, SME and VAT thresholds
 are **effective-dated data**, seeded by the migrator from versioned files with source citations. Changes are
-audited and permission-gated (Ham 2026-05-30: admins do not invent rules). No literals in code.
+audited and permission-gated (Ham 2026-05-30: admins do not invent rules). No literals in code. A treaty rate below the WHT type's rate is per-payment data with treaty and residence evidence attached, not tax reference data ([ADR-0010](../adr/0010-wht-ewht-payer-borne-treaty-rate.md)).
 
 ### 6.7 Statutory forms and exports
 
@@ -476,7 +476,7 @@ template — not copying a service. TEAS 1 evidence: the lifecycle was re-implem
 | FA, DP | edit / delete | revision (L) | reverse run (DP) / cancel (FA) | dispose, write-off |
 | PR | edit / delete | revision (L); payslips regenerated | yes | — |
 | OB | edit / delete | revision (L) | reverse the batch | — |
-| WT | n/a (system) | follows its PV / PR | follows its PV / PR | reprint |
+| WT | n/a (system) | follows its PV / PR / netting document (unless the netting runs through a PV) | follows its PV / PR / netting document (unless the netting runs through a PV) | reprint |
 
 ### 7.5 Locks — always shown, always with an exit
 
