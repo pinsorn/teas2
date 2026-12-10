@@ -168,7 +168,7 @@
     {
       "path": "outputs.journal[0].lines[3].credit",
       "value": 1239.17,
-      "formula": "PIT withheld on E-001 = 1,239.17 (Ham 2026-12-10 allowance rule): annual estimate = 45,000.00 × 12 periods (full-year employee, January run, no year-to-date) = 540,000.00; less 50% expenses capped at 100,000 = 100,000.00; less personal allowance 60,000.00 (ม.47(1)(ก)); less the employee's SSO 525 × 12 periods (this month's 3% contribution held constant over the periods left, README projection rule) = 6,300.00 (ม.47(1)(ฌ); Ham 2026-12-10 §11); no other allowance; taxable = 540,000.00 − 100,000.00 − 60,000.00 − 6,300.00 = 373,700.00; tax (ม.48(1) scale) = first 150,000.00 exempt + 150,000.00 × 5% = 7,500.00 + 73,700.00 × 10% = 7,370.00 = 14,870.00; ÷ 12 = 1239.1667 → 1,239.17 per month",
+      "formula": "PIT withheld on E-001 = 1,239.17 (Ham 2026-12-10 allowance rule): annual estimate = 45,000.00 × 12 periods (full-year employee, January run, no year-to-date) = 540,000.00; less 50% expenses capped at 100,000 = 100,000.00; less personal allowance 60,000.00 (ม.47(1)(ก)); less the employee's SSO 525 × 12 periods (this month's 3% contribution held constant over the periods left; Ham 2026-12-10, HAM-RULINGS §12) = 6,300.00 (ม.47(1)(ฌ); Ham 2026-12-10 §11); no other allowance; taxable = 540,000.00 − 100,000.00 − 60,000.00 − 6,300.00 = 373,700.00; tax (ม.48(1) scale) = first 150,000.00 exempt + 150,000.00 × 5% = 7,500.00 + 73,700.00 × 10% = 7,370.00 = 14,870.00; ÷ 12 = 1239.1667 → 1,239.17 per month",
       "source": "ม.50(1), ม.48(1), ม.42(8) ประมวลรัษฎากร; ป.96/2543 ข้อ 1; ม.47(1)(ก); ม.47(1)(ฌ) (employee SSO paid); R-13; item 57 (Ham 2026-12-08 round 2); Ham 2026-12-10 (HAM-RULINGS-2026-12.md §11: personal 60,000, expense 50% capped at 100,000 and the employee's SSO contributions; the rest of the allowance set stays out, item 54 open)"
     },
     {
@@ -368,7 +368,7 @@
   "notes": [
     "Fresh payroll company (vat key); the step names wageMonth 2026-01 and no payDate, so the run is in January 2026 (README payroll run month rule). The day within January is not given: the month's last day (2026-01-31) is assumed for the run and journal dates and as the pay date.",
     "E-001 hired day 1 and E-002 day 2 of January 2026 (31 days; E-002 prorated 30/31). PIT uses the personal allowance 60,000, the 50% expense deduction capped at 100,000 and the employee's SSO contributions (ม.47(1)(ฌ); Ham 2026-12-10, HAM-RULINGS §11); the rest of the allowance set stays out (item 54 open). E-001 1,239.17 per month; E-002 0.",
-    "The annual SSO deduction follows the README projection rule (the month's values held constant over the periods left): E-001 525 × 12 = 6,300 (3% relief month). Whether the known 5% rate from June 2026 enters the projection (525 × 5 + 875 × 7 = 8,750 would give 1,218.75) is not decided by the rule: gap noted in the README and raised with Ham; the interim projection is kept.",
+    "The annual SSO deduction holds the current month's contribution constant over the periods left, like the pay (Ham 2026-12-10, HAM-RULINGS §12): E-001 525 × 12 = 6,300 (3% relief month); the known 5% rate from June 2026 does not enter the projection.",
     "The SSO side: 3% relief, whole baht per person (item 56, D-13-3). No pnd1 output: the scenario captures journal and sso only. Account 2153 is the PIT payable account."
   ]
 }
