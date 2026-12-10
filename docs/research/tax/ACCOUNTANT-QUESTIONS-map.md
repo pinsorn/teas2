@@ -91,6 +91,7 @@ Not every question has a marker; not every marker has a question (see "Excluded"
 | 81 | D-18-2 | ภ.พ.30 file / ยื่นรวม |
 | 82 | D-18-3; `docs/plans/sp1c/07-payroll.md:126`; `frontend/src/mocks/engine/filings/sso.ts:53` | SSO 135-char vs e-Service template |
 | 83 | D-18-4; `docs/plans/sp1c/06-tax.md:55` | new notices; asks what changed in ภ.พ.30 boxes 8/9 (M5 box layout; row 44 holds the progress line) |
+| 84 | HQ-T10-2; fixtures/golden/teas2-expected/S-25.json, S-25b.json | bonus as SSO wage (พ.ร.บ.ประกันสังคม ม.5); fixtures avoid it (bonus earners at the ceiling) |
 
 ## 2. Excluded (not in the accountant file)
 

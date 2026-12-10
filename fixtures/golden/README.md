@@ -136,7 +136,7 @@ Dated 2026-12-10 (orchestrator decision, reported to Ham):
 - **Shape changes from TEAS 1.** `filingDueDate` becomes `dueDates` {base, online, baseHolidayShifted,
   onlineHolidayShifted} (V-13: the base and the e-filing dates are separate values; shifted for weekends only,
   ป.117/2545). A ภ.ง.ด.54 row with no 50 ทวิ has `paymentDate` in place of `certDate` and `certNo` null.
-- **More shape changes (2026-12-10, round 2).** A journal line whose TEAS 2 account is a role with no code yet carries a `role` key and `accountCode` null (S-14, S-28, S-28b, S-29, S-29b, S-31, S-31b; the code is held under SP4.1). `sso.baseDueDate` (S-24, S-24b) is the single base due date of the สปส.1-10 before any holiday shift or e-Payment extension. `refusedSteps` (S-26) lists the steps TEAS 2 refuses, with no posting. S-25 and S-25b capture `sso` so the month total is asserted.
+- **More shape changes (2026-12-10, round 2).** A journal line whose TEAS 2 account is a role with no code yet carries a `role` key and `accountCode` null (S-25, S-25b, S-28, S-28b, S-29, S-29b, S-31, S-31b; the code is held under SP4.1). `sso.baseDueDate` (S-24, S-24b) is the single base due date of the สปส.1-10 before any holiday shift or e-Payment extension. `refusedSteps` (S-26) lists the steps TEAS 2 refuses, with no posting. S-25 and S-25b capture `sso` so the month total is asserted.
 - **Free text is not compared.** `description`, `accountNameTh`, `remark` and pnd30 `warnings` are copied or illustrative (some carry an absolute capture date, such as `ลงวันที่ 10/12/2569`); the comparator ignores them. Every other value is compared unless held.
 - **Interim layout (2026-12-10, round 3; orchestrator decision).** SP4.3–SP4.8 have not designed the entries yet, so a
   file may list journal paths in a top-level `layoutInterim` array. For each listed path the comparator does not
@@ -144,16 +144,16 @@ Dated 2026-12-10 (orchestrator decision, reported to Ham):
   movement per account (Dr − Cr, by `accountCode`, or by `role` where the code is null) over the listed entries, and
   the set of entry dates. The amounts, accounts, dates and derivations are what Task 10 fixes; the layout follows the
   spec when it lands.
-- **Open questions for Ham (2026-12-10).** These ids may be cited as a held item, like a `pending evidence` item:
-  - HQ-T10-1: S-14, what TEAS 2 does with a standalone receipt carrying goods lines (cash sale on delivery / unapplied
-    receipt to CustomerDeposit, SP0 §5.11 / refused, G1).
-  - HQ-T10-2: whether a bonus is SSO wage (พ.ร.บ.ประกันสังคม ม.5 "ค่าจ้าง"); S-25 / S-25b `sso` wage.
-  - HQ-T10-3: S-25 / S-25b do not exercise item 57 (E-001 joins in the run month, so PIT is 0 in both orders); add a
-    full-year employee?
-  - HQ-T10-4: S-31b applies D-14-1's shortfall formula (½ × actual annual tax − ภ.ง.ด.51 tax) literally to an SME;
-    the profit-based reading gives 75,000 / 15,000 instead of 97,500 / 19,500.
+- **Ham answers (2026-12-10).** The run model, the interim layout and the payroll run month are Ham rulings
+  (`docs/research/tax/HAM-RULINGS-2026-12.md` §10). HQ-T10-1: S-14 is a cash sale (input `delivered: true`).
+  HQ-T10-3: S-25 / S-25b run in January 2026 with E-005, a full-year employee (`hiredOn`, an absolute hire date
+  before the tax year); every fixture PIT uses only the personal allowance 60,000 and the expense deduction 50%
+  capped at 100,000 (item 54 stays open; S-22 follows the same rule). HQ-T10-4: every CIT scenario states `sme`; the
+  tax and the ภ.ง.ด.51 surcharge use that status's rates, the shortfall on half the actual net profit. HQ-T10-2
+  (bonus as SSO wage) stays open as accountant question ข้อ 84; it may still be cited as a held item; no asserted
+  value depends on it (the shown SSO wage and the per-run SSO split of S-25 / S-25b are held under it).
 - **Payroll run month.** A `payroll-run` step that names `wageMonth` and no `payDate` runs in that month (S-22 runs
-  in January 2026, dated the last day of the month, 2026-01-31; S-24 / S-24b pay on their `payDate`); the PIT annual estimate counts the periods left from that month.
+  in January 2026, dated the last day of the month, 2026-01-31; S-24 / S-24b pay on their `payDate`); the PIT annual estimate counts the periods left from that month. The bonus `amount` of a `payroll-run` step is paid to each listed employee.
 - **Interim layout, comparison detail (2026-12-10, round 4; orchestrator decision).** For a `layoutInterim` path the
   comparator compares, per account (code, or role where the code is null), the gross debit total and the gross
   credit total over the listed entries, not only the net: S-32's 2152 Cr 100.00 asserts the 1% e-WHT rate, and the

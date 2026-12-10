@@ -20,7 +20,9 @@
         }
       ],
       "totalLossesUsed": 600000.0,
-      "netProfitAfterLosses": 0.0
+      "netProfitAfterLosses": 0.0,
+      "sme": true,
+      "tax": 0.0
     }
   },
   "because": [
@@ -30,7 +32,9 @@
     "D-14-2",
     "item 62",
     "Ham 2026-12-08",
-    "Ham 2026-12-09"
+    "Ham 2026-12-09",
+    "Ham 2026-12-10",
+    "HQ-T10-4"
   ],
   "derivations": [
     {
@@ -68,10 +72,19 @@
       "value": 0.0,
       "formula": "600,000.00 - 600,000.00 = 0.00",
       "source": "Ham 2026-12-08 item 63 (D-14-3 A); Ham 2026-12-09 item 62 (D-14-2); R-14"
+    },
+    {
+      "path": "outputs.citComputation.sme",
+      "value": true,
+      "formula": "scenario input sme true (added by Ham 2026-12-10, HQ-T10-4)",
+      "source": "scenarios.json S-34; Ham 2026-12-10 HQ-T10-4"
+    },
+    {
+      "path": "outputs.citComputation.tax",
+      "value": 0.0,
+      "formula": "SME rates on 0.00 = 0.00",
+      "source": "Ham 2026-12-10 HQ-T10-4; พ.ร.ฎ. 530 ม.6-7; R-14"
     }
   ],
-  "held": [],
-  "notes": [
-    "missing scenario input: no sme flag, so no tax line is captured (profit after losses is 0 at any rate)"
-  ]
+  "held": []
 }

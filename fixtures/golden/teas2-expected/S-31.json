@@ -126,7 +126,9 @@
     "item 61",
     "D-14-1",
     "D-14-4",
-    "Ham 2026-12-08 round 2"
+    "Ham 2026-12-08 round 2",
+    "Ham 2026-12-10",
+    "HQ-T10-4"
   ],
   "derivations": [
     {
@@ -199,13 +201,13 @@
       "path": "outputs.citComputation.underEstimate.shortfallTax",
       "value": 0.0,
       "formula": "not applicable, 0.00",
-      "source": "Ham 2026-12-08 round 2 D-14-1 A; ม.67 ตรี; R-14"
+      "source": "Ham 2026-12-10 HQ-T10-4 (refines D-14-1 A, Ham 2026-12-08 round 2); ม.67 ตรี; ม.67 ทวิ(1); R-14"
     },
     {
       "path": "outputs.citComputation.underEstimate.surcharge20pct",
       "value": 0.0,
       "formula": "0.00",
-      "source": "ม.67 ตรี; Ham 2026-12-08 round 2 D-14-1, D-14-4 B; R-14"
+      "source": "ม.67 ตรี; Ham 2026-12-10 HQ-T10-4; Ham 2026-12-08 round 2 D-14-4 B; R-14"
     },
     {
       "path": "outputs.journal[0].lines[0].role",

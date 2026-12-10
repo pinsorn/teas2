@@ -22,14 +22,19 @@
         }
       ],
       "totalDeductible": 23076.92,
-      "totalAddBack": 76923.08
+      "totalAddBack": 76923.08,
+      "taxableProfit": 576923.08,
+      "sme": true,
+      "tax": 41538.46
     }
   },
   "because": [
     "R-14",
     "item 65",
     "V-02",
-    "Ham 2026-12-08 round 2"
+    "Ham 2026-12-08 round 2",
+    "Ham 2026-12-10",
+    "HQ-T10-4"
   ],
   "derivations": [
     {
@@ -91,10 +96,25 @@
       "value": 76923.08,
       "formula": "sum over 2 group(s) = 76923.08",
       "source": "Ham 2026-12-08 round 2 item 65; ป.52/2537 ข้อ 1-3; R-14; V-02"
+    },
+    {
+      "path": "outputs.citComputation.sme",
+      "value": true,
+      "formula": "scenario input sme true (added by Ham 2026-12-10, HQ-T10-4)",
+      "source": "scenarios.json S-19b; Ham 2026-12-10 HQ-T10-4"
+    },
+    {
+      "path": "outputs.citComputation.taxableProfit",
+      "value": 576923.08,
+      "formula": "600,000.00 - 23,076.92 = 576,923.08 (profit before the donation deduction less the deductible donations)",
+      "source": "Ham 2026-12-08 round 2 item 65; ป.52/2537 ข้อ 1-3; R-14; V-02; Ham 2026-12-10 HQ-T10-4"
+    },
+    {
+      "path": "outputs.citComputation.tax",
+      "value": 41538.46,
+      "formula": "(576,923.08 - 300,000.00) x 15% = 41538.4620 -> 41,538.46 (SME: 0 to 300,000 exempt, 15% to 3,000,000)",
+      "source": "Ham 2026-12-10 HQ-T10-4; พ.ร.ฎ. 530 ม.6-7 as amended by 564, 603; R-14"
     }
   ],
-  "held": [],
-  "notes": [
-    "missing scenario input: no sme flag, so no CIT rate or tax line is captured; only the donation deduction and add-back are"
-  ]
+  "held": []
 }

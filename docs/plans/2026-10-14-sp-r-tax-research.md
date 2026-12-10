@@ -288,8 +288,8 @@ git commit -m "docs(research): record Ham rulings on disputed tax rules"
                 { "op": "receipt-for", "of": "previous" }],
       "capture": ["journal"] },
     { "id": "S-14", "company": "nonvat", "title": "Standalone receipt (TEAS 1 cash-basis path, G1 delta)",
-      "steps": [{ "op": "standalone-receipt", "party": "C-002", "lines": [{ "desc": "ขนมไทยชุดของฝาก", "qty": "40", "unitPrice": "120.00" }] }],
-      "capture": ["journal"], "teas2Delta": "G1: revenue recognised at invoice; TEAS 2 has no cash-basis path" },
+      "steps": [{ "op": "standalone-receipt", "party": "C-002", "delivered": true, "lines": [{ "desc": "ขนมไทยชุดของฝาก", "qty": "40", "unitPrice": "120.00" }] }],
+      "capture": ["journal"], "teas2Delta": "G1 (TEAS 2 has no cash-basis path); HQ-T10-1 (Ham 2026-12-10): a receipt with goods lines for goods already delivered (delivered: true) is a cash sale, revenue at the receipt date; money received in advance uses the deposit document, not a receipt" },
     { "id": "S-15", "company": "vat", "title": "Payroll month: full month + mid-month hire",
       "steps": [{ "op": "payroll-run", "employees": ["E-001", "E-002"] }],
       "capture": ["journal", "pnd1", "sso"] },
@@ -598,6 +598,10 @@ scenario, write the TEAS 2 expected output in the same shape as the TEAS 1 file,
 `G1`–`G4` or `R-NN`.
 
 - [x] **Step 2: Review with a fresh agent** — 2026-12-10: three fresh `opus-reviewer` rounds (REJECT 12 / 9 / 11 blocking), each finding verified and fixed; the round-3 reviewer confirmed its findings closed. Gate: `t10check` 33 files, 62 entries, Dr = Cr, derivations recompute; only S-14 (held whole for HQ-T10-1).
+  Follow-up 2026-12-10 (Ham rulings, `HAM-RULINGS-2026-12.md` §10): HQ-T10-1 / 3 / 4 answered and applied (S-14 asserted
+  as a cash sale; S-25 / S-25b in January 2026 with E-005; S-22 PIT asserted; `sme` on every CIT scenario, S-31b
+  75,000 / 15,000); HQ-T10-2 stays open as accountant question ข้อ 84. Reviewed (warm round-3 reviewer, APPROVE);
+  `t10check` problems 0.
 
 Dispatch `opus-reviewer`: "Check every file in `fixtures/golden/teas2-expected/` against the cited research note and
 SP0 §6.5. Dr = Cr per entry; VAT and WHT arithmetic; dates and forms. Report mismatches; do not edit." Fix what it
