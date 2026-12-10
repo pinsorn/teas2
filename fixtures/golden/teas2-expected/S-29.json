@@ -1,0 +1,631 @@
+{
+  "scenario": "S-29",
+  "basis": "computed",
+  "outputs": {
+    "journal": [
+      {
+        "description": "Vendor advance (consideration)",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "postingDate": "D+0",
+        "reference": "{PV}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "role": "VendorPrepayment",
+            "accountCode": null,
+            "accountNameTh": null,
+            "businessUnitId": null,
+            "debit": 4000,
+            "credit": 0,
+            "description": "Vendor prepayment",
+            "reference": null
+          },
+          {
+            "lineNo": 2,
+            "accountCode": "2152",
+            "accountNameTh": "ภาษีหัก ณ ที่จ่ายค้างจ่าย",
+            "businessUnitId": null,
+            "debit": 0,
+            "credit": 120,
+            "description": "WHT payable (advance)",
+            "reference": null
+          },
+          {
+            "lineNo": 3,
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "debit": 0,
+            "credit": 3880,
+            "description": "Cash/Bank (advance)",
+            "reference": null
+          }
+        ],
+        "totalDebit": 4000,
+        "totalCredit": 4000
+      },
+      {
+        "description": "VI {VI}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#2",
+        "postingDate": "D+0",
+        "reference": "{VI}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "accountCode": "5200",
+            "accountNameTh": "ค่าใช้จ่ายค่าบริการ",
+            "businessUnitId": null,
+            "debit": 10000,
+            "credit": 0,
+            "description": "ค่าจ้างออกแบบภาพประกอบ",
+            "reference": null
+          },
+          {
+            "lineNo": 2,
+            "accountCode": "2110",
+            "accountNameTh": "เจ้าหนี้การค้า",
+            "businessUnitId": null,
+            "debit": 0,
+            "credit": 10000,
+            "description": "AP {VI}#1 (นางสาวมาลี ศรีสุข)",
+            "reference": null
+          }
+        ],
+        "totalDebit": 10000,
+        "totalCredit": 10000
+      },
+      {
+        "description": "Advance applied to {VI}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#3",
+        "postingDate": "D+0",
+        "reference": "{VI}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "accountCode": "2110",
+            "accountNameTh": "เจ้าหนี้การค้า",
+            "businessUnitId": null,
+            "debit": 4000,
+            "credit": 0,
+            "description": "AP settle VI via advance",
+            "reference": null
+          },
+          {
+            "lineNo": 2,
+            "role": "VendorPrepayment",
+            "accountCode": null,
+            "accountNameTh": null,
+            "businessUnitId": null,
+            "debit": 0,
+            "credit": 4000,
+            "description": "Vendor prepayment applied",
+            "reference": null
+          }
+        ],
+        "totalDebit": 4000,
+        "totalCredit": 4000
+      },
+      {
+        "description": "PV {PV}#2",
+        "docDate": "D+0",
+        "docNo": "{JV}#4",
+        "postingDate": "D+0",
+        "reference": "{PV}#2",
+        "reversalOfId": null,
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "accountCode": "2110",
+            "accountNameTh": "เจ้าหนี้การค้า",
+            "businessUnitId": null,
+            "debit": 6000,
+            "credit": 0,
+            "description": "AP settle VI via {PV}#1",
+            "reference": null
+          },
+          {
+            "lineNo": 2,
+            "accountCode": "2152",
+            "accountNameTh": "ภาษีหัก ณ ที่จ่ายค้างจ่าย",
+            "businessUnitId": null,
+            "debit": 0,
+            "credit": 180,
+            "description": "WHT payable {PV}#1",
+            "reference": null
+          },
+          {
+            "lineNo": 3,
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "debit": 0,
+            "credit": 5820,
+            "description": "Cash/Bank {PV}#1",
+            "reference": null
+          }
+        ],
+        "totalDebit": 6000,
+        "totalCredit": 6000
+      }
+    ],
+    "wht-certificate": [
+      {
+        "certDate": "D+0",
+        "docNo": "{WT}#1",
+        "formType": "Pnd3",
+        "incomeAmount": 4000,
+        "incomeDescription": "ค่าบริการ (บุคคลธรรมดา)",
+        "incomeTypeCode": "8",
+        "issuedAt": "D+0",
+        "payeeAddress": "",
+        "payeeName": "นางสาวมาลี ศรีสุข",
+        "payeeTaxId": "1102003456781",
+        "payeeType": "Individual",
+        "payerAddress": "88/12 ถนนประดิพัทธ์ แขวงพญาไท เขตพญาไท กรุงเทพมหานคร 10400",
+        "payerBranchCode": "00000",
+        "payerName": "บริษัท มะลิวัลย์ ดีไซน์ เวิร์คส์ จำกัด",
+        "payerTaxId": "0105569012345",
+        "status": "Posted",
+        "whtAmount": 120,
+        "whtCondition": 1,
+        "whtRate": 0.03
+      },
+      {
+        "certDate": "D+0",
+        "docNo": "{WT}#2",
+        "formType": "Pnd3",
+        "incomeAmount": 6000,
+        "incomeDescription": "ค่าบริการ (บุคคลธรรมดา)",
+        "incomeTypeCode": "8",
+        "issuedAt": "D+0",
+        "payeeAddress": "",
+        "payeeName": "นางสาวมาลี ศรีสุข",
+        "payeeTaxId": "1102003456781",
+        "payeeType": "Individual",
+        "payerAddress": "88/12 ถนนประดิพัทธ์ แขวงพญาไท เขตพญาไท กรุงเทพมหานคร 10400",
+        "payerBranchCode": "00000",
+        "payerName": "บริษัท มะลิวัลย์ ดีไซน์ เวิร์คส์ จำกัด",
+        "payerTaxId": "0105569012345",
+        "status": "Posted",
+        "whtAmount": 180,
+        "whtCondition": 1,
+        "whtRate": 0.03
+      }
+    ]
+  },
+  "because": [
+    "ADR-0012 decision 2",
+    "P-11",
+    "R-06",
+    "ADR-0010",
+    "Ham 2026-12-08 round 2"
+  ],
+  "derivations": [
+    {
+      "path": "outputs.journal[0].lines[0].debit",
+      "value": 4000,
+      "formula": "scenario step 1: advance 4,000.00",
+      "source": "scenarios.json (scenario input)"
+    },
+    {
+      "path": "outputs.journal[0].lines[0].role",
+      "value": "VendorPrepayment",
+      "formula": "amount goes to the VendorPrepayment role (no TEAS 1 account)",
+      "source": "SP0 §5.5, §5.11; ADR-0012"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].credit",
+      "value": 120,
+      "formula": "4,000.00 × 3% = 120.00",
+      "source": "ADR-0012 decision 2 (illustration: service 10,000.00 at 3%); R-06; ป.73/2541 ข้อ 1; ประมวลรัษฎากร ม.3 เตรส; ท.ป.4/2528; กฎกระทรวง 144; R-06"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].accountCode",
+      "value": "2152",
+      "formula": "role WhtPayable -> 2152 ภาษีหัก ณ ที่จ่ายค้างจ่าย (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[0].lines[2].credit",
+      "value": 3880,
+      "formula": "4,000.00 − 120.00 = 3,880.00",
+      "source": "ADR-0012 decision 2 (illustration: service 10,000.00 at 3%); R-06; ป.73/2541 ข้อ 1"
+    },
+    {
+      "path": "outputs.journal[0].lines[2].accountCode",
+      "value": "1110",
+      "formula": "role Cash -> 1110 เงินสด (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[0].docDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[0].postingDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[0].totalDebit",
+      "value": 4000,
+      "formula": "Σ debits = 4,000.00 = 4,000.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[0].totalCredit",
+      "value": 4000,
+      "formula": "Σ credits = 120.00 + 3,880.00 = 4,000.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[1].lines[0].debit",
+      "value": 10000,
+      "formula": "scenario step 2: amount 10,000.00, VAT 0%",
+      "source": "scenarios.json (scenario input)"
+    },
+    {
+      "path": "outputs.journal[1].lines[0].accountCode",
+      "value": "5200",
+      "formula": "role Expense (service) -> 5200 ค่าใช้จ่ายค่าบริการ (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[1].lines[1].credit",
+      "value": 10000,
+      "formula": "AP = invoice amount 10,000.00",
+      "source": "scenarios.json (scenario input)"
+    },
+    {
+      "path": "outputs.journal[1].lines[1].accountCode",
+      "value": "2110",
+      "formula": "role AP -> 2110 เจ้าหนี้การค้า (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[1].docDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[1].postingDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[1].totalDebit",
+      "value": 10000,
+      "formula": "Σ debits = 10,000.00 = 10,000.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[1].totalCredit",
+      "value": 10000,
+      "formula": "Σ credits = 10,000.00 = 10,000.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[2].lines[0].debit",
+      "value": 4000,
+      "formula": "advance applied: 4,000.00 (not withheld again)",
+      "source": "ADR-0012 decision 2 (illustration: service 10,000.00 at 3%); R-06; ป.73/2541 ข้อ 1"
+    },
+    {
+      "path": "outputs.journal[2].lines[0].accountCode",
+      "value": "2110",
+      "formula": "role AP -> 2110 เจ้าหนี้การค้า (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[2].lines[1].credit",
+      "value": 4000,
+      "formula": "prepayment cleared exactly: 4,000.00",
+      "source": "ADR-0012 decision 2 (illustration: service 10,000.00 at 3%); R-06; ป.73/2541 ข้อ 1"
+    },
+    {
+      "path": "outputs.journal[2].lines[1].role",
+      "value": "VendorPrepayment",
+      "formula": "amount goes to the VendorPrepayment role (no TEAS 1 account)",
+      "source": "SP0 §5.5, §5.11; ADR-0012"
+    },
+    {
+      "path": "outputs.journal[2].docDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[2].postingDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[2].totalDebit",
+      "value": 4000,
+      "formula": "Σ debits = 4,000.00 = 4,000.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[2].totalCredit",
+      "value": 4000,
+      "formula": "Σ credits = 4,000.00 = 4,000.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[3].lines[0].debit",
+      "value": 6000,
+      "formula": "10,000.00 − 4,000.00 = 6,000.00 (AP clears exactly)",
+      "source": "ADR-0012 decision 2 (illustration: service 10,000.00 at 3%); R-06; ป.73/2541 ข้อ 1"
+    },
+    {
+      "path": "outputs.journal[3].lines[0].accountCode",
+      "value": "2110",
+      "formula": "role AP -> 2110 เจ้าหนี้การค้า (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[3].lines[1].credit",
+      "value": 180,
+      "formula": "6,000.00 × 3% = 180.00",
+      "source": "ADR-0012 decision 2 (illustration: service 10,000.00 at 3%); R-06; ป.73/2541 ข้อ 1; ประมวลรัษฎากร ม.3 เตรส; ท.ป.4/2528; กฎกระทรวง 144; R-06"
+    },
+    {
+      "path": "outputs.journal[3].lines[1].accountCode",
+      "value": "2152",
+      "formula": "role WhtPayable -> 2152 ภาษีหัก ณ ที่จ่ายค้างจ่าย (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[3].lines[2].credit",
+      "value": 5820,
+      "formula": "6,000.00 − 180.00 = 5,820.00",
+      "source": "ADR-0012 decision 2 (illustration: service 10,000.00 at 3%); R-06; ป.73/2541 ข้อ 1"
+    },
+    {
+      "path": "outputs.journal[3].lines[2].accountCode",
+      "value": "1110",
+      "formula": "role Cash -> 1110 เงินสด (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[3].docDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[3].postingDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[3].totalDebit",
+      "value": 6000,
+      "formula": "Σ debits = 6,000.00 = 6,000.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[3].totalCredit",
+      "value": 6000,
+      "formula": "Σ credits = 180.00 + 5,820.00 = 6,000.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.wht-certificate[0].payerBranchCode",
+      "value": "00000",
+      "formula": "payer is the head office of company key vat: branch code 00000",
+      "source": "frontend/src/mocks/fixtures/companies.json (key vat)"
+    },
+    {
+      "path": "outputs.wht-certificate[0].certDate",
+      "value": "D+0",
+      "formula": "issued immediately at the withholding, on the payment date D+0",
+      "source": "ประมวลรัษฎากร ม.50 ทวิ(1); R-06"
+    },
+    {
+      "path": "outputs.wht-certificate[0].issuedAt",
+      "value": "D+0",
+      "formula": "same as certDate D+0",
+      "source": "ประมวลรัษฎากร ม.50 ทวิ(1); R-06"
+    },
+    {
+      "path": "outputs.wht-certificate[0].payeeType",
+      "value": "Individual",
+      "formula": "payee is an individual (a natural person)",
+      "source": "scenario party record; R-06 (routing by payee type)"
+    },
+    {
+      "path": "outputs.wht-certificate[0].formType",
+      "value": "Pnd3",
+      "formula": "individual payee 40(5)-(8) -> ภ.ง.ด.3",
+      "source": "R-06 (routing by payee type); ประมวลรัษฎากร ม.50, 52"
+    },
+    {
+      "path": "outputs.wht-certificate[0].incomeTypeCode",
+      "value": "8",
+      "formula": "hire of work / services = ม.40(8) -> code \"8\" as in the TEAS 1 capture",
+      "source": "ประมวลรัษฎากร ม.40(8); TEAS 1 capture S-08, S-09"
+    },
+    {
+      "path": "outputs.wht-certificate[0].incomeAmount",
+      "value": 4000,
+      "formula": "4,000.00 = 4,000.00 (advance)",
+      "source": "ท.ป.4/2528 (rate on the amount before VAT); R-06; ADR-0012"
+    },
+    {
+      "path": "outputs.wht-certificate[0].whtAmount",
+      "value": 120,
+      "formula": "4,000.00 × 3% = 120.00",
+      "source": "ประมวลรัษฎากร ม.3 เตรส; ท.ป.4/2528; กฎกระทรวง 144; R-06"
+    },
+    {
+      "path": "outputs.wht-certificate[0].whtRate",
+      "value": 0.03,
+      "formula": "service WHT 3%",
+      "source": "ประมวลรัษฎากร ม.3 เตรส; ท.ป.4/2528; กฎกระทรวง 144; R-06"
+    },
+    {
+      "path": "outputs.wht-certificate[0].whtCondition",
+      "value": 1,
+      "formula": "condition 1 = withheld from the payee (deduct); TEAS 1 code as in S-08",
+      "source": "ADR-0010 decision 2 (mode per payment); R-06; TEAS 1 capture S-08"
+    },
+    {
+      "path": "outputs.wht-certificate[1].payerBranchCode",
+      "value": "00000",
+      "formula": "payer is the head office of company key vat: branch code 00000",
+      "source": "frontend/src/mocks/fixtures/companies.json (key vat)"
+    },
+    {
+      "path": "outputs.wht-certificate[1].certDate",
+      "value": "D+0",
+      "formula": "issued immediately at the withholding, on the payment date D+0",
+      "source": "ประมวลรัษฎากร ม.50 ทวิ(1); R-06"
+    },
+    {
+      "path": "outputs.wht-certificate[1].issuedAt",
+      "value": "D+0",
+      "formula": "same as certDate D+0",
+      "source": "ประมวลรัษฎากร ม.50 ทวิ(1); R-06"
+    },
+    {
+      "path": "outputs.wht-certificate[1].payeeType",
+      "value": "Individual",
+      "formula": "payee is an individual (a natural person)",
+      "source": "scenario party record; R-06 (routing by payee type)"
+    },
+    {
+      "path": "outputs.wht-certificate[1].formType",
+      "value": "Pnd3",
+      "formula": "individual payee 40(5)-(8) -> ภ.ง.ด.3",
+      "source": "R-06 (routing by payee type); ประมวลรัษฎากร ม.50, 52"
+    },
+    {
+      "path": "outputs.wht-certificate[1].incomeTypeCode",
+      "value": "8",
+      "formula": "hire of work / services = ม.40(8) -> code \"8\" as in the TEAS 1 capture",
+      "source": "ประมวลรัษฎากร ม.40(8); TEAS 1 capture S-08, S-09"
+    },
+    {
+      "path": "outputs.wht-certificate[1].incomeAmount",
+      "value": 6000,
+      "formula": "10,000.00 − 4,000.00 = 6,000.00",
+      "source": "ท.ป.4/2528 (rate on the amount before VAT); R-06; ADR-0012"
+    },
+    {
+      "path": "outputs.wht-certificate[1].whtAmount",
+      "value": 180,
+      "formula": "6,000.00 × 3% = 180.00",
+      "source": "ประมวลรัษฎากร ม.3 เตรส; ท.ป.4/2528; กฎกระทรวง 144; R-06"
+    },
+    {
+      "path": "outputs.wht-certificate[1].whtRate",
+      "value": 0.03,
+      "formula": "service WHT 3%",
+      "source": "ประมวลรัษฎากร ม.3 เตรส; ท.ป.4/2528; กฎกระทรวง 144; R-06"
+    },
+    {
+      "path": "outputs.wht-certificate[1].whtCondition",
+      "value": 1,
+      "formula": "condition 1 = withheld from the payee (deduct); TEAS 1 code as in S-08",
+      "source": "ADR-0010 decision 2 (mode per payment); R-06; TEAS 1 capture S-08"
+    },
+    {
+      "path": "outputs.wht-certificate",
+      "value": [
+        {
+          "certDate": "D+0",
+          "docNo": "{WT}#1",
+          "formType": "Pnd3",
+          "incomeAmount": 4000,
+          "incomeDescription": "ค่าบริการ (บุคคลธรรมดา)",
+          "incomeTypeCode": "8",
+          "issuedAt": "D+0",
+          "payeeAddress": "",
+          "payeeName": "นางสาวมาลี ศรีสุข",
+          "payeeTaxId": "1102003456781",
+          "payeeType": "Individual",
+          "payerAddress": "88/12 ถนนประดิพัทธ์ แขวงพญาไท เขตพญาไท กรุงเทพมหานคร 10400",
+          "payerBranchCode": "00000",
+          "payerName": "บริษัท มะลิวัลย์ ดีไซน์ เวิร์คส์ จำกัด",
+          "payerTaxId": "0105569012345",
+          "status": "Posted",
+          "whtAmount": 120,
+          "whtCondition": 1,
+          "whtRate": 0.03
+        },
+        {
+          "certDate": "D+0",
+          "docNo": "{WT}#2",
+          "formType": "Pnd3",
+          "incomeAmount": 6000,
+          "incomeDescription": "ค่าบริการ (บุคคลธรรมดา)",
+          "incomeTypeCode": "8",
+          "issuedAt": "D+0",
+          "payeeAddress": "",
+          "payeeName": "นางสาวมาลี ศรีสุข",
+          "payeeTaxId": "1102003456781",
+          "payeeType": "Individual",
+          "payerAddress": "88/12 ถนนประดิพัทธ์ แขวงพญาไท เขตพญาไท กรุงเทพมหานคร 10400",
+          "payerBranchCode": "00000",
+          "payerName": "บริษัท มะลิวัลย์ ดีไซน์ เวิร์คส์ จำกัด",
+          "payerTaxId": "0105569012345",
+          "status": "Posted",
+          "whtAmount": 180,
+          "whtCondition": 1,
+          "whtRate": 0.03
+        }
+      ],
+      "formula": "120.00 + 180.00 = 300.00 (equals 3% of the full consideration 10,000.00): one WT per payment, the applied advance is not withheld again",
+      "source": "ADR-0012 decision 2 (illustration: service 10,000.00 at 3%); R-06; ป.73/2541 ข้อ 1"
+    },
+    {
+      "path": "outputs.journal[0].reference",
+      "value": "{PV}#1",
+      "formula": "the advance is an unapplied payment = a PV to VendorPrepayment: first PV {PV}#1",
+      "source": "SP0 §5.11 (unapplied payment); §3.1 (PV)"
+    },
+    {
+      "path": "outputs.journal[3].reference",
+      "value": "{PV}#2",
+      "formula": "the final payment is the second PV: {PV}#2; its WT {WT}#2 follows it",
+      "source": "SP0 §3.1 (a WT follows its PV); §5.11"
+    }
+  ],
+  "held": [
+    {
+      "path": "outputs.journal[0].lines[0].accountCode",
+      "item": "SP4.1 chart spec",
+      "note": "code of the CustomerDeposit / VendorPrepayment role is not fixed by SP0 §5.5 or any ADR"
+    },
+    {
+      "path": "outputs.journal[2].lines[1].accountCode",
+      "item": "SP4.1 chart spec",
+      "note": "code of the CustomerDeposit / VendorPrepayment role is not fixed by SP0 §5.5 or any ADR"
+    }
+  ],
+  "notes": "Whether the VI posting and the advance application are one or two journal entries is the SP4.5 spec's (ADR-0012 lists them together); shown as two, amounts asserted: Dr 2110 4,000.00 / Cr VendorPrepayment 4,000.00 (ADR-0012 consequences).",
+  "layoutInterim": [
+    "outputs.journal"
+  ],
+  "layoutGross": [
+    "VendorPrepayment"
+  ]
+}

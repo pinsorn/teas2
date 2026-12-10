@@ -1,0 +1,44 @@
+{
+  "outputs": {
+    "journal": [
+      {
+        "description": "RC {RC}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "lines": [
+          {
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 4800,
+            "description": "Receipt {RC}#1",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "4000",
+            "accountNameTh": "รายได้จากการขาย",
+            "businessUnitId": null,
+            "credit": 4800,
+            "debit": 0,
+            "description": "Sales (non-VAT receipt) {RC}#1",
+            "lineNo": 2,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{RC}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 4800,
+        "totalDebit": 4800
+      }
+    ]
+  },
+  "scenario": "S-14",
+  "teas1": {
+    "commit": "712db15",
+    "version": "2.4.1-alpha.0.4"
+  }
+}

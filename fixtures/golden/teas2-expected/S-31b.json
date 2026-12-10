@@ -1,0 +1,384 @@
+{
+  "scenario": "S-31b",
+  "basis": "computed",
+  "outputs": {
+    "pnd51": {
+      "sme": true,
+      "estimatedNetProfit": 2000000.0,
+      "base": 1000000.0,
+      "tax": 105000.0
+    },
+    "citComputation": {
+      "sme": true,
+      "netProfitAfterLosses": 3000000.0,
+      "tax": 405000.0,
+      "pnd51Paid": 105000.0,
+      "whtCredited": 30000.0,
+      "payableOnPnd50": 270000.0,
+      "underEstimate": {
+        "shortfallPct": 33.33,
+        "surchargeApplies": true,
+        "shortfallTax": 75000.0,
+        "surcharge20pct": 15000.0,
+        "deductible": false,
+        "addBackOnPnd50": true
+      }
+    },
+    "journal": [
+      {
+        "description": "ภ.ง.ด.51 paid",
+        "docDate": null,
+        "reference": "{PND51}#1",
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "role": "PrepaidCit",
+            "accountCode": null,
+            "debit": 105000.0,
+            "credit": 0.0,
+            "description": "ภ.ง.ด.51 half-year CIT"
+          },
+          {
+            "lineNo": 2,
+            "role": "Bank",
+            "accountCode": null,
+            "debit": 0.0,
+            "credit": 105000.0,
+            "description": "ภ.ง.ด.51 payment"
+          }
+        ],
+        "totalDebit": 105000.0,
+        "totalCredit": 105000.0
+      },
+      {
+        "description": "CIT for the year",
+        "docDate": null,
+        "reference": "{CIT}#1",
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "role": "CitExpense",
+            "accountCode": "5600",
+            "debit": 405000.0,
+            "credit": 0.0,
+            "description": "CIT expense for the year"
+          },
+          {
+            "lineNo": 2,
+            "role": "PrepaidCit",
+            "accountCode": null,
+            "debit": 0.0,
+            "credit": 105000.0,
+            "description": "ภ.ง.ด.51 applied"
+          },
+          {
+            "lineNo": 3,
+            "role": "WhtReceivable",
+            "accountCode": "1180",
+            "debit": 0.0,
+            "credit": 30000.0,
+            "description": "WHT credited on ภ.ง.ด.50"
+          },
+          {
+            "lineNo": 4,
+            "role": "CitPayable",
+            "accountCode": null,
+            "debit": 0.0,
+            "credit": 270000.0,
+            "description": "CIT payable"
+          }
+        ],
+        "totalDebit": 405000.0,
+        "totalCredit": 405000.0
+      },
+      {
+        "description": "ภ.ง.ด.50 paid",
+        "docDate": null,
+        "reference": "{PND50}#1",
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "role": "CitPayable",
+            "accountCode": null,
+            "debit": 270000.0,
+            "credit": 0.0,
+            "description": "clear CIT payable"
+          },
+          {
+            "lineNo": 2,
+            "role": "Bank",
+            "accountCode": null,
+            "debit": 0.0,
+            "credit": 270000.0,
+            "description": "ภ.ง.ด.50 payment"
+          }
+        ],
+        "totalDebit": 270000.0,
+        "totalCredit": 270000.0
+      }
+    ]
+  },
+  "because": [
+    "R-14",
+    "ADR-0013",
+    "item 67",
+    "item 61",
+    "D-14-1",
+    "D-14-4",
+    "Ham 2026-12-08 round 2",
+    "Ham 2026-12-10",
+    "HQ-T10-4"
+  ],
+  "derivations": [
+    {
+      "path": "outputs.pnd51.sme",
+      "value": true,
+      "formula": "scenario input sme true",
+      "source": "scenarios.json S-31b; R-14"
+    },
+    {
+      "path": "outputs.pnd51.estimatedNetProfit",
+      "value": 2000000.0,
+      "formula": "scenario input 2,000,000.00",
+      "source": "scenarios.json S-31b"
+    },
+    {
+      "path": "outputs.citComputation.netProfitAfterLosses",
+      "value": 3000000.0,
+      "formula": "scenario input 3,000,000.00",
+      "source": "scenarios.json S-31b"
+    },
+    {
+      "path": "outputs.pnd51.base",
+      "value": 1000000.0,
+      "formula": "2,000,000.00 / 2 = 1,000,000.00 (half the estimated profit)",
+      "source": "ประมวลรัษฎากร ม.67 ทวิ(1); R-14; DECISIONS S-14-2"
+    },
+    {
+      "path": "outputs.pnd51.tax",
+      "value": 105000.0,
+      "formula": "(1,000,000.00 - 300,000.00) x 15% = 105,000.00 (0-300,000 exempt, 15% to 3,000,000)",
+      "source": "พ.ร.ฎ. 530 ม.6-7 as amended by 564, 603; R-14; ม.67 ทวิ(1)"
+    },
+    {
+      "path": "outputs.citComputation.tax",
+      "value": 405000.0,
+      "formula": "(3,000,000.00 - 300,000.00) x 15% = 405,000.00 (3,000,000.00 is the top of the 15% bracket)",
+      "source": "พ.ร.ฎ. 530 ม.6-7 as amended by 564, 603; R-14"
+    },
+    {
+      "path": "outputs.citComputation.pnd51Paid",
+      "value": 105000.0,
+      "formula": "105,000.00 paid with ภ.ง.ด.51, credited against ภ.ง.ด.50",
+      "source": "ม.67 ทวิ(1); R-14"
+    },
+    {
+      "path": "outputs.citComputation.whtCredited",
+      "value": 30000.0,
+      "formula": "scenario input 30,000.00, credited after the rate table",
+      "source": "R-14 (WHT credited afterwards); ADR-0013"
+    },
+    {
+      "path": "outputs.citComputation.payableOnPnd50",
+      "value": 270000.0,
+      "formula": "405,000.00 - 105,000.00 - 30,000.00 = 270,000.00",
+      "source": "ADR-0013 invariant: CIT expense = prepaid applied + WHT credited + CIT payable"
+    },
+    {
+      "path": "outputs.citComputation.underEstimate.shortfallPct",
+      "value": 33.33,
+      "formula": "(3,000,000.00 - 2,000,000.00) / 3,000,000.00 = 33.33% of actual",
+      "source": "ม.67 ตรี (short by more than 25%); R-14; Ham 2026-12-08 round 2 D-14-1"
+    },
+    {
+      "path": "outputs.citComputation.underEstimate.surchargeApplies",
+      "value": true,
+      "formula": "33.33% > 25% and reasonableCause is false: surcharge applies",
+      "source": "ม.67 ตรี; R-14; Ham 2026-12-08 round 2 D-14-1"
+    },
+    {
+      "path": "outputs.citComputation.underEstimate.shortfallTax",
+      "value": 75000.0,
+      "formula": "SME tax on 1/2 x 3,000,000.00 = 1,500,000.00: (1,500,000.00 - 300,000.00) x 15% = 180,000.00; 180,000.00 - 105,000.00 = 75,000.00 (before WHT; same base as the ภ.ง.ด.51 payment)",
+      "source": "Ham 2026-12-10 HQ-T10-4 (refines D-14-1 A, Ham 2026-12-08 round 2); ม.67 ตรี; ม.67 ทวิ(1); R-14"
+    },
+    {
+      "path": "outputs.citComputation.underEstimate.surcharge20pct",
+      "value": 15000.0,
+      "formula": "75,000.00 x 20% = 15,000.00 (statutory 20%, no reduction ladder)",
+      "source": "ม.67 ตรี; Ham 2026-12-10 HQ-T10-4; Ham 2026-12-08 round 2 D-14-4 B; R-14"
+    },
+    {
+      "path": "outputs.journal[0].lines[0].role",
+      "value": "PrepaidCit",
+      "formula": "ภ.ง.ด.51 goes to prepaid CIT",
+      "source": "ADR-0013 decision 1; Ham 2026-12-08 round 2 item 67"
+    },
+    {
+      "path": "outputs.journal[0].lines[0].debit",
+      "value": 105000.0,
+      "formula": "ภ.ง.ด.51 tax 105,000.00 to prepaid CIT",
+      "source": "ADR-0013 decision 1"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].credit",
+      "value": 105000.0,
+      "formula": "105,000.00 paid from bank = ภ.ง.ด.51 tax",
+      "source": "ADR-0013 decision 1"
+    },
+    {
+      "path": "outputs.journal[1].lines[0].debit",
+      "value": 405000.0,
+      "formula": "CIT expense = tax for the year 405,000.00",
+      "source": "ADR-0013 decision 2; R-14"
+    },
+    {
+      "path": "outputs.journal[1].lines[0].accountCode",
+      "value": "5600",
+      "formula": "5600 CIT expense (ภ.ง.ด.50 line 8.1), named in ADR-0013 context",
+      "source": "ADR-0013 context"
+    },
+    {
+      "path": "outputs.journal[1].lines[1].credit",
+      "value": 105000.0,
+      "formula": "prepaid CIT applied 105,000.00",
+      "source": "ADR-0013 decision 2"
+    },
+    {
+      "path": "outputs.journal[1].lines[2].credit",
+      "value": 30000.0,
+      "formula": "WHT receivable credited 30,000.00",
+      "source": "ADR-0013 decision 2"
+    },
+    {
+      "path": "outputs.journal[1].lines[2].accountCode",
+      "value": "1180",
+      "formula": "1180 WHT receivable, named in ADR-0013",
+      "source": "ADR-0013 decision 2"
+    },
+    {
+      "path": "outputs.journal[1].lines[3].credit",
+      "value": 270000.0,
+      "formula": "CIT payable = 270,000.00",
+      "source": "ADR-0013 decision 2"
+    },
+    {
+      "path": "outputs.journal[2].lines[0].debit",
+      "value": 270000.0,
+      "formula": "CIT payable 270,000.00 cleared when ภ.ง.ด.50 is paid",
+      "source": "ADR-0013 decision 3"
+    },
+    {
+      "path": "outputs.journal[2].lines[1].credit",
+      "value": 270000.0,
+      "formula": "bank paid 270,000.00 = net settlement of ภ.ง.ด.50",
+      "source": "ADR-0013 decision 3"
+    },
+    {
+      "path": "outputs.journal[0].totalDebit",
+      "value": 105000.0,
+      "formula": "sum of line debits = 105,000.00",
+      "source": "ADR-0013 decisions 1-3; Dr = Cr"
+    },
+    {
+      "path": "outputs.journal[0].totalCredit",
+      "value": 105000.0,
+      "formula": "sum of line credits = 105,000.00 (= total debit)",
+      "source": "ADR-0013 decisions 1-3; Dr = Cr"
+    },
+    {
+      "path": "outputs.journal[1].totalDebit",
+      "value": 405000.0,
+      "formula": "sum of line debits = 405,000.00",
+      "source": "ADR-0013 decisions 1-3; Dr = Cr"
+    },
+    {
+      "path": "outputs.journal[1].totalCredit",
+      "value": 405000.0,
+      "formula": "sum of line credits = 405,000.00 (= total debit)",
+      "source": "ADR-0013 decisions 1-3; Dr = Cr"
+    },
+    {
+      "path": "outputs.journal[2].totalDebit",
+      "value": 270000.0,
+      "formula": "sum of line debits = 270,000.00",
+      "source": "ADR-0013 decisions 1-3; Dr = Cr"
+    },
+    {
+      "path": "outputs.journal[2].totalCredit",
+      "value": 270000.0,
+      "formula": "sum of line credits = 270,000.00 (= total debit)",
+      "source": "ADR-0013 decisions 1-3; Dr = Cr"
+    },
+    {
+      "path": "outputs.citComputation.underEstimate.deductible",
+      "value": false,
+      "formula": "surcharge (เงินเพิ่ม) is listed non-deductible in ม.65 ตรี (6) 'เบี้ยปรับและหรือเงินเพิ่มภาษีอากร'",
+      "source": "ประมวลรัษฎากร ม.65 ตรี (6) (text of rd.go.th/5939.html opened 2026-12-10)"
+    },
+    {
+      "path": "outputs.citComputation.underEstimate.addBackOnPnd50",
+      "value": true,
+      "formula": "a non-deductible expense booked in the year is added back to net profit on ภ.ง.ด.50",
+      "source": "ประมวลรัษฎากร ม.65 ตรี (6) (text of rd.go.th/5939.html opened 2026-12-10)"
+    }
+  ],
+  "held": [
+    {
+      "path": "outputs.journal[0].lines[0].accountCode",
+      "item": "SP4.1 / SP4.8 spec",
+      "note": "account code of prepaid CIT: ADR-0013 decision 4 leaves codes to the spec"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].accountCode",
+      "item": "SP4.1 / SP4.8 spec",
+      "note": "account code of bank: ADR-0013 decision 4 leaves codes to the spec"
+    },
+    {
+      "path": "outputs.journal[1].lines[1].accountCode",
+      "item": "SP4.1 / SP4.8 spec",
+      "note": "account code of prepaid CIT: ADR-0013 decision 4 leaves codes to the spec"
+    },
+    {
+      "path": "outputs.journal[1].lines[3].accountCode",
+      "item": "SP4.1 / SP4.8 spec",
+      "note": "account code of CIT payable: ADR-0013 decision 4 leaves codes to the spec"
+    },
+    {
+      "path": "outputs.journal[2].lines[0].accountCode",
+      "item": "SP4.1 / SP4.8 spec",
+      "note": "account code of CIT payable: ADR-0013 decision 4 leaves codes to the spec"
+    },
+    {
+      "path": "outputs.journal[2].lines[1].accountCode",
+      "item": "SP4.1 / SP4.8 spec",
+      "note": "account code of bank: ADR-0013 decision 4 leaves codes to the spec"
+    },
+    {
+      "path": "outputs.journal[0].docDate",
+      "item": "SP4.1 / SP4.8 spec",
+      "note": "posting timing and who posts the entry are the spec's (ADR-0013)"
+    },
+    {
+      "path": "outputs.journal[1].docDate",
+      "item": "SP4.1 / SP4.8 spec",
+      "note": "posting timing and who posts the entry are the spec's (ADR-0013)"
+    },
+    {
+      "path": "outputs.journal[2].docDate",
+      "item": "SP4.1 / SP4.8 spec",
+      "note": "posting timing and who posts the entry are the spec's (ADR-0013)"
+    }
+  ],
+  "notes": [
+    "the scenario input pays=cit-payable on the pnd50-pay step means no payment of the 15,000.00 happens inside S-31b, so the ภ.ง.ด.50 payment entry carries 270,000.00 only; the surcharge posting and payment stay with SP4.8",
+    "open (SP4.8 spec): how and when the surcharge is posted and paid, and its own expense account, are SP4.8's (expected treatment, not a Ham ruling); this scenario pays only the CIT payable (scenario input pays=cit-payable); no key is emitted for them",
+    "missing scenario input: no prior-period return, so the safe harbours of ป.50/2537 ข้อ 1(1)-(2) cannot be tested; none assumed (reasonableCause false)"
+  ],
+  "layoutInterim": [
+    "outputs.journal"
+  ]
+}

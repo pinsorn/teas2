@@ -1,0 +1,113 @@
+{
+  "outputs": {
+    "document-totals": [
+      {
+        "businessUnitCode": null,
+        "businessUnitId": null,
+        "cancelReason": null,
+        "cancelReasonCode": null,
+        "cancelledAt": null,
+        "createdViaApiKey": null,
+        "currencyCode": "THB",
+        "customerAddress": "",
+        "customerBranchCode": null,
+        "customerName": "นายสมชาย ใจดี",
+        "customerTaxId": "3100600123450",
+        "customerVatRegistered": false,
+        "discountAmount": 0,
+        "docDate": "D+0",
+        "docNo": "{TI}#1",
+        "dueDate": "D+30",
+        "isTaxInclusive": true,
+        "kind": "tax-invoice",
+        "lines": [
+          {
+            "descriptionTh": "ชุดโปสเตอร์",
+            "discountAmount": 0,
+            "lineAmount": 93.46,
+            "lineNo": 1,
+            "productCode": null,
+            "quantity": 1,
+            "taxAmount": 6.54,
+            "taxCode": "VAT7",
+            "taxRate": 0.07,
+            "totalAmount": 100,
+            "unitPrice": 100,
+            "uomText": "หน่วย"
+          }
+        ],
+        "nonTaxableAmount": 0,
+        "notes": null,
+        "paymentStatus": "UNPAID",
+        "pnd30FiledForMonth": false,
+        "quotationId": null,
+        "replacedByDocNo": null,
+        "replacedById": null,
+        "replacedByStatus": null,
+        "replacesDocNo": null,
+        "replacesId": null,
+        "reversalJournalDocNo": null,
+        "status": "Posted",
+        "subtotalAmount": 93.46,
+        "supplierAddress": "- กรุงเทพมหานคร 10400",
+        "supplierBranchCode": "00000",
+        "supplierName": "บริษัท มะลิวัลย์ ดีไซน์ เวิร์คส์ จำกัด",
+        "supplierTaxId": "0105569012345",
+        "taxAmount": 6.54,
+        "taxPointDate": "D+0",
+        "taxableAmount": 93.46,
+        "totalAmount": 100
+      }
+    ],
+    "journal": [
+      {
+        "description": "TI {TI}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "lines": [
+          {
+            "accountCode": "1130",
+            "accountNameTh": "ลูกหนี้การค้า",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 100,
+            "description": "AR {TI}#1",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "4000",
+            "accountNameTh": "รายได้จากการขาย",
+            "businessUnitId": null,
+            "credit": 93.46,
+            "debit": 0,
+            "description": "Sales {TI}#1",
+            "lineNo": 2,
+            "reference": null
+          },
+          {
+            "accountCode": "2151",
+            "accountNameTh": "ภาษีขายค้างจ่าย",
+            "businessUnitId": null,
+            "credit": 6.54,
+            "debit": 0,
+            "description": "Output VAT {TI}#1",
+            "lineNo": 3,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{TI}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 100,
+        "totalDebit": 100
+      }
+    ]
+  },
+  "scenario": "S-04",
+  "teas1": {
+    "commit": "712db15",
+    "version": "2.4.1-alpha.0.4"
+  }
+}

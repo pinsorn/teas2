@@ -1,0 +1,489 @@
+{
+  "scenario": "S-28",
+  "basis": "computed",
+  "outputs": {
+    "journal": [
+      {
+        "description": "Customer deposit received (part of the price)",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "postingDate": "D+0",
+        "reference": null,
+        "reversalOfId": null,
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "debit": 107,
+            "credit": 0,
+            "description": "Cash/Bank (deposit)",
+            "reference": null
+          },
+          {
+            "lineNo": 2,
+            "role": "CustomerDeposit",
+            "accountCode": null,
+            "accountNameTh": null,
+            "businessUnitId": null,
+            "debit": 0,
+            "credit": 100,
+            "description": "Customer deposit",
+            "reference": null
+          },
+          {
+            "lineNo": 3,
+            "accountCode": "2151",
+            "accountNameTh": "ภาษีขายค้างจ่าย",
+            "businessUnitId": null,
+            "debit": 0,
+            "credit": 7,
+            "description": "Output VAT (deposit)",
+            "reference": null
+          }
+        ],
+        "totalDebit": 107,
+        "totalCredit": 107
+      },
+      {
+        "description": "TI {TI}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#2",
+        "postingDate": "D+0",
+        "reference": "{TI}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "role": "CustomerDeposit",
+            "accountCode": null,
+            "accountNameTh": null,
+            "businessUnitId": null,
+            "debit": 100,
+            "credit": 0,
+            "description": "Deposit applied {TI}#1",
+            "reference": null
+          },
+          {
+            "lineNo": 2,
+            "accountCode": "1130",
+            "accountNameTh": "ลูกหนี้การค้า",
+            "businessUnitId": null,
+            "debit": 963,
+            "credit": 0,
+            "description": "AR {TI}#1",
+            "reference": null
+          },
+          {
+            "lineNo": 3,
+            "accountCode": "4000",
+            "accountNameTh": "รายได้จากการขาย",
+            "businessUnitId": null,
+            "debit": 0,
+            "credit": 1000,
+            "description": "Sales {TI}#1",
+            "reference": null
+          },
+          {
+            "lineNo": 4,
+            "accountCode": "2151",
+            "accountNameTh": "ภาษีขายค้างจ่าย",
+            "businessUnitId": null,
+            "debit": 0,
+            "credit": 63,
+            "description": "Output VAT {TI}#1",
+            "reference": null
+          }
+        ],
+        "totalDebit": 1063,
+        "totalCredit": 1063
+      },
+      {
+        "description": "RC {RC}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#3",
+        "postingDate": "D+0",
+        "reference": "{RC}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "debit": 963,
+            "credit": 0,
+            "description": "Receipt {RC}#1",
+            "reference": null
+          },
+          {
+            "lineNo": 2,
+            "accountCode": "1130",
+            "accountNameTh": "ลูกหนี้การค้า",
+            "businessUnitId": null,
+            "debit": 0,
+            "credit": 963,
+            "description": "AR settle {RC}#1",
+            "reference": null
+          }
+        ],
+        "totalDebit": 963,
+        "totalCredit": 963
+      }
+    ],
+    "output-vat-register": {
+      "period": 202612,
+      "rows": [
+        {
+          "category": "TAXABLE",
+          "customerName": "บริษัท นาวาพาณิชย์ จำกัด",
+          "customerTaxId": "0105568024684",
+          "docDate": "D+0",
+          "docNo": null,
+          "docType": null,
+          "remark": null,
+          "status": "Posted",
+          "subtotal": 100,
+          "total": 107,
+          "vat": 7
+        },
+        {
+          "category": "TAXABLE",
+          "customerName": "บริษัท นาวาพาณิชย์ จำกัด",
+          "customerTaxId": "0105568024684",
+          "docDate": "D+0",
+          "docNo": "{TI}#1",
+          "docType": "TI",
+          "remark": null,
+          "status": "Posted",
+          "subtotal": 900,
+          "total": 963,
+          "vat": 63
+        }
+      ],
+      "subtotalTotal": 1000,
+      "vatTotal": 70
+    }
+  },
+  "because": [
+    "ADR-0012 decision 1",
+    "P-10",
+    "R-09",
+    "Ham 2026-12-08 round 2"
+  ],
+  "derivations": [
+    {
+      "path": "outputs.journal[0].lines[0].debit",
+      "value": 107,
+      "formula": "100.00 + 7.00 = 107.00",
+      "source": "ADR-0012 decision 1 (illustration: price 1,000.00, deposit 100.00); R-09; ป.73/2541 ข้อ 2; ม.78/1(1)"
+    },
+    {
+      "path": "outputs.journal[0].lines[0].accountCode",
+      "value": "1110",
+      "formula": "role Cash -> 1110 เงินสด (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].credit",
+      "value": 100,
+      "formula": "scenario step 1: deposit 100.00",
+      "source": "scenarios.json (scenario input)"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].role",
+      "value": "CustomerDeposit",
+      "formula": "amount goes to the CustomerDeposit role (no TEAS 1 account)",
+      "source": "SP0 §5.5, §5.11; ADR-0012"
+    },
+    {
+      "path": "outputs.journal[0].lines[2].credit",
+      "value": 7,
+      "formula": "100.00 × 7% = 7.00",
+      "source": "ADR-0012 decision 1 (illustration: price 1,000.00, deposit 100.00); R-09; ป.73/2541 ข้อ 2; ม.78/1(1); ประมวลรัษฎากร ม.80; พ.ร.ฎ. 807; R-20"
+    },
+    {
+      "path": "outputs.journal[0].lines[2].accountCode",
+      "value": "2151",
+      "formula": "role OutputVat -> 2151 ภาษีขายค้างจ่าย (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[0].docDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[0].postingDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[0].totalDebit",
+      "value": 107,
+      "formula": "Σ debits = 107.00 = 107.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[0].totalCredit",
+      "value": 107,
+      "formula": "Σ credits = 100.00 + 7.00 = 107.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[1].lines[0].debit",
+      "value": 100,
+      "formula": "deposit cleared exactly: 100.00",
+      "source": "ADR-0012 decision 1"
+    },
+    {
+      "path": "outputs.journal[1].lines[0].role",
+      "value": "CustomerDeposit",
+      "formula": "amount goes to the CustomerDeposit role (no TEAS 1 account)",
+      "source": "SP0 §5.5, §5.11; ADR-0012"
+    },
+    {
+      "path": "outputs.journal[1].lines[1].debit",
+      "value": 963,
+      "formula": "1,000.00 + 63.00 − 100.00 = 963.00",
+      "source": "ADR-0012 decision 1 (AR = total less the deposit; VAT on the deposit was charged at receipt)"
+    },
+    {
+      "path": "outputs.journal[1].lines[1].accountCode",
+      "value": "1130",
+      "formula": "role AR -> 1130 ลูกหนี้การค้า (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[1].lines[2].credit",
+      "value": 1000,
+      "formula": "scenario step 2: 1 × 1,000.00 = 1,000.00",
+      "source": "scenarios.json (scenario input)"
+    },
+    {
+      "path": "outputs.journal[1].lines[2].accountCode",
+      "value": "4000",
+      "formula": "role Revenue -> 4000 รายได้จากการขาย (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[1].lines[3].credit",
+      "value": 63,
+      "formula": "(1,000.00 − 100.00) × 7% = 63.00",
+      "source": "ADR-0012 decision 1 (illustration: price 1,000.00, deposit 100.00); R-09; ป.73/2541 ข้อ 2; ม.78/1(1) (VAT on the remainder only)"
+    },
+    {
+      "path": "outputs.journal[1].lines[3].accountCode",
+      "value": "2151",
+      "formula": "role OutputVat -> 2151 ภาษีขายค้างจ่าย (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[1].docDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[1].postingDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[1].totalDebit",
+      "value": 1063,
+      "formula": "Σ debits = 100.00 + 963.00 = 1,063.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[1].totalCredit",
+      "value": 1063,
+      "formula": "Σ credits = 1,000.00 + 63.00 = 1,063.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[2].lines[0].debit",
+      "value": 963,
+      "formula": "1,000.00 + 63.00 − 100.00 = 963.00",
+      "source": "ADR-0012 decision 1"
+    },
+    {
+      "path": "outputs.journal[2].lines[0].accountCode",
+      "value": "1110",
+      "formula": "role Cash -> 1110 เงินสด (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[2].lines[1].credit",
+      "value": 963,
+      "formula": "AR cleared exactly: 963.00",
+      "source": "SP0 §5.2"
+    },
+    {
+      "path": "outputs.journal[2].lines[1].accountCode",
+      "value": "1130",
+      "formula": "role AR -> 1130 ลูกหนี้การค้า (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[2].docDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[2].postingDate",
+      "value": "D+0",
+      "formula": "D+0 = the run day (README: dates are relative)",
+      "source": "README; scenarios.json"
+    },
+    {
+      "path": "outputs.journal[2].totalDebit",
+      "value": 963,
+      "formula": "Σ debits = 963.00 = 963.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[2].totalCredit",
+      "value": 963,
+      "formula": "Σ credits = 963.00 = 963.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.output-vat-register.period",
+      "value": 202612,
+      "formula": "run month 2026-12",
+      "source": "README"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[0].category",
+      "value": "TAXABLE",
+      "formula": "TAXABLE (as TEAS 1 register rows)",
+      "source": "TEAS 1 capture S-01"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[0].docDate",
+      "value": "D+0",
+      "formula": "D+0 (deposit received and invoice issued on the run day)",
+      "source": "ADR-0012 decision 1"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[1].category",
+      "value": "TAXABLE",
+      "formula": "TAXABLE (as TEAS 1 register rows)",
+      "source": "TEAS 1 capture S-01"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[1].docDate",
+      "value": "D+0",
+      "formula": "D+0 (deposit received and invoice issued on the run day)",
+      "source": "ADR-0012 decision 1"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[0].subtotal",
+      "value": 100,
+      "formula": "100.00 = 100.00",
+      "source": "ADR-0012 decision 1"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[0].total",
+      "value": 107,
+      "formula": "100.00 + 7.00 = 107.00",
+      "source": "ADR-0012 decision 1"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[0].vat",
+      "value": 7,
+      "formula": "100.00 × 7% = 7.00",
+      "source": "ADR-0012 decision 1 (illustration: price 1,000.00, deposit 100.00); R-09; ป.73/2541 ข้อ 2; ม.78/1(1)"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[1].docType",
+      "value": "TI",
+      "formula": "TI (final invoice)",
+      "source": "SP0 §3.1"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[1].vat",
+      "value": 63,
+      "formula": "(1,000.00 − 100.00) × 7% = 63.00",
+      "source": "ADR-0012 decision 1 (illustration: price 1,000.00, deposit 100.00); R-09; ป.73/2541 ข้อ 2; ม.78/1(1)"
+    },
+    {
+      "path": "outputs.output-vat-register.vatTotal",
+      "value": 70,
+      "formula": "7.00 + 63.00 = 70.00",
+      "source": "ADR-0012 consequences invariant: VAT on deposit + invoice = VAT on the full price: 1,000.00 × 7% = 70.00"
+    }
+  ],
+  "held": [
+    {
+      "path": "outputs.output-vat-register.rows[0].docNo",
+      "item": "SP4.3 / SP4.5 spec",
+      "note": "which document carries the deposit's tax invoice and its number; left null"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[0].docType",
+      "item": "SP4.3 / SP4.5 spec",
+      "note": "RC or TI for the deposit is not ruled; left null"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[1].subtotal",
+      "item": "SP4.3 spec",
+      "note": "interim 900.00 (ADR-0012: VAT on the remainder only, so the bases sum to the 1,000.00 price); the other candidate is 1,000.00; the register base with an applied deposit is not ruled"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[1].total",
+      "item": "SP4.3 spec",
+      "note": "interim 900.00 + 63.00 = 963.00; follows the held subtotal (other candidate 1,000.00 + 63.00 = 1,063.00)"
+    },
+    {
+      "path": "outputs.output-vat-register.subtotalTotal",
+      "item": "SP4.3 spec",
+      "note": "interim 100.00 + 900.00 = 1,000.00; follows the held row 1 subtotal (other candidate 1,100.00)"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].accountCode",
+      "item": "SP4.1 chart spec",
+      "note": "code of the CustomerDeposit / VendorPrepayment role is not fixed by SP0 §5.5 or any ADR"
+    },
+    {
+      "path": "outputs.journal[1].lines[0].accountCode",
+      "item": "SP4.1 chart spec",
+      "note": "code of the CustomerDeposit / VendorPrepayment role is not fixed by SP0 §5.5 or any ADR"
+    },
+    {
+      "path": "outputs.journal[0].reference",
+      "item": "SP4.3 / SP4.5 spec",
+      "note": "the series number follows the deposit document's held type"
+    },
+    {
+      "path": "outputs.journal[1].reference",
+      "item": "SP4.3 / SP4.5 spec",
+      "note": "the series number follows the deposit document's held type"
+    },
+    {
+      "path": "outputs.journal[2].reference",
+      "item": "SP4.3 / SP4.5 spec",
+      "note": "the series number follows the deposit document's held type"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[1].docNo",
+      "item": "SP4.3 / SP4.5 spec",
+      "note": "the series number follows the deposit document's held type"
+    }
+  ],
+  "layoutInterim": [
+    "outputs.journal"
+  ],
+  "layoutGross": [
+    "CustomerDeposit"
+  ]
+}

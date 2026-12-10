@@ -1,0 +1,64 @@
+{
+  "outputs": {
+    "input-vat-register": {
+      "exemptTotal": 0,
+      "period": 202612,
+      "recoverableVatTotal": 1400,
+      "rows": [
+        {
+          "docDate": "D+0",
+          "docNo": "VTI-S-08-1",
+          "exemptPurchaseSubtotal": 0,
+          "nonRecoverableVat": 0,
+          "proportionalClaimAmount": 0,
+          "recoverableVat": 1400,
+          "taxablePurchaseSubtotal": 20000,
+          "totalPaid": 21400,
+          "vendorName": "บริษัท ชลธีขนส่ง จำกัด",
+          "vendorTaxId": "0105566033449"
+        }
+      ],
+      "taxableTotal": 20000
+    },
+    "journal": [
+      {
+        "description": "VI {VI}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "lines": [
+          {
+            "accountCode": "5200",
+            "accountNameTh": "ค่าใช้จ่ายค่าบริการ",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 3210,
+            "description": "ค่ารับรองลูกค้า",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "2110",
+            "accountNameTh": "เจ้าหนี้การค้า",
+            "businessUnitId": null,
+            "credit": 3210,
+            "debit": 0,
+            "description": "AP {VI}#1 (ร้านป้าแดงอาหาร)",
+            "lineNo": 2,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{VI}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 3210,
+        "totalDebit": 3210
+      }
+    ]
+  },
+  "scenario": "S-12",
+  "teas1": {
+    "commit": "712db15",
+    "version": "2.4.1-alpha.0.4"
+  }
+}

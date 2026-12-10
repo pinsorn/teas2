@@ -1,0 +1,140 @@
+{
+  "outputs": {
+    "input-vat-register": {
+      "exemptTotal": 0,
+      "period": 202612,
+      "recoverableVatTotal": 1400,
+      "rows": [
+        {
+          "docDate": "D+0",
+          "docNo": "VTI-S-08-1",
+          "exemptPurchaseSubtotal": 0,
+          "nonRecoverableVat": 0,
+          "proportionalClaimAmount": 0,
+          "recoverableVat": 1400,
+          "taxablePurchaseSubtotal": 20000,
+          "totalPaid": 21400,
+          "vendorName": "บริษัท ชลธีขนส่ง จำกัด",
+          "vendorTaxId": "0105566033449"
+        }
+      ],
+      "taxableTotal": 20000
+    },
+    "journal": [
+      {
+        "description": "VI {VI}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "lines": [
+          {
+            "accountCode": "5200",
+            "accountNameTh": "ค่าใช้จ่ายค่าบริการ",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 20000,
+            "description": "ค่าขนส่ง",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "1170",
+            "accountNameTh": "ภาษีซื้อ",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 1400,
+            "description": "Input VAT {VI}#1",
+            "lineNo": 2,
+            "reference": null
+          },
+          {
+            "accountCode": "2110",
+            "accountNameTh": "เจ้าหนี้การค้า",
+            "businessUnitId": null,
+            "credit": 21400,
+            "debit": 0,
+            "description": "AP {VI}#1 (บริษัท ชลธีขนส่ง จำกัด)",
+            "lineNo": 3,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{VI}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 21400,
+        "totalDebit": 21400
+      },
+      {
+        "description": "PV {PV}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#2",
+        "lines": [
+          {
+            "accountCode": "2110",
+            "accountNameTh": "เจ้าหนี้การค้า",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 21400,
+            "description": "AP settle VI via {PV}#1",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "2152",
+            "accountNameTh": "ภาษีหัก ณ ที่จ่ายค้างจ่าย",
+            "businessUnitId": null,
+            "credit": 200,
+            "debit": 0,
+            "description": "WHT payable {PV}#1",
+            "lineNo": 2,
+            "reference": null
+          },
+          {
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "credit": 21200,
+            "debit": 0,
+            "description": "Cash/Bank {PV}#1",
+            "lineNo": 3,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{PV}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 21400,
+        "totalDebit": 21400
+      }
+    ],
+    "wht-certificate": [
+      {
+        "certDate": "D+0",
+        "docNo": "{WT}#1",
+        "formType": "Pnd53",
+        "incomeAmount": 20000,
+        "incomeDescription": "ค่าขนส่ง",
+        "incomeTypeCode": "8",
+        "issuedAt": "D+0",
+        "payeeAddress": "",
+        "payeeName": "บริษัท ชลธีขนส่ง จำกัด",
+        "payeeTaxId": "0105566033449",
+        "payeeType": "Corporate",
+        "payerAddress": "88/12 ถนนประดิพัทธ์ แขวงพญาไท เขตพญาไท กรุงเทพมหานคร 10400",
+        "payerBranchCode": "00000",
+        "payerName": "บริษัท มะลิวัลย์ ดีไซน์ เวิร์คส์ จำกัด",
+        "payerTaxId": "0105569012345",
+        "status": "Posted",
+        "whtAmount": 200,
+        "whtCondition": 1,
+        "whtRate": 0.01
+      }
+    ]
+  },
+  "scenario": "S-08",
+  "teas1": {
+    "commit": "712db15",
+    "version": "2.4.1-alpha.0.4"
+  }
+}

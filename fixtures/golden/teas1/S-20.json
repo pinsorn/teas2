@@ -1,0 +1,157 @@
+{
+  "outputs": {
+    "journal": [
+      {
+        "description": "VI {VI}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "lines": [
+          {
+            "accountCode": "5200",
+            "accountNameTh": "ค่าใช้จ่ายค่าบริการ",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 100000,
+            "description": "Design software subscription",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "2110",
+            "accountNameTh": "เจ้าหนี้การค้า",
+            "businessUnitId": null,
+            "credit": 100000,
+            "debit": 0,
+            "description": "AP {VI}#1 (CloudNine Software Inc.)",
+            "lineNo": 2,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{VI}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 100000,
+        "totalDebit": 100000
+      },
+      {
+        "description": "PV {PV}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#2",
+        "lines": [
+          {
+            "accountCode": "2110",
+            "accountNameTh": "เจ้าหนี้การค้า",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 100000,
+            "description": "AP settle VI via {PV}#1",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "5200",
+            "accountNameTh": "ค่าใช้จ่ายค่าบริการ",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 17647.06,
+            "description": "Self-withhold gross-up {PV}#1",
+            "lineNo": 2,
+            "reference": null
+          },
+          {
+            "accountCode": "2152",
+            "accountNameTh": "ภาษีหัก ณ ที่จ่ายค้างจ่าย",
+            "businessUnitId": null,
+            "credit": 17647.06,
+            "debit": 0,
+            "description": "WHT payable {PV}#1",
+            "lineNo": 3,
+            "reference": null
+          },
+          {
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "credit": 100000,
+            "debit": 0,
+            "description": "Cash/Bank {PV}#1",
+            "lineNo": 4,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{PV}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 117647.06,
+        "totalDebit": 117647.06
+      }
+    ],
+    "pp36": {
+      "acknowledgedAt": null,
+      "acknowledgedByUserId": null,
+      "filingDueDate": "D+28",
+      "period": 202612,
+      "reverseChargeJournalId": null,
+      "rows": [
+        {
+          "paymentDate": "D+0",
+          "refDoc": "{PV}#2",
+          "serviceAmountThb": 12000,
+          "vatAmount": 840,
+          "vatRate": 0.07,
+          "vendorCountry": "US",
+          "vendorName": "CloudNine Software Inc."
+        },
+        {
+          "paymentDate": "D+0",
+          "refDoc": "{PV}#1",
+          "serviceAmountThb": 100000,
+          "vatAmount": 7000,
+          "vatRate": 0.07,
+          "vendorCountry": "US",
+          "vendorName": "CloudNine Software Inc."
+        }
+      ],
+      "status": "Preview",
+      "submissionMode": "manual",
+      "totalService": 112000,
+      "totalVat": 7840,
+      "unreconciled": {
+        "entries": [],
+        "outstandingForeignInvoices": [],
+        "requiresAcknowledgement": false,
+        "unexplainedApDebit": 0
+      }
+    },
+    "wht-certificate": [
+      {
+        "certDate": "D+0",
+        "docNo": "{WT}#1",
+        "formType": "Pnd54",
+        "incomeAmount": 117647.06,
+        "incomeDescription": "ค่าสิทธิ ต่างประเทศ",
+        "incomeTypeCode": "3",
+        "issuedAt": "D+0",
+        "payeeAddress": "",
+        "payeeName": "CloudNine Software Inc.",
+        "payeeTaxId": null,
+        "payeeType": "Corporate",
+        "payerAddress": "88/12 ถนนประดิพัทธ์ แขวงพญาไท เขตพญาไท กรุงเทพมหานคร 10400",
+        "payerBranchCode": "00000",
+        "payerName": "บริษัท มะลิวัลย์ ดีไซน์ เวิร์คส์ จำกัด",
+        "payerTaxId": "0105569012345",
+        "status": "Posted",
+        "whtAmount": 17647.06,
+        "whtCondition": 2,
+        "whtRate": 0.15
+      }
+    ]
+  },
+  "scenario": "S-20",
+  "teas1": {
+    "commit": "712db15",
+    "version": "2.4.1-alpha.0.4"
+  }
+}

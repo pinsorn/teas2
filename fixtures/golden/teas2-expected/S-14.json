@@ -1,0 +1,102 @@
+{
+  "scenario": "S-14",
+  "basis": "teas1-delta",
+  "outputs": {
+    "journal": [
+      {
+        "description": "RC {RC}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "postingDate": "D+0",
+        "reference": "{RC}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "debit": 4800,
+            "credit": 0,
+            "description": "Receipt {RC}#1",
+            "reference": null
+          },
+          {
+            "lineNo": 2,
+            "accountCode": "4000",
+            "accountNameTh": "รายได้จากการขาย",
+            "businessUnitId": null,
+            "debit": 0,
+            "credit": 4800,
+            "description": "Sales (non-VAT receipt) {RC}#1",
+            "reference": null
+          }
+        ],
+        "totalDebit": 4800,
+        "totalCredit": 4800
+      }
+    ]
+  },
+  "because": [
+    "HQ-T10-1",
+    "Ham 2026-12-10",
+    "R-11",
+    "G1",
+    "SP0 5.11"
+  ],
+  "notes": [
+    "Ham 2026-12-10 (HQ-T10-1): a receipt with goods lines for goods already delivered (scenario input delivered: true) is a cash sale, revenue at the receipt date; money received in advance uses the deposit document, not a receipt. Same journal as the TEAS 1 capture; the entry is a plain two-line posting, so no layoutInterim."
+  ],
+  "derivations": [
+    {
+      "path": "outputs.journal[0].docDate",
+      "value": "D+0",
+      "formula": "receipt issued on the run day, D+0 = 2026-12-10; revenue at the receipt date",
+      "source": "Ham 2026-12-10 (HQ-T10-1); scenarios.json S-14 (delivered: true); README (dates are relative)"
+    },
+    {
+      "path": "outputs.journal[0].postingDate",
+      "value": "D+0",
+      "formula": "posting date = receipt date D+0",
+      "source": "Ham 2026-12-10 (HQ-T10-1); SP0 §6.5 G3"
+    },
+    {
+      "path": "outputs.journal[0].lines[0].accountCode",
+      "value": "1110",
+      "formula": "role Cash -> 1110 เงินสด (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture S-14"
+    },
+    {
+      "path": "outputs.journal[0].lines[0].debit",
+      "value": 4800,
+      "formula": "40 × 120.00 = 4,800.00 (non-VAT company: no VAT, cash received = sales)",
+      "source": "scenarios.json S-14 (qty 40, unit price 120.00, delivered: true); Ham 2026-12-10 (HQ-T10-1)"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].accountCode",
+      "value": "4000",
+      "formula": "role Revenue -> 4000 รายได้จากการขาย (same code as the TEAS 1 capture and S-01)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture S-14"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].credit",
+      "value": 4800,
+      "formula": "40 × 120.00 = 4,800.00 (cash sale: revenue recognised at the receipt)",
+      "source": "scenarios.json S-14 (delivered: true); Ham 2026-12-10 (HQ-T10-1); SP0 §5.12 (non-VAT company, no VAT line)"
+    },
+    {
+      "path": "outputs.journal[0].totalDebit",
+      "value": 4800,
+      "formula": "Σ debits = 4,800.00 = 4,800.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[0].totalCredit",
+      "value": 4800,
+      "formula": "Σ credits = 4,800.00 = 4,800.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    }
+  ],
+  "held": []
+}

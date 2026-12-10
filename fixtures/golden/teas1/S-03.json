@@ -1,0 +1,141 @@
+{
+  "outputs": {
+    "document-totals": [
+      {
+        "businessUnitCode": null,
+        "businessUnitId": null,
+        "cancelReason": null,
+        "cancelReasonCode": null,
+        "cancelledAt": null,
+        "createdViaApiKey": null,
+        "currencyCode": "THB",
+        "customerAddress": "",
+        "customerBranchCode": "00000",
+        "customerName": "บริษัท นาวาพาณิชย์ จำกัด",
+        "customerTaxId": "0105568024684",
+        "customerVatRegistered": true,
+        "discountAmount": 10.81,
+        "docDate": "D+0",
+        "docNo": "{TI}#1",
+        "dueDate": "D+30",
+        "isTaxInclusive": false,
+        "kind": "tax-invoice",
+        "lines": [
+          {
+            "descriptionTh": "สติกเกอร์",
+            "discountAmount": 0,
+            "lineAmount": 0.45,
+            "lineNo": 1,
+            "productCode": null,
+            "quantity": 3,
+            "taxAmount": 0.03,
+            "taxCode": "VAT7",
+            "taxRate": 0.07,
+            "totalAmount": 0.48,
+            "unitPrice": 0.15,
+            "uomText": "หน่วย"
+          },
+          {
+            "descriptionTh": "งานแบ่งสามงวด",
+            "discountAmount": 0,
+            "lineAmount": 33.33,
+            "lineNo": 2,
+            "productCode": null,
+            "quantity": 1,
+            "taxAmount": 2.33,
+            "taxCode": "VAT7",
+            "taxRate": 0.07,
+            "totalAmount": 35.66,
+            "unitPrice": 33.33,
+            "uomText": "หน่วย"
+          },
+          {
+            "descriptionTh": "แฟ้มเอกสาร",
+            "discountAmount": 10.81,
+            "lineAmount": 75.64,
+            "lineNo": 3,
+            "productCode": null,
+            "quantity": 7,
+            "taxAmount": 5.29,
+            "taxCode": "VAT7",
+            "taxRate": 0.07,
+            "totalAmount": 80.93,
+            "unitPrice": 12.35,
+            "uomText": "หน่วย"
+          }
+        ],
+        "nonTaxableAmount": 0,
+        "notes": null,
+        "paymentStatus": "UNPAID",
+        "pnd30FiledForMonth": false,
+        "quotationId": null,
+        "replacedByDocNo": null,
+        "replacedById": null,
+        "replacedByStatus": null,
+        "replacesDocNo": null,
+        "replacesId": null,
+        "reversalJournalDocNo": null,
+        "status": "Posted",
+        "subtotalAmount": 109.42,
+        "supplierAddress": "- กรุงเทพมหานคร 10400",
+        "supplierBranchCode": "00000",
+        "supplierName": "บริษัท มะลิวัลย์ ดีไซน์ เวิร์คส์ จำกัด",
+        "supplierTaxId": "0105569012345",
+        "taxAmount": 7.65,
+        "taxPointDate": "D+0",
+        "taxableAmount": 109.42,
+        "totalAmount": 117.07
+      }
+    ],
+    "journal": [
+      {
+        "description": "TI {TI}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "lines": [
+          {
+            "accountCode": "1130",
+            "accountNameTh": "ลูกหนี้การค้า",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 117.07,
+            "description": "AR {TI}#1",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "4000",
+            "accountNameTh": "รายได้จากการขาย",
+            "businessUnitId": null,
+            "credit": 109.42,
+            "debit": 0,
+            "description": "Sales {TI}#1",
+            "lineNo": 2,
+            "reference": null
+          },
+          {
+            "accountCode": "2151",
+            "accountNameTh": "ภาษีขายค้างจ่าย",
+            "businessUnitId": null,
+            "credit": 7.65,
+            "debit": 0,
+            "description": "Output VAT {TI}#1",
+            "lineNo": 3,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{TI}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 117.07,
+        "totalDebit": 117.07
+      }
+    ]
+  },
+  "scenario": "S-03",
+  "teas1": {
+    "commit": "712db15",
+    "version": "2.4.1-alpha.0.4"
+  }
+}

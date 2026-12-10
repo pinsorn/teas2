@@ -1,0 +1,69 @@
+{
+  "outputs": {
+    "journal": [
+      {
+        "description": "RC {RC}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "lines": [
+          {
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 62400,
+            "description": "Receipt {RC}#1",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "1180",
+            "accountNameTh": "ภาษีหัก ณ ที่จ่ายค้างรับ",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 1800,
+            "description": "WHT receivable {RC}#1",
+            "lineNo": 2,
+            "reference": null
+          },
+          {
+            "accountCode": "1130",
+            "accountNameTh": "ลูกหนี้การค้า",
+            "businessUnitId": null,
+            "credit": 64200,
+            "debit": 0,
+            "description": "AR settle {RC}#1",
+            "lineNo": 3,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{RC}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 64200,
+        "totalDebit": 64200
+      }
+    ],
+    "wht-receivable-register": {
+      "fromDate": "D-9",
+      "rows": [
+        {
+          "customerName": "บริษัท นาวาพาณิชย์ จำกัด",
+          "customerTaxId": "0105568024684",
+          "customerWhtCertNo": null,
+          "docDate": "D+0",
+          "docNo": "{RC}#1",
+          "whtAmount": 1800
+        }
+      ],
+      "toDate": "D+0",
+      "totalWht": 1800
+    }
+  },
+  "scenario": "S-05",
+  "teas1": {
+    "commit": "712db15",
+    "version": "2.4.1-alpha.0.4"
+  }
+}

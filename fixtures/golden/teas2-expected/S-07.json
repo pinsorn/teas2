@@ -1,0 +1,176 @@
+{
+  "scenario": "S-07",
+  "basis": "teas1-delta",
+  "outputs": {
+    "journal": [
+      {
+        "description": "CN {CN}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "lines": [
+          {
+            "accountCode": "4100",
+            "accountNameTh": "รับคืน / ส่วนลด",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 5000,
+            "description": "Sales return {CN}#1",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "2151",
+            "accountNameTh": "ภาษีขายค้างจ่าย",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 350,
+            "description": "Output VAT reverse {CN}#1",
+            "lineNo": 2,
+            "reference": null
+          },
+          {
+            "accountCode": "1130",
+            "accountNameTh": "ลูกหนี้การค้า",
+            "businessUnitId": null,
+            "credit": 5350,
+            "debit": 0,
+            "description": "AR reverse {CN}#1",
+            "lineNo": 3,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{CN}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 5350,
+        "totalDebit": 5350
+      }
+    ],
+    "output-vat-register": {
+      "period": 202612,
+      "rows": [
+        {
+          "category": "TAXABLE",
+          "customerName": "Pacific Bay Trading Pte. Ltd.",
+          "customerTaxId": null,
+          "docDate": "D+0",
+          "docNo": "{CN}#1",
+          "docType": "CN",
+          "remark": null,
+          "status": "Posted",
+          "subtotal": -5000,
+          "total": -5350,
+          "vat": -350
+        },
+        {
+          "category": "TAXABLE",
+          "customerName": "บริษัท นาวาพาณิชย์ จำกัด",
+          "customerTaxId": "0105568024684",
+          "docDate": "D+0",
+          "docNo": "{TI}#1",
+          "docType": "TI",
+          "remark": null,
+          "status": "Posted",
+          "subtotal": 60000,
+          "total": 64200,
+          "vat": 4200
+        },
+        {
+          "category": "TAXABLE",
+          "customerName": "Pacific Bay Trading Pte. Ltd.",
+          "customerTaxId": null,
+          "docDate": "D+0",
+          "docNo": "{TI}#2",
+          "docType": "TI",
+          "remark": null,
+          "status": "Posted",
+          "subtotal": 43500,
+          "total": 44550,
+          "vat": 1050
+        },
+        {
+          "category": "TAXABLE",
+          "customerName": "บริษัท นาวาพาณิชย์ จำกัด",
+          "customerTaxId": "0105568024684",
+          "docDate": "D+0",
+          "docNo": "{TI}#3",
+          "docType": "TI",
+          "remark": null,
+          "status": "Posted",
+          "subtotal": 109.42,
+          "total": 117.08,
+          "vat": 7.66
+        },
+        {
+          "category": "TAXABLE",
+          "customerName": "นายสมชาย ใจดี",
+          "customerTaxId": "3100600123450",
+          "docDate": "D+0",
+          "docNo": "{TI}#4",
+          "docType": "TI",
+          "remark": null,
+          "status": "Posted",
+          "subtotal": 93.46,
+          "total": 100,
+          "vat": 6.54
+        },
+        {
+          "category": "CANCELLED",
+          "customerName": "บริษัท นาวาพาณิชย์ จำกัด",
+          "customerTaxId": "0105568024684",
+          "docDate": "D+0",
+          "docNo": "{TI}#5",
+          "docType": "TI",
+          "remark": "ยกเลิก — ออกแทนโดย {TI}#6",
+          "status": "Voided",
+          "subtotal": 0,
+          "total": 0,
+          "vat": 0
+        },
+        {
+          "category": "TAXABLE",
+          "customerName": "บริษัท นาวาพาณิชย์ จำกัด",
+          "customerTaxId": "0105568024684",
+          "docDate": "D+0",
+          "docNo": "{TI}#6",
+          "docType": "TI",
+          "remark": "ออกแทนเลขที่ {TI}#5 ลงวันที่ 10/12/2569",
+          "status": "Posted",
+          "subtotal": 4000,
+          "total": 4280,
+          "vat": 280
+        }
+      ],
+      "subtotalTotal": 102702.88,
+      "vatTotal": 5194.2
+    }
+  },
+  "because": [
+    "D-01-1",
+    "ADR-0014",
+    "Ham 2026-12-08 round 3"
+  ],
+  "derivations": [
+    {
+      "path": "outputs.output-vat-register.rows[3].vat",
+      "value": 7.66,
+      "formula": "109.42 × 7% = 7.6594 → 7.66 (the S-03 row; same derivation as S-03)",
+      "source": "ADR-0014 decision 1; R-01; ประมวลรัษฎากร ม.79; ป.86/2542 ข้อ 4(6)"
+    },
+    {
+      "path": "outputs.output-vat-register.rows[3].total",
+      "value": 117.08,
+      "formula": "109.42 + 7.66 = 117.08",
+      "source": "ADR-0014 decision 1; R-01; ประมวลรัษฎากร ม.79; ป.86/2542 ข้อ 4(6)"
+    },
+    {
+      "path": "outputs.output-vat-register.vatTotal",
+      "value": 5194.2,
+      "formula": "5,194.19 − 7.65 + 7.66 = 5,194.20",
+      "source": "ADR-0014 decision 1; Σ of the VAT column"
+    }
+  ],
+  "held": [],
+  "notes": "The scenario does not say which S-02 line the CN reduces; TEAS 1 chose the 7% line. Run model: the capture carries the S-03 row of the same company. subtotalTotal is unchanged at 102,702.88. Every other row is one document of one rate or a zero / exempt mix, so VAT_r = round(Σ base × r, 2) equals the TEAS 1 value (rechecked under ADR-0014, no other change)."
+}

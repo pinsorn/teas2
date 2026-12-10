@@ -113,7 +113,7 @@ Rules:
 {RULES}  ← paste the rows of this batch from docs/research/tax/README.md, one per line: "R-NN — question"
 ```
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit** — 2026-12-10, this commit.
 
 ```bash
 git add docs/research/tax/README.md docs/research/tax/PROMPT.md
@@ -187,18 +187,19 @@ git commit -m "docs(research): batch {BATCH} tri-model research notes"
 - Create (only when a ruling changes SP0): `docs/adr/0002-<slug>.md` (ADR-0001 is reserved for the SP1 rendering
   decision)
 
-- [ ] **Step 1: Prepare one decision list for Ham**
+- [x] **Step 1: Prepare one decision list for Ham** (44eb294, `docs/research/tax/DECISIONS.md`)
 
 For each open rule: the question, each model's answer in one line, the primary source that the spot check found,
 and the consolidator's recommendation. Present them together with AskUserQuestion (one question per rule, options =
 the competing answers + "research more").
 
-- [ ] **Step 2: Record each ruling**
+- [~] **Step 2: Record each ruling** (rounds 1–2 of 2026-12-08 recorded, 28d7e4f..3f5924a; Rev 3 reconciliation
+  cf5f8c6; round 3 (items 1 / ผ.4, 3, 75; ADR-0014) recorded 2026-12-09; still open: the pending-evidence rows)
 
 Fill "Outcome" with the ruling, date and reason; set status `Ham ruling`. "Research more" → re-run that rule alone
 through Tasks 2–5 Steps 2–4 with the specific doubt added to the prompt.
 
-- [ ] **Step 3: ADR for spec-changing rulings, then commit**
+- [x] **Step 3: ADR for spec-changing rulings, then commit** (ADR-0009..0013: 586c885, b6fb756, 3f5924a)
 
 ```bash
 git add docs/research/tax docs/adr
@@ -217,7 +218,8 @@ git commit -m "docs(research): record Ham rulings on disputed tax rules"
   the file is absent); the golden runs use the same two fictional companies as the mockup.
 - Produces: scenario ids S-01…S-18 consumed by Tasks 8–10 and, later, by TEAS 2 backend tests.
 
-- [ ] **Step 1: Write `fixtures/golden/scenarios.json`**
+- [x] **Step 1: Write `fixtures/golden/scenarios.json`** (ed07835: 43 scenarios, S-01..S-18 from this plan plus
+  S-19..S-34 from the vectors, rulings and ADR-0009..0013; follow-ups 41339ff and the capture plan of 2026-12-09)
 
 ```json
 {
@@ -233,7 +235,7 @@ git commit -m "docs(research): record Ham rulings on disputed tax rules"
     "V-004": { "kind": "vendor", "name": "CloudNine Software Inc.", "foreign": true, "vatRegistered": false, "type": "juristic", "country": "US" },
     "V-005": { "kind": "vendor", "name": "ร้านป้าแดงอาหาร", "taxId": "3601000555665", "vatRegistered": false, "type": "individual" },
     "E-001": { "kind": "employee", "name": "นายวีระ ทองดี", "taxId": "1100500222336", "monthlySalary": "45000.00", "hiredDay": 1 },
-    "E-002": { "kind": "employee", "name": "นางสาวพิมพ์ใจ แสงทอง", "taxId": "1201100778892", "monthlySalary": "30000.00", "hiredDay": 16 }
+    "E-002": { "kind": "employee", "name": "นางสาวพิมพ์ใจ แสงทอง", "taxId": "1201100778892", "monthlySalary": "15000.00", "hiredDay": 2 }
   },
   "scenarios": [
     { "id": "S-01", "company": "vat", "title": "TI, 1 line, standard 7%, exclusive",
@@ -286,16 +288,16 @@ git commit -m "docs(research): record Ham rulings on disputed tax rules"
                 { "op": "receipt-for", "of": "previous" }],
       "capture": ["journal"] },
     { "id": "S-14", "company": "nonvat", "title": "Standalone receipt (TEAS 1 cash-basis path, G1 delta)",
-      "steps": [{ "op": "standalone-receipt", "party": "C-002", "lines": [{ "desc": "ขนมไทยชุดของฝาก", "qty": "40", "unitPrice": "120.00" }] }],
-      "capture": ["journal"], "teas2Delta": "G1: revenue recognised at invoice; TEAS 2 has no cash-basis path" },
+      "steps": [{ "op": "standalone-receipt", "party": "C-002", "delivered": true, "lines": [{ "desc": "ขนมไทยชุดของฝาก", "qty": "40", "unitPrice": "120.00" }] }],
+      "capture": ["journal"], "teas2Delta": "G1 (TEAS 2 has no cash-basis path); HQ-T10-1 (Ham 2026-12-10): a receipt with goods lines for goods already delivered (delivered: true) is a cash sale, revenue at the receipt date; money received in advance uses the deposit document, not a receipt" },
     { "id": "S-15", "company": "vat", "title": "Payroll month: full month + mid-month hire",
       "steps": [{ "op": "payroll-run", "employees": ["E-001", "E-002"] }],
       "capture": ["journal", "pnd1", "sso"] },
-    { "id": "S-16", "company": "vat", "title": "Fixed asset: buy, depreciate 2 months, dispose",
+    { "id": "S-16", "company": "vat", "title": "Fixed asset: buy, depreciate the run month, dispose",
       "steps": [{ "op": "asset-acquire", "party": "V-001", "desc": "เครื่องพิมพ์ดิจิทัล", "cost": "180000.00", "lifeYears": 5, "acquireDay": 10 },
-                { "op": "depreciation-run", "months": 2 },
+                { "op": "depreciation-run", "months": 1 },
                 { "op": "asset-dispose", "price": "150000.00" }],
-      "capture": ["journal"], "teas2Delta": "G4: the sale issues a TI with output VAT" },
+      "capture": ["journal"], "teas2Delta": "G4: the sale issues a TI with output VAT; TEAS 1 posts only in the current Bangkok month (period.closed for 2027-01, PeriodCloseService.IsOpenAsync), so the capture covers the run month only; TEAS 2 expects the same steps, and depreciation in the period of sale is item 74 (held)" },
     { "id": "S-17", "company": "vat", "title": "Month returns over S-01..S-12",
       "steps": [{ "op": "preview-filings", "forms": ["pnd30", "pnd3", "pnd53", "pnd54", "pp36"] }],
       "capture": ["pnd30", "pnd3", "pnd53", "pnd54", "pp36"], "teas2Delta": "G2: ภ.พ.36 VAT appears as input VAT" },
@@ -306,7 +308,7 @@ git commit -m "docs(research): record Ham rulings on disputed tax rules"
 }
 ```
 
-- [ ] **Step 2: Write `fixtures/golden/README.md`**
+- [x] **Step 2: Write `fixtures/golden/README.md`** (ed07835, with the scenario map and notes for Tasks 8–9)
 
 ```markdown
 # Golden fixtures
@@ -318,7 +320,8 @@ research note (`docs/research/tax/R-NN-*.md`) changes the expected value — tho
 (`{TI}#1`), so re-runs produce identical files.
 ```
 
-- [ ] **Step 3: Validate checksums and commit**
+- [x] **Step 3: Validate checksums and commit** (`TINs ok 43 scenarios`; `companies.json` is not yet on this branch:
+  it is on main and feat/sp1ab, see the SDD ledger; dated note 2026-12-09: copied from main in 4671c9d)
 
 ```bash
 node -e "
@@ -344,9 +347,16 @@ Expected: `TINs ok 18 scenarios`.
 - Produces: `normalize(output, ctx) → object` (pure); `run.mjs` CLI:
   `node tools/golden-capture/run.mjs --base http://localhost:5080 --only S-01,S-02` writing
   `fixtures/golden/teas1/S-NN.json` and `fixtures/golden/teas1/pdf/*.pdf`.
-- Consumes: env `TEAS1_ADMIN_USER`, `TEAS1_ADMIN_PASSWORD` (never committed).
+- Consumes: `TEAS1_ADMIN_USER`, `TEAS1_ADMIN_PASSWORD`, loaded from the gitignored `tools/golden-capture/.env.local`
+  (b8cf101; generated test values, never printed, never committed).
 
-- [ ] **Step 1: Write the failing normaliser test**
+**Order (2026-12-09):** Task 8 Steps 1–4 → Task 9 Steps 1–3 → Task 8 Steps 5–7 → Task 9 Steps 4–5. Step 5 checks each
+route with an authenticated call, so it needs a booted TEAS 1 with an admin. Capture set (2026-12-09,
+`fixtures/golden/README.md`): S-01…S-18 except S-11, plus S-20; S-11 still runs in TEAS 1, in the in-full mode TEAS 1
+forces, only so that S-17's month totals are complete, and no `teas1/S-11.json` is written. The runner creates only
+the parties of the scenarios it runs.
+
+- [x] **Step 1: Write the failing normaliser test** (58cb33b)
 
 ```js
 // tools/golden-capture/normalize.test.mjs
@@ -378,12 +388,12 @@ test('arrays are normalised element-wise and keep order', () => {
 });
 ```
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails** (58cb33b)
 
 Run: `node --test tools/golden-capture/normalize.test.mjs`
 Expected: FAIL — module not found.
 
-- [ ] **Step 3: Implement the normaliser**
+- [x] **Step 3: Implement the normaliser** (58cb33b)
 
 ```js
 // tools/golden-capture/normalize.mjs
@@ -422,12 +432,13 @@ export function normalize(value, ctx) {
 }
 ```
 
-- [ ] **Step 4: Run the tests**
+- [x] **Step 4: Run the tests** (58cb33b, b8cf101)
 
 Run: `node --test tools/golden-capture/normalize.test.mjs`
 Expected: 4 pass.
 
-- [ ] **Step 5: Map the TEAS 1 endpoints**
+- [x] **Step 5: Map the TEAS 1 endpoints** (live authenticated GETs answered as mapped on 2026-12-10, non-VAT pnd30 pdf 422 as expected; 58cb33b: routes mapped from the TEAS 1 source; the authenticated GET
+  checks wait for Task 9 Steps 1–3)
 
 Write `tools/golden-capture/endpoints.mjs` exporting one object `E` with every route the runner needs. Fill it from
 `Y:\ClaudePlayground\TEAS-Project\backend\src\Accounting.Api\Endpoints\*.cs` and `docs\api\openapi.yaml`. Known
@@ -440,7 +451,10 @@ groups: `/auth`, `/companies`, `/customers`, `/vendors`, `/products`, `/employee
 `/wht-receivable-register`. Verify each GET route with one authenticated call and record the HTTP status in a comment
 next to it.
 
-- [ ] **Step 6: Write the client, scenario runners and CLI**
+- [x] **Step 6: Write the client, scenario runners and CLI** (live run 2026-12-10, no tool change; 58cb33b, b8cf101: written and unit-tested; the live
+  run waits for the capture day: Task 9 Steps 1–3 passed as a smoke test on 2026-12-09, and Steps 5–7 run from
+  10 December. Dated note 2026-12-09: each output file is normalised with its own series, so placeholders restart per
+  file, not one shared `ctx` as written below; `companies.json` was copied from main the same day, 4671c9d)
 
 - `teas1-client.mjs`: `login(base, user, password) → token`; `call(method, path, body?) → json` with
   `Authorization: Bearer`, `Idempotency-Key: crypto.randomUUID()` on POST, throws with status + problem body on ≥ 400.
@@ -457,7 +471,7 @@ next to it.
   `{ "scenario": "S-NN", "teas1": { "version": "<from /system/info>", "commit": "712db15" }, "outputs": { ... } }`,
   and save RD PDFs (`pnd30`, `pnd3`, `pnd53`, `pp36`, WT certificate, payslip) to `fixtures/golden/teas1/pdf/`.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit** (tool already in 58cb33b, b8cf101; unchanged by the live run, nothing new to commit)
 
 ```bash
 git add tools/golden-capture
@@ -469,57 +483,105 @@ git commit -m "test(golden): TEAS 1 capture tool with normaliser"
 ### Task 9: Boot a clean TEAS 1 locally and capture
 
 **Files:**
-- Create: `fixtures/golden/teas1/S-01.json` … `S-18.json`, `fixtures/golden/teas1/pdf/*.pdf`
+- Create: `fixtures/golden/teas1/S-01.json` … `S-18.json` without `S-11.json`, plus `S-20.json` (capture set,
+  Task 8), `fixtures/golden/teas1/pdf/*.pdf`
 
-- [ ] **Step 1: Create an empty database**
+- [x] **Step 1: Create an empty database** (2026-12-10: final pair `teas_golden_run4`, `teas_golden_run5`; smoke test passed 2026-12-09 on `teas_golden`; repeat on the capture day)
 
-```powershell
-$env:PGPASSWORD = $env:TEAS1_PG_ADMIN_PASSWORD   # non-interactive: without it psql waits for a password prompt
-& "S:\Program Files\PostgreSQL\18\bin\psql.exe" -h localhost -U postgres -w -c "CREATE DATABASE teas_golden OWNER accounting;"
+Changed 2026-12-09 (Ham supplies no Postgres passwords): the capture runs on its own disposable PostgreSQL 18
+cluster, not the existing one on port 5432. Data directory `Y:\ClaudePlayground\_scratch\teas1-golden\pg18-5433`
+(outside every repo and the TEAS 1 tree), listening on 127.0.0.1:5433 only, scram-sha-256, superuser `golden_su`.
+The app role `accounting` is LOGIN CREATEDB NOSUPERUSER NOBYPASSRLS (TEAS 1's production role shape, so RLS applies)
+and owns the database. The generated passwords and the settings live only in the gitignored
+`tools/golden-capture/.env.local` (`TEAS1_PG_HOST`, `TEAS1_PG_PORT`, `TEAS1_PG_DATA`, `TEAS1_PG_SU_USER`,
+`TEAS1_PG_SU_PASSWORD`, `TEAS1_DB_NAME`, `TEAS1_DB_USER`, `TEAS1_DB_PASSWORD`, `TEAS1_INSTANCE_SECRETS`); never
+print them. Created once on 2026-12-09: `initdb -A scram-sha-256 -E UTF8 --locale=C` with the superuser password
+read from a temporary file (deleted after), `listen_addresses = '127.0.0.1'` and `port = 5433` appended to
+`postgresql.conf`, then the role. Each capture run gets a new database: `teas_golden` holds the smoke test's admin
+and is not reused.
+
+```bash
+set -a; . tools/golden-capture/.env.local; set +a   # Git Bash, from the T2-spr worktree; values are never echoed
+PG="/s/Program Files/PostgreSQL/18/bin"
+"$PG/pg_ctl.exe" -D "$TEAS1_PG_DATA" -l "$TEAS1_PG_DATA/../pg.log" -w start
+DB=teas_golden_run1   # teas_golden_run2 for the second run
+echo "CREATE DATABASE $DB OWNER $TEAS1_DB_USER;" | PGPASSWORD="$TEAS1_PG_SU_PASSWORD" "$PG/psql.exe" \
+  -h "$TEAS1_PG_HOST" -p "$TEAS1_PG_PORT" -U "$TEAS1_PG_SU_USER" -d postgres -w -v ON_ERROR_STOP=1
 ```
-Use `postgres` or any local role with CREATEDB; if neither password is known, ask Ham — do not reset passwords.
-Expected: `CREATE DATABASE`. Use a new name if it exists (`teas_golden2`) — never reuse a populated database.
+Expected: `CREATE DATABASE`. Never reuse a populated database.
 
-- [ ] **Step 2: Boot TEAS 1 against it**
+- [x] **Step 2: Boot TEAS 1 against it** (2026-12-10 with `instance-run4`, `instance-run5`; smoke test passed 2026-12-09 at 712db15)
 
 Read `Y:\ClaudePlayground\TEAS-Project\README.md` §การติดตั้ง and `troubles-wiki.md` (grep `boot`, `seed`, `onboard`,
 `SeedDemoData`, `role`) first. A known trap: TEAS 1 must create its role templates and permissions on the **first**
 boot of an **empty** database — get the flags wrong and nobody can log in. Confirm from the wiki which settings
 create the role templates without demo companies, and set them below (the values shown are the starting guess):
 
-```powershell
-cd "Y:\ClaudePlayground\TEAS-Project\backend"
-$env:ASPNETCORE_ENVIRONMENT='Development'; $env:ASPNETCORE_URLS='http://localhost:5080'
-$env:ConnectionStrings__Postgres="Host=localhost;Port=5432;Database=teas_golden;Username=accounting;Password=$env:TEAS1_DEV_DB_PASSWORD"
-# TEAS1_DEV_DB_PASSWORD = the local dev password documented in TEAS-Project/README.md step 1
-$env:SeedDemoData='false'
-dotnet run --project src\Accounting.Api
+```bash
+# same shell as Step 1 (.env.local loaded, DB set); a new secrets file per run (Step 4), outside the TEAS 1 tree
+# Database__SeedDemoData = config key Database:SeedDemoData (default already false)
+SECRETS="${TEAS1_INSTANCE_SECRETS%/*}-${DB##*_}/appsettings.Secrets.json"; mkdir -p "${SECRETS%/*}"
+cd /y/ClaudePlayground/TEAS-Project/backend
+ASPNETCORE_ENVIRONMENT=Development ASPNETCORE_URLS=http://localhost:5080 Database__SeedDemoData=false \
+InstanceSecrets__Path="$SECRETS" \
+ConnectionStrings__Postgres="Host=$TEAS1_PG_HOST;Port=$TEAS1_PG_PORT;Database=$DB;Username=$TEAS1_DB_USER;Password=$TEAS1_DB_PASSWORD;Include Error Detail=true" \
+dotnet run --project src/Accounting.Api -p:NuGetAudit=false
 ```
 Run it in the background; poll `http://localhost:5080/health` until 200. Expected: migrations and bootstrap scripts
-applied once, no demo companies.
+applied once, no demo companies. Smoke test 2026-12-09: health 200 after about 40 s; one `fail:` line for
+`SELECT … FROM sys.__ef_migrations` on the empty database (the history table does not exist yet; expected); 20
+`Skip DEMO … SeedDemoData=false` lines. Dated notes 2026-12-09:
+- At 712db15 the build fails with NU1902 / NU1903 (known vulnerabilities in System.Security.Cryptography.Pkcs and
+  .Xml, warnings as errors). `-p:NuGetAudit=false` skips the audit for this local loopback build only; no TEAS 1 file
+  changes.
+- `InstanceSecrets__Path` only moves where `POST /system/setup/instance-keys` writes: `Program.cs:37-38` still reads
+  `appsettings.Secrets.json` from the content root, so the written MFA key and token lifetime are not read back.
+  Harmless here: the admin has no MFA, and the Development `Jwt:AccessTokenMinutes` is already 60.
+- `GET /system/info` reports version `2.4.1-alpha.0.4` at 712db15, whose release commit says backend 2.5.0: name the
+  capture by the commit (the runner records `TEAS1_COMMIT` = 712db15).
 
-- [ ] **Step 3: Create the super-admin through onboarding**
+- [x] **Step 3: Create the super-admin through onboarding** (2026-12-10 via `run.mjs --onboard`; smoke test passed 2026-12-09)
 
 Use the onboarding endpoint (per README: a clean install starts in the onboarding wizard). Store the chosen
-credentials in the shell env (`TEAS1_ADMIN_USER`, `TEAS1_ADMIN_PASSWORD`) only.
+credentials in the gitignored `tools/golden-capture/.env.local` (`TEAS1_ADMIN_USER`, `TEAS1_ADMIN_PASSWORD`; dated
+note 2026-12-09, replacing "the shell env only": not in chat, a commit or Ham's user environment). TEAS 1's API onboarding is
+`BootstrapAdminEndpoints` (super-admin with no company, then the create-company step) and `InstanceSetupEndpoints`
+(MFA AES key, access-token lifetime); never SQL. The credentials are generated test values: never print them and never
+write them into a committed file. Smoke test 2026-12-09, through the API only: `GET /system/setup/status` →
+`needs_setup: true`, bootstrap-admin, login, instance-keys, `GET /system/info` 200, then `needs_setup: false`. On the
+capture day `run.mjs --onboard` does the same on each new database (it refuses one that already has users).
 
-- [ ] **Step 4: Run the capture twice and compare**
+- [x] **Step 4: Run the capture twice and compare** (2026-12-10: run4 vs run5 `diff -r --exclude=pdf` empty; 18 files S-01..S-10, S-12..S-18, S-20 + 13 pdf; run1 stopped at S-16 month 2, see the dated note below; S-17 holds one free-text absolute date, "Last day of filing: 2027-01-15", which the normaliser leaves as is)
 
 ```bash
-node tools/golden-capture/run.mjs --base http://localhost:5080
+node tools/golden-capture/run.mjs --base http://localhost:5080 --onboard
 cp -r fixtures/golden/teas1 "$SCRATCH/run1"
-# drop and recreate teas_golden, reboot TEAS 1, repeat onboarding, then:
-node tools/golden-capture/run.mjs --base http://localhost:5080
+# stop TEAS 1, then Steps 1–2 with DB=teas_golden_run2 (a new database and a new secrets file), then:
+node tools/golden-capture/run.mjs --base http://localhost:5080 --onboard
 diff -r "$SCRATCH/run1" fixtures/golden/teas1 --exclude=pdf
 ```
 Expected: no differences (Review Focus 4). Any difference = a normaliser gap → fix in Task 8 and re-run.
+Dated note 2026-12-09: onboarding against a secrets file that already holds an MFA key fails with 409
+`already_configured` (`InstanceSetupEndpoints.cs:134-143`), so the second run needs a new secrets file as well as a
+new database; dropping only the database is not enough.
 
-- [ ] **Step 5: Stop TEAS 1 and commit**
+Capture day (2026-12-09): TEAS 1 refuses a payment voucher not dated Bangkok today
+(`PaymentVoucherDtos.cs:102-104`), so a back-dated November 2026 capture is not possible. Run on day 10 or later of
+the run month (Bangkok): E-002 is hired on day 2 at a salary of 15,000 (S-15, amended 2026-12-09 from day 16 and 30,000) and S-16's asset is acquired
+on day 10, while the payroll and the disposal fall on the run day. Both runs on the same Bangkok day without
+crossing midnight (dates are normalised as offsets from the run day); record the capture date in the Step 5 commit
+message.
+Dated note 2026-12-10: S-16 depreciates the run month only. TEAS 1 refuses a posting to a month with no period row unless it is the current Bangkok month (`PeriodCloseService.cs` `IsOpenAsync`; the depreciation run posts on the month's last day, `FixedAssetService.cs:306-308`), so month 2 (2027-01) answers 422 `period.closed`; TEAS 2 expects the same steps (2026-12-10: no run after the sale; depreciation in the period of sale is item 74, held).
+
+- [x] **Step 5: Stop TEAS 1 and the cluster, and commit** (2026-12-10: TEAS 1 and the cluster stopped, data dir kept; DBs run1–run5 remain in it)
 
 ```bash
+"$PG/pg_ctl.exe" -D "$TEAS1_PG_DATA" -m fast -w stop   # keep the data directory until Sana says to delete it
 git add fixtures/golden/teas1
 git commit -m "test(golden): capture TEAS 1 v2.5.0 outputs for S-01..S-18"
 ```
+Dated note 2026-12-09: name TEAS 1 by its commit (712db15) and the capture date in the message; the instance reports
+version 2.4.1-alpha.0.4 (Step 2), and the capture set is S-01..S-18 without S-11, plus S-20.
 
 ---
 
@@ -529,13 +591,17 @@ git commit -m "test(golden): capture TEAS 1 v2.5.0 outputs for S-01..S-18"
 - Create: `fixtures/golden/teas2-expected/S-NN.json` for every scenario whose expected TEAS 2 output differs
   (at least S-14, S-16, S-17; plus any scenario a research note changes)
 
-- [ ] **Step 1: List the deltas**
+- [x] **Step 1: List the deltas** — 2026-12-10: 33 files in `fixtures/golden/teas2-expected/` (deltas S-03, S-06, S-07, S-14..S-17, S-20; computed S-11, S-19..S-34), every value with a formula and a source (`derivations`), open points `held` (pending-evidence items 54 / 74, SP4.x spec points, Ham questions HQ-T10-1..4). Rules in `fixtures/golden/README.md` "Notes for Task 10" (run model, held, interim layout).
 
 For each scenario with `teas2Delta`, and for each research note whose "Implementation consequences" names a
 scenario, write the TEAS 2 expected output in the same shape as the TEAS 1 file, with a `"because"` field citing
 `G1`–`G4` or `R-NN`.
 
-- [ ] **Step 2: Review with a fresh agent**
+- [x] **Step 2: Review with a fresh agent** — 2026-12-10: three fresh `opus-reviewer` rounds (REJECT 12 / 9 / 11 blocking), each finding verified and fixed; the round-3 reviewer confirmed its findings closed. Gate: `t10check` 33 files, 62 entries, Dr = Cr, derivations recompute; only S-14 (held whole for HQ-T10-1).
+  Follow-up 2026-12-10 (Ham rulings, `HAM-RULINGS-2026-12.md` §10): HQ-T10-1 / 3 / 4 answered and applied (S-14 asserted
+  as a cash sale; S-25 / S-25b in January 2026 with E-005; S-22 PIT asserted; `sme` on every CIT scenario, S-31b
+  75,000 / 15,000); HQ-T10-2 stays open as accountant question ข้อ 84. Reviewed (warm round-3 reviewer, APPROVE);
+  `t10check` problems 0.
 
 Dispatch `opus-reviewer`: "Check every file in `fixtures/golden/teas2-expected/` against the cited research note and
 SP0 §6.5. Dr = Cr per entry; VAT and WHT arithmetic; dates and forms. Report mismatches; do not edit." Fix what it
@@ -556,12 +622,14 @@ git commit -m "test(golden): TEAS 2 expected values for G1-G4 and research delta
 - Modify: `docs/specs/SP0-charter.md` (§6.2 "Source" column: add the R-ids; remove each resolved `[SP-R]` marker
   or replace it with a link to its note), `STATUS.md`, `docs/research/tax/README.md`
 
-- [ ] **Step 1: Link the spec to the notes**
+- [x] **Step 1: Link the spec to the notes**
+  Done 2026-12-10: all 17 `[SP-R` replaced (14 R-NN links with ADR links and "(open: item N)" where the point is carried; legend lines 20, 399, 922 reworded); `[SP-R` count 0. I2 / I7 / I11 wording still differs from ADR-0014 / ADR-0010 / ADR-0009 (next task).
 
 Every `[SP-R]` in SP0 becomes `[R-NN](../research/tax/R-NN-<slug>.md)` once its note is `Consensus` or
 `Ham ruling`. A marker whose rule changed the spec gets the ADR link as well.
 
-- [ ] **Step 2: Verify nothing is left open**
+- [x] **Step 2: Verify nothing is left open**
+  Done 2026-12-10: all 20 notes ruled by Ham (R-10, R-18 on 2026-12-10, second batch; R-18 interim); README status grep returns no output; carried items listed in README "Carried after SP-R".
 
 ```bash
 grep -c "\[SP-R" docs/specs/SP0-charter.md     # expected: 0

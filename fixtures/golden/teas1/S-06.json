@@ -1,0 +1,224 @@
+{
+  "outputs": {
+    "journal": [
+      {
+        "description": "ยกเลิก TI {TI}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#1",
+        "lines": [
+          {
+            "accountCode": "1130",
+            "accountNameTh": "ลูกหนี้การค้า",
+            "businessUnitId": null,
+            "credit": 4280,
+            "debit": 0,
+            "description": "ยกเลิก AR {TI}#1",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "4000",
+            "accountNameTh": "รายได้จากการขาย",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 4000,
+            "description": "ยกเลิก Sales {TI}#1",
+            "lineNo": 2,
+            "reference": null
+          },
+          {
+            "accountCode": "2151",
+            "accountNameTh": "ภาษีขายค้างจ่าย",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 280,
+            "description": "ยกเลิก Output VAT {TI}#1",
+            "lineNo": 3,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{TI}#1",
+        "status": "Posted",
+        "totalCredit": 4280,
+        "totalDebit": 4280
+      },
+      {
+        "description": "TI {TI}#1",
+        "docDate": "D+0",
+        "docNo": "{JV}#2",
+        "lines": [
+          {
+            "accountCode": "1130",
+            "accountNameTh": "ลูกหนี้การค้า",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 4280,
+            "description": "AR {TI}#1",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "4000",
+            "accountNameTh": "รายได้จากการขาย",
+            "businessUnitId": null,
+            "credit": 4000,
+            "debit": 0,
+            "description": "Sales {TI}#1",
+            "lineNo": 2,
+            "reference": null
+          },
+          {
+            "accountCode": "2151",
+            "accountNameTh": "ภาษีขายค้างจ่าย",
+            "businessUnitId": null,
+            "credit": 280,
+            "debit": 0,
+            "description": "Output VAT {TI}#1",
+            "lineNo": 3,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{TI}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 4280,
+        "totalDebit": 4280
+      },
+      {
+        "description": "TI {TI}#2",
+        "docDate": "D+0",
+        "docNo": "{JV}#3",
+        "lines": [
+          {
+            "accountCode": "1130",
+            "accountNameTh": "ลูกหนี้การค้า",
+            "businessUnitId": null,
+            "credit": 0,
+            "debit": 4280,
+            "description": "AR {TI}#2",
+            "lineNo": 1,
+            "reference": null
+          },
+          {
+            "accountCode": "4000",
+            "accountNameTh": "รายได้จากการขาย",
+            "businessUnitId": null,
+            "credit": 4000,
+            "debit": 0,
+            "description": "Sales {TI}#2",
+            "lineNo": 2,
+            "reference": null
+          },
+          {
+            "accountCode": "2151",
+            "accountNameTh": "ภาษีขายค้างจ่าย",
+            "businessUnitId": null,
+            "credit": 280,
+            "debit": 0,
+            "description": "Output VAT {TI}#2",
+            "lineNo": 3,
+            "reference": null
+          }
+        ],
+        "postingDate": "D+0",
+        "reference": "{TI}#2",
+        "reversalOfId": null,
+        "status": "Posted",
+        "totalCredit": 4280,
+        "totalDebit": 4280
+      }
+    ],
+    "output-vat-register": {
+      "period": 202612,
+      "rows": [
+        {
+          "category": "TAXABLE",
+          "customerName": "บริษัท นาวาพาณิชย์ จำกัด",
+          "customerTaxId": "0105568024684",
+          "docDate": "D+0",
+          "docNo": "{TI}#3",
+          "docType": "TI",
+          "remark": null,
+          "status": "Posted",
+          "subtotal": 60000,
+          "total": 64200,
+          "vat": 4200
+        },
+        {
+          "category": "TAXABLE",
+          "customerName": "Pacific Bay Trading Pte. Ltd.",
+          "customerTaxId": null,
+          "docDate": "D+0",
+          "docNo": "{TI}#4",
+          "docType": "TI",
+          "remark": null,
+          "status": "Posted",
+          "subtotal": 43500,
+          "total": 44550,
+          "vat": 1050
+        },
+        {
+          "category": "TAXABLE",
+          "customerName": "บริษัท นาวาพาณิชย์ จำกัด",
+          "customerTaxId": "0105568024684",
+          "docDate": "D+0",
+          "docNo": "{TI}#5",
+          "docType": "TI",
+          "remark": null,
+          "status": "Posted",
+          "subtotal": 109.42,
+          "total": 117.07,
+          "vat": 7.65
+        },
+        {
+          "category": "TAXABLE",
+          "customerName": "นายสมชาย ใจดี",
+          "customerTaxId": "3100600123450",
+          "docDate": "D+0",
+          "docNo": "{TI}#6",
+          "docType": "TI",
+          "remark": null,
+          "status": "Posted",
+          "subtotal": 93.46,
+          "total": 100,
+          "vat": 6.54
+        },
+        {
+          "category": "CANCELLED",
+          "customerName": "บริษัท นาวาพาณิชย์ จำกัด",
+          "customerTaxId": "0105568024684",
+          "docDate": "D+0",
+          "docNo": "{TI}#1",
+          "docType": "TI",
+          "remark": "ยกเลิก — ออกแทนโดย {TI}#2",
+          "status": "Voided",
+          "subtotal": 0,
+          "total": 0,
+          "vat": 0
+        },
+        {
+          "category": "TAXABLE",
+          "customerName": "บริษัท นาวาพาณิชย์ จำกัด",
+          "customerTaxId": "0105568024684",
+          "docDate": "D+0",
+          "docNo": "{TI}#2",
+          "docType": "TI",
+          "remark": "ออกแทนเลขที่ {TI}#1 ลงวันที่ 10/12/2569",
+          "status": "Posted",
+          "subtotal": 4000,
+          "total": 4280,
+          "vat": 280
+        }
+      ],
+      "subtotalTotal": 107702.88,
+      "vatTotal": 5544.19
+    }
+  },
+  "scenario": "S-06",
+  "teas1": {
+    "commit": "712db15",
+    "version": "2.4.1-alpha.0.4"
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "scenario": "S-32b",
+  "basis": "computed",
+  "outputs": {
+    "journal": [
+      {
+        "description": "PV {PV}#1",
+        "docDate": "2026-06-15",
+        "docNo": "{JV}#1",
+        "postingDate": "2026-06-15",
+        "reference": "{PV}#1",
+        "reversalOfId": null,
+        "status": "Posted",
+        "lines": [
+          {
+            "lineNo": 1,
+            "accountCode": "5200",
+            "accountNameTh": "ค่าใช้จ่ายค่าบริการ",
+            "businessUnitId": null,
+            "debit": 10000.0,
+            "credit": 0.0,
+            "description": "ค่าจ้างพิมพ์บรรจุภัณฑ์",
+            "reference": null
+          },
+          {
+            "lineNo": 2,
+            "accountCode": "2152",
+            "accountNameTh": "ภาษีหัก ณ ที่จ่ายค้างจ่าย",
+            "businessUnitId": null,
+            "debit": 0.0,
+            "credit": 300.0,
+            "description": "WHT payable {PV}#1",
+            "reference": null
+          },
+          {
+            "lineNo": 3,
+            "accountCode": "1110",
+            "accountNameTh": "เงินสด",
+            "businessUnitId": null,
+            "debit": 0.0,
+            "credit": 9700.0,
+            "description": "Cash/Bank {PV}#1",
+            "reference": null
+          }
+        ],
+        "totalDebit": 10000.0,
+        "totalCredit": 10000.0
+      }
+    ],
+    "wht-certificate": [
+      {
+        "certDate": "2026-06-15",
+        "docNo": "{WT}#1",
+        "formType": "Pnd53",
+        "incomeAmount": 10000.0,
+        "incomeDescription": "ค่าบริการ",
+        "incomeTypeCode": "8",
+        "issuedAt": "2026-06-15",
+        "payeeAddress": "",
+        "payeeName": "บริษัท ศิลาเครื่องเขียน จำกัด",
+        "payeeTaxId": "0105567011228",
+        "payeeType": "Corporate",
+        "payerAddress": "88/12 ถนนประดิพัทธ์ แขวงพญาไท เขตพญาไท กรุงเทพมหานคร 10400",
+        "payerBranchCode": "00000",
+        "payerName": "บริษัท มะลิวัลย์ ดีไซน์ เวิร์คส์ จำกัด",
+        "payerTaxId": "0105569012345",
+        "status": "Posted",
+        "whtAmount": 300.0,
+        "whtCondition": 1,
+        "whtRate": 0.03
+      }
+    ],
+    "pnd53": {
+      "dueDates": {
+        "base": "2026-07-07",
+        "online": "2026-07-15",
+        "baseHolidayShifted": "2026-07-07",
+        "onlineHolidayShifted": "2026-07-15"
+      },
+      "formType": "PND53",
+      "period": 202606,
+      "rows": [
+        {
+          "certDate": "2026-06-15",
+          "certNo": "{WT}#1",
+          "incomeAmount": 10000.0,
+          "incomeDescription": "ค่าบริการ",
+          "incomeTypeCode": "8",
+          "payeeName": "บริษัท ศิลาเครื่องเขียน จำกัด",
+          "payeeTaxId": "0105567011228",
+          "whtAmount": 300.0,
+          "whtCondition": 1,
+          "whtRate": 0.03
+        }
+      ],
+      "status": "Preview",
+      "submissionMode": "manual",
+      "totals": {
+        "income": 10000.0,
+        "wht": 300.0
+      }
+    }
+  },
+  "because": [
+    "ADR-0010 decisions 1 and 5",
+    "D-06-4",
+    "D-06-2",
+    "R-06",
+    "Ham 2026-12-08 (D-06-2 round 2)"
+  ],
+  "derivations": [
+    {
+      "path": "outputs.journal[0].lines[0].debit",
+      "value": 10000.0,
+      "formula": "scenario: line amount 10,000.00",
+      "source": "scenarios.json (scenario input)"
+    },
+    {
+      "path": "outputs.journal[0].lines[0].accountCode",
+      "value": "5200",
+      "formula": "role Expense (service) -> 5200 ค่าใช้จ่ายค่าบริการ (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].credit",
+      "value": 300.0,
+      "formula": "10,000.00 × 3% = 300.00",
+      "source": "ADR-0010 decision 5 (an ordinary transfer keeps the normal rate); ประมวลรัษฎากร ม.3 เตรส; ท.ป.4/2528; กฎกระทรวง 144; R-06"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].accountCode",
+      "value": "2152",
+      "formula": "role WhtPayable -> 2152 ภาษีหัก ณ ที่จ่ายค้างจ่าย (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[0].lines[2].credit",
+      "value": 9700.0,
+      "formula": "10,000.00 − 300.00 = 9,700.00",
+      "source": "cash paid = net settlement; ADR-0010"
+    },
+    {
+      "path": "outputs.journal[0].lines[2].accountCode",
+      "value": "1110",
+      "formula": "role Cash -> 1110 เงินสด (same code as the TEAS 1 capture)",
+      "source": "SP0 §5.5 posting roles; TEAS 1 capture (chart code carried over)"
+    },
+    {
+      "path": "outputs.journal[0].docDate",
+      "value": "2026-06-15",
+      "formula": "payDate pinned by the scenario: 2026-06-15",
+      "source": "scenarios.json (scenario input)"
+    },
+    {
+      "path": "outputs.journal[0].postingDate",
+      "value": "2026-06-15",
+      "formula": "payDate pinned by the scenario: 2026-06-15",
+      "source": "scenarios.json (scenario input)"
+    },
+    {
+      "path": "outputs.journal[0].totalDebit",
+      "value": 10000.0,
+      "formula": "Σ debits = 10,000.00 = 10,000.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.journal[0].totalCredit",
+      "value": 10000.0,
+      "formula": "Σ credits = 300.00 + 9,700.00 = 10,000.00",
+      "source": "SP0 §5.2 (Σ debit = Σ credit)"
+    },
+    {
+      "path": "outputs.pnd53.dueDates.base",
+      "value": "2026-07-07",
+      "formula": "filed 7 days after the end of the payment month: 2026-06-30 + 7 = 2026-07-07 (Tue)",
+      "source": "ม.52, 59; ท.ป.4/2528 ข้อ 13; ฉบับ 7 ข้อ 1.3 (returns due up to 31 ม.ค. 2570); V-13; R-06"
+    },
+    {
+      "path": "outputs.pnd53.dueDates.online",
+      "value": "2026-07-15",
+      "formula": "online 15 days after the end of the payment month: 2026-06-30 + 15 = 2026-07-15 (Wed)",
+      "source": "ม.52, 59; ท.ป.4/2528 ข้อ 13; ฉบับ 7 ข้อ 1.3 (returns due up to 31 ม.ค. 2570); V-13; R-06"
+    },
+    {
+      "path": "outputs.pnd53.dueDates.baseHolidayShifted",
+      "value": "2026-07-07",
+      "formula": "filed 7 days after the end of the payment month: 2026-06-30 + 7 = 2026-07-07 (Tue); not a weekend, no shift (ป.117/2545)",
+      "source": "ม.52, 59; ท.ป.4/2528 ข้อ 13; ฉบับ 7 ข้อ 1.3 (returns due up to 31 ม.ค. 2570); V-13; R-06"
+    },
+    {
+      "path": "outputs.pnd53.dueDates.onlineHolidayShifted",
+      "value": "2026-07-15",
+      "formula": "online 15 days after the end of the payment month: 2026-06-30 + 15 = 2026-07-15 (Wed); not a weekend, no shift",
+      "source": "ม.52, 59; ท.ป.4/2528 ข้อ 13; ฉบับ 7 ข้อ 1.3 (returns due up to 31 ม.ค. 2570); V-13; R-06"
+    },
+    {
+      "path": "outputs.wht-certificate[0].payerBranchCode",
+      "value": "00000",
+      "formula": "payer is the head office of company key vat: branch code 00000",
+      "source": "frontend/src/mocks/fixtures/companies.json (key vat)"
+    },
+    {
+      "path": "outputs.wht-certificate[0].certDate",
+      "value": "2026-06-15",
+      "formula": "issued immediately at the withholding, on the payment date 2026-06-15",
+      "source": "ประมวลรัษฎากร ม.50 ทวิ(1); R-06"
+    },
+    {
+      "path": "outputs.wht-certificate[0].issuedAt",
+      "value": "2026-06-15",
+      "formula": "same as certDate 2026-06-15",
+      "source": "ประมวลรัษฎากร ม.50 ทวิ(1); R-06"
+    },
+    {
+      "path": "outputs.wht-certificate[0].payeeType",
+      "value": "Corporate",
+      "formula": "payee is a juristic company (Co., Ltd.)",
+      "source": "scenario party record; R-06 (routing by payee type)"
+    },
+    {
+      "path": "outputs.wht-certificate[0].formType",
+      "value": "Pnd53",
+      "formula": "juristic payee -> ภ.ง.ด.53",
+      "source": "R-06 (routing by payee type); ประมวลรัษฎากร ม.50, 52"
+    },
+    {
+      "path": "outputs.wht-certificate[0].incomeTypeCode",
+      "value": "8",
+      "formula": "hire of work / services = ม.40(8) -> code \"8\" as in the TEAS 1 capture",
+      "source": "ประมวลรัษฎากร ม.40(8); TEAS 1 capture S-08, S-09"
+    },
+    {
+      "path": "outputs.wht-certificate[0].incomeAmount",
+      "value": 10000.0,
+      "formula": "10,000.00 = 10,000.00",
+      "source": "ท.ป.4/2528 (rate on the amount before VAT); R-06; ADR-0012"
+    },
+    {
+      "path": "outputs.wht-certificate[0].whtAmount",
+      "value": 300.0,
+      "formula": "10,000.00 × 3% = 300.00",
+      "source": "ประมวลรัษฎากร ม.3 เตรส; ท.ป.4/2528; กฎกระทรวง 144; R-06"
+    },
+    {
+      "path": "outputs.wht-certificate[0].whtRate",
+      "value": 0.03,
+      "formula": "service WHT 3%",
+      "source": "ประมวลรัษฎากร ม.3 เตรส; ท.ป.4/2528; กฎกระทรวง 144; R-06"
+    },
+    {
+      "path": "outputs.wht-certificate[0].whtCondition",
+      "value": 1,
+      "formula": "condition 1 = withheld from the payee (deduct); TEAS 1 code as in S-08",
+      "source": "ADR-0010 decision 2 (mode per payment); R-06; TEAS 1 capture S-08"
+    },
+    {
+      "path": "outputs.pnd53.rows[0].certDate",
+      "value": "2026-06-15",
+      "formula": "certificate date = payment date 2026-06-15",
+      "source": "ม.50 ทวิ(1)"
+    },
+    {
+      "path": "outputs.pnd53.rows[0].certNo",
+      "value": "{WT}#1",
+      "formula": "the row carries the 50 ทวิ number {WT}#1 of this payment",
+      "source": "ADR-0010 decision 1 (ordinary transfer keeps the 50 ทวิ); ม.50 ทวิ"
+    },
+    {
+      "path": "outputs.pnd53.rows[0].incomeAmount",
+      "value": 10000.0,
+      "formula": "10,000.00 = 10,000.00",
+      "source": "ประมวลรัษฎากร ม.3 เตรส; ท.ป.4/2528; กฎกระทรวง 144; R-06"
+    },
+    {
+      "path": "outputs.pnd53.rows[0].incomeTypeCode",
+      "value": "8",
+      "formula": "ม.40(8) -> \"8\" as TEAS 1 S-08",
+      "source": "TEAS 1 capture S-08"
+    },
+    {
+      "path": "outputs.pnd53.rows[0].whtAmount",
+      "value": 300.0,
+      "formula": "10,000.00 × 3% = 300.00",
+      "source": "ประมวลรัษฎากร ม.3 เตรส; ท.ป.4/2528; กฎกระทรวง 144; R-06"
+    },
+    {
+      "path": "outputs.pnd53.rows[0].whtCondition",
+      "value": 1,
+      "formula": "condition 1 = withheld from the payee",
+      "source": "TEAS 1 capture S-08"
+    },
+    {
+      "path": "outputs.pnd53.rows[0].whtRate",
+      "value": 0.03,
+      "formula": "service WHT 3% (ordinary transfer, juristic payee)",
+      "source": "ประมวลรัษฎากร ม.3 เตรส; ท.ป.4/2528; กฎกระทรวง 144; R-06"
+    },
+    {
+      "path": "outputs.pnd53.totals.income",
+      "value": 10000.0,
+      "formula": "10,000.00 = 10,000.00",
+      "source": "R-06"
+    },
+    {
+      "path": "outputs.pnd53.totals.wht",
+      "value": 300.0,
+      "formula": "300.00 = 300.00",
+      "source": "R-06"
+    },
+    {
+      "path": "outputs.pnd53.period",
+      "value": 202606,
+      "formula": "payment month 2026-06",
+      "source": "ม.52; R-06"
+    },
+    {
+      "path": "outputs.pnd53.formType",
+      "value": "PND53",
+      "formula": "juristic payee -> ภ.ง.ด.53",
+      "source": "R-06 (routing by payee type)"
+    }
+  ],
+  "held": []
+}

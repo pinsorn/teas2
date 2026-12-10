@@ -1,0 +1,171 @@
+{
+  "notes": [
+    "ภ.ง.ด.54 / ภ.พ.36 lines come from S-11 run in TEAS 1's forced in-full mode; Task 10 owns the deduct-mode delta"
+  ],
+  "outputs": {
+    "pnd3": {
+      "filingDueDate": "D+28",
+      "formType": "PND3",
+      "period": 202612,
+      "rows": [
+        {
+          "certDate": "D+0",
+          "certNo": "{WT}#1",
+          "incomeAmount": 10300,
+          "incomeDescription": "ค่าบริการ (บุคคลธรรมดา)",
+          "incomeTypeCode": "8",
+          "payeeName": "นางสาวมาลี ศรีสุข",
+          "payeeTaxId": "1102003456781",
+          "whtAmount": 309,
+          "whtCondition": 3,
+          "whtRate": 0.03
+        },
+        {
+          "certDate": "D+0",
+          "certNo": "{WT}#2",
+          "incomeAmount": 8247.42,
+          "incomeDescription": "ค่าบริการ (บุคคลธรรมดา)",
+          "incomeTypeCode": "8",
+          "payeeName": "นางสาวมาลี ศรีสุข",
+          "payeeTaxId": "1102003456781",
+          "whtAmount": 247.42,
+          "whtCondition": 2,
+          "whtRate": 0.03
+        }
+      ],
+      "status": "Preview",
+      "submissionMode": "manual",
+      "totals": {
+        "income": 18547.42,
+        "wht": 556.42
+      }
+    },
+    "pnd30": {
+      "company": {
+        "branchCode": "00000",
+        "nameEn": "Maliwan Design Works Co., Ltd.",
+        "nameTh": "บริษัท มะลิวัลย์ ดีไซน์ เวิร์คส์ จำกัด",
+        "taxId": "0105569012345"
+      },
+      "filingDueDate": "D+36",
+      "lines": {
+        "creditCarryForward": 0,
+        "inputVatTotal": 14000,
+        "netVatPayable": 0,
+        "outputVatTotal": 5194.19,
+        "purchaseProportionalApportionment": {
+          "claimRatio": 0.965921,
+          "claimableAmount": 0,
+          "sharedInputVat": 0
+        },
+        "purchaseTaxable": {
+          "amount": 200000,
+          "vat": 14000
+        },
+        "salesExempt": {
+          "amount": 3500,
+          "vat": 0
+        },
+        "salesTaxable": {
+          "amount": 74202.88,
+          "vat": 5194.19
+        },
+        "salesZeroRated": {
+          "amount": 25000,
+          "vat": 0
+        },
+        "totalSales": 102702.88
+      },
+      "period": 202612,
+      "status": "Preview",
+      "submissionMode": "manual",
+      "warnings": [
+        "Last day of filing: 2027-01-15. Run finalize at least 1 day before.",
+        "Mixed taxable + exempt sales detected (ม.82/6). Per-line direct vs shared input-VAT classification is Phase 2 — shared apportionment is 0 this period; verify shared-purpose input VAT manually."
+      ]
+    },
+    "pnd53": {
+      "filingDueDate": "D+28",
+      "formType": "PND53",
+      "period": 202612,
+      "rows": [
+        {
+          "certDate": "D+0",
+          "certNo": "{WT}#3",
+          "incomeAmount": 20000,
+          "incomeDescription": "ค่าขนส่ง",
+          "incomeTypeCode": "8",
+          "payeeName": "บริษัท ชลธีขนส่ง จำกัด",
+          "payeeTaxId": "0105566033449",
+          "whtAmount": 200,
+          "whtCondition": 1,
+          "whtRate": 0.01
+        }
+      ],
+      "status": "Preview",
+      "submissionMode": "manual",
+      "totals": {
+        "income": 20000,
+        "wht": 200
+      }
+    },
+    "pnd54": {
+      "filingDueDate": "D+28",
+      "formType": "PND54",
+      "period": 202612,
+      "rows": [
+        {
+          "certDate": "D+0",
+          "certNo": "{WT}#4",
+          "incomeAmount": 14117.65,
+          "incomeDescription": "ค่าสิทธิ ต่างประเทศ",
+          "incomeTypeCode": "3",
+          "payeeName": "CloudNine Software Inc.",
+          "payeeTaxId": null,
+          "whtAmount": 2117.65,
+          "whtCondition": 2,
+          "whtRate": 0.15
+        }
+      ],
+      "status": "Preview",
+      "submissionMode": "manual",
+      "totals": {
+        "income": 14117.65,
+        "wht": 2117.65
+      }
+    },
+    "pp36": {
+      "acknowledgedAt": null,
+      "acknowledgedByUserId": null,
+      "filingDueDate": "D+28",
+      "period": 202612,
+      "reverseChargeJournalId": null,
+      "rows": [
+        {
+          "paymentDate": "D+0",
+          "refDoc": "{PV}#1",
+          "serviceAmountThb": 12000,
+          "vatAmount": 840,
+          "vatRate": 0.07,
+          "vendorCountry": "US",
+          "vendorName": "CloudNine Software Inc."
+        }
+      ],
+      "status": "Preview",
+      "submissionMode": "manual",
+      "totalService": 12000,
+      "totalVat": 840,
+      "unreconciled": {
+        "entries": [],
+        "outstandingForeignInvoices": [],
+        "requiresAcknowledgement": false,
+        "unexplainedApDebit": 0
+      }
+    }
+  },
+  "scenario": "S-17",
+  "teas1": {
+    "commit": "712db15",
+    "version": "2.4.1-alpha.0.4"
+  }
+}
