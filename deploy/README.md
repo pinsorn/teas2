@@ -187,3 +187,36 @@ Run after every deploy. `H=https://<host>`; add `-u '<basic-auth user>:<password
 6. **Logs** (Coolify, both services): no `/auth/links/` token appears in the web or the API log.
 
 A failed probe line is a failed deploy: do not hand the staging URL to anyone.
+
+---
+
+# Test stack (one Coolify resource)
+
+`deploy/compose.coolify.yml` runs Postgres, migrator, seed, API and web as ONE Coolify Docker Compose resource (base directory `/deploy`, compose location `/compose.coolify.yml`).
+Coolify generates the `SERVICE_PASSWORD_*` secrets itself. Set the domains and variables below, then deploy.
+
+**Domains.** On `web`: `https://<web-host>:3000`. On `api`, paste this single string into its domain field (replace `<web-host>`; port 8080 before each path):
+
+```
+https://<web-host>:8080/api/v1,https://<web-host>:8080/mcp,https://<web-host>:8080/.well-known,https://<web-host>:8080/health,https://<web-host>:8080/version
+```
+
+Route nothing else to `api`: `/internal/v1` must stay unrouted. `/oauth` stays on the web until the API serves OAuth; runbook §5 routes it to the API, and that clash with the web's `/oauth/consent` screen is open for the OAuth task.
+Switch **Strip Prefixes** OFF: Coolify strips the path prefix by default, and while it is on, `/api/v1/whoami` reaches the API as `/whoami`.
+Source: Coolify docs, "Add a custom domain", https://coolify.io/docs/core/networking/domains: the port goes before the path (`https://app.example.com:8080/api`, not `/api:8080`) and URLs are comma-separated.
+
+Probe after the deploy (`H=https://<web-host>`); a 404 on either of the first two means the routing or the prefix stripping is wrong:
+
+```
+curl -s -w '\n%{http_code}\n' $H/health/ready   # 200 JSON
+curl -s -w '\n%{http_code}\n' $H/api/v1/whoami   # 401 connect.key_invalid
+curl -s -o /dev/null -w '%{http_code}\n' $H/api/v1/internal/v1/me   # 404, not 401 / 403
+```
+
+**Environment variables** (Coolify, on the resource):
+
+| Name | Value |
+|---|---|
+| `TEAS_PUBLIC_URL` | Required: set it before the first deploy from `main` (the old hard-coded default is gone). `https://<web-host>`, no trailing slash. Nothing validates it, so a wrong value breaks the admin set-password, invite and reset links. |
+| `TEAS_TRUSTED_PROXY_HOPS` | `1` when Traefik is the only proxy; `2` behind a proxied CDN only when Traefik trusts just the CDN's ranges (`forwardedHeaders.trustedIPs`, section 5). It moves the client IP of the web / BFF (`/auth`) limits only; the API's `/api/v1` and `/mcp` limits still key on the CDN edge IP. |
+| `TEAS_VERSION` | Optional, what `/version` reports (default `coolify-test`). |
