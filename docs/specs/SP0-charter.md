@@ -149,7 +149,7 @@ TEAS 1 suffered from one concept carrying several names (`BillingNote` = ใบ�
 | PB | บันทึกซื้อ/ค่าใช้จ่าย | Purchase bill — our record of a vendor's invoice or tax invoice | L | expense or asset / input VAT / AP | all |
 | PCN, PDN | บันทึกใบลดหนี้/ใบเพิ่มหนี้จากผู้ขาย | Purchase credit / debit note (new; TEAS 1 had none) | L | reverses / adds the purchase | all |
 | PV | ใบสำคัญจ่าย | Payment voucher | L | AP or expense / cash / WHT payable | all |
-| WT | หนังสือรับรองการหักภาษี ณ ที่จ่าย (50 ทวิ) | WHT certificate (issued by the system on payment) | T | none (follows its PV / payslip) | all |
+| WT | หนังสือรับรองการหักภาษี ณ ที่จ่าย (50 ทวิ) | WHT certificate (issued by the system on payment; none for a payment whose WHT was remitted successfully through e-WHT, ADR-0010) | T | none (follows its PV / payslip / netting document, unless the netting runs through a PV, ADR-0012) | all |
 | EX | ใบเบิกค่าใช้จ่าย | Employee expense claim | L | expense / payable to employee | all |
 | JV | สมุดรายวันทั่วไป | Journal voucher | L | any (subject to §5.2 rules) | accountants |
 | FA | ทะเบียนสินทรัพย์ | Fixed-asset register entry (acquire / dispose / write-off) | L | asset / accumulated depreciation / gain-loss | accountants |
@@ -379,7 +379,9 @@ lives outside the core (§5.5). TEAS 1 evidence: 02 §7.
 | `tax_point_date` | When the tax liability arises | TI: equals `document_date`. Other cases [R-09](../research/tax/R-09-tax-point.md) · [ADR-0012](../adr/0012-deposits-advances-netting-vat-wht.md) (open: item 33) |
 | `posting_date` | Date of the journal entry | Defaults to `document_date`; corrections in closed periods use the current open period (§5.8) |
 | `due_date` | Payment due | From party payment terms; editable |
-| `payment_date` | Date money moved | On RC / PV / settlement |
+| `payment_date` | Date money moved | On RC / PV / settlement / pay run (the actual pay date) |
+| `work_month` | Month the wages are for | On pay run; ภ.ง.ด.1 follows the month of `payment_date`, SSO the month of `wage_due_date` ([ADR-0009](../adr/0009-payroll-filing-months.md)) |
+| `wage_due_date` | Date the wage falls due (SSA ม.47 วรรคสาม) | On pay run |
 | `vat_claim_period` | Month in which input VAT is claimed | Within the ม.82/4 window [R-05](../research/tax/R-05-input-vat.md) |
 
 The series month comes from `document_date`. One `IClock` / `BusinessDate` (Asia/Bangkok) is used everywhere;
@@ -406,7 +408,7 @@ direct `DateTime.Now` / `UtcNow` / `Today` is banned by an analyzer. TEAS 1 evid
 |---|---|---|
 | **G1** Non-VAT correct | K1: some non-VAT paths recognise revenue only on receipt. C-4: the ม.85 threshold watch counts tax invoices only, so it never fires for non-VAT companies (02 §8.C) | Accrual always (§5.12). The threshold watch counts revenue from all sales documents and warns a non-VAT company approaching the registration threshold [R-10](../research/tax/R-10-vat-registration-threshold.md) (open: item 40) |
 | **G2** Complete ภ.พ.30 | C-1: a standalone PV with input VAT posts to the GL but never reaches ภ.พ.30. C-2: ภ.พ.36 self-assessed VAT never becomes input VAT. C-3: no credit carry-forward | A payment with input VAT must carry a purchase bill (PB) — created inline from the PV editor — so the tax invoice enters the input register. ภ.พ.36 VAT enters ภ.พ.30 input VAT. Excess input VAT carries forward [R-12](../research/tax/R-12-excess-input-vat.md) |
-| **G3** Precision | C-5: CN / DN have no cap against the original TI and use a lump amount. C-6: PV WHT rate is free-typed. C-7: ภ.พ.36 uses a literal 7 %, banker's rounding, and dates the journal at finalize day | CN / DN reference the original lines; Σ credit notes ≤ original. WHT rate comes from the WHT type in force on the payment date. ภ.พ.36 uses the VAT-rate table, half-away-from-zero rounding, and the payment month |
+| **G3** Precision | C-5: CN / DN have no cap against the original TI and use a lump amount. C-6: PV WHT rate is free-typed. C-7: ภ.พ.36 uses a literal 7 %, banker's rounding, and dates the journal at finalize day | CN / DN reference the original lines; Σ credit notes ≤ original. WHT rate comes from the WHT type in force on the payment date, except a ภ.ง.ด.54 treaty rate entered per payment with treaty and residence evidence, never applied automatically; the 1% e-WHT rate applies only to a payment remitted through e-WHT ([ADR-0010](../adr/0010-wht-ewht-payer-borne-treaty-rate.md)). ภ.พ.36 uses the VAT-rate table, half-away-from-zero rounding, and the payment month |
 | **G4** Audit and GL match the returns | C-9: output VAT from asset disposals and manual journals bypasses the returns. C-10: partial audit coverage, no DB freeze for PV / WT. C-11: a draft TI cannot be deleted and blocks month close | Selling an asset issues a TI. Manual journals cannot touch VAT / WHT control accounts. Every command is audited; every issued legal document is DB-frozen. Drafts of every type can be deleted |
 
 ### 6.6 Tax reference data
@@ -541,7 +543,7 @@ stays for history. Both ends always belong to the same company.
 | Adjusts | CN / DN → TI; PCN / PDN → PB | Per-line amount, reason code |
 | Groups | BL → TI / IV | — |
 | Replaces | Replacement TI / RC → cancelled original | Cancel reason |
-| Issues | PV / PR → WT | WHT per income type |
+| Issues | PV / PR / netting document (unless the netting runs through a PV) → WT; none after a successful e-WHT remittance | WHT per income type |
 
 **Line-level quantities.** Each converted line points to its source line. Remaining quantity = source quantity −
 Σ quantities on active converted lines. Converting more than the remaining quantity is refused (exit: revise the
