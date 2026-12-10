@@ -133,3 +133,4 @@
 | 2026-12-10 | Q4 reword SP0 I2 / I7 / I11 from ADR-0014 / 0010 / 0012 / 0009 | sonnet-implementer (warm, Task 11) | same file it just edited; 3-row blast cap |
 | 2026-12-10 | Review SP0 I2 / I7 / I11 against the ADRs | opus-reviewer (fresh) | money / tax invariants in the charter; reviewer never touched the rows |
 | 2026-12-10 | Fix SP0 I7 no-default scope + I2 VAT rounding (review REJECT) | sonnet-implementer (warm, Task 11) | same rows; findings verified by Fable against ADR-0010 / 0014 text |
+| 2026-12-10 | TEAS 2 roadmap to "usable for real" (definition, phases, day / quota estimates, risks) | opus-designer (fresh) | whole-repo planning synthesis; estimates drive Ham's decisions; measured input from a read-only Explore pass |
