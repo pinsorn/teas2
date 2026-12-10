@@ -138,3 +138,8 @@
 | 2026-12-10 | HAM-RULINGS §12 + SP0 G3 / §3.1 WT / §7.11 / §6.3 payment_date from ADR-0009 / 0010 / 0012 | sonnet-implementer (warm, Task 11) | it found the four lines; 4-spot blast cap |
 | 2026-12-10 | Review the four SP0 lines against the ADRs | opus-reviewer (warm, SP0 rows) | money / tax invariants; same reviewer as I2 / I7 / I11 |
 | 2026-12-10 | Roadmap revision (trial month, D1, D13, D3 options) | opus-designer (warm, roadmap) | its own document; Ham's review |
+| 2026-12-10 | SP0 §7.4 WT row (netting document) + §6.6 treaty rate | sonnet-implementer (warm, SP0 rows) | same lines as its previous task; 2-spot blast cap |
+| 2026-12-10 | Review SP0 §7.4 / §6.6 against ADR-0010 / 0012 | opus-reviewer (warm) | tax wording against the ADRs; same reviewer |
+| 2026-12-10 | Coolify checklist for staging option (a) | opus-designer (warm, roadmap) | it wrote the D3 options; read-only |
+| 2026-12-10 | R1/R2: test stack to main, api public routes, README section | sonnet-implementer | deploy files, docs-backed domain string; no commit |
+| 2026-12-10 | Review R1/R2 (exposure, forwarded headers, Coolify syntax, secrets) | opus-reviewer | public API exposure on a public repo; REJECT then APPROVE |
