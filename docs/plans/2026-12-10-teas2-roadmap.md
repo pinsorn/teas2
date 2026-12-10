@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Date | 2026-12-10 (W50) |
-| Status | PROPOSED. Ham confirms §1 (definition) and answers §8 (decisions) |
+| Status | §1 definition **CONFIRMED** by Ham 2026-12-10 (manual e-Filing in MU included; trial month replaces the TEAS 1 replay). D13 decided: Scenario A. Everything else PROPOSED; open decisions in §8 |
 | Scope | Everything between the repo as it stands today and one SME running its books on TEAS 2 in production; then full parity |
 | Evidence | git history and PRs #1–#33, `ROUTING-LOG.md`, quota checkpoints in `docs/plans/progress/`, SP ledgers in the worktrees, specs in `docs/specs/`, `docs/research/tax/`, `fixtures/golden/`, GitHub Actions run history |
 | Re-plan trigger | After the first full SP4.1 window (re-measure points per task, §3), or when any phase runs more than 50% over its likely figure |
@@ -16,34 +16,38 @@
 
 ---
 
-## 1. Definition of "usable for real" (PROPOSED, for Ham to confirm)
+## 1. Definition of "usable for real" (CONFIRMED by Ham 2026-12-10)
 
 ### 1.1 Two levels
 
-- **MU (minimum usable).** One pilot SME (VAT-registered, with payroll) keeps its books in TEAS 2 in production. Its first live month is closed and every monthly return is filed from TEAS 2 figures. Before going live, a replayed real month and a replayed real fiscal year tie to the figures TEAS 1 actually filed, to the satang (the tie-out rule in §1.2).
+- **MU (minimum usable).** One pilot SME (VAT-registered, with payroll) keeps its books in TEAS 2 in production. Its first live month is closed and every monthly return is filed from TEAS 2 figures. Before going live, a **trial month** passes: one real month of the pilot's data, entered into TEAS 2, gives every box of every return equal to the return the accountant actually filed, to the satang. A **year-end rehearsal** on TEAS 2 test data matches expected values worked out in advance (tie-out rule, §1.2). TEAS 1 is not a reference: it never filed real returns (Ham, 2026-12-10).
 - **FP (full parity).** All 119 rows of `docs/specs/SP1c-parity-checklist.md` are built or formally ruled out, and the remaining FP items in §1.5 are done.
 
-The brief's list (documents, purchases, payroll, all filings, statements, close, audit trail) is already almost all of TEAS 1's money surface, so little can be cut from MU. MU differs from FP only by what §1.5 lists. **The real year-end is rehearsed on replayed data, not lived.** A live year-end cannot happen before 31 Dec 2027.
+The brief's list (documents, purchases, payroll, all filings, statements, close, audit trail) is already almost all of TEAS 1's money surface, so little can be cut from MU. MU differs from FP only by what §1.5 lists. **The year-end is rehearsed on test data, not lived.** A live year-end cannot happen before 31 Dec 2027.
 
 ### 1.2 MU acceptance criteria (an SME owner or their accountant can check each one)
 
 | # | Criterion | How it is checked |
 |---|---|---|
-| U1 | Company set up from scratch: company, users and roles with TOTP, chart of accounts from the template, VAT registration, numbering series starting at the cut-off, opening balances through the wizard | OB trial balance = TEAS 1 closing TB at cut-off, to the satang. AR/AP open items sum to their control accounts |
+| U1 | Company set up from scratch: company, users and roles with TOTP, chart of accounts from the template, VAT registration, numbering series starting at the cut-off, opening balances through the wizard | OB trial balance = the closing TB of the accountant's real books at cut-off, to the satang. AR/AP open items sum to their control accounts |
 | U2 | Sales chain QT → SO → DO → IV/TI → BL → RC, plus CN/DN, cancel and reissue | The TI PDF prints on the approved paper. The number-gap report is empty for every series |
 | U3 | Purchases and expenses PO → PB → PV, plus PCN/PDN, WHT with 50 ทวิ, ภ.พ.36 for foreign services | The 50 ทวิ PDF uses the RD layout. WHT totals = the ภ.ง.ด.3/53 return |
 | U4 | Bank: receipts and payments, deposits and advances with netting, one bank-statement format imported and reconciled | The reconciled balance = the bank statement at month end |
-| U5 | Payroll: run with PIT and SSO, payslips, pay and unpay | Payslips and ภ.ง.ด.1 / สปส.1-10 figures = TEAS 1's for the same month |
-| U6 | Monthly returns ภ.พ.30 (with registers), ภ.ง.ด.1, ภ.ง.ด.3, ภ.ง.ด.53, สปส.1-10 as PDF forms, with a filing lock | Every box = what TEAS 1 filed for the replayed month, to the satang. After filing, the period refuses changes |
+| U5 | Payroll: run with PIT and SSO, payslips, pay and unpay | Trial month: payslips and every ภ.ง.ด.1 / สปส.1-10 box = the returns the accountant filed for that month |
+| U6 | Monthly returns ภ.พ.30 (with registers), ภ.ง.ด.1, ภ.ง.ด.3, ภ.ง.ด.53, สปส.1-10 as PDF forms, with a filing lock | Trial month: every box of every return = the return the accountant actually filed, to the satang. After filing, the period refuses changes |
 | U7 | Fixed assets: monthly depreciation run, disposal | The asset register ties to the GL |
 | U8 | Month close: period closed, TB, P&L and balance sheet (DBD 2.7), AR/AP aging | Aging = GL control accounts at month end. The close refuses with open items listed |
-| U9 | Year-end rehearsal on one replayed fiscal year: closing entry, FS (DBD แบบ 2), ภ.ง.ด.50 add-backs and tax, CIT journal (ADR-0013), ภ.ง.ด.51, ภ.ง.ด.1ก and employee 50 ทวิ | Every figure = what was filed for that year |
+| U9 | Year-end rehearsal on a TEAS 2 test company with a full year of test data: closing entry, FS (DBD แบบ 2), ภ.ง.ด.50 add-backs and tax, CIT journal (ADR-0013), ภ.ง.ด.51, ภ.ง.ด.1ก and employee 50 ทวิ | Every figure = the expected values worked out in advance, golden-fixture style (by a blind worker from the rules, reviewed by the accountant) |
 | U10 | Audit trail: every post, approval, cancel, close and reopen is logged with actor and time; append-only; visible in the viewer | Ham samples 20 events from the live month. No direct DB edit happens during the pilot |
 | U11 | Golden fixtures: all scenarios in `fixtures/golden/scenarios.json` (43 today) pass through the API, none held | Runner output, all green (the runner is built in P1; it does not exist today) |
 | U12 | Tier-4 live leg: a scripted leg runs on staging through the public domain, walks U2–U8 and checks numbers on screen and in the PDFs | Leg report attached to the P5 gate |
 | U13 | Go-live: the pilot's first live month is closed and its returns are filed from TEAS 2 | Filing receipts from RD and SSO; sign-off by Ham and the accountant |
 
-**Tie-out rule (U1, U5, U6, U9).** "=" means equal to the satang. A difference is allowed only when it is traced to a named ADR, DECISIONS ruling or form change (for example ADR-0009..0014, the new ภ.พ.30) and the accountant signs it. An untraced difference is a defect.
+**Tie-out rule.** U1, U5 and U6 compare with the accountant's real books and filed returns; U9 compares with the expected values. "=" means equal to the satang. A difference is allowed only when the accountant signs it and it traces to a named cause:
+- an ADR, DECISIONS ruling or form change (for example ADR-0009..0014, the new ภ.พ.30);
+- an error in the filed return or the expected value. The accountant then also decides on an amended return or a corrected fixture.
+
+An untraced difference is a TEAS 2 defect.
 
 ### 1.3 Production hosting criteria (all are part of MU)
 
@@ -56,20 +60,22 @@ The brief's list (documents, purchases, payroll, all filings, statements, close,
 | H5 | Releases: tagged releases (release-please per SP0 §11.8 is not set up yet), forward-only migrations, a rollback runbook (previous image plus restore) |
 | H6 | The SP3 §8 deploy probe passes on prod through the public domain, not localhost |
 
-### 1.4 Data from TEAS 1: no migration
+### 1.4 Data: no migration; opening balances from the accountant's books
 
-There is no data migration, by D-03 (Ham, 2026-10-13; SP0 §1.4 and §11.9).
+There is no data migration (D-03, Ham 2026-10-13; SP0 §1.4). TEAS 1 is not a data source: it never filed real returns (Ham, 2026-12-10).
 
-- Each company onboards fresh at a cut-off date with opening balances: TB, AR/AP open items, fixed-asset register, payroll YTD, and OB tax payables.
-- Masters (customers, vendors, items, employees) are imported by CSV.
-- Legal number series restart at the cut-off. TEAS 1 stays available read-only for statutory history.
-- What IS needed:
-  - the OB wizard and CSV import, in SP4.11 (moved earlier by this plan, §4 P5);
-  - a test-only **replay tool** that reads a closed TEAS 1 month or year from a read-only export and posts it through the TEAS 2 API. It feeds U6/U9. It is a verification harness, not a migration: nothing it writes goes to production.
+- The pilot onboards fresh at a cut-off date. Its opening balances come from the accountant's real books: TB, AR/AP open items, fixed-asset register, payroll YTD and OB tax payables.
+- Masters (customers, vendors, items, employees) are imported by CSV. Legal number series restart at the cut-off.
+- What IS needed: the OB wizard and the masters CSV import, both in SP4.11 (§4 P5). **No replay tool.**
+- **The trial month needs no helper.**
+  - Its OB comes in through the wizard and its masters through the CSV import.
+  - Its documents are keyed by hand through the UI by Ham or the SME. That also tests the real screens.
+  - The trial company lives on production (H1), apart from the live company, because it holds real taxpayer data.
+  - Contingency, outside the estimate: if the month is too large to key by hand (A16), add one task for a spreadsheet → API entry script (+5 / 7 / 10 pt).
 - **Cut-off consequence (Ham decides, §8 D5).**
   - A 1 January cut-off is the cleanest, but it is too early for this plan.
-  - A cut-off later in the year needs P&L YTD balances in the OB TB, so that the year's ภ.ง.ด.51 and ภ.ง.ด.50 can be computed in TEAS 2. SP1c AC3 does not settle this.
-  - The alternative is to keep TEAS 1 as the book of record until 1 Jan 2028.
+  - A cut-off later in the year needs P&L YTD balances from the accountant's books in the OB TB, so that the year's ภ.ง.ด.51 and ภ.ง.ด.50 can be computed in TEAS 2. SP1c AC3 does not settle this.
+  - The alternative keeps the accountant's current books as the book of record until 1 Jan 2028. The trial month still runs in 2027.
 
 ### 1.5 What FP adds over MU
 
@@ -81,7 +87,7 @@ There is no data migration, by D-03 (Ham, 2026-10-13; SP0 §1.4 and §11.9).
 - More bank formats.
 - The first **real** fiscal year closed in TEAS 2, with ภ.ง.ด.50 filed from it.
 
-MU files by keying TEAS 2's figures into RD e-Filing and SSO e-Service (ASSUMPTION A11).
+MU files by keying TEAS 2's figures into RD e-Filing and SSO e-Service by hand (confirmed by Ham 2026-12-10, D1).
 
 ---
 
@@ -201,9 +207,8 @@ Plan files for merged work still carry unticked boxes (sp1ab plan 92 open; SP1c 
   - ≈ **31 days over the ~8 windows to MU feature-complete**.
 - **Those days are not lost if Ham's work goes into them.** Coolify, approvals, mock reviews, accountant follow-up and pilot data all fit there (§8).
 - **Idle weeks are separate from the stop:** W43 after the reset (~5.5 days) and W45–W49 (5 weeks) were idle without hitting it.
-- **Two calendar scenarios:**
-  - **A (quota-limited, continuous):** one window per calendar week, plus one idle week at New Year (ASSUMPTION A14).
-  - **B (observed cadence):** 4 active weeks in 9, so calendar = windows × 2.25.
+- **Plan of record, Scenario A** (Ham, 2026-12-10, D13): work every week, one window per calendar week, plus one idle week at New Year (A14).
+- **Sensitivity only:** at the observed cadence (4 active weeks in 9) the calendar stretches to windows × 2.25.
 
 ---
 
@@ -219,7 +224,7 @@ Each module spec is written by opus-designer during the previous phase. Fable re
 1. Merge PR #33 once CI is green.
 2. Paperwork (Haiku): refresh `STATUS.md` and commit the 11 SP3 routing rows; tick SP3 P11a/b/c with evidence; remove the stale parity totals block.
 3. Fix or close the open Playwright `settings-company-users` failure (Sonnet).
-4. Choose the staging topology — the 4-resource runbook in `deploy/README.md`, or the one-resource test stack reshaped so the API is publicly routed (needed by §8 step 1) — and merge the chosen compose files to `main`.
+4. Build the staging topology Ham picks (D3). The recommended option is the live one-resource test stack with public API path routes, merged to `main`.
 5. First staging deploy from `main`, then the SP3 §8 probe through the public domain. Turn on auto-deploy on `main`; basic auth on the web router only.
 6. SP3 DoD: 12 boxes, plus a demo to Ham.
 
@@ -299,28 +304,29 @@ Each module spec is written by opus-designer during the previous phase. Fable re
 
 **Parallel:** SP4.9 reports can start once P2 posts real documents; SP4.8 waits for P3 payroll. The SP4.11 and SPz specs are written during this phase.
 
-### P5 — Onboarding, production and rehearsals (SP4.11 MU part, SPz)
+### P5 — Onboarding, production, trial month and year rehearsal (SP4.11 MU part, SPz)
 
-**Goal:** a company can start in production, and replayed real data proves the numbers.
+**Goal:** a company can start in production. A real trial month proves the returns and a test year proves the year-end.
 
 **Tasks:**
 - **SP4.11 MU (~4):** the OB wizard — TB (with P&L YTD if D5 picks a mid-year cut-off), AR/AP open items, FA register, payroll YTD, OB tax payables; masters CSV import; series start at cut-off; the onboarding wizard UI over P1's company-create command.
-- **SPz (~10):** a production environment that meets H1; backups and a restore drill (H2); monitoring (H4); a security review with an escalated security lens and dependency audit (H3); the release process (H5); golden all-green with no held scenario (U11); the replay tool (2 tasks, §1.4); the **month replay** leg (U6, U12); the **year rehearsal** (U9).
-- The year rehearsal replays payroll for the whole year at document level (12 runs). Everything else goes in as the OB TB at the start of the year, 12 monthly summary JVs from TEAS 1's GL, and the real year-end adjustments; then the year is closed and FS, ภ.ง.ด.50 and ภ.ง.ด.51 are compared with what was filed.
+- **SPz (~10):** a production environment that meets H1; backups and a restore drill (H2); monitoring (H4); a security review with an escalated security lens and dependency audit (H3); the release process (H5); golden all-green with no held scenario (U11); the **trial-month leg** (U5, U6), which sets up the trial company on production and builds the box-by-box comparison sheet against the filed returns, with defect triage; the **year test-data script** through the API (12 months of documents, 12 payroll runs, depreciation, year-end adjustments); the **expected values**, worked out in advance by a blind worker from the rules and reviewed by the accountant; the **year rehearsal** run and comparison (U9).
+- **Delta from the replay plan: 0 tasks, 0 pt.** Out: replay tool (2), month replay, year replay. In: trial-month leg, year test data, expected values, year run.
+- Ham's hand entry of the trial month is Ham time, not quota (A16). It runs inside P5 once production is up.
 
-**Entry:** P4 exit; D5 (pilot and cut-off) and D7 (hosting) decided; read-only access to one closed TEAS 1 month and fiscal year (D11); golden fixtures README item 52 resolved, which holds S-11/S-17/S-20/S-33 (D15). If item 52 is late, Ham freezes those four on the interim ruling or waives them in writing.
+**Entry:** P4 exit; D5 (pilot and cut-off), D7 (hosting) and D16 (trial month and the accountant's copies) decided; golden fixtures README item 52 resolved, which holds S-11/S-17/S-20/S-33 (D15). If item 52 is late, Ham freezes those four on the interim ruling or waives them in writing.
 
 **Exit:** U1–U12 and H1–H6 pass; Ham and the accountant sign the go-live checklist.
 
 **Estimate:** 14 × 5 / 7 / 10 = 70 / 98 / 140 pt, plus SP4.11 overhead 11 / 16 / 26 and the SPz spec and security review 8 / 11 / 18 **= 89 / 125 / 184 pt (1.0 / 1.5 / 2.2 windows)**; **3 / 4 / 7 wd**. Production provisioning lead time after D7 is UNMEASURED (A15).
 
-**Parallel:** SP4.11 alongside the SPz infrastructure tasks (production, backups, monitoring); the replays come after both.
+**Parallel:** SP4.11 alongside the SPz infrastructure tasks (production, backups, monitoring). The trial month comes after both. The year test data and expected values can start during P4. If the trial-month entry and sign-off spill past P5, go-live moves a whole month.
 
 ### P6 — Go-live: the pilot's first live month (MU exit)
 
 **Goal:** U13.
 
-**Tasks:** go-live checklist on the 1st of a month (OB = TEAS 1 closing TB, users and roles, a backup verified); the SME operates the month; month-end close; file the returns from TEAS 2 (ภ.ง.ด.1/3/53 and สปส.1-10 by the 15th, ภ.พ.30 by the 23rd, A12); fix defects as they surface.
+**Tasks:** go-live checklist on the 1st of a month (OB = the accountant's closing TB, users and roles, a backup verified); the SME operates the month; month-end close; file the returns from TEAS 2 (ภ.ง.ด.1/3/53 and สปส.1-10 by the 15th, ภ.พ.30 by the 23rd, A12); fix defects as they surface.
 
 **Estimate:** **20 / 40 / 80 pt**; **2 / 4 / 8 wd**, spread across the month (ASSUMPTION: a live leg elsewhere found 3 defects that a green suite missed, CLAUDE.md 2026-07-30). **Calendar-bound:** about 7.5 weeks from cut-off to the last return.
 
@@ -343,7 +349,7 @@ Each module spec is written by opus-designer during the previous phase. Fable re
 **Dependency chain:**
 ```
 P0 → P1 (kernel) → P2 (VAT, WHT) ─┐
-          └──────→ P3 (payroll) ──┴→ P4 (returns) → P5 (prod and replays) → P6 (live month) = MU → P7 → real year-end = FP
+          └──────→ P3 (payroll) ──┴→ P4 (returns) → P5 (prod, trial month, year rehearsal) → P6 (live month) = MU → P7 → real year-end = FP
 ```
 
 External inputs on the path: accountant answers before the P2–P4 specs freeze; current forms before P4; D-04-3 and the cut-off decision before P5.
@@ -364,22 +370,24 @@ External inputs on the path: accountant answers before the P2–P4 specs freeze;
 
 **Calendar for P0–P5 (feature-complete).** The P0–P5 points are 524 / 739 / 1092, less the 44 pt left in the current window. That leaves 5.6 / 8.2 / 12.3 windows from 2026-12-15.
 
+**Plan of record: Scenario A** (every week, D13), plus the New Year week.
+
 | | Low | Likely | High |
 |---|---|---|---|
-| A: quota-limited, plus the New Year week — feature-complete | ~2027-01-30 | ~2027-02-17 | ~2027-03-18 |
-| A: go-live (next 1st of a month) | 2027-02-01 | 2027-03-01 | 2027-04-01 |
-| A: **MU** (first live month's ภ.พ.30 filed) | **~2027-03-23** | **~2027-04-23** | **~2027-05-23** |
-| B: observed cadence (×2.25) — feature-complete | ~2027-03-14 | ~2027-04-22 | ~2027-06-28 |
-| B: **MU** | **~2027-05-23** | **~2027-06-23** | **~2027-08-23** |
-| FP (either scenario) | real FY2027 close plus ภ.ง.ด.50 → ~Q1–Q2 2028 | | |
+| Feature-complete (P0–P5) | ~2027-01-30 | ~2027-02-17 | ~2027-03-18 |
+| Go-live (next 1st of a month; needs the trial month signed) | 2027-02-01 | 2027-03-01 | 2027-04-01 |
+| **MU** (first live month's ภ.พ.30 filed) | **~2027-03-23** | **~2027-04-23** | **~2027-05-23** |
+| FP | real FY2027 close plus ภ.ง.ด.50 → ~Q1–Q2 2028 | | |
+
+**Sensitivity:** at the observed cadence of 4 active weeks in 9, MU would land around ~2027-05-23 / 06-23 / 08-23. The low go-live leaves 2 days after feature-complete; a trial month that slips there moves it to 2027-03-01.
 
 **Main drivers, largest first:**
-1. **Ham's cadence.** Scenario A versus B moves MU by about two months.
+1. **Keeping the weekly cadence** (D13). Every skipped week moves every date by one week.
 2. **pt per SP4 task.** The low/high band (5–10 pt) is assumed, not measured. The history spreads about 6× on similar work: 17 pt for ~30 tasks early in the W42 window, against 3.6 pt per task at the anchor. The error is more likely to push the total up than down. Re-measure after the first SP4.1 window.
 3. **Accountant answers and the current forms.** These gate specs, not code.
 4. **Defects from the first live deploy and Tier-4 legs.**
 
-**Dated constraints inside the range:** ภ.ง.ด.51 for FY2027 is due around the end of August 2027; VAT 7% ends on 2027-09-30 (R-20); Songkran (13–15 April 2027) falls inside scenario A's likely P6.
+**Dated constraints inside the range:** ภ.ง.ด.51 for FY2027 is due around the end of August 2027; VAT 7% ends on 2027-09-30 (R-20); Songkran (13–15 April 2027) falls inside the likely P6.
 
 ---
 
@@ -395,12 +403,12 @@ External inputs on the path: accountant answers before the P2–P4 specs freeze;
 8. Ham answers an approval or gate within 1 wd. Observed latency ranged from same-day to one week; it was never measured systematically.
 9. Codex and AGY take only review and research at 5-hour pressure. They are no fallback at weekly ≥ 85% (CLAUDE.md).
 10. Tests run sequentially on one scratch PG cluster per worktree (the `troubles-wiki.md` recipe on port 5433).
-11. MU files by keying figures into RD e-Filing and SSO e-Service from TEAS 2's PDFs and screens. Export files are FP.
+11. MU files by keying figures into RD e-Filing and SSO e-Service from TEAS 2's PDFs and screens; export files are FP. This is now a decision (Ham, D1), not an assumption.
 12. Due dates are the 15th for WHT and SSO and the 23rd for ภ.พ.30 by e-filing. This assumes the e-filing extensions continue in 2027.
 13. The pilot is one VAT-registered SME with payroll and no multi-currency or branches (those rows are DROPPED or PARTIAL).
-14. One idle week at New Year 2027 in scenario A.
+14. One idle week at New Year 2027 in Scenario A, which is the plan of record (D13).
 15. Production can be provisioned within one week of D7. UNMEASURED.
-16. One closed TEAS 1 month and one fiscal year can be exported read-only for the replays, without touching TEAS 1.
+16. The trial month is a recent month the accountant has already filed. Ham supplies copies of its returns and the books behind its OB. Its documents can be keyed by hand in ≤ 3 Ham days; the document count is UNMEASURED. Above that, the §1.4 contingency script applies.
 17. The plan starts on 2026-12-10, with 44 pt left in the window that resets on 2026-12-15.
 
 ---
@@ -409,18 +417,18 @@ External inputs on the path: accountant answers before the P2–P4 specs freeze;
 
 | # | Risk | L | I | Mitigation |
 |---|---|---|---|---|
-| R1 | **Tax evidence still pending** (38 SP-R items, R-18 files, R-20 VAT rate) makes a filing figure wrong | H | H | Build on the recorded interim rulings, and tag each pending item in its module spec. Go-live is blocked only on the items in the pilot's scope. The U6/U9 replays tie to returns actually filed |
+| R1 | **Tax evidence still pending** (38 SP-R items, R-18 files, R-20 VAT rate) makes a filing figure wrong | H | H | Build on the recorded interim rulings, and tag each pending item in its module spec. Go-live is blocked only on the items in the pilot's scope. The trial month (U5/U6) ties to returns the accountant actually filed; U9 ties to expected values worked out in advance |
 | R2 | **Accountant answers late** (84 open since 2026-10-28) | H | H | Ham triages now: map the questions to P2/P3/P4 specs and set a reply date (D6). If late: use the interim ruling tagged "pending accountant". Specs and code proceed; go-live waits |
 | R3 | **RD/SSO templates out of date** (new ภ.พ.30 since 1 Mar 2569; new สปส.1-10 under a 2568 notice) | M | H | Ham downloads the current official PDFs before P4 (D8). The rest of TEAS 1's 17 templates are reused. If the forms are late, MU shows the ภ.พ.30 / สปส.1-10 box figures on screen for keying and the PDF follows. Exports stay FP until an upload test passes |
 | R4 | **Hosting D-04-3 unresolved** | M | H | Decide by the end of P2 (D7). R-04 Rec A is a Thailand-resident copy. This blocks go-live, not the build |
 | R5 | **Quota**: the pool binds (~9 windows); other projects share it; the 85% stop | H | M | Put Ham's work in the stop days. Re-measure after the first SP4.1 window. Keep the weekly-stop rule |
 | R6 | **Scope creep**: the 8 deferred flexibility rows, 3 PARTIAL rows, new asks mid-build | M | M | The MU list is frozen by §1. Flexibility rows go to P7 unless Ham moves one. Any addition is re-estimated in this file first |
 | R7 | **Tier-4 and first-deploy defects found late**: first ever Docker builds outside CI, untested Gotenberg wiring, no live leg yet | H | M | A Tier-4 leg at every module gate from P1. The first PDF render in P2, not P4. The P0 deploy happens before any money code |
-| R8 | **Ham as the single operator** (Coolify, approvals, mock reviews, accountant liaison, pilot data) | H | H | Batch Ham's tasks into stop days. Keep a Ham queue in `STATUS.md`. The rule that green, reviewed PRs merge stands. Decision deadlines are in §8 |
+| R8 | **Ham as the single operator** (Coolify, approvals, mock reviews, accountant liaison, trial-month entry, pilot data) | H | H | Batch Ham's tasks into stop days. Keep a Ham queue in `STATUS.md`. The rule that green, reviewed PRs merge stands. Decision deadlines are in §8 |
 | R9 | **REJECT storm on the ledger kernel** (SP3 P0 took 5 rounds; L2 is harder) | M | H | Re-sync the spec first. Use acceptance-tester on L2. Escalate to fable-designer after 2 failed rounds |
 | R10 | **Cut-off design**: a mid-year cut-off needs P&L YTD in the OB TB, which SP1c AC3 does not settle | M | H | Ham decides D5 during P1, so that the SP4.11 spec covers it |
 | R11 | **Statutory change mid-build** (the VAT rate after 2027-09-30, new forms) | M | M | Use dated rate settings. Check before 2027-09-01 (D14) |
-| R12 | **Idle weeks recur** (the W45–W49 pattern) | M | H | This is scenario B; Ham commits to a cadence (D13) |
+| R12 | **Idle weeks recur** (the W45–W49 pattern) | M | H | Ham committed to every week (D13, Scenario A). Each skipped week moves every date by one week. The §5 sensitivity line shows the fall-back |
 | R13 | **The test server has limited headroom** for staging builds | L | M | Production stays separate (H1). Check the server's capacity before adding staging resources |
 
 ---
@@ -429,18 +437,35 @@ External inputs on the path: accountant answers before the P2–P4 specs freeze;
 
 | # | Decision or action | Needed by | Blocks |
 |---|---|---|---|
-| D1 | Confirm the MU/FP definition (§1), including manual e-filing for MU | 2026-12-15 | everything |
+| D1 | ~~Confirm the MU/FP definition~~ **Confirmed by Ham 2026-12-10**, including manual e-Filing in MU and the trial month in place of the TEAS 1 replay | done | — |
 | D2 | Merge PR #33 | now | P1 re-sync |
-| D3 | Pick the staging topology and give a Coolify session for the first deploy | this window (before 12-15) | P0 |
+| D3 | Pick the staging topology (options below) and give a Coolify session for the first deploy | this window (before 12-15) | P0 |
 | D4 | Approve moving company-create from SP4.11 into P1 | P1 start | P1 Tier-4 |
-| D5 | Pick the pilot company and cut-off approach: 1st of a month with P&L YTD in the OB, or TEAS 1 as book of record until 1 Jan 2028 | end of P1 (~early Jan 2027) | SP4.11 spec, P5 |
+| D5 | Pick the pilot company and the cut-off approach: either the 1st of a month with P&L YTD from the accountant's books in the OB, or the accountant's current books stay the book of record until 1 Jan 2028 | end of P1 (~early Jan 2027) | SP4.11 spec, P5 |
 | D6 | Chase the accountant and agree reply dates per section: VAT/WHT/CN/ภ.พ.36 before the P2 specs freeze, payroll/deposits before P3, filings before P4 | now | P2–P4 specs, go-live |
 | D7 | Hosting D-04-3: a Thailand-resident production host or the permission route; provider; budget; RPO/RTO/retention targets | end of P2 (~late Jan 2027) | P5 |
 | D8 | Obtain the current official ภ.พ.30 (2569) and สปส.1-10 (2568) PDFs | before P4 (~early Feb 2027) | P4 |
 | D9 | Approve each module spec (SP4.3–SP4.11, SPz), about half a day each | the start of each phase | that phase |
 | D10 | Approve the mock screens for the flexibility rows, or rule them out | before P7 | P7 |
-| D11 | Allow a read-only export of one closed TEAS 1 month and one fiscal year | before P5 | U6, U9 |
+| D11 | ~~Allow a read-only export of one closed TEAS 1 month and one fiscal year~~ **Removed by Ham 2026-12-10**: TEAS 1 never filed real returns. The trial month (D16) replaces it | — | — |
 | D12 | Sign the go-live checklist with the accountant | end of P5 | P6 |
-| D13 | Commit to a cadence: scenario A (every week) or a stated part-time rhythm | now | every date in §5 |
+| D13 | **Decided by Ham 2026-12-10: Scenario A**, every week. It is the plan of record in §5 | done | — |
 | D14 | The VAT rate after 2027-09-30 | 2027-09-01 | correct ภ.พ.30 from October 2027 |
 | D15 | Resolve golden fixtures README item 52 (it holds S-11, S-17, S-20 and S-33), or freeze or waive those scenarios in writing | before P5 | U11 |
+| D16 | Trial month: pick a recent month the accountant has filed; supply copies of its returns and the books behind its OB; key its documents by hand, or have the SME do it (A16) | pick and copies before P5; entry during P5 | U5, U6, go-live |
+
+**D3 staging options** (Ham signs in to Coolify himself; no SSH; untick Docker Cleanup):
+- **(a) Recommended. The live one-resource test stack, with public API routes, merged to `main`.**
+  - What: `deploy/compose.coolify.yml` (branch `claude/project-thread-y6c2b2`) gives the `api` service the six path-prefixed routes of runbook §5; the PR merges it and the resource deploys from `main`.
+  - Cost: 1 small task, ~3–5 pt.
+  - Blocker: per-service path domains in a Coolify compose are untried; the stack's seed runs as superuser until P1's company-create route replaces it.
+  - From Ham: set the `api` domains, switch the resource to `main` with auto-deploy, open a container terminal for the probe's `psql` steps.
+- **(b) The four-resource runbook on `main`** (`deploy/README.md`, "API staging runbook").
+  - Cost: ~2–6 pt of fixes, plus ~2 h of Ham's set-up (4 resources, env vars, database roles, migrator-before-API ordering by hand on every deploy).
+  - Blocker: §6 needs `docker run` on the host (there is no SSH), and none of it has ever run.
+- **(c) The test stack as it is, with the probe run inside it.**
+  - Cost: ~1–2 pt, nothing new from Ham.
+  - Blocker: it fails H6 and the public-domain probe rule. Stopgap only.
+- **(d) No staging until the production host exists (D7).**
+  - Cost: 0 pt now.
+  - Blocker: P1–P4 gates lose their Tier-4 legs (R7).
