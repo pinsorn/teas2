@@ -9,6 +9,7 @@ const DEFAULTS: [AccountingRoleKey, string][] = [
   ['SmallWriteOff', '5220'], ['DepreciationExpense', '5300'], ['SalaryExpense', '5400'], ['SsoExpense', '5410'], ['PitPayable', '2153'],
   ['SsoPayable', '2160'], ['SalaryPayable', '2170'], ['EmployeePayable', '2180'], ['PayrollDeductionPayable', '2190'], ['RetainedEarnings', '3200'], ['OpeningBalanceEquity', '3900'],
   ['DisposalGainLoss', '4210'], ['VatPayable', '2154'], ['VatCarryForward', '1172'],
+  ['PrepaidCit', '1181'], ['CitPayable', '2155'], ['CitExpense', '5600'], ['VatPaymentRounding', '4200'], ['BonusExpense', '5420'], // SP4.1 R1 / R2 (spec 4.4a)
 ];
 type AccountingRoleKey = PostingRule['role'];
 

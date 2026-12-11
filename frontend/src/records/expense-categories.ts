@@ -1,19 +1,16 @@
+import type { ExpenseCategoriesView, ExpenseCategoryBody, ExpenseCategoryItem, UpdateExpenseCategoryBody } from '@/contract/ledger';
 import type { RecordDescriptor } from '@/domain/records';
 import { api } from '@/lib/api/client';
 
 const f = (key: string) => `settings.categories.${key}`;
 
-export interface ExpenseCategoryItem {
-  code: string; nameTh: string; accountCode?: string; recoverableVat: boolean; capex: boolean; assetClass?: string; defaultWhtType?: string; parent?: string; active: boolean; version: number; inUse: boolean;
-}
-
-export interface ExpenseCategoriesView { items: ExpenseCategoryItem[]; /** the asset classes a capex category can capitalise to */ assetClasses: string[] }
+export type { ExpenseCategoriesView, ExpenseCategoryItem };
 const B = '/settings/expense-categories';
 /** The wire of the categories (read: any signed-in user; write: ledger.posting.manage). */
 export const categoryApi = {
   list: () => api<ExpenseCategoriesView>('GET', B),
-  create: (body: Record<string, unknown>) => api<ExpenseCategoryItem>('POST', B, body),
-  update: (code: string, body: Record<string, unknown>) => api<ExpenseCategoryItem>('PUT', `${B}/${encodeURIComponent(code)}`, body),
+  create: (body: ExpenseCategoryBody) => api<ExpenseCategoryItem>('POST', B, body),
+  update: (code: string, body: UpdateExpenseCategoryBody) => api<ExpenseCategoryItem>('PUT', `${B}/${encodeURIComponent(code)}`, body),
   remove: (code: string, version: number) => api<{ ok: true }>('DELETE', `${B}/${encodeURIComponent(code)}?version=${version}`),
 };
 

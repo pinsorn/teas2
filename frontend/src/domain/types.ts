@@ -2,6 +2,9 @@ import type { FilingForm } from './filings';
 import type { Actor, ApiProblem, AuditEntry, Company, CompanySettings, Me, Membership, Page, RoleRow, StaffMember, UserRow } from '@/contract/platform';
 // SP3 P0: the platform types live in the frozen contract; this file re-exports them so no import in the app changes.
 export type { Actor, ApiProblem, AuditEntry, Company, CompanySettings, Me, Membership, Page, RoleRow, StaffMember, UserRow };
+// SP4.1 L0: the ledger types live in the contract too (contract/ledger.ts).
+import type { ChecklistItem, JournalEntryPreview, JournalLinePreview, JournalPreview, PeriodMonth, PeriodsView, YearCloseView } from '@/contract/ledger';
+export type { ChecklistItem, JournalEntryPreview, JournalLinePreview, JournalPreview, PeriodMonth, PeriodsView, YearCloseView };
 /** `Me` once the user has a company (`useMe().me`): the screens under the shell guard only ever see this. `activeCompanyId: null` (no company yet) goes to /onboarding. */
 export type CompanyMe = Omit<Me, 'activeCompanyId'> & { activeCompanyId: string };
 import type { IsoDate, Money } from '@/contract/scalars';
@@ -211,15 +214,6 @@ export interface ActivityEntry{ id: string; at: string; actor: Actor; action: st
 export interface FieldChange { path: string; before: string | null; after: string | null }
 export interface Revision { revision: number; at: string; actor: Actor; reason?: string; snapshot: Doc; diff: FieldChange[] }
 
-export interface JournalLinePreview { accountCode: string; accountName: string; debit: Money; credit: Money;
-  partyName?: string; /** RP1a: the party's id at posting (the name above is the snapshot the documents show); a line without it is never matched by id. */ partyId?: string;
-  /** RP2a: the open item (TI / IV / PB / RC / PV id or OB item id) this control-account line raises or settles; set on AR / AP / CustomerDeposit / VendorPrepayment lines only. The aging sums it by date. */ openItemId?: string; dimensions?: Record<string, string>; rule: string }
-export interface JournalEntryPreview { number?: string; date: IsoDate; kind: 'original' | 'reversal' | 'correction';
-  /** When the entry was written (mock clock); set once, never changed - a reversal has its own. Closed-period invariant 7 judges with it. */ postedAt?: string;
-  /** Posted into the first open period because the original sits in a closed one ("แก้ไขย้อนหลัง"). */ late?: boolean;
-  /** RP2a: the document revision this entry posts (an original or a correction); absent on a reversal and on entries that are not a document's. */ revision?: number;
-  lines: JournalLinePreview[] }
-export interface JournalPreview { entries: JournalEntryPreview[] }
 
 export interface MissingItem { field: string; message: string; /** Set when the editor offers a specific exit for the refusal (`pv.input_vat_needs_bill` → the quick-bill dialog). */ code?: string }
 export interface WhtLine { code: string; nameTh: string; form: 'PND2' | 'PND3' | 'PND53' | 'PND54'; base: Money; rate: string; tax: Money; income: Money; /** What the payee actually receives for this type: income - tax. */ net: Money }
@@ -297,10 +291,3 @@ export interface PaperModel {
   images?: { logo?: string; stamp?: string; signature?: string }; issuer?: { name?: string; position?: string; signatureAt?: string; stampAt?: string }
 }
 
-/** AC6 period close. A checklist item as the server states it (read-only); `note` marks a check that waits for a later group (filings: TX1). */
-export interface ChecklistItem { code: 'drafts_in_month' | 'unreconciled_bank_lines' | 'depreciation_not_run' | 'schedules_not_run' | 'filings_not_finalized' | 'ob_difference_open'; severity: 'blocking' | 'warning'; count: number; labelTh: string; href: string; note?: string }
-export interface PeriodMonth { month: string; status: 'open' | 'closed'; closedAt?: string; closedBy?: string; acknowledged: ChecklistItem[]; reopened: { at: string; reason: string; by: string }[]; /** the month belongs to a closed fiscal year */ inClosedYear: boolean }
-export interface YearCloseView { id: string; year: number; date: IsoDate; closedAt: string; closedBy: string; net: Money; lines: JournalLinePreview[] }
-export interface PeriodsView { year: number; years: number[]; months: PeriodMonth[]; yearClose?: YearCloseView; yearReopened: { at: string; reason: string; by: string }[];
-  /** what the person may do next: the next month to close, the one that may reopen (the latest closed, not in a closed year), whether the year may close / reopen */
-  next: { close?: string; reopen?: string; closeYear: boolean; reopenYear: boolean } }

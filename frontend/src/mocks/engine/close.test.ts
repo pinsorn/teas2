@@ -234,7 +234,8 @@ describe('year-end close (ruling 3)', () => {
   });
   it('one live closing entry per company-year; closing twice is refused', () => {
     closeYear(st, CO, 2025, ME);
-    expect(err(() => closeYear(st, CO, 2025, ME)).code).toBe('period.year_closed');
+    const e = err(() => closeYear(st, CO, 2025, ME));
+    expect([e.status, e.code]).toEqual([409, 'period.year_already_closed']); // SP4.1 L-F7: 422 period.year_closed stays for posting into a closed year
   });
   it('3300 is a controlled account: a JV on it is refused with the year-end exit', () => {
     const e = err(() => createDraft(st, CO, 'JV', { header: { documentDate: '2026-10-10' }, lines: [L('3300', '10.00', '0.00'), L('2120', '0.00', '10.00')] }, ME, 'ctl') && issue(st, st.docs.at(-1)!.id, 1, ME));
