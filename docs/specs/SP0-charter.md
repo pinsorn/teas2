@@ -141,7 +141,7 @@ TEAS 1 suffered from one concept carrying several names (`BillingNote` = ใบ�
 | SO | ใบสั่งขาย | Sales order | N | none | all |
 | DO | ใบส่งของ | Delivery order | N | none | all |
 | BL | ใบวางบิล | Billing statement (groups invoices for collection) | N | none | all |
-| IV | ใบแจ้งหนี้ | Invoice — the revenue document of a **non-VAT** company | L | AR / revenue (accrual) | non-VAT |
+| IV | ใบแจ้งหนี้ | Invoice — the revenue document of a **non-VAT** company; a VAT company may also use it for service billing before payment (ADR-0011, Ham 2026-12-11 Q-R1) | L | AR / revenue (accrual) | non-VAT; VAT (service billing) |
 | TI | ใบกำกับภาษี | Tax invoice — the revenue document of a **VAT** company | T | AR / revenue / output VAT | VAT |
 | RC | ใบเสร็จรับเงิน | Receipt | T | cash / AR / WHT receivable | all |
 | CN, DN | ใบลดหนี้, ใบเพิ่มหนี้ | Credit note, debit note (sales) | T | reverses / adds revenue + VAT | VAT |
@@ -224,12 +224,12 @@ calls one kernel, which enforces, inside the same transaction:
 3. The posting date's period is open (§5.8) — no caller-side checks.
 4. Every account is active, postable (not a header), owned by the company, and of a class allowed for the role.
 5. VAT and WHT control accounts accept postings only from tax documents and filings — a manual journal cannot
-   touch them (G4). AR, AP and employee-payable control accounts accept manual journals only with a party, so the
-   subledgers stay complete.
+   touch them (G4). AR, AP and employee-payable control accounts belong to their documents: a manual journal (JV)
+   refuses them too, so the subledgers stay complete (ADR-0008).
 6. Dimension rules of each account (required / optional / forbidden) are satisfied.
 7. Tenant: every row carries `company_id`; RLS enforces it (§10.3).
 
-Journal entries are immutable. Correction = a reversing entry (available for **every** entry) plus, where
+Journal entries are immutable. Correction = a reversing entry (a JV is reversed with "กลับรายการ"; a document's entry is corrected by that document's own cancel / correction) plus, where
 needed, a new entry. TEAS 1 evidence: invariants enforced on one path only (04 §0.5); reversal existed for
 three document types only (02 §0.3).
 
@@ -286,7 +286,7 @@ employee payables, deposits) are views over party-tagged GL lines plus open-item
 
 ### 5.8 Periods and year-end
 
-- Monthly periods per company: **Open → Closed**. Fiscal year = 12 months from the company's start month.
+- Monthly periods per company: **Open → Closed**. Fiscal year = the calendar year (the start month is stored; only January is accepted) (ADR-0006).
 - Closing a month runs a checklist: unissued drafts dated in the month, unreconciled bank lines, depreciation
   not run, scheduled entries not generated, filings not finalized. Items are warnings unless a module marks
   them blocking.
@@ -300,7 +300,7 @@ employee payables, deposits) are views over party-tagged GL lines plus open-item
 | Tool | Behaviour |
 |---|---|
 | Journal voucher | Draft → issue; optional approval (§7.6); party and dimensions per line |
-| Reverse | One click on any journal entry; choose the reversal date (default: same date if open, else first open date) |
+| Reverse | One click on a JV ("กลับรายการ"; a document's entry is corrected by its own cancel / correction) (ADR-0008); choose the reversal date (default: same date if open, else first open date) |
 | Auto-reversing accrual | A JV flagged "กลับรายการอัตโนมัติ" reverses on day 1 of the next period |
 | Recurring | Templates for JVs and documents (monthly / quarterly / yearly); the scheduler creates **drafts** for review |
 | Prepaid / deferred schedule | From a PB line or a JV: amortise over N months; the scheduler generates the monthly entries |
@@ -839,10 +839,10 @@ tracked files were docs or test evidence, plus root debris (04 §4.1).
 1. **SP3 Platform** — repo + CI, tenancy and RLS harness, migrator, auth + membership, permission catalog, error
    contract, idempotency, audit, clock, files, job skeleton, OpenAPI → TS pipeline, API keys + MCP host + tool
    generator.
-2. **SP4.1 Ledger** — COA + template, posting kernel, posting profiles, dimensions, party, periods, JV + reverse,
-   TB / GL basics.
+2. **SP4.1 Ledger** — COA + template, posting kernel, posting profiles, dimensions, party, periods,
+   TB / GL basics. The posting kernel has no JV screen (ADR-0007).
 3. **SP4.2 Masters + document engine** — customers, vendors, items, bank accounts, numbering series, descriptor
-   engine, UI kit wiring, attachments, notes, activity.
+   engine, JV + reverse (the engine's first descriptor; ADR-0007), UI kit wiring, attachments, notes, activity.
 4. **SP4.3 Sales** — QT, SO, DO, IV, TI, BL, RC, CN / DN, cancel / reissue, AR settlement, VAT output engine.
 5. **SP4.4 Purchase** — PO, PB, PCN / PDN, PV, WHT engine + WT, ภ.พ.36, AP settlement, expense claims.
 6. **SP4.5 Settlement and bank** — deposits and advances, netting, differences, bank import (KBank CSV, K-Plus PDF),

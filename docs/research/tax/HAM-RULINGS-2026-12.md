@@ -428,3 +428,25 @@ Ham, 2026-12-10 05:34Z (recorded by the coordinator, verbatim):
 
 - First quote — **Ham ruling 2026-12-10**. The PIT annual estimate holds the current month's SSO contribution constant over the projection; a known later rate change does not enter the projection. This closes the S-22 gap.
 - Second quote — **Ham ruling 2026-12-10**. SP0 lines G3 (§6.5), the §3.1 WT row, §7.11 "Issues | PV / PR → WT" and §6.3 `payment_date` are edited to match ADR-0010, ADR-0012 and ADR-0009.
+
+## 13. 2026-12-11 (P1 spec decisions)
+
+Ham, 2026-12-11 05:57Z (recorded by the coordinator, verbatim):
+
+- "ตอบ 9 ข้อตามที่แนะนำ: 1 merge เองได้เป็นกติกาถาวร เมื่อ CI ผ่านครบ + reviewer APPROVE + ไม่ใช่ spec ที่รอผมอนุมัติ / 2 D4 ก / 3 D-L1 ก / 4 D-L2 ก เฉพาะรายการที่ระบบลงเอง / 5 Q-R1 ก / 6 Q-R2 ก และให้เลือก "ไม่จด VAT" ได้ในคลิกเดียว / 7 basic auth ปิดไว้ / 8 แก้ SP0 4 จุดผ่าน minion / 9 /oauth ไปตัดสินตอน SP4.10"
+
+| # | Question | Option | Meaning |
+|---|---|---|---|
+| 2 | D4 (SP4.1) | ก | Company creation through the API moves into P1; every signed-in user may create a company and becomes its admin. |
+| 3 | D-L1 (SP4.1) | ก | The system posts the three CIT entries (ภ.ง.ด.51 payment, year-end tax, ภ.ง.ด.50 payment) from the SP4.8 page; a user cannot post them with a JV; the year cannot close until the year-end tax is recorded. |
+| 4 | D-L2 (SP4.1) | ก | A system entry dated into a closed month posts while the year is open and is marked as posted back into the closed month. |
+| 5 | Q-R1 (SP4.2) | ก | The existing IV (ใบแจ้งหนี้) is also open to VAT-registered companies for service billing; no new document type (ADR-0011). |
+| 6 | Q-R2 (SP4.2) | ก | A counterparty whose VAT status is unknown cannot get a tax invoice or input VAT until its record is set to registered or not registered. |
+
+- Item 4 (D-L2 ก) qualifier — **Ham ruling 2026-12-11**. It applies ONLY to entries the system posts itself: the ภ.พ.30 VAT closing entry and the CIT year entry. Nothing a user posts (JV, documents, bank lines) may enter a closed month.
+- Item 6 (Q-R2 ก) qualifier — **Ham ruling 2026-12-11**. A counterparty whose VAT status is "unknown" blocks tax invoices and input VAT, and the block offers a one-click "not VAT registered" (ไม่จด VAT) choice.
+- Non-tax rulings — **Ham ruling 2026-12-11**:
+  - Item 1: the coordinator may merge a PR on its own, as a standing rule, when all CI checks pass, the reviewer says APPROVE, and the spec is not one awaiting Ham's approval.
+  - Item 7: basic auth on staging stays off.
+  - Item 9: `/oauth` routing is decided at SP4.10.
+- Item 8: SP0 is edited at 4 places (§5.8, §11.4 item 2, §5.2 item 5, §5.9) to match ADR-0006, ADR-0007 and ADR-0008, through a minion; §3.1 IV row follows ADR-0011 (Q-R1 ก).
