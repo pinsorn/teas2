@@ -158,3 +158,4 @@
 | 2026-12-11 | P0 frontend: soft 404 on unknown paths (/internal/v1/me probe line), settings-company-users e2e | sonnet-implementer | frontend only, test-first; mock Playwright needs no DB |
 | 2026-12-11 | P1 re-sync SP4.1 with ADR-0009..0014, ADRs 0006-0008, company-create, golden runner, Thai decisions | opus-designer | money / ledger spec (footgun design); docs only |
 | 2026-12-11 | P1 re-sync SP4.2 with ADR-0009..0014, Thai decisions | opus-designer | document engine / tax invariants (footgun design); docs only, parallel to SP4.1 |
+| 2026-12-11 | Review the proxy soft-404 fix (BFF forwarding, regressions, simplicity) | opus-reviewer | BFF proxy carries the shared secret (security); APPROVE with low findings, fixed by the same worker |
