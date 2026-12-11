@@ -30,13 +30,6 @@ commit d802a13 (HC3). This audit did not run tests or a browser.
 | MISSING | 9 (section 1) |
 | **Total** | **119** (77 parity rows + 42 flexibility-gap rows) |
 
----|---|
-| BUILT | 105 |
-| DROPPED | 3 |
-| PARTIAL | 3 |
-| MISSING | 7 |
-| **Total** | **118** (77 parity rows + 41 flexibility-gap rows) |
-
 ---
 
 ## 1. MISSING (decide at GHC: build, defer to SP2, or add to SP0 §1.4)

@@ -126,6 +126,17 @@
 | 2026-10-27 | SP2 master plan + SP3 platform spec (contract freeze) | opus-designer | Ham: start with SP3 / SP4.1 / SP4.2 (not SP-R blocked); contract + task list depth; footgun design (schema, RLS, auth) |
 | 2026-10-27 | SP3 task P0 (freeze platform contract + set-password mock) | sonnet-implementer (fresh) | worktree T2-sp3; parallel with docs-only designer |
 | 2026-10-27 | SP4.1 ledger + SP4.2 masters/documents specs | opus-designer | footgun design (posting kernel, schema, document engine); docs only |
+| 2026-10-27 | SP3 P0 review (platform contract, set-password page) | opus-reviewer (fresh) | contract / security |
+| 2026-10-27 | SP3 P0a fix round (invite takeover, link lifecycle, table-driven contract test, freeze-hash scope) | sonnet-implementer (warm, P0 worker) | Opus REJECT P0 (HIGH account takeover via invite) |
+| 2026-10-27 | SP3 P0 reviews r2–r6 + fix rounds P0a–P0e | opus-reviewer (warm) + sonnet-implementer (warm) | account-takeover paths closed one by one; r6 APPROVE |
+| 2026-10-27 | SP2 C0 contract freeze guard (FROZEN.json + check script + CI) | sonnet-implementer (fresh) | small tooling task |
+| 2026-10-27 | SP3 P1 backend scaffold + CI | sonnet-implementer (fresh) | new area (.NET); Opus review after |
+| 2026-10-27 | SP3 P1 review + P1a fix round (Money invariants, strict parse, BusinessDate offset / JSON, banned-API wiring test) | opus-reviewer (fresh) + sonnet-implementer (warm) | money type carries every amount |
+| 2026-10-27 | SP3 P2 roles / migrator / RLS harness / TenantScope / startup guards | sonnet-implementer (fresh) | footgun (schema / RLS); Opus review after |
+| 2026-10-27 | SP3 P2 review + P2a fix round (TenantScope mid-transaction, DELETE policies, schema scan, startup guards) | opus-reviewer (fresh) + sonnet-implementer (warm) | tenant isolation |
+| 2026-10-27 | SP3 P3 error contract + OpenAPI → TS conformance | sonnet-implementer (fresh) | new area; Opus review after |
+| 2026-10-27 | SP3 P3 review (error contract, OpenAPI conformance) | opus-reviewer (fresh) | contract fidelity |
+| 2026-10-27 | SP3 P4 idempotency / concurrency / audit | sonnet-implementer (fresh) | money-adjacent primitives; Opus review after |
 | 2026-12-10 | Q1 SSO deduction in fixture PIT (Ham ruling 04:41Z) | sonnet-implementer (warm, payroll fixtures) | same area as its previous task; warm worker over cold re-spawn |
 | 2026-12-10 | Close SP-R 20/20: R-10 / R-18 rulings, last SP0 markers, STATUS | sonnet-implementer (warm, Task 11) | continues its own audit; docs only |
 | 2026-12-10 | Delete the rest of _scratch/teas1-golden | haiku-laborer | mechanical; guarded brief (reparse points, .git, processes) |
@@ -143,3 +154,7 @@
 | 2026-12-10 | Coolify checklist for staging option (a) | opus-designer (warm, roadmap) | it wrote the D3 options; read-only |
 | 2026-12-10 | R1/R2: test stack to main, api public routes, README section | sonnet-implementer | deploy files, docs-backed domain string; no commit |
 | 2026-12-10 | Review R1/R2 (exposure, forwarded headers, Coolify syntax, secrets) | opus-reviewer | public API exposure on a public repo; REJECT then APPROVE |
+| 2026-12-11 | P0 paperwork: STATUS, SP3 routing rows, SP3 ticks with evidence, stale parity totals | sonnet-implementer | docs only; evidence from CI, PRs and the public probe |
+| 2026-12-11 | P0 frontend: soft 404 on unknown paths (/internal/v1/me probe line), settings-company-users e2e | sonnet-implementer | frontend only, test-first; mock Playwright needs no DB |
+| 2026-12-11 | P1 re-sync SP4.1 with ADR-0009..0014, ADRs 0006-0008, company-create, golden runner, Thai decisions | opus-designer | money / ledger spec (footgun design); docs only |
+| 2026-12-11 | P1 re-sync SP4.2 with ADR-0009..0014, Thai decisions | opus-designer | document engine / tax invariants (footgun design); docs only, parallel to SP4.1 |

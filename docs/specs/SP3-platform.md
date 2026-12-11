@@ -476,18 +476,18 @@ Mock routes removed: `GET /auth/demo`, `POST /settings/users/{id}/accept`, `/moc
 
 ## 9. Definition of Done (SP0 §11.5)
 
-- [ ] Descriptors complete: lifecycle, every guard has an exit, correction policy — n/a (no document types); §7 exits table implemented and tested
-- [ ] Date model and period gate applied — `BusinessDate` / `TimeProvider` only (banned-API analyzer green); period gate n/a
-- [ ] Permissions in the catalog; frontend gating; MCP tools and agent-policy defaults — catalog + role templates synced; `whoami` tool; agent policy n/a (SP4.10)
-- [ ] Error codes registered in Thai and English (§5.2)
-- [ ] Every screen state implemented (loading, empty, error, forbidden, locked; VAT and non-VAT) — existing mock screens unchanged; new set-password page (Q4) has its states
-- [ ] Screen = paper for every document — n/a
-- [ ] Opening-balance support where the module holds balances — n/a
-- [ ] Tests: domain unit, integration as `teas_app`, blind acceptance (money), e2e, golden fixtures (tax), RBAC — unit + integration as `teas_app` + RBAC matrix + e2e (platform screens in hybrid mode); blind acceptance and golden fixtures n/a (no money / tax)
-- [ ] Generated docs updated (OpenAPI, MCP catalog, permission map) — `docs/api/openapi.v1.json`, MCP tool list, `permissions.json`
-- [ ] Shipped screens match the approved mockups — login, TOTP, profile, settings users / roles / company, TEAS Connect keys in hybrid mode vs the SP1c screenshots
-- [ ] Parity checklist items ticked — platform rows of `docs/specs/SP1c-parity-checklist.md` (login, TOTP, multi-company switching, session keep-alive, TH / EN, self password change, TOTP enrolment, session list / revoke, API keys)
-- [ ] Every §6 invariant has its named test; §8 probe passes on staging
+- [ ] Descriptors complete: lifecycle, every guard has an exit, correction policy — n/a (no document types); §7 exits table implemented and tested **Open:** document-type descriptors are n/a; the §7 exits table has no single named test in the repo, only the per-task reviews (Opus APPROVE each). Confirm or accept.
+- [x] Date model and period gate applied — `BusinessDate` / `TimeProvider` only (banned-API analyzer green); period gate n/a **Evidence:** `backend/BannedSymbols.txt` + the canary builds (P1, Opus r5 APPROVE); CI `build` job green on main f7f7e1e. Period gate n/a.
+- [x] Permissions in the catalog; frontend gating; MCP tools and agent-policy defaults — catalog + role templates synced; `whoami` tool; agent policy n/a (SP4.10) **Evidence:** `PermissionCatalog.cs`, migration `0003_catalog`, `frontend/src/contract/permissions.backend.test.ts`, `RbacMatrixTests`; staging `/health/ready` 2026-12-11 05:15Z: permissions 144, roleTemplates 183; MCP `whoami` tool (P9).
+- [x] Error codes registered in Thai and English (§5.2) **Evidence:** `ErrorCodesTests` (every code has a non-empty English title and a Thai one containing Thai script); `frontend/src/contract/error-titles.backend.test.ts` (titles = approved mock copy, P11a).
+- [~] Every screen state implemented (loading, empty, error, forbidden, locked; VAT and non-VAT) — existing mock screens unchanged; new set-password page (Q4) has its states **Not verified:** set-password page states and the platform screens have no state-by-state evidence in the repo; Ham approved the set-password look (P0). Re-check against the demo.
+- [x] Screen = paper for every document — n/a n/a (no document types in SP3).
+- [x] Opening-balance support where the module holds balances — n/a n/a (no balances in SP3).
+- [x] Tests: domain unit, integration as `teas_app`, blind acceptance (money), e2e, golden fixtures (tax), RBAC — unit + integration as `teas_app` + RBAC matrix + e2e (platform screens in hybrid mode); blind acceptance and golden fixtures n/a (no money / tax) **Evidence:** unit + integration as `teas_app` + `RbacMatrixTests` + hybrid e2e `frontend/e2e/platform-live.spec.ts` in the CI `compose` job, all green on main f7f7e1e (backend run 48644490705: build, compose success; frontend run 48644490451: web, layout success). Blind acceptance and golden fixtures n/a.
+- [~] Generated docs updated (OpenAPI, MCP catalog, permission map) — `docs/api/openapi.v1.json`, MCP tool list, `permissions.json` **Done:** `docs/api/openapi.v1.json` (conformance gate in CI). **Missing:** no `permissions.json` or generated MCP tool-list artifact in the repo (permissions live in `permissions.ts` / the catalog).
+- [ ] Shipped screens match the approved mockups — login, TOTP, profile, settings users / roles / company, TEAS Connect keys in hybrid mode vs the SP1c screenshots **Open:** needs the Ham demo (hybrid-mode screens vs the SP1c screenshots).
+- [ ] Parity checklist items ticked — platform rows of `docs/specs/SP1c-parity-checklist.md` (login, TOTP, multi-company switching, session keep-alive, TH / EN, self password change, TOTP enrolment, session list / revoke, API keys) **Open:** the platform rows of the parity checklist are not ticked yet.
+- [ ] Every §6 invariant has its named test; §8 probe passes on staging **Open:** §6 test names are in the table, not re-audited here; §8 probe on staging not complete (see P11 staging box).
 
 ## 10. Verification gates (exact commands; each is CREATED by the task named, none exists today)
 
@@ -554,10 +554,10 @@ imports: `route-spec.ts`, `scalars.ts`, and `DocType` from `domain/types.ts` (li
 converter, 2-dp string, half away from zero), `src/Teas.Domain/BusinessDate.cs`, `.github/workflows/backend.yml`.
 **Rules:** exact package versions (each task pins the packages it first uses); `TimeProvider` only (§4.7 Clock); architecture tests: banned APIs enforced, no source
 file > 600 lines without `// size-reason:` on line 1.
-- [ ] **Step 1: Failing tests** — `Money` round-trips `"64200.00"`, refuses `64200` (number) and `"1.005"`; rounding
+- [x] **Step 1: Failing tests** — `Money` round-trips `"64200.00"`, refuses `64200` (number) and `"1.005"`; rounding **Evidence:** P1 a81aab4 + fix rounds P1a-P1d (1ffaf0e), Opus r5 APPROVE; PR #22 merged 28d5daa (SP3 ledger).
   half away from zero; `BusinessDate` at 2026-10-27T17:30Z is 2026-10-28 (Bangkok); a planted `DateTime.Now` fails the
   build (analyzer test project); `/health/live` 200.
-- [ ] **Steps 2–5** as P0, gates: backend build, unit, architecture. **Step 6: Controller commits**
+- [x] **Steps 2–5** as P0, gates: backend build, unit, architecture. **Step 6: Controller commits** **Evidence:** build / unit / architecture green on CI in PR #22; committed through P1d.
   `feat(backend): solution scaffold, money, business date and CI`.
 
 ### Task P2: Roles, migrator, RLS harness, TenantScope, startup guards
@@ -578,7 +578,7 @@ valid row with its foreign keys for a given company; a tenant table without a fa
   generated from the allow-list complement), S16 (start as a role with BYPASSRLS → refuses; wrong schema → refuses);
   allow-list test fails when a new table lacks RLS (feed it a throwaway table in the test); `ForEachCompany` updates
   rows in two companies and a plain `UPDATE` under the migrator role updates 0 (documents F5).
-- [~] **Steps 2–5**, gates: build, architecture, integration. (worker: all green on a scratch PG 18 at port 5433; NOT yet run on the dev box PG at 5432, which needs the postgres password; step 6 is the controller) **Step 6: Controller commits**
+- [x] **Steps 2–5**, gates: build, architecture, integration. (worker: all green on a scratch PG 18 at port 5433; NOT yet run on the dev box PG at 5432, which needs the postgres password; step 6 is the controller) **Step 6: Controller commits** **Evidence (2026-12-11):** PR #23 merged 845972a with CI green incl. Postgres 18 and the real BYPASSRLS probe; Opus r4 APPROVE. Dev-box 5432 was never exercised (password).
   `feat(platform): roles, migrator, row-level security harness and startup guards`.
 
 ### Task P3: Error contract and the OpenAPI → TypeScript pipeline
@@ -677,7 +677,7 @@ transaction; a test asserts both rows exist afterwards (a factory that inserts f
 - [x] **Drop the P0 `Me` narrowing** (done: `Me` is the contract type; `useMe().me` is `CompanyMe` or undefined, `account` is the raw Me; `<CompanyGate>` in the (app) layout redirects null to /onboarding and mounts nothing; 4 files edited + 2 new, no call-site churn; typecheck/lint/vitest 186 files 2879 passed/build/freeze/layout green; CompanyGate.test.tsx): `domain/types.ts` re-exports `Me` with `activeCompanyId: string` (an exception to
   "old files re-export verbatim", master plan §2.2). P8 removes it, makes `useMe` handle `activeCompanyId === null`
   (`router.replace('/onboarding')`, no company screens mounted); drop the narrowed `Me.activeCompanyId` and handle null (to /onboarding), and fixes the ~100 call sites that then need a string.
-- [~] **Steps 2–5** (backend half done: build -warnaserror 0/0, Integration 238/238 twice, Architecture 25/25, Domain 58/58, OpenAPI artifact identical, conformance lines for routes 15-29, typecheck ok, freeze + layout ok; the frontend half "Drop the P0 Me narrowing" remains), gates as P4 + conformance. **Step 6: Controller commits**
+- [x] **Steps 2–5** (backend half done: build -warnaserror 0/0, Integration 238/238 twice, Architecture 25/25, Domain 58/58, OpenAPI artifact identical, conformance lines for routes 15-29, typecheck ok, freeze + layout ok; the frontend half "Drop the P0 Me narrowing" remains), gates as P4 + conformance. **Step 6: Controller commits** **Evidence:** the frontend half landed as 8eef329 (FE) + P8a f638f2b; Opus APPROVE r2 (SP3 ledger, report task-P8fe-report.md).
   `feat(platform): me, company switch, company settings, users and roles`.
 
 ### Task P9: API keys, agent surface, MCP host, tool generator
@@ -703,20 +703,20 @@ characters.
 (QR from `uri`; one exact-pinned QR dependency with its reason in the report), `deploy/compose.ci.yml`,
 `.github/workflows/backend.yml` `compose` job, `frontend/e2e/platform-live.spec.ts`.
 **Rules:** a per-IP rate limit for `/api/v1` and `/mcp` (at the proxy, or on the machine routes: P9 adds none); §4.8; S7; `mock` stays the default build (the mockup preview is unchanged). `TEAS_FILES_DIR` is required outside Development, on a persistent volume (P6); so is `TEAS_DP_KEYS_DIR` (P7: without the key ring every restart makes the stored TOTP secrets unreadable). The API sees the BFF's address for every user: the BFF must forward the client IP and the API must trust it only after the BFF-secret check, or the per-IP `/auth/*` limit (20 / min) is one bucket for everybody (P7 open question 1). The production logger must not include request-path scopes, or must redact `/auth/links/` paths (a link token travels in the path).
-- [~] **Step 1: Failing tests** (DONE and green locally: proxy.test.ts 17, live-routes.test.ts 4, BffSecretTests +4, all RED first; the hybrid e2e platform-live.spec.ts is written but runs ONLY in the CI `compose` job - never executed, no Docker here) — proxy (`proxy.test.ts` names `POST /auth/links/{token}` explicitly in the cross-site check, JSON content type + Origin, even though route 14 is `auth: public`): strips `x-teas-actor` and a forged `X-Teas-Bff`, adds the secret, refuses a
+- [x] **Step 1: Failing tests** (DONE and green locally: proxy.test.ts 17, live-routes.test.ts 4, BffSecretTests +4, all RED first; the hybrid e2e platform-live.spec.ts is written but runs ONLY in the CI `compose` job - never executed, no Docker here) — proxy (`proxy.test.ts` names `POST /auth/links/{token}` explicitly in the cross-site check, JSON content type + Origin, even though route 14 is `auth: public`): strips `x-teas-actor` and a forged `X-Teas-Bff`, adds the secret, refuses a **Evidence:** the CI `compose` job (incl. `platform-live.spec.ts`) is green on main f7f7e1e.
   cross-origin POST; hybrid e2e on the composed stack (CI): log in, see memberships, switch company, change password,
   enrol TOTP, invite a user and set their password through the link, create / rotate / revoke a key; the rest of the
   app still renders on MSW.
-- [~] **Steps 2–5** (frontend typecheck, lint, vitest 188 files / 2900, build, mock Playwright platform.spec 37 green; backend build -warnaserror 0/0, Domain 58, Architecture 25, Integration 278 on scratch PG 5433, OpenAPI equal, freeze + layout ok, both YAML files parse; proxy probed through a real `next start` against a stub upstream; CI-ONLY and still open: the `compose` job and platform-live.spec.ts; report .superpowers/sdd/sp3/task-P10-report.md), gates: frontend all, compose job in CI. **Step 6: Controller commits**
+- [x] **Steps 2–5** (frontend typecheck, lint, vitest 188 files / 2900, build, mock Playwright platform.spec 37 green; backend build -warnaserror 0/0, Domain 58, Architecture 25, Integration 278 on scratch PG 5433, OpenAPI equal, freeze + layout ok, both YAML files parse; proxy probed through a real `next start` against a stub upstream; CI-ONLY and still open: the `compose` job and platform-live.spec.ts; report .superpowers/sdd/sp3/task-P10-report.md), gates: frontend all, compose job in CI. **Step 6: Controller commits** **Evidence:** the CI `compose` job is green on main f7f7e1e (backend run 48644490705); P10 Opus APPROVE r2 (P10a 6ba9c10, P10b a74e5eb).
   `feat(platform): BFF proxy and the live-route switch`.
 
 ### Task P11: SP3 gate
 
-- [ ] Consolidated gate (Haiku): §10 table, all green on CI.
-- [ ] Tier 2 escalated review (`.claude/workflows/tier2-review.js`, lenses: security, tenancy / RLS, contract
+- [x] Consolidated gate (Haiku): §10 table, all green on CI. **Evidence:** CI green on main f7f7e1e (backend: build, compose; frontend: web, layout; runs 48644490705 / 48644490451, 2026-12-10).
+- [x] Tier 2 escalated review (`.claude/workflows/tier2-review.js`, lenses: security, tenancy / RLS, contract **Evidence:** merged in PR #32 (accc27a): P11b `16ac785` "escalated review" and P11c `f00a4dc` review fixes. The lens list used is not recorded in the repo (only in the ledger / worker reports).
   conformance, audit) — platform is extreme blast radius.
-- [ ] Staging deploy + §8 probe through the public domain (Coolify, O-2).
-- [ ] **Deploy settings (binding, P10a):** the API runs with `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true` AND the API and web ports are reachable only through Traefik (no other container or host path: the forwarded-headers trust is trust-any, so a direct path would let a client name its own address); `TEAS_TRUSTED_PROXY_HOPS` on the web service equals the real proxy count in front of it (1 = Traefik only; 2 with a CDN); `TEAS_FILES_DIR` and `TEAS_DP_KEYS_DIR` are on persistent volumes; `TEAS_BFF_SECRET` is set on both services; the web logs show no `/auth/links/` token (instrumentation.ts redacts Next's `Failed to proxy` line).
+- [~] Staging deploy + §8 probe through the public domain (Coolify, O-2). **Done 2026-12-11 05:15Z on staging `teas2-test` (deployed from main), through the public domain:** `/health/ready` 200 `{"db":"ok","schema":"0007_api_keys","catalog":{"permissions":144,"roleTemplates":183}}` (step 2); `/version` 200; `/bff/v1/auth/session` 200 `{"state":"out"}`; `/api/v1/whoami` 401 `connect.key_invalid`; cross-origin `POST /bff/v1/auth/logout` 403; `/api/v1/internal/v1/me` 404. **FAILS as written:** `/internal/v1/me` returns 200 text/html (the web's soft not-found page) instead of 404 (the API is not reached; fix in flight). **Remaining (Ham, Coolify Postgres terminal):** steps 1, 3 (psql as `teas_app`), 5 (bootstrap link, login, audit row `auth.login`) and the log check.
+- [~] **Deploy settings (binding, P10a):** the API runs with `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true` AND the API and web ports are reachable only through Traefik (no other container or host path: the forwarded-headers trust is trust-any, so a direct path would let a client name its own address); `TEAS_TRUSTED_PROXY_HOPS` on the web service equals the real proxy count in front of it (1 = Traefik only; 2 with a CDN); `TEAS_FILES_DIR` and `TEAS_DP_KEYS_DIR` are on persistent volumes; `TEAS_BFF_SECRET` is set on both services; the web logs show no `/auth/links/` token (instrumentation.ts redacts Next's `Failed to proxy` line). **Done:** forwarded headers set by the compose file. **Not verified:** host ports reachable only through Traefik, basic auth, `TEAS_TRUSTED_PROXY_HOPS`, persistent volumes, `TEAS_BFF_SECRET` on both services, no `/auth/links/` token in the web logs (needs Ham on Coolify).
 - [ ] DoD §9 ticked with evidence; parity rows ticked; demo to Ham.
 
 ## 12. Open questions for Ham
