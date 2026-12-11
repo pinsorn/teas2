@@ -159,3 +159,4 @@
 | 2026-12-11 | P1 re-sync SP4.1 with ADR-0009..0014, ADRs 0006-0008, company-create, golden runner, Thai decisions | opus-designer | money / ledger spec (footgun design); docs only |
 | 2026-12-11 | P1 re-sync SP4.2 with ADR-0009..0014, Thai decisions | opus-designer | document engine / tax invariants (footgun design); docs only, parallel to SP4.1 |
 | 2026-12-11 | Review the proxy soft-404 fix (BFF forwarding, regressions, simplicity) | opus-reviewer | BFF proxy carries the shared secret (security); APPROVE with low findings, fixed by the same worker |
+| 2026-12-11 | Staging: 2FA setup showed only "no permission" (SP3 10-minute fresh sign-in rule); clear reauth message + sign-out button + hint, 3 vitest | sonnet-implementer (fresh) | normal frontend UI fix, 4-file cap, no backend/contract change; low risk so no Tier-2 beyond the orchestrator diff review |
