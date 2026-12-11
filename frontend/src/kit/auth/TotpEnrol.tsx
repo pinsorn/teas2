@@ -1,5 +1,6 @@
 'use client';
 import { useMutation, useQuery } from '@tanstack/react-query';
+import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import { encode } from 'uqr';
@@ -51,7 +52,11 @@ export function TotpEnrol({ profile, onChanged }: { profile: ProfileView; onChan
   const [copied, setCopied] = useState(false);
   const start = useMutation({ mutationFn: authApi.startEnrol, onSuccess: (r) => { setEnrol(r); setCode(''); } });
   const verify = useMutation({ mutationFn: () => authApi.verifyEnrol(code), onSuccess: (r) => { setCodes(r.recoveryCodes); setEnrol(undefined); onChanged(); } });
-  const problem = (e: unknown) => (e instanceof ApiError ? e.problem.title : t('failed'));
+  const router = useRouter();
+  const signOut = useMutation({ mutationFn: authApi.logout, onSuccess: () => router.replace('/login') });
+  const stale = (e: unknown) => e instanceof ApiError && e.code === 'auth.forbidden'; // these session-only routes need a sign-in from the last 10 minutes (SP3 §4.4)
+  const problem = (e: unknown) => (stale(e) ? t('reauth') : e instanceof ApiError ? e.problem.title : t('failed'));
+  const reauth = (e: unknown) => stale(e) ? <Button type="button" variant="outline" className="mt-2" disabled={signOut.isPending} onClick={() => signOut.mutate()}>{t('reauthSignOut')}</Button> : null;
   return (
     <div className="grid gap-3">
       <p data-testid="totp-status">{profile.totpEnabled ? t('enabled', { count: profile.recoveryRemaining }) : t('disabled')}</p>
@@ -69,7 +74,7 @@ export function TotpEnrol({ profile, onChanged }: { profile: ProfileView; onChan
             <Label htmlFor="enrol-code">{t('code')}</Label>
             <Input id="enrol-code" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} autoComplete="one-time-code" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} aria-invalid={verify.isError} />
           </div>
-          {verify.isError ? <Alert variant="destructive" role="alert"><AlertTitle>{problem(verify.error)}</AlertTitle></Alert> : null}
+          {verify.isError ? <Alert variant="destructive" role="alert"><AlertTitle>{problem(verify.error)}</AlertTitle>{reauth(verify.error)}</Alert> : null}
           <DemoHint kind="enrol" />
           <div className="flex gap-2">
             <Button type="submit" disabled={verify.isPending || code.length !== 6}>{t('verify')}</Button>
@@ -78,8 +83,9 @@ export function TotpEnrol({ profile, onChanged }: { profile: ProfileView; onChan
         </form>
       ) : (
         <div className="grid gap-2">
-          {start.isError ? <Alert variant="destructive" role="alert"><AlertTitle>{problem(start.error)}</AlertTitle></Alert> : null}
+          {start.isError ? <Alert variant="destructive" role="alert"><AlertTitle>{problem(start.error)}</AlertTitle>{reauth(start.error)}</Alert> : null}
           <Button className="w-fit" variant={profile.totpEnabled ? 'outline' : 'default'} disabled={start.isPending} onClick={() => start.mutate()}>{profile.totpEnabled ? t('redo') : t('start')}</Button>
+          <p className="text-small text-muted-foreground">{t('freshHint')}</p>
         </div>
       )}
       {codes ? (

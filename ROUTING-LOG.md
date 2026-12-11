@@ -143,3 +143,4 @@
 | 2026-12-10 | Coolify checklist for staging option (a) | opus-designer (warm, roadmap) | it wrote the D3 options; read-only |
 | 2026-12-10 | R1/R2: test stack to main, api public routes, README section | sonnet-implementer | deploy files, docs-backed domain string; no commit |
 | 2026-12-10 | Review R1/R2 (exposure, forwarded headers, Coolify syntax, secrets) | opus-reviewer | public API exposure on a public repo; REJECT then APPROVE |
+| 2026-12-11 | Staging: 2FA setup showed only "no permission" (SP3 10-minute fresh sign-in rule); clear reauth message + sign-out button + hint, 3 vitest | sonnet-implementer (fresh) | normal frontend UI fix, 4-file cap, no backend/contract change; low risk so no Tier-2 beyond the orchestrator diff review |
