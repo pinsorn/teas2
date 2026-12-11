@@ -32,7 +32,7 @@ import { USER } from './fixtures/documents';
 import { seedAuth, type AuthState, type PublicLink } from './engine/auth';
 
 export interface MockState {
-  version: 63;
+  version: 64;
   /** ST4: every picture an issued document or a finalized return refers to, kept once (hash -> data URL) and never removed. ABSENT until the first issue that has one. */
   images?: Record<string, string>;
   /** ST4: the print options a company changed per document type; ABSENT = the defaults (every image and line on, the type's own labels). */
@@ -134,7 +134,7 @@ export const seed = (): MockState => buildSeedState(getSettings().role);
 export function loadState(): MockState {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) { const s = JSON.parse(raw) as MockState; if (s.version === 63) return s; }
+    if (raw) { const s = JSON.parse(raw) as MockState; if (s.version === 64) return s; }
   } catch { /* fall through to a fresh seed */ }
   return seed();
 }

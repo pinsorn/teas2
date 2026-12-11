@@ -1,25 +1,17 @@
+import type { PostingPreviewRequest, PostingPreviewResult, PostingRuleBody, PostingRuleRow, PostingRulesView, UpdatePostingRuleBody } from '@/contract/ledger';
 import type { RecordDescriptor } from '@/domain/records';
-import type { DocType, JournalPreview } from '@/domain/types';
 import { api } from '@/lib/api/client';
 
 const f = (key: string) => `settings.posting.${key}`;
 
-export const POSTING_LEVELS = ['item', 'category', 'partyGroup', 'docType', 'default'] as const;
-export type PostingLevel = (typeof POSTING_LEVELS)[number];
-export interface PostingRuleRow {
-  id: string; level: PostingLevel; key?: string; role: string; accountCode: string; accountName: string; version: number;
-  /** The default rule of a role cannot be deleted (every role keeps one). */ required: boolean;
-}
-/** `GET /settings/posting/rules`: the rules plus what the form needs - every role with the accounts it accepts (from the ONE class table the server saves by) and the account names. */
-export interface PostingRulesView { items: PostingRuleRow[]; roles: { role: string; accepts: string; accountCodes: string[] }[]; accounts: { code: string; nameTh: string }[] }
-export interface PostingPreviewRequest { docType: DocType; itemId?: string; expenseCategory?: string; partyId?: string }
-export interface PostingPreviewResult { winners: { role: string; accountCode: string; accountName: string; rule: string; level: PostingLevel; key?: string }[]; journal: JournalPreview; missing: string[] }
+export { POSTING_LEVELS } from '@/contract/ledger';
+export type { PostingLevel, PostingPreviewRequest, PostingPreviewResult, PostingRuleRow, PostingRulesView } from '@/contract/ledger';
 
 /** The wire of the posting tab (ledger.posting.manage). A rule's id is `level|key|role`. */
 export const postingApi = {
   rules: () => api<PostingRulesView>('GET', '/settings/posting/rules'),
-  create: (body: Record<string, unknown>) => api<PostingRuleRow>('POST', '/settings/posting/rules', body),
-  update: (id: string, body: { accountCode: string; version: number }) => api<PostingRuleRow>('PUT', `/settings/posting/rules/${encodeURIComponent(id)}`, body),
+  create: (body: PostingRuleBody) => api<PostingRuleRow>('POST', '/settings/posting/rules', body),
+  update: (id: string, body: UpdatePostingRuleBody) => api<PostingRuleRow>('PUT', `/settings/posting/rules/${encodeURIComponent(id)}`, body),
   remove: (id: string, version: number) => api<{ ok: true }>('DELETE', `/settings/posting/rules/${encodeURIComponent(id)}?version=${version}`),
   preview: (body: PostingPreviewRequest) => api<PostingPreviewResult>('POST', '/settings/posting/preview', body),
 };

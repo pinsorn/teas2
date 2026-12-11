@@ -1,14 +1,12 @@
+import { ACCOUNTING_ROLES, type AccountingRole, type DimensionRule } from '@/contract/ledger';
 import type { DocType } from '@/domain/types';
 import { GROUP_OF, type AccountClass, type AccountGroup } from '@/records/accounts';
 import type { MockState } from '../store';
 import { EXPENSE_CATEGORIES, type ExpenseCategory } from '../fixtures/expense-categories';
 import { MockError } from './log';
 
-export type AccountingRole = 'AR' | 'AP' | 'Revenue' | 'SalesDiscount' | 'SalesReturn' | 'OutputVat' | 'InputVat'
-  | 'InputVatUnclaimed' | 'WhtReceivable' | 'WhtPayable' | 'WhtExpense' | 'Pnd36VatPayable' | 'Cash' | 'CustomerDeposit'
-  | 'VendorPrepayment' | 'Expense' | 'FixedAsset' | 'AccumulatedDepreciation' | 'DepreciationExpense' | 'DisposalGainLoss'
-  | 'SalaryExpense' | 'PitPayable' | 'SsoPayable' | 'SsoExpense' | 'SalaryPayable' | 'EmployeePayable' | 'PayrollDeductionPayable' | 'BankFee'
-  | 'RoundingDifference' | 'SmallWriteOff' | 'RetainedEarnings' | 'OpeningBalanceEquity' | 'VatPayable' | 'VatCarryForward';
+export { ACCOUNTING_ROLES };
+export type { AccountingRole };
 
 export interface PostingContext {
   companyId: string; docType: DocType; itemId?: string; expenseCategory?: string; assetClass?: string; partyGroup?: string;
@@ -51,6 +49,7 @@ export function resolveRole(st: MockState, role: AccountingRole, ctx: PostingCon
 
 type Fit = { th: string; ok: (a: { class: AccountClass; subClass: string }) => boolean };
 const cls = (th: string, ...c: AccountClass[]): Fit => ({ th, ok: (a) => c.includes(a.class) });
+const sub = (th: string, s: string): Fit => ({ th, ok: (a) => a.subClass === s });
 const grp = (th: string, ...g: AccountGroup[]): Fit => ({ th, ok: (a) => g.includes(GROUP_OF[a.class]) });
 const CA = cls('สินทรัพย์หมุนเวียน', 'current-asset'), CL = cls('หนี้สินหมุนเวียน', 'current-liability'), EXP = grp('ค่าใช้จ่าย', 'expense'), LIAB = grp('หนี้สิน', 'liability'), REV = cls('รายได้', 'sales-revenue', 'other-income');
 export const ROLE_FIT: Record<AccountingRole, Fit> = {
@@ -60,8 +59,10 @@ export const ROLE_FIT: Record<AccountingRole, Fit> = {
   FixedAsset: cls('สินทรัพย์ไม่หมุนเวียน', 'non-current-asset'), AccumulatedDepreciation: cls('สินทรัพย์ไม่หมุนเวียน', 'non-current-asset'), DepreciationExpense: EXP,
   DisposalGainLoss: grp('รายได้หรือค่าใช้จ่าย', 'revenue', 'expense'), SalaryExpense: EXP, SsoExpense: EXP, PitPayable: LIAB, SsoPayable: LIAB, SalaryPayable: LIAB, EmployeePayable: LIAB, PayrollDeductionPayable: LIAB,
   BankFee: EXP, RoundingDifference: EXP, SmallWriteOff: EXP, RetainedEarnings: grp('ส่วนของผู้ถือหุ้น', 'equity'), OpeningBalanceEquity: grp('ส่วนของผู้ถือหุ้น', 'equity'), VatPayable: LIAB, VatCarryForward: CA,
+  PrepaidCit: sub('ภาษีเงินได้นิติบุคคลจ่ายล่วงหน้า (ประเภทย่อย tax-asset)', 'tax-asset'), CitPayable: sub('ภาษีเงินได้นิติบุคคลค้างจ่าย (ประเภทย่อย tax-liability)', 'tax-liability'), // D-L1 ก: the JV lock follows the account's sub-class, so the role may only stand on a tax-* account
+  CitExpense: EXP, VatPaymentRounding: REV, BonusExpense: EXP, // SP4.1 R1 (spec 4.4a)
 };
-export const ROLES = Object.keys(ROLE_FIT) as AccountingRole[];
+export const ROLES = ACCOUNTING_ROLES;
 
 /** Why `accountCode` cannot stand behind `role` of this company (undefined = it can): it exists, is postable and active, and its class fits the role. */
 export function roleProblem(st: MockState, companyId: string, role: AccountingRole, accountCode: string): MockError | undefined {
@@ -84,7 +85,7 @@ export const categoriesOf = (st: MockState, companyId: string): ExpenseCategoryR
 };
 export const ensureCategories = (st: MockState): ExpenseCategoryRow[] => (st.expenseCategories ??= st.companies.flatMap((co) => EXPENSE_CATEGORIES.map((c) => ({ ...c, companyId: co.id }))));
 
-export type DimensionRule = 'required' | 'optional' | 'forbidden';
+export type { DimensionRule };
 export interface DimTypeRow { companyId: string; key: string; nameTh: string; version?: number }
 export interface DimValueRow { companyId: string; typeKey: string; code: string; nameTh: string; active: boolean; version?: number }
 export const MAX_DIMENSION_TYPES = 4;

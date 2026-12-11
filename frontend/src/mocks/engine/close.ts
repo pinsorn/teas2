@@ -114,7 +114,7 @@ function closingLines(st: MockState, companyId: string, year: number): { lines: 
 export function closeYear(st: MockState, companyId: string, year: number, actor: Actor): YearClose {
   const ms = Array.from({ length: 12 }, (_, i) => `${year}-${String(i + 1).padStart(2, '0')}`);
   if (!Number.isInteger(year) || ms.some((m) => !st.periods.some((p) => p.companyId === companyId && p.month === m))) throw fail(404, 'period.not_found', `ไม่พบปีบัญชี ${year}`);
-  if (liveYearClose(st, companyId, year)) throw fail(409, 'period.year_closed', `ปีบัญชี ${year + 543} ปิดแล้ว`);
+  if (liveYearClose(st, companyId, year)) throw fail(409, 'period.year_already_closed', `ปีบัญชี ${year + 543} ปิดแล้ว`);
   const open = ms.find((m) => st.periods.find((p) => p.companyId === companyId && p.month === m)!.status !== 'closed');
   if (open) throw fail(422, 'period.year_months_open', `ปิดปีบัญชี ${year + 543} ไม่ได้ ต้องปิดครบ 12 งวดก่อน (ยังเปิดอยู่: ${monthLabelTh(open)})`);
   const date = `${year}-12-31`;
