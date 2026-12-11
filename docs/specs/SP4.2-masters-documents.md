@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Re-synced with the closed SP-R research 2026-12-11, for Ham's re-approval (first approved 2026-10-27, before SP-R closed). Open Ham decisions: `docs/specs/SP4.2-decisions-th.md` (Q-R1, Q-R2) |
+| Status | Re-synced with the closed SP-R research 2026-12-11, for Ham's re-approval (first approved 2026-10-27, before SP-R closed). Q-R1 and Q-R2 decided by Ham 2026-12-11, option ก (HAM-RULINGS-2026-12 §13; `docs/specs/SP4.2-decisions-th.md`) |
 | Owner | Ham |
 | Implements | `docs/specs/SP0-charter.md` §3.1–3.2, §5.14, §6.2 I2 (stored side) / I4 / I5 (engine side), §6.3, §7.1–7.12 (engine; type-specific parts stay with their modules), §9.3, §11.4 item 3; master plan `docs/plans/2026-10-27-sp2-contract-freeze.md` §2.3 (`documents.ts`), §2.6, §2.7, §3.1 row 3, §5 B-1 / B-3 / B-6, Ham rulings 2026-10-27 (Q-M2 JV is the first descriptor, Q-M4 agent caps, Q-M5 custom fields dropped, Q-M7 one approval threshold per type); ADR-0002, ADR-0009 … ADR-0014 and the Ham rulings of 2026-12-08 / 2026-12-10 (`docs/research/tax/HAM-RULINGS-2026-12.md`) where they touch masters, the engine, numbering, issue / cancel / correct or the frozen fields |
 | Depends on | SP3 (built), SP4.1 (built: kernel, resolver, `DimensionJudge`, periods, `parties` core, `ControlExit`). D0a / D0 may run while SP4.1 builds (frontend only) |
@@ -25,7 +25,7 @@ What changed against the 2026-10-27 approval, and why. Tasks are labelled in §1
    (R-02: buyer branch is a registered-buyer item, ฉบับ 39 ข้อ 9) and on a juristic party (unchanged from the approved
    mock), and optional for an individual / foreign party that is not `yes` (the mock required it with any taxId); every
    branch reader already handles an absent branch (D0a sweep); the interim rule for "unknown" at a tax document is
-   Q-R2's recommendation (§4.12).
+   Q-R2 ก, decided by Ham 2026-12-11 (§4.12).
 4. **No trace-free removal after issue** (D-04-1 Rec A, D-04-2 Rec A, item 72): removing an attachment from a non-draft
    document unlinks it (file kept, audited, still in revisions); revisions + audit are the data of the automatic
    correction report (SP4.8 / SP4.9 build the report) (§4.8, §4.10).
@@ -40,7 +40,7 @@ What changed against the 2026-10-27 approval, and why. Tasks are labelled in §1
 8. **JV control accounts come from SP4.1** (ADR-0013): D7 tests `ControlExit(jv)` as SP4.1 freezes it, not a hard-coded
    list; who books the CIT entries is SP4.1's D-L1 (SP4.1 §4.4a, built as ก: 1181 / 2155 / 1180 refused to a JV) (§13 D7).
 9. **Service billing for a VAT company** (ADR-0011 decision 2): `DOC_TYPES.IV` stays `non-vat-only` in the 1.0 freeze;
-   SP4.3 changes it (Q-R1 picks the IV or a new type) by ADR + documents 1.1 (D-F23). Deposits (ADR-0012) and pay-run
+   SP4.3 changes it (Q-R1 ก, Ham 2026-12-11: the IV is also open to VAT companies for service billing, ADR-0011) by ADR + documents 1.1 (D-F23). Deposits (ADR-0012) and pay-run
    dates (ADR-0009) are extension fields of SP4.3 / SP4.5 / SP4.7 (§5.2).
 10. **Carried items** after SP-R: each has a disposition (§3); none blocks an SP4.2 task.
 
@@ -463,7 +463,7 @@ confirmations of step 4 on the document (`confirmations`, part of revision 0's s
 - **No WHT payment terms on a master** (ADR-0010 decisions 2, 4, 5): no payer mode (deduct / gross-up once / in full),
   no e-WHT flag and no treaty rate on a customer, vendor or item — each is chosen per contract / payment on the
   document (SP4.4 header fields, no default). A request carrying one is ignored (D-F5).
-- **"Unknown" VAT status at a tax document** (interim rule = Q-R2 recommendation A, built in the mock by D0a, frozen by
+- **"Unknown" VAT status at a tax document** (Q-R2 ก, Ham 2026-12-11, built as the interim rule; built in the mock by D0a, frozen by
   the type owners). Sales: a TI / CN / DN (`TAX_BUYER`, `mocks/engine/commands.ts:39`) to a customer with
   `vatStatus = unknown` is not issuable — missing item `party.vat_status_unknown` "ระบุสถานะจดทะเบียน VAT ของคู่ค้าก่อน";
   `yes` keeps the existing rule (TIN + branch required). Purchases (PB / PCN / PDN, `purchase-vat.ts`): `unknown` is
@@ -471,7 +471,11 @@ confirmations of step 4 on the document (`confirmations`, part of revision 0's s
   and the message "ยังไม่ทราบสถานะ VAT ของผู้ขาย ให้ระบุในข้อมูลผู้ขายก่อน"; the vendor snapshot is stored only for `yes`
   / `no`. Exit for both: edit the party (route 4); the checks read the master at issue (§4.3.1 step 5), so the same
   draft then issues. The other input-VAT channels (a PV with an inline vendor invoice, an EX) and the final rules are
-  SP4.4's; the sales rule is SP4.3's (Q-R2 B = a warning with a confirmation through §4.3.2 instead).
+  SP4.4's; the sales rule is SP4.3's.
+  **One-click "ไม่จด VAT" (Ham's Q-R2 qualifier, 2026-12-11):** the block's message offers an action "ไม่จด VAT" that
+  sets the party's `vatStatus` to `no` and clears the block, so the same draft then issues. It is route 4 (a PUT of
+  the party with `vatStatus: no`), so it needs `party.manage` and is audited as `record.<kind>.update`, like any party
+  edit. It never sets `yes` (that needs a tax id and a branch); a person who is registered edits the party in full.
 - **Item**: mock `mocks/records/items.ts` verbatim (kind, code unique + locked once used, name, unit, price ≥ 0 2 dp,
   tax code S7 / Z0 / EX — stored EX for a non-VAT company, WHT type only for a service, expense category only with
   purchase usage and from SP4.1's categories, ≥ 1 usage). `/items?usage=` sales | purchase (else 422
@@ -794,7 +798,7 @@ VAT_r (Dr = Cr), and a note's per-code VAT never exceeds the open VAT of its ori
 | `doc.not_draft` / `approval.pending` (update, delete) | pending or approved | the approver sends it back (route 31), then edit / delete |
 | `approval.required` | issue of a draft the policy wants approved | submit (route 28), or approve-and-issue with both rights (route 30) |
 | `doc.confirmation_required` | a warning of the type not confirmed, or a `needsReason` warning without a reason | the person issuing confirms it (with the reason) and issues again — the draft is unchanged; an agent's or the system's issue: a person issues it from the document (§4.3.2) |
-| missing `party.vat_status_unknown` (`doc.incomplete`, interim Q-R2 A) | a tax document to / from a party whose VAT status is "unknown" | edit the party's VAT status (route 4), then issue the same draft |
+| missing `party.vat_status_unknown` (`doc.incomplete`, interim Q-R2 A) | a tax document to / from a party whose VAT status is "unknown" | the one-click "ไม่จด VAT" on the block (§4.12, Ham Q-R2), or edit the party's VAT status (route 4); then issue the same draft |
 | `approval.self_not_allowed` | self-approval off; the actor created / last changed the money / submitted | another holder of `doc.<T>.approve` approves; a company with one approver turns self-approval on (route 15) |
 | `approval.required_on_revise` | a revise above the approved amount, actor without approve | a holder of the approve right runs the correction; or cancel and create a new draft for approval |
 | `doc.future_date` / `period.closed` / `period.year_closed` | issue / date move | change the date (the message names the first open date); reopen the month / year (SP4.1 §7) |
@@ -924,8 +928,9 @@ task runs integration tests on the shared local DB — sequential only.
 re-approves this spec (a freeze commit — D0 step 6 — still waits for the re-approval). `NEEDS <id>` = blocked by the
 named open decision. Ids: `Q-R1`, `Q-R2` = this spec's open Ham decisions (§14, `SP4.2-decisions-th.md`); `roadmap D10`
 = decision D10 of `docs/plans/2026-12-10-teas2-roadmap.md` §8 (not task D10). A task's sequencing on other specs (SP4.1
-L-tasks) is in its **Depends on** line, not its label. Q-R1 and Q-R2 block no SP4.2 task: Q-R1 is SP4.3's change
-(D-F23); Q-R2's answer A is built here as the interim rule and B would change only SP4.3 / SP4.4.
+L-tasks) is in its **Depends on** line, not its label. Q-R1 and Q-R2 are decided (Ham 2026-12-11, ก) and block no
+SP4.2 task: Q-R1 ก is SP4.3's change (D-F23); Q-R2 ก is built here as the interim rule. No task is labelled `NEEDS Q-R1` /
+`NEEDS Q-R2`; any such task is DECISION-FREE.
 
 ### Task D0a: Party VAT status yes / no / unknown, no branch default (frontend, before the freeze) — DECISION-FREE
 
@@ -966,7 +971,8 @@ the gate.
 - [ ] **Step 1: Failing tests** — a customer without a status → `record.invalid` `vatStatus`; `yes` without taxId /
   address → their errors; `yes` or juristic without a branch → `branchCode` error; an individual `no` with a taxId and
   no branch saves (golden C-002); a branch of 4 digits → error; the form and quick-create show no branch value; TI to an `unknown` customer → missing `party.vat_status_unknown`, then the customer edited to `no` →
-  the same draft issues; PB with a VAT line from an `unknown` vendor → 422 `pb.vendor_not_vat_registered` with the
+  the same draft issues; the one-click "ไม่จด VAT" on that block sets `no` (audited `record.customer.update`), is refused
+  403 without `party.manage`, and never offers `yes`; PB with a VAT line from an `unknown` vendor → 422 `pb.vendor_not_vat_registered` with the
   §4.12 message, and with only no-VAT lines it issues; `yes` keeps the old TIN + branch rule; an employee party is `no`.
 - [ ] **Steps 2–5**, gates: the D-F17 grep above, `typecheck`, `lint`, focused `test`, e2e `master`, `paper`,
   `settings-tax-numbering-approvals` + the sales and purchase specs that create a party, `--workers=1`. Controller runs
@@ -1203,8 +1209,8 @@ Re-sync 2026-12-11: Q-D6 is now settled by D-03-2 (ruled B, 2026-12-08); CD-13 �
 
 | # | Question | Recommendation | Blocks |
 |---|---|---|---|
-| Q-R1 | ADR-0011: a VAT company bills a service before payment with a document that is not a tax invoice. Open the IV (ใบแจ้งหนี้) to VAT companies (`DOC_TYPES.IV` → `both`, documents 1.1), or add a new type (also a platform bump, catalog rows, a series)? | Open the IV to both — one name users know; no platform bump | no SP4.2 task (D-F23); SP4.3's IV leg and golden S-27 |
-| Q-R2 | A customer / vendor whose VAT status is "unknown" (S-02-2): A — no tax invoice / input-VAT bill until the status is set (edit the party, then issue); B — issue with a warning the person confirms (§4.3.2) | A (built here as the interim rule) | no SP4.2 task; B changes only SP4.3 / SP4.4 rules |
+| Q-R1 | ADR-0011: a VAT company bills a service before payment with a document that is not a tax invoice. Open the IV (ใบแจ้งหนี้) to VAT companies (`DOC_TYPES.IV` → `both`, documents 1.1), or add a new type (also a platform bump, catalog rows, a series)? **Decided: Ham 2026-12-11, ก — the IV is open to both** (HAM-RULINGS §13) | Open the IV to both — one name users know; no platform bump | no SP4.2 task (D-F23); SP4.3's IV leg and golden S-27 |
+| Q-R2 | A customer / vendor whose VAT status is "unknown" (S-02-2): A — no tax invoice / input-VAT bill until the status is set (edit the party, then issue); B — issue with a warning the person confirms (§4.3.2). **Decided: Ham 2026-12-11, ก**, plus a one-click "ไม่จด VAT" on the block (§4.12; HAM-RULINGS §13) | A (built here as the interim rule) | no SP4.2 task |
 
 ## 15. Attempt log
 

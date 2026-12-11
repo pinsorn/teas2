@@ -26,10 +26,11 @@ the index.
 | §1.4 | (custom fields not listed as out of scope) | FG-10h custom fields are dropped from v1 | Q-M5, Ham 2026-10-27 | SP2 master plan §5 B-1 |
 | §5.2 … §5.9 | ledger rows C-1 … C-11 (manual journals on control accounts, reversal everywhere, reversal date, closed-period posting, class / code edits, control-role levels, dimension rules, fiscal year, corrections in a closed period, journal line fields) | as listed | Q-L6, Ham 2026-10-27 | SP4.1 §9 C-1 … C-11 |
 | §5.14, §7 | document engine rows | every row of SP4.2 §9 whose disposition column says ADR-0008 (SP4.2 keeps that list; its CD-7 and CD-12 are recorded there as Q-D4 / Q-D7 rulings) | SP4.2 Q-D rulings 2026-10-27 and its later re-syncs, as Ham approves them | SP4.2 §9 |
+| §5.2 item 3, §5.8 | the posting date's period is open; a correction in a closed period posts in the current open period | the ภ.พ.30 VAT closing entry and the CIT year entry (system-posted only) post `AtDate` into a closed month of an open year; the opening balance's `AtDate` is the earlier D-10 exemption (SP4.11); nothing user-posted ever does | D-L2 ก, Ham 2026-12-11 | SP4.1 §9 C-12 |
 
 Rows are added by appending to this table (or to the owning spec's list it points at) with the ruling that made them;
-a row is never edited to say something new. A row joins only once Ham has ruled: SP4.1 §9 C-12 (system entries
-`AtDate` into a closed month of an open year) waits for decision D-L2.
+a row is never edited to say something new. A row joins only once Ham has ruled (C-12 joined when Ham ruled D-L2 ก on
+2026-12-11).
 
 ## Consequences
 

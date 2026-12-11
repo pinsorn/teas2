@@ -221,7 +221,9 @@ calls one kernel, which enforces, inside the same transaction:
 
 1. Σ debit = Σ credit, per entry.
 2. Money at 2 decimal places; no sub-satang amount reaches the ledger.
-3. The posting date's period is open (§5.8) — no caller-side checks.
+3. The posting date's period is open (§5.8) — no caller-side checks. Besides the opening balance (D-10 exemption), the
+   exceptions are the ภ.พ.30 VAT closing entry and the CIT year entry, which the system posts itself; they land on their fixed date in a closed month of an open year
+   (ADR-0008, D-L2); nothing a user posts does.
 4. Every account is active, postable (not a header), owned by the company, and of a class allowed for the role.
 5. VAT and WHT control accounts accept postings only from tax documents and filings — a manual journal cannot
    touch them (G4). AR, AP and employee-payable control accounts belong to their documents: a manual journal (JV)
