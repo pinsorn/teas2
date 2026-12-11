@@ -1,9 +1,11 @@
 // @vitest-environment node
+import { readdirSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
 import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LIVE_ROUTES, isLiveRoute } from './contract/live-routes';
 import { ERROR_CODES, ROUTES } from './contract/platform';
-import { clientIp, forwardHeaders, proxy } from './proxy';
+import { clientIp, forwardHeaders, isUnknownAppPath, proxy } from './proxy';
 
 // SP3 4.8 / S7: the BFF. Pure header and decision logic; the rewrite itself is Next's.
 const SECRET = 'bff-secret-0123456789abcdef0123456789';
@@ -145,5 +147,27 @@ describe('proxy', () => {
     it('a read needs neither Origin nor a content type', () => {
       expect(rewritten(proxy(req('GET', '/me', { origin: null })))).toBe('http://api:8080/internal/v1/me');
     });
+  });
+});
+
+// The mock worker makes MockProvider render null on the server, so a notFound() in a page streams HTTP 200 (troubles-wiki): unknown paths are refused here instead.
+describe('unknown app paths answer a real 404', () => {
+  const pageRoutes = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? pageRoutes(join(dir, e.name)) : /^(page|route)\.tsx?$/.test(e.name) ? ['/' + relative(join(__dirname, 'app'), dir).split(sep).filter((p) => !/^\(.*\)$/.test(p)).map((p) => p.replace(/^\[(.+)\]$/, '$1-x')).join('/')] : []);
+  it.each(['/internal/v1/me', '/aa/bb', '/aa/bb/cc', '/sales/zzz', '/sales/zzz/new', '/sales/invoices/abc/edit/zzz'])('%s is unknown', (p) => expect(isUnknownAppPath(p)).toBe(true));
+  it.each(['/', '/sales/invoices', '/sales/invoices/new', '/sales/invoices/abc', '/sales/invoices/abc/edit', '/settings/users', '/master/customers/c1', '/images/a.png'])('%s is known', (p) => expect(isUnknownAppPath(p)).toBe(false));
+  it('catches no page of the app (every page.tsx / route.ts path is known)', () => {
+    const routes = pageRoutes(join(__dirname, 'app'));
+    expect(routes.length).toBeGreaterThan(30);
+    for (const r of routes.filter((x) => !x.startsWith('/group-x'))) expect(isUnknownAppPath(r), r).toBe(false);
+  });
+  it('/bff/v1x/y is a 404 and nothing is forwarded', () => {
+    const res = proxy(new NextRequest(`${APP}/bff/v1x/y`));
+    expect(res.status).toBe(404);
+    expect(rewritten(res)).toBeUndefined();
+  });
+  it('a browser gets a rewrite to an unmatched path (Next answers 404 with the not-found page); any other client a 404 problem', () => {
+    expect(rewritten(proxy(new NextRequest(`${APP}/internal/v1/me`, { headers: { accept: 'text/html,*/*' } })))).toBe(`${APP}/not-found-404`);
+    expect(proxy(new NextRequest(`${APP}/internal/v1/me`)).status).toBe(404);
   });
 });

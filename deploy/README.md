@@ -184,7 +184,7 @@ Run after every deploy. `H=https://<host>`; add `-u '<basic-auth user>:<password
    ```
    psql -U postgres -d teas -tAc "SELECT count(*) FROM teas.audit_log WHERE command = 'auth.login'"   # >= 1
    ```
-6. **Logs** (Coolify, both services): no `/auth/links/` token appears in the web or the API log.
+6. **Logs** (Coolify, both services): no real `/auth/links/` token appears in the web or the API log. The route template `/auth/links/{token}` (the literal text `{token}`, logged at startup or in route tables) is not a token and does not fail this step.
 
 A failed probe line is a failed deploy: do not hand the staging URL to anyone.
 

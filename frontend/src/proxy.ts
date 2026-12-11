@@ -1,5 +1,8 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { NAV } from './app-shell/nav';
 import { isLiveRoute } from './contract/live-routes';
+import { DESCRIPTORS } from './descriptors';
+import { RECORDS } from './records';
 
 // SP3 4.8: the BFF. `/bff/v1/*` -> `${TEAS_API_INTERNAL_URL}/internal/v1/*` for the routes the real API serves (LIVE_ROUTES), with the shared secret
 // added, whatever identity header the browser sent removed, and the browser's address in X-Teas-Client-Ip. The API trusts that header only
@@ -41,11 +44,26 @@ function appOrigin(request: NextRequest): string {
   return `${proto}://${host}`;
 }
 
+// Top-level folders of src/app outside the generic `/{group}/{slug}` route (public links, auth, print, dev screens).
+const OTHER_TOP = new Set(['agent-reports', 'link', 'login', 'mock', 'oauth', 'onboarding', 'p', 'print', 'profile', 'style-guide']);
+const PAIRS = new Set([...NAV.flatMap((g) => g.items.map((i) => i.href)), ...Object.values(DESCRIPTORS).map((d) => d.basePath), ...Object.values(RECORDS).map((r) => r.basePath)].map((p) => p.split('/').slice(1, 3).join('/')));
+/** True for a path no screen answers to: `/{group}/{slug}` not in the nav, descriptors or records, or nested deeper than `/{g}/{s}/{id}/edit`. Files (`/a/b.png`) pass. */
+export function isUnknownAppPath(path: string): boolean {
+  const [group, slug, ...rest] = path.split('/').filter(Boolean);
+  if (!group || !slug || OTHER_TOP.has(group) || /\.[a-z0-9]+$/i.test(path)) return false;
+  return !PAIRS.has(`${group}/${slug}`) || rest.length > 2;
+}
+
 export function proxy(request: NextRequest): NextResponse {
   const mode = process.env.NEXT_PUBLIC_API_MODE ?? 'mock';
   const full = request.nextUrl.pathname;
   // the URL is already normalised (dot segments resolved): anything that left the prefix (`/bff/v1/a/../../internal/v1/me`, `/bff/v1x`) is not ours to forward
-  if (full !== PREFIX && !full.startsWith(PREFIX + '/')) return problem(404, 'record.not_found', 'Not found');
+  if (full !== PREFIX && !full.startsWith(PREFIX + '/')) {
+    // MockProvider renders null on the server, so a notFound() in a page would stream HTTP 200: an unknown path is answered here instead
+    // (a browser gets the app's not-found page by a rewrite to an unmatched path, which Next answers 404; any other client gets the problem body).
+    if (!isUnknownAppPath(full)) return NextResponse.next();
+    return request.headers.get('accept')?.includes('text/html') ? NextResponse.rewrite(new URL('/not-found-404', request.url)) : problem(404, 'record.not_found', 'Not found');
+  }
   const path = full.slice(PREFIX.length) || '/';
   if (mode !== 'live' && (mode !== 'hybrid' || !isLiveRoute(request.method, path))) return NextResponse.next();
 
@@ -60,4 +78,4 @@ export function proxy(request: NextRequest): NextResponse {
   return NextResponse.rewrite(new URL(`${base}/internal/v1${path}${request.nextUrl.search}`), { request: { headers: forwardHeaders(request, secret) } });
 }
 
-export const config = { matcher: '/bff/v1/:path*' };
+export const config = { matcher: ['/bff/v1/:path*', '/((?!_next/)[^/]+/[^/]+.*)'] };
