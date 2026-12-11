@@ -2,11 +2,27 @@
 
 | | |
 |---|---|
-| Status | Draft for Ham, 2026-10-27 |
+| Status | Re-synced 2026-12-11 for Ham's re-approval (roadmap P1 task 1, decision D9). First approved 2026-10-27, before SP-R closed; nothing of it was built (no `contract/ledger.ts`, no ledger migration) |
 | Owner | Ham |
-| Implements | `docs/specs/SP0-charter.md` §5.1–5.8 (§5.9 reverse / accrual: see §2), §5.13 (GL binding rule), §6.2 I12 (GL side), §10.3, §11.4 item 2; master plan `docs/plans/2026-10-27-sp2-contract-freeze.md` §2.3 (`ledger.ts`), §3.1 row 2, Ham rulings 2026-10-27 (Q-M2 JV → SP4.2, Q-M3 calendar year) |
-| Depends on | SP3 (platform contract frozen; tasks P1–P6 built: tenancy / RLS harness, errors, idempotency, concurrency, audit, catalog). Builds beside SP3 P7–P11 only on a separate DB (see §11) |
-| Blast cap | Per task (each names its own; hitting it = stop and re-spec). Spec-wide: `backend/src/Teas.Domain/Ledger/**`, `backend/src/Teas.App/Ledger/**`, `backend/src/Teas.Api/Endpoints/Ledger/**`, `backend/src/Teas.Migrator/**` (ledger migrations, catalog file), `backend/tests/**/Ledger/**`, `frontend/src/contract/ledger.ts` + its conformance / test files, the frontend files named in L0. **API changes:** exactly the ledger contract of §5 (frozen at Ham's approval); anything else = ADR + version (master plan §2.4) |
+| Implements | `docs/specs/SP0-charter.md` §5.1–5.8 (§5.9 reverse / accrual: see §2), §5.13 (GL binding rule), §6.2 I12 (GL side), §10.3, §11.4 item 2; master plan `docs/plans/2026-10-27-sp2-contract-freeze.md` §2.3 (`ledger.ts`), §3.1 row 2, Ham rulings 2026-10-27 (Q-M2 JV → SP4.2, Q-M3 calendar year); ADR-0006 / 0007 / 0008 (written 2026-12-11) and ADR-0009..0014 where they touch the ledger; `docs/research/tax/HAM-RULINGS-2026-12.md`; roadmap `docs/plans/2026-12-10-teas2-roadmap.md` P1 tasks 1, 3, 5 |
+| Depends on | SP3 (platform contract frozen; built and deployed to staging). L8 also SP4.2 task D1 if it landed first (its initializer joins the same seam) |
+| Blast cap | Per task (each names its own; hitting it = stop and re-spec). Spec-wide: `backend/src/Teas.Domain/Ledger/**`, `backend/src/Teas.App/Ledger/**`, `backend/src/Teas.Api/Endpoints/Ledger/**`, `backend/src/Teas.Migrator/**` (ledger migrations, catalog file), `backend/tests/**/Ledger/**`, `frontend/src/contract/ledger.ts` + its conformance / test files, the frontend files named in L0; L8 adds `backend/src/Teas.App/Platform/Companies/**` (the `CompanyFactory` seam, `CompanyCreate.cs`), `deploy/compose.coolify.yml`, `deploy/db/postgres.Dockerfile`, `deploy/db/seed-staging.sql` + `seed-ci.sql` (deleted), `deploy/README.md`, `.github/workflows/backend.yml`, `frontend/e2e/platform-live.spec.ts`, a mock handler, and the troubles-wiki seed entry; L9 adds `backend/tests/Teas.Integration.Tests/Golden/**` and `fixtures/golden/teas2-expected/*.json` (codes this spec decides only). **API changes:** exactly the ledger contract of §5 (routes 1–36), frozen at Ham's re-approval; anything else = ADR + version (master plan §2.4) |
+
+## Re-sync 2026-12-11 — what changed and why
+
+| # | Change | Where | Source |
+|---|---|---|---|
+| R1 | Five roles join `AccountingRole` (34 → 39): `PrepaidCit`, `CitPayable`, `CitExpense`, `VatPaymentRounding`, `BonusExpense`. `CONTROL_ROLES` 20 → 23 (`PrepaidCit`, `CitPayable`, `CitExpense`) | §4.4, §4.4a, §5.1 | ADR-0013 (roles for a system-posted CIT journal; decision D-L1), ADR-0014 decision 2 (other-income leg of a ภ.พ.30 payment), golden S-25 "bonus account held under the SP4.1 chart spec" |
+| R2 | Template `thai-sme` v1 gains 1181 ภาษีเงินได้นิติบุคคลจ่ายล่วงหน้า, 2155 ภาษีเงินได้นิติบุคคลค้างจ่าย, 5420 โบนัส: 66 → 69 accounts, 49 → 54 posting rules (keyless defaults 32 → 37). 2190 and 3900 stay as built | §4.5, §12 | ADR-0013 decision 4 (codes are TEAS spec), ADR-0014 "not ruled: the other-income account" → 4200; rulings 59 ก, 71 ก |
+| R3 | Who posts the CIT journal and when: the system, from SP4.8 (ภ.ง.ด.51 payment → `PrepaidCit`; the year entry dated Dec 31 from the CIT computation; ภ.ง.ด.50 payment clears `CitPayable`), per-year tagged; a new `IYearCloseGuard` lets SP4.8 refuse a year close while that year's CIT record is not booked (an all-zero year books with no entry); the JV lock on 5600 ships with SP4.8's poster, never before its exit (today's approved group-06 path is a JV on 5600) | §4.4a, §4.6, §4.8, §6, §7 | ADR-0013 ("who posts … to decide before the ledger contract freezes"); open decision **D-L1** (recommendation shown) |
+| R4 | `Placement.AtDate` (dated exactly, into a closed month of an OPEN year) is allowed for three named callers only: the opening balance, the ภ.พ.30 month-end VAT closing entry, the CIT year entry. `journal_entries.placement` is stored and L-I7 is keyed on it | §4.3, §4.9, §6 | ruling 44 ข (VAT closing at month-end), ADR-0013 ("at year end"), L-F14 ("by an explicit placement value"); open decision **D-L2** |
+| R5 | Money rules are stated as invariants for their owners: VAT once per document per code from STORED figures (posting = stored `VAT_r`, never recomputed); ภ.พ.30 payment satang leg; deposit VAT + final VAT = VAT on the full price; advance WHT + rest WHT = WHT on the consideration, AP clears exactly; netting Dr = Cr identity; CIT expense = prepaid applied + WHT credited + payable; a payment's cash leg never moves on a tax re-derivation | §6 "Money invariants", §8 | ADR-0012, ADR-0013, ADR-0014; freeze-at-issue rule (orchestrator, 2026-10-16) |
+| R6 | Filing months are not a ledger field: returns read documents and their own dates (ภ.ง.ด.1 = actual transfer month, SSO = wage-due month), never `journal_entries.date` | §3 L-F21 | ADR-0009; SP0 I12 |
+| R7 | Footguns added: the 1180 receipt tie vs the CIT entry; `CompanyFactory` has no initializer seam and mints its own id; the superuser seed hides RLS; posting never re-derives a stored figure; the VAT rate after 2570-09-30 is the document's refusal, not the kernel's | §3 L-F17..L-F23 | troubles-wiki (CI seed entry), ADR-0014, D-20-1 (pending) |
+| R8 | New P1 tasks: **L8** company create through the API (`POST /companies`, route 36), replacing the superuser staging / CI seed (route 36 and its types are L8's, not L0's, so D4 can drop them); **L9** golden-fixture runner through the API against `fixtures/golden/teas2-expected` | §5.3, §4.10, §13 | roadmap P1 tasks 3 and 5, decision D4 |
+| R9 | Every task labelled `DECISION-FREE` or `NEEDS <decision>`; L0's freeze step split from its build | §13 | roadmap D9 |
+| R10 | ADR-0006 (calendar fiscal year), ADR-0007 (JV in SP4.2), ADR-0008 (mock-era rulings amending SP0, incl. §9 C-1..C-11) written; §9 now points at them | §9, `docs/adr/0006..0008` | SP2 plan §6 table, Q-M2 / Q-M3 / Q-M8 / Q-L6, ruling 79 ก |
+| R11 | DBD notice 2566 values: the template's `sources` field carries "carried item 70, pending evidence; version-stamped; manual check" instead of the `[SP-R]` tag | §3, §4.5, L1 | HAM-RULINGS D-15-3 / item 70 |
 
 ## 1. Goal
 
@@ -26,8 +42,11 @@ Opus reviews), hardened where a database must differ (locking, append-only stora
 | Posting rules, posting preview engine (answers only for types whose builder is registered), expense categories | Opening-balance batch (SP4.11), fixed assets / depreciation / schedules (SP4.6), bank journals (SP4.5), filing entries (SP4.8), payroll payments (SP4.7) — they post through this kernel |
 | Dimension types / values / account rules, the dimension-rule judge (`DimensionProblems`) | Party master maintenance — customers / vendors routes (SP4.2), employees (SP4.7) |
 | `parties` core table (identity the ledger references) | `/reports/*` other than TB / GL / GJ (SP4.9); reopen-history and audit-log reports (SP4.9) |
-| Periods, the checklist registry (all six codes), close / reopen of a month, year close / reopen | The six checklist providers (SP4.2 drafts, SP4.5 bank, SP4.6 depreciation + schedules, SP4.8 filings, SP4.11 OB) |
+| Periods, the checklist registry (all six codes), close / reopen of a month, year close / reopen, the `IYearCloseGuard` seam | The six checklist providers (SP4.2 drafts, SP4.5 bank, SP4.6 depreciation + schedules, SP4.8 filings, SP4.11 OB); the CIT year-close guard (SP4.8) |
 | Trial balance, general ledger, general journal + CSV export | Agent policy / review (SP4.10) |
+| The roles, accounts and placement the tax rulings need (ADR-0012..0014; R1–R4) | The builders that post them: deposit / advance / netting entries (SP4.3 / 4.4 / 4.5), ภ.พ.30 VAT closing + payment and the CIT journal (SP4.8), bonus (SP4.7) |
+| Company create through the API, route 36, and the ordered company-initializer seam (L8) | The onboarding wizard's other steps: first bank account (SP4.2 task D2 route), opening-balance cut-off (SP4.11), WHT types (SP4.4 initializer) |
+| The golden-fixture runner and comparator (L9) | The ops of each scenario: each module that owns a posting builder makes its ops live (§13 L9 table) |
 
 Charter §5.9 (adjustment tooling) splits: the kernel-level reversal (`Reverse`) is here; "กลับรายการ" on a JV and the
 auto-reversing accrual are JV-document commands in SP4.2 (mock: `reverseJv`, `postAutoReversal` only accept a JV).
@@ -49,13 +68,23 @@ auto-reversing accrual are JV-document commands in SP4.2 (mock: `reverseJv`, `po
 | L-F11 | Period close racing an issue in the same month (mock is single-threaded; invariant 7 `postedAt ≤ closedAt` would break) | kernel, close | advisory locks (§4.6): posters take SHARED year + month locks, closers take EXCLUSIVE; lock order year → month |
 | L-F12 | troubles-wiki "StringBuilder.AppendLine breaks cross-platform text snapshots" | CSV export | append `"\r\n"` explicitly (RFC 4180, the mock's `reportCsv`) |
 | L-F13 | troubles-wiki "A new permission code fails `permissions.test.ts`" | all | SP4.1 adds NO permission code (every code used is in SP3's frozen catalog — §5.4) |
-| L-F14 | AC6 carry: invariant 7 never looked at year-close entries, and they post into closed months by design | invariants, kernel | `source_kind = 'year_close'` (and `'opening'`) is exempt from the closed-month posting check and from invariant L-I7 — by an explicit placement value, not by a type test |
+| L-F14 | AC6 carry: invariant 7 never looked at year-close entries, and they post into closed months by design | invariants, kernel | an entry whose STORED `placement` is `year_close` or `at_date` (the year close, the opening balance and the two SP4.8 entries of R4) is exempt from the closed-month posting check and from invariant L-I7 — by the stored placement value (§4.3, §4.9), never by a `source_kind` test |
 | L-F15 | Mock `posted()` = "any line EVER on the account" (not balance ≠ 0) for `posting.control_in_use` | posting rules | kept (ST2b ruling 1); the guard's exit is restated honestly in §7 (the binding is permanent; rename / remap stay free) |
 | L-F16 | Workers never `git worktree add/remove`, never commit (SP3 F14) | all | controller commits |
+| L-F17 | Mock invariant 8b: GL(the `WhtReceivable` account) = Σ WHT of live receipts − what the OB posted. The CIT year entry CREDITS that account (ADR-0013: WHT credited on the ภ.ง.ด.50) | SP4.3's 1180 tie, SP4.8 | the backend tie subtracts `GlBySource(company, WhtReceivable account, source = the CIT year entries)` as L-F4 subtracts the OB; SP4.8 adds a test that the tie stays green after a CIT year entry |
+| L-F18 | `CompanyFactory` (`backend/src/Teas.App/Platform/Companies/CompanyService.cs:292–308`) mints `Guid.NewGuid()`, begins and commits its OWN transaction and has no initializer seam; `IdempotencyRunner` needs `Enter(company, user)` and `idempotency_records.company_id` has an FK to `companies` | L1, L8 | L1 adds the ordered `ICompanyInitializer` seam INSIDE the factory's insert path; L8 splits the factory into `InsertAsync` (joins the caller's transaction and scope, takes the id) + `CreateAsync` (tests: NewGuid + Enter + own transaction); route 36 does not use `IdempotencyRunner` (§4.10a) |
+| L-F19 | troubles-wiki "A CI/dev SQL seed under `deploy/` cannot call `set_config`": `deploy/db/seed-staging.sql` and `seed-ci.sql` run as the Postgres SUPERUSER, so RLS never applies and a company made that way gets no initializer rows (the two staging companies have no accounts today) | staging, CI, L8 | L8 deletes both seeds; companies come only through route 36 as `teas_app`; the two seeded staging companies are back-filled once by `seed-ledger --all-missing` (§12 step 2); the probe counts rows through the API, not exit codes |
+| L-F20 | A figure derived from editable data re-derived at posting (four money REJECTs, 2026-10-16; ADR-0014 "stored figures are never recomputed") | every builder | the kernel takes amounts and never derives one: a builder passes the document's STORED figures (`VAT_r` per code, deposit VAT, WHT, the note's per-code VAT, the CIT computation's figures). No field of `PostingIntent` / `RoleLine` / `AccountLine` carries a rate or a base (§4.2), so the kernel cannot compute a tax amount |
+| L-F21 | Filing month read from the journal (ADR-0009: ภ.ง.ด.1 follows the ACTUAL transfer month, SSO the wage-due month; a pay run stores work month, wage due date and actual pay date) | SP4.7 / SP4.8 | the ledger stores no filing month; returns read their documents and the documents' own dates (SP0 I12), never `journal_entries.date` |
+| L-F22 | "Fix the posted line" (ruling 72 addendum 2026-12-09: a mis-recorded balance is corrected by an adjusting entry; D-04-1: no trace-free edit, all tenants) | all | L-I2 (append-only) stays absolute; a correction is a reversal + a new entry; a wrong-side balance is a presentation reclass in SP4.9, never a posting |
+| L-F23 | D-20-1 (pending): no VAT rate row after 2570-09-30, posting blocked until the decree is entered | SP4.2 / SP4.3 | the refusal lives in the document's tax-code rate lookup at issue, not in the kernel (the kernel knows no rate — L-F20) |
 
-SP-R points touching SP4.1 (master plan §3.1): **D-15-3** (is the 2566 DBD notice current) changes the seeded VALUES of
-`dbdLine` / `pnd50Box`, not the schema — the template file carries them tagged `[SP-R]`; **fiscal year** stays calendar
-only (ADR-0006, Ham Q-M3).
+SP-R and carried points touching SP4.1: **D-15-3 / carried item 70** (is the 2566 DBD notice current — pending
+evidence) changes the seeded VALUES of `dbdLine` / `pnd50Box`, not the schema; the ruling keeps the 2566 notice with a
+version stamp and a manual check, so the template's `"sources"` field says so (no `[SP-R]` tag). **Fiscal year** stays
+calendar only: ADR-0006, Ham ruling 79 ก (2026-12-08). Carried items 13 / 15 / 37 (CIT treatment), 74
+(depreciation in the year of sale), 41 (VAT rate after 2570), 53 / 54 / 84 (payroll) belong to SP4.8 / 4.6 / 4.3 /
+4.7 and change no ledger rule.
 
 ## 4. Design
 
@@ -121,6 +150,17 @@ Pipeline of `Post` (one transaction — the caller's command transaction; the ke
 `Preview` runs steps 1–3 and the date part of 4 without locks; it may return a `missing` reason instead of throwing
 (the editor's "ดู JE").
 
+Which `SourceKind` the ruling-driven entries use (no new member; the enum is closed):
+
+| Entry | `SourceKind` | `Placement` | Builder (owner) |
+|---|---|---|---|
+| Deposit received with its VAT (ADR-0012 d1): Dr cash / Cr `CustomerDeposit` net, Cr `OutputVat` | `Document` (the document that carries the deposit's tax invoice) | `Strict` | SP4.3 / SP4.5 |
+| Vendor advance withheld (ADR-0012 d2): Dr `VendorPrepayment` gross / Cr cash, Cr `WhtPayable` | `Document` (PV) | `Strict` | SP4.4 / SP4.5 |
+| Netting with WHT (ADR-0012 d3) | `Settlement` or `Document` (the SP4.5 choice) | `Strict` | SP4.5 |
+| ภ.พ.30 month-end VAT closing (ruling 44 ข) | `Filing` (the ภ.พ.30) | `AtDate` = the tax month's last day (D-L2) | SP4.8 |
+| Payment of a filed return incl. ภ.ง.ด.51 → `PrepaidCit`, ภ.ง.ด.50 → `CitPayable`, ภ.พ.30 satang → `VatPaymentRounding` (ADR-0013, ADR-0014 d2) | `BankJournal` (kind tax, TX2c) | `Strict` at the payment date | SP4.8 + SP4.5 |
+| CIT year entry (ADR-0013 d2) | `Filing` (the SP4.8 CIT-year record) | `AtDate` = Dec 31 of the tax year (D-L2) | SP4.8 (D-L1 ก) |
+
 ### 4.3 Placement and reversal dates (mock `dateGuards`, `placed`, `reverseEntry`, `correctionReversal`)
 
 `FirstOpenDate(company)` = the first day of the earliest month ≥ the business date's month whose period row is not
@@ -130,8 +170,12 @@ Pipeline of `Post` (one transaction — the caller's command transaction; the ke
 |---|---|---|
 | `Strict` | issue; a revise that moves the date (SP4.2) | `YearClosed` → 422 `period.year_closed` (exit: reopen the year); month closed → 422 `period.closed` naming the month and `FirstOpenDate` (exit: change the date or reopen). The kernel never checks "future": the document engine does (`doc.future_date`), because the auto-reversal is a future-dated system entry |
 | `Late` | correction entries, every reversal except the OB and year rows below | `YearClosed(date)` → 422 `period.year_closed`; month closed → date := `FirstOpenDate`, `late = true`; then every registered `IPlacementFloor` (SP4.5 bank go-live) may move the date later (sets `late`); then the closed-month shift again (the mock applies shift → floor → shift) |
-| `AtDate` | opening balance (D-10 exemption, SP4.11) | any month state; `YearClosed` → 422 `period.year_closed` ("the D-10 exemption ends at a closed year", AC6) |
+| `AtDate` | exactly three callers (architecture test on the call sites): the opening balance (D-10 exemption, SP4.11); the ภ.พ.30 month-end VAT closing entry (ruling 44 ข, SP4.8); the CIT year entry dated Dec 31 (ADR-0013, SP4.8). The last two are decision D-L2 (§14) | the date as asked, in any month state; `YearClosed` → 422 `period.year_closed` ("the D-10 exemption ends at a closed year", AC6); exempt from L-I7 by its stored placement |
 | `YearClose` | the closing entry and its reversal | the year's twelve months are closed by precondition; no month check; exempt from L-I7 |
+
+The placement is stored on the entry (`journal_entries.placement`, §4.9): `strict | late | at_date | year_close`.
+Readers and L-I7 key on it, never on `source_kind` (L-F14). If Ham picks D-L2 option ข or ค, the two SP4.8 callers
+leave the allow-list and use `Strict`; nothing else in SP4.1 changes.
 
 `Reverse(entryId, when)` writes the exact mirror (debit ↔ credit, `rule` + `" (กลับรายการ)"`, every other column copied)
 as a new entry of the same source with `kind = Reversal`, `reverses_entry_id = entryId`:
@@ -149,8 +193,8 @@ guard on every reversal path: settlement, transfer, fee, undispose, reissue). A 
 
 ### 4.4 Resolver, roles, control accounts (§5.5; ST2 / ST2b rulings)
 
-- `AccountingRole` = the 34 roles of mock `engine/posting.ts` (contract §5.1). `ROLE_FIT` = mock table verbatim (Expense
-  also accepts sub-class `prepayment`, AC4).
+- `AccountingRole` = the 34 roles of mock `engine/posting.ts` + the five of R1 = 39 (contract §5.1). `ROLE_FIT` = mock
+  table verbatim (Expense also accepts sub-class `prepayment`, AC4) + the five new rows of §4.4a.
 - **Resolution** (`PostingResolver.Resolve`, first match wins): `item` (key = item id) → `category` (key =
   expenseCategory, then assetClass) → `partyGroup` → `docType` → `default` with keys tried in order
   `whtForm`, `bankAccountId`, `outcome`, then keyless. A hit on a missing / non-postable account → 422
@@ -160,7 +204,8 @@ guard on every reversal path: settlement, transfer, fee, undispose, reissue). A 
 - **Rule save** (`RoleProblem`): account exists, postable, active (`posting.account_invalid`); class fits
   (`posting.class_mismatch`); an account whose `control_role` is set stands behind THAT role only
   (`posting.control_account`, ST2b M1).
-- **Control roles** (`CONTROL_ROLES`, 20 roles, mock `mocks/records/posting-rules.ts` verbatim): default level only
+- **Control roles** (`CONTROL_ROLES`, 23 roles = mock `mocks/records/posting-rules.ts` verbatim (20) + `PrepaidCit`,
+  `CitPayable`, `CitExpense` (§4.4a)): default level only
   (`posting.control_level`); create of a keyed default refused while the keyless fall-through account OR the new account
   holds any posted line; update refused while the old OR the new account holds any posted line; delete of a keyed
   control default refused while its account holds any posted line (all `posting.control_in_use` 409). Free roles move at
@@ -173,14 +218,54 @@ guard on every reversal path: settlement, transfer, fee, undispose, reissue). A 
   `ControlAccounts(company)` = for each item role the account of its keyless default rule ∪ accounts whose
   `control_role` is an item role.
 - **`ControlExit(company, code, scope)`** = mock `controlExit` verbatim (scopes `inline` / `jv`): derived from the account's
-  `control_role` ∪ every role a rule points at it ∪ its sub-class. Its Thai texts are the exits users see.
+  `control_role` ∪ every role a rule points at it ∪ its sub-class. Its Thai texts are the exits users see. SP4.1
+  changes nothing in it: 1181 / 2155 are refused by their sub-classes `tax-asset` / `tax-liability` already. Two
+  changes belong to the modules that build the exits, in the same change as the exit (a refusal never ships before
+  its way out):
+  (1) SP4.8, with its CIT poster (D-L1 ก): a line before the tax line, in BOTH scopes, for the role `CitExpense` →
+  "ภาษีเงินได้นิติบุคคล ระบบลงจากหน้าภาษีเงินได้นิติบุคคล (ภ.ง.ด.50) เท่านั้น" (ADR-0013: booked once). Until then a JV on
+  5600 stays allowed — it is the approved group-06 way to book CIT expense (`fixtures/coa.ts` 5600 comment;
+  `cit-engine.test.ts` posts it). SP4.8 also refuses its year entry while 5600 holds a non-system posting dated in
+  that year (exit: reverse the JV, SP4.2).
+  (2) SP4.8 / SP4.11, with the opening-tax-payable clearing command (rulings 77 / 78: a direct payment with evidence,
+  no back-filing): the tax line's text names that page.
 - Every rule / category / dimension change applies to the NEXT posting only; nothing re-reads a stored line.
+
+### 4.4a The five new roles (R1) and the D-L1 flip list
+
+| Role | Default account (template) | `ROLE_FIT` | Control role | Posted by | Why |
+|---|---|---|---|---|---|
+| `PrepaidCit` | 1181 ภาษีเงินได้นิติบุคคลจ่ายล่วงหน้า (sub-class `tax-asset`, under 1100, `control_role = PrepaidCit`) | CA (current asset) | yes | SP4.8: ภ.ง.ด.51 payment (Dr); CIT year entry (Cr) | ADR-0013 d1–d2 |
+| `CitPayable` | 2155 ภาษีเงินได้นิติบุคคลค้างจ่าย (sub-class `tax-liability`, under 2100, `control_role = CitPayable`) | CL (current liability) | yes | SP4.8: CIT year entry (Cr); ภ.ง.ด.50 payment (Dr) | ADR-0013 d2–d3 |
+| `CitExpense` | 5600 ภาษีเงินได้นิติบุคคล (exists; sub-class `income-tax` and no `control_role`, both unchanged — an account `control_role` would refuse today's approved JV on 5600 through the mock resolver, `posting.ts:72`) | EXP | yes (`CONTROL_ROLES` membership: default level only, the rule frozen once 5600 holds postings) | SP4.8: CIT year entry (Dr) | ADR-0013 "booked once"; the JV refusal is SP4.8's `ControlExit` line (§4.4) |
+| `VatPaymentRounding` | 4200 รายได้อื่น (exists) | REV (sales revenue or other income) | no | SP4.8: ภ.พ.30 payment, Cr `exact − paid` ∈ [0.00, 1.00) | ADR-0014 d2; the mock's `RoundingDifference` resolves to expense 5210, so it is not this role |
+| `BonusExpense` | 5420 โบนัส (sub-class `payroll-expense`, under 5000; statutory mapping = 5400's: `pl-administrative-expenses`, `p50-sga-employee`) | EXP | no | SP4.7: a pay run's bonus lines | golden S-25 / S-25b assert `BonusExpense` Dr 90,000.00 apart from 5400 |
+
+Statutory mapping of the new accounts (mock `DBD_BY_CODE` / `PL_BY_CODE`): 1181 → `bs-current-tax-asset` (as 1180);
+2155 → `bs-income-tax-payable`; 5420 → as 5400. No `pnd50Box` on the two balance-sheet accounts.
+
+The golden fixtures' `Bank` role label is not a role: it is the `Cash` rule keyed by the scenario's bank account
+(`BindBank`); L9 resolves it to that account's code.
+
+**D-L1 flip list** — everything SP4.1 builds that depends on D-L1, built as the recommendation (ก, the system posts).
+If Ham picks ข (user JV for all three entries) or ค (the system posts the two payments, the user books the year entry
+by JV), this is the whole SP4.1 change, made before the first deploy of L1 (the template is a catalog row; no tenant
+has ledger rows until a company exists):
+
+| Item | ก (built) | ข or ค |
+|---|---|---|
+| `CONTROL_ROLES` | 23 | 20 (drop `PrepaidCit`, `CitPayable`, `CitExpense`) |
+| 1181 / 2155 sub-class, `control_role` | `tax-asset` / `tax-liability`; set | `current-asset` / `current-liability` (a JV must reach them); none |
+| The `CitExpense` line of `ControlExit` (SP4.8 adds it with its poster) | present once SP4.8 ships | never added |
+| 1180 (`WhtReceivable`) | JV refused (as today) | the year entry CREDITS 1180 (WHT credited), so a JV must reach it: drop `WhtReceivable` from the jv list and move 1180 off `tax-asset`. This breaks the receipt tie 8b (L-F17) and the internal rule that a JV never touches a tax control account (rulings 77 / 78) |
+| `IYearCloseGuard` registration (SP4.8) | CIT record of the year not booked → refuse the year close | none (nothing to check) |
+| Roles in `AccountingRole` | all five | all five (no builder uses the three CIT roles; kept so the fixtures' role labels resolve) |
 
 ### 4.5 Chart of accounts (§5.4; AC2, AC7c rulings)
 
 - Account = `code` (4–6 digits, unique per company), `name_th`, `name_en?`, `parent` (a header, same group), `postable`,
   `class` (12), `sub_class` (mock `SUB_CLASS_GROUP` keys), `control_role?` (template only; never from a body),
-  `dbd_line?`, `pnd50_box?` (values `[SP-R]` D-15-3), `dimension_rules jsonb`, `active`, `version`.
+  `dbd_line?`, `pnd50_box?` (values per the DBD notice 2566, carried item 70 — R11), `dimension_rules jsonb`, `active`, `version`.
 - **Used** = any `journal_lines` row of the company on the account (any source). Once used: code, class, sub-class,
   postable and the class of the parent are read-only (`account.in_use`); the name and statutory mapping stay editable.
 - A controlled account (`ControlExit` in either scope) never changes class / sub-class, used or not (`account.controlled`).
@@ -192,11 +277,15 @@ guard on every reversal path: settlement, transfer, fee, undispose, reissue). A 
 - **Deactivate** (refusal order, each with its exit, §7): claims → live children (`account.has_children`) → non-zero
   balance (`account.has_balance`, exit = `ControlExit` owner text or "โอนยอดออกด้วยสมุดรายวัน"). Being used alone is never
   a refusal.
-- **Template**: `thai-sme` v1 = mock `fixtures/coa.ts` (8 headers + 58 postable accounts = 66, classes, sub-classes, control
-  roles, statutory mapping) + mock `fixtures/posting-profiles.ts` minus the bank-keyed Cash rules + `EXPENSE_CATEGORIES`
-  + dimension types `department` / `project` and their five values. Stored as ONE global catalog row (§4.9) synced by
+- **Template**: `thai-sme` v1 = mock `fixtures/coa.ts` (8 headers + 61 postable accounts = 69 after L0 adds 1181, 2155,
+  5420 — §4.4a; classes, sub-classes, control roles, statutory mapping) + mock `fixtures/posting-profiles.ts` minus the
+  bank-keyed Cash rules (54 rules = 37 keyless defaults + 5 keyed + 12 category, after L0 adds the five keyless
+  defaults of §4.4a) + `EXPENSE_CATEGORIES` (9) +
+  dimension types `department` / `project` and their five values. Stored as ONE global catalog row (§4.9) synced by
   the migrator from `Catalog/ledger-template.thai-sme.v1.json`; a frontend vitest asserts the JSON equals the mock
-  fixtures (parity gate, L1).
+  fixtures (parity gate, L1). Its `"sources"` field records "statutory lines: DBD notice 2566, carried item 70 pending
+  evidence; version-stamped; manual check" (R11). The L1 worker re-counts from the mock after L0 and writes the counts it
+  finds into §12 if they differ from 69 / 54 / 9 / 2 / 5 (a count is evidence, not a target).
 
 ### 4.6 Periods, locks, close / reopen, year close (§5.8; AC6 rulings)
 
@@ -227,6 +316,14 @@ guard on every reversal path: settlement, transfer, fee, undispose, reissue). A 
   pair 3300 ↔ 3200. Rules (Thai) as mock `closingLines`. The current-year and retained accounts are the first postable
   accounts (by code) of sub-class `current-year` / `retained`. Post with `SourceKind.YearClose`, `Placement.YearClose`,
   date Dec 31; store `year_closes(net, entry_id, closed_*)`. Audit `period.year_close` `{id, net, lines}`.
+- **Year-close guards** (`IYearCloseGuard`, §4.8): after the four checks above and before building the entry, every
+  registered guard may refuse with 422 `period.blocked` (the existing code; title = the guard's Thai text, plus its
+  `href`). SP4.8 registers one under D-L1 ก: "the CIT record of `y` is not booked" → href the CIT page. "Booked" =
+  the year entry is posted, OR the computation is all zero and the record is booked with no entry (the kernel refuses
+  an empty entry, §4.2, so a loss year with no prepaid CIT and no WHT must not wait for one). Its exit: book the CIT
+  record (`AtDate` Dec 31 works while the year is open, D-L2), then close. SP4.8 must keep booking possible whenever
+  the year is open (its own refusals each name their exit). SP4.1 registers none; a test guard proves the refusal and
+  that nothing is written.
 - **Reopen a year**: 409 `period.year_not_closed`; 409 `filing.locked` if an `IYearReopenGuard` (SP4.8: ภ.พ.50 filed,
   TX3a ruling 7) refuses; 422 `period.reason_required`; 422 `period.year_order` if a later year is closed; then
   `Reverse(entry, YearEnd)` and set `reopened_*`. A re-close creates a new row; the old one stays reversed. Audit
@@ -243,6 +340,10 @@ group"). Severity is the provider's: `depreciation_not_run` is the only blocking
 owners: `drafts_in_month` SP4.2, `unreconciled_bank_lines` SP4.5, `depreciation_not_run` + `schedules_not_run` SP4.6,
 `filings_not_finalized` SP4.8, `ob_difference_open` SP4.11.
 
+Ruling 44 ข (month-end VAT closing entry) adds NO checklist code: under D-L2 ก the entry lands on the tax month's last
+day through `AtDate` whether or not the month was closed first, so nothing has to block the close. Only D-L2 ข ("a
+month cannot close before its ภ.พ.30") would add a blocking code — a contract change then (ADR + version).
+
 ### 4.8 Extension points SP4.1 owns (later modules plug in; none reaches into ledger tables)
 
 | Interface | Purpose | First implementer |
@@ -251,6 +352,8 @@ owners: `drafts_in_month` SP4.2, `unreconciled_bank_lines` SP4.5, `depreciation_
 | `IPlacementFloor` | a later earliest date for an entry touching an account | SP4.5 bank go-live |
 | `IChecklistProvider` | §4.7 | SP4.2, 4.5, 4.6, 4.8, 4.11 |
 | `IYearReopenGuard` | refuses a year reopen | SP4.8 (ภ.พ.50) |
+| `IYearCloseGuard` | refuses a year close (422 `period.blocked`, text + href) | SP4.8 (CIT record of the year not booked, D-L1 ก) |
+| `ICompanyInitializer` (`int Order`, `Task InitAsync(Guid companyId, CancellationToken)`) | writes a new company's starting rows inside the creating transaction and scope; run in `Order` | SP4.1 `LedgerCompanyInitializer` (Order 100, L1); SP4.2 `DocumentsCompanyInitializer` (Order 200, D1); SP4.4 WHT types later |
 | `IPostingKeyDirectory` | validates `item` / `bankAccountId` keys of a rule | SP4.2 (items, bank accounts); until then those keys → `posting.key_invalid` |
 | `IPostingPreviewBuilder` | builds the sample intent of a doc type for `/settings/posting/preview` | each type's module; no builder → 422 `posting.preview_type` |
 | `IDimensionUsage` | "in use" for a dimension type / value (documents, schedule templates) | SP4.2, SP4.6 |
@@ -267,7 +370,7 @@ owners: `drafts_in_month` SP4.2, `unreconciled_bank_lines` SP4.5, `depreciation_
 | `dimension_types` | tenant | `company_id`, `key` (PK with company), `name_th` (`UNIQUE (company_id, name_th)`), `version` |
 | `dimension_values` | tenant | `company_id`, `type_key`, `code`, `name_th`, `active`, `version`; PK `(company_id, type_key, code)` |
 | `parties` (core; SP4.2 adds the master columns) | tenant | `company_id`, `id`, `kind ('customer'\|'vendor'\|'employee')`, `code`, `name`, `party_group NULL`, `active`, `version`; `UNIQUE (company_id, kind, code)` |
-| `journal_entries` | tenant, append-only | `company_id`, `id`, `source_kind`, `source_id`, `seq int` (`UNIQUE (company_id, source_kind, source_id, seq)`), `kind`, `date`, `posted_at`, `late bool`, `revision int NULL`, `reverses_entry_id NULL` (`UNIQUE` where not null) |
+| `journal_entries` | tenant, append-only | `company_id`, `id`, `source_kind`, `source_id`, `seq int` (`UNIQUE (company_id, source_kind, source_id, seq)`), `kind`, `date`, `posted_at`, `placement text NOT NULL CHECK (placement IN ('strict','late','at_date','year_close'))` (R4; server-side only — not in any contract view type), `late bool` (`CHECK (NOT late OR placement = 'late')`: only a `Late` placement that moved the date sets it), `revision int NULL`, `reverses_entry_id NULL` (`UNIQUE` where not null) |
 | `journal_lines` | tenant, append-only | `company_id`, `entry_id`, `line_no` (PK with entry), `account_id`, `account_code`, `account_name` (snapshot), `debit`, `credit` (`CHECK (debit >= 0 AND credit >= 0 AND (debit > 0) <> (credit > 0))`), `role NULL`, `rule text`, `rule_level NULL`, `rule_key NULL`, `party_id NULL`, `party_name NULL`, `open_item_id NULL`, `dimensions jsonb NOT NULL DEFAULT '{}'`, `source_line_id NULL`, `description NULL` |
 | `periods` | tenant | `(company_id, month char(7)) PK`, `status`, `closed_at NULL`, `closed_by jsonb NULL`, `acknowledged jsonb NOT NULL DEFAULT '[]'`, `version` |
 | `period_reopens` | tenant, append-only | `company_id`, `id`, `month`, `at`, `reason`, `by jsonb` |
@@ -302,10 +405,74 @@ CREATE CONSTRAINT TRIGGER journal_entry_balanced AFTER INSERT ON teas.journal_en
 | Process | DB role | GUCs | Reads | Writes | How each satisfies RLS |
 |---|---|---|---|---|---|
 | Migrator `migrate` | `teas_migrator` | none | `ledger_templates` | DDL; catalog upsert of `ledger_templates` (global) | global → unfiltered; NO tenant rows written by a migration (SP3 F5) |
-| Company creation (SP3 `CompanyFactory.Create`, onboarding SP4.11, tests) → `LedgerCompanyInitializer` | `teas_app` | `Enter(newCompanyId, adminUserId)` — set BEFORE the `companies` insert (SP3 P8), same transaction | `ledger_templates` (global) | `accounts`, `posting_rules`, `expense_categories`, `dimension_types`, `dimension_values`, `periods` (12 rows of the business date's year) | every insert carries `company_id = newCompanyId` = the GUC → WITH CHECK passes; a test asserts the counts after `Create` (an initializer that ran before `Enter` would fail WITH CHECK, not no-op) |
-| Migrator verb `seed-ledger --company <id> \| --all-missing` (operator; only for a company created before SP4.1 deployed) | `teas_migrator` | `ForEachCompany` (SP3 §4.3): system read of `companies`, then per company `set_config('app.company_id', c, true)` in its own transaction | `accounts` count of the company | the same rows as the initializer, only if the company has 0 accounts | per-company GUC; prints and asserts the inserted counts; idempotent (a company with accounts is skipped) |
+| Company creation: route 36 (L8) and `CompanyFactory.CreateAsync` (tests) → `ICompanyInitializer`s in `Order` (`LedgerCompanyInitializer` first) | `teas_app` | `Enter(newCompanyId, userId)` — set BEFORE the `companies` insert (SP3 P8), the whole creation in ONE transaction | `users` (global, the admin's row), `ledger_templates` (global) | `companies`, `company_members`, `idempotency_records` (route 36 only), `audit_log`; the initializers' rows: `accounts`, `posting_rules`, `expense_categories`, `dimension_types`, `dimension_values`, `periods` (12 rows of the business date's year) | every insert carries `company_id` / `id` = the GUC → WITH CHECK passes; a test asserts the counts after creation (an initializer that ran before `Enter` would fail WITH CHECK, not no-op). The session's own active company (or none) plays no part: the request's scope is replaced by `Enter(newId, user)` for the command and restored on dispose |
+| Migrator verb `seed-ledger --company <id> \| --all-missing` (operator; only for a company created before SP4.1 deployed: on staging, the two companies the superuser seed made, L-F19) | `teas_migrator` | `ForEachCompany` (SP3 §4.3): system read of `companies`, then per company `set_config('app.company_id', c, true)` in its own transaction | `accounts` count of the company | the same rows as the initializer, only if the company has 0 accounts | per-company GUC; prints and asserts the inserted counts; idempotent (a company with accounts is skipped) |
+| Staging / CI seed (`deploy/db/seed-staging.sql`, `seed-ci.sql`, Postgres superuser) | — | — | — | — | DELETED by L8 (L-F19). A company is created only by route 36 |
 | API request (any ledger route, any kernel call from a module) | `teas_app` | session company (SP3 `TenantScope.Enter`) | tenant tables of the company | as the route | `company_id = current_company()` |
 | Job runner (SP4.6 scheduled postings later) | `teas_app` | `Enter(job.company_id)` | — | kernel writes | inside the job's company (SP3 §4.3) |
+
+### 4.10a Company create (route 36, task L8; roadmap P1 task 3, decision D4)
+
+Why a new idempotency path: `IdempotencyRunner` claims FIRST and needs `Enter(company, user)`, and
+`idempotency_records.company_id` references `companies` — a company that does not exist yet can hold no claim, and a
+client retry with a fresh `Guid.NewGuid()` would make a second company. So the company id is DERIVED from the request
+and the `companies` primary key is the lock that orders duplicates:
+
+```csharp
+// Teas.App/Platform/Companies/CompanyCreate.cs (L8). key = Idempotency.ParseKey(header) (400 idempotency.key_required).
+static Guid CompanyIdFor(Guid userId, Guid key) {            // same user + same key = same company, always
+  Span<byte> h = stackalloc byte[32];
+  SHA256.HashData([.. "teas.company.create\0"u8, .. userId.ToByteArray(), .. key.ToByteArray()], h);
+  return new Guid(h[..16]);
+}
+// body bound and validated BEFORE any DB access (422 record.invalid + fieldErrors; 422 company.fiscal_year_unsupported)
+var id = CompanyIdFor(user, key);
+var hash = Idempotency.Hash(request, rawBody);              // request = "POST /companies"
+using (scope.Enter(id, user))                                 // replaces the session's scope (null or another company)
+{
+  await using var tx = await db.Database.BeginTransactionAsync(ct);
+  // 1. the lock: a concurrent duplicate blocks here until the first commits, then inserts 0 rows
+  var inserted = await Q.ExecAsync(db, "INSERT INTO teas.companies (id, name, tax_id, branch_code, address, vat_registered) "
+      + "VALUES (@i, @n, @t, @b, @a, @v) ON CONFLICT (id) DO NOTHING", ct, …);
+  if (inserted == 0) {                                         // replay branch: no write at all
+    var row = /* SELECT request_hash, status_code, response FROM teas.idempotency_records
+                 WHERE company_id = @i AND actor_id = @u AND key = @k */;
+    if (row is null) {                                         // the 7-day cleanup (SP3 §4.3) deleted the row
+      if (/* SELECT 1 FROM teas.company_members WHERE company_id = @i AND user_id = @u */) return (201, Json(new CreatedCompany(id)));
+      throw new InvalidOperationException("company id collision");                    // 500; SHA-256 makes it impossible in practice
+    }                                                          // past retention a different body is not detected (as on every route)
+    if (row.RequestHash != hash) throw new TeasException("idempotency.key_reused");      // 422
+    return Stored(row);                                        // the first 201 body, byte-identical
+  }
+  // 2. claim (the FK is satisfied now), 3. admin member, 4. initializers in Order, 5. audit, 6. response
+  await claim(id, user, key, request, hash);                   // INSERT … status_code 0
+  await factory.InsertMembersAndInitializeAsync(id, user, ct); // the code CompanyFactory.CreateAsync also runs (L-F18)
+  await audit.Record("company.create", id, before: null, after: new { id, legalNameTh, taxId, branchCode, vatRegistered, template = "thai-sme@1" });
+  var body = Json(new CreatedCompany(id));
+  await storeResponse(id, user, key, 201, body);               // same UPDATE as IdempotencyRunner
+  await tx.CommitAsync(ct);
+  return (201, body);
+}
+```
+
+- **Who may call** (decision **D4**, §14): recommended: any signed-in user with a session (SP3 has no self-signup: every
+  user was invited or bootstrapped); the caller becomes the company's admin member. `auth: session`, no permission code
+  (a user with no company holds none), `rule: 'signed-in user'`, `agent: false`. A key-authenticated call is refused
+  403 `agent.forbidden_action` before the body is read; its rejected audit row goes to the key's own company (a key
+  always has one). A session call has no 403 path, so no rejected row needs a company.
+- **Body** `CreateCompanyBody` (§5.1): `legalNameTh` (non-empty), `taxId` (valid 13-digit TIN, SP3 route 18's
+  validator), `branchCode` (5 digits), `address` (non-empty), `vatRegistered` (boolean, required), `fiscalYearStartMonth`
+  (1, else 422 `company.fiscal_year_unsupported`, ADR-0006), `template` (`'thai-sme'`, else 422 `record.invalid` on
+  `template`). The same TIN in another company is NOT refused (refusing would tell a caller which TINs other tenants
+  hold).
+- **After 201** the session is unchanged. The client calls `POST /me/active-company {companyId}` (SP3 route, audited
+  `company.switch`). The mock's six-step `POST /onboarding` stays mock-only until SP4.11 re-points the wizard; its
+  steps map: identity / VAT / fiscal year / template → route 36; first bank account → SP4.2 `POST /records/bank-account`
+  (SP4.2 task D2) after the switch; opening-balance cut-off → SP4.11; WHT types → SP4.4's initializer; settlement tolerance →
+  SP4.2 task D1's initializer (see the conflict in §14 note).
+- **Rate:** none today — SP3's limiter (`backend/src/Teas.Api/Program.cs:42–51`) covers only `/internal/v1/auth` and
+  the machine routes. If Ham's D4 answer caps creation, L8 adds the cap as a count of the caller's admin memberships
+  checked in the same transaction (422 `company.limit`, a new code), not as a rate limit.
 
 ### 4.11 Agent rules (SP3 §4.6 as they apply here)
 
@@ -318,6 +485,7 @@ CREATE CONSTRAINT TRIGGER journal_entry_balanced AFTER INSERT ON teas.journal_en
   `/settings/dimensions/account-rules` — is mapped `agent: false`, since no key can ever pass it).
 - No MCP tool in SP4.1 (tools ship with descriptors, SP4.2+). The kernel itself has no actor: it posts for whichever
   command called it; the caller's agent checks happen before.
+- Route 36 (company create) is `agent: false` (§4.10a).
 
 ## 5. Frozen contract — `frontend/src/contract/ledger.ts` (CONTRACT_VERSION `1.0`)
 
@@ -341,9 +509,13 @@ export type AccountingRole = 'AR' | 'AP' | 'Revenue' | 'SalesDiscount' | 'SalesR
   | 'InputVatUnclaimed' | 'WhtReceivable' | 'WhtPayable' | 'WhtExpense' | 'Pnd36VatPayable' | 'Cash' | 'CustomerDeposit'
   | 'VendorPrepayment' | 'Expense' | 'FixedAsset' | 'AccumulatedDepreciation' | 'DepreciationExpense' | 'DisposalGainLoss'
   | 'SalaryExpense' | 'PitPayable' | 'SsoPayable' | 'SsoExpense' | 'SalaryPayable' | 'EmployeePayable' | 'PayrollDeductionPayable'
-  | 'BankFee' | 'RoundingDifference' | 'SmallWriteOff' | 'RetainedEarnings' | 'OpeningBalanceEquity' | 'VatPayable' | 'VatCarryForward';
-export const ACCOUNTING_ROLES: readonly AccountingRole[];             // moved from mocks/engine/posting.ts (the engine imports it)
-export const CONTROL_ROLES: readonly AccountingRole[];                // moved from mocks/records/posting-rules.ts, 20 roles
+  | 'BankFee' | 'RoundingDifference' | 'SmallWriteOff' | 'RetainedEarnings' | 'OpeningBalanceEquity' | 'VatPayable' | 'VatCarryForward'
+  | 'PrepaidCit' | 'CitPayable' | 'CitExpense' | 'VatPaymentRounding' | 'BonusExpense';   // R1, §4.4a
+export const ACCOUNTING_ROLES: readonly AccountingRole[];             // moved from mocks/engine/posting.ts (the engine imports it), 39 roles
+export const CONTROL_ROLES: readonly AccountingRole[];                // moved from mocks/records/posting-rules.ts, 23 roles (§4.4a, D-L1 flip list)
+export interface CreateCompanyBody { legalNameTh: string; taxId: string; branchCode: string; address: string;
+  vatRegistered: boolean; fiscalYearStartMonth: number; template: 'thai-sme' }               // route 36, §4.10a — added by L8
+export interface CreatedCompany { companyId: string }
 export type ChecklistCode = ChecklistItem['code'];
 // RecordRow typed for kind 'account' (master plan §2.7). A TYPE ALIAS, not an interface: it must stay assignable to the
 // kit's `RecordRow` index signature (an interface is not).
@@ -391,7 +563,9 @@ builder bug, never user input) · `ledger.account_not_found` 404 · `posting.acc
 `period.year_already_closed` 409 (new, split from `period.year_closed`, L-F7) · `period.year_months_open` 422 ·
 `period.year_not_ended` 422 · `period.year_order` 422 · `period.year_not_closed` 409 · `filing.locked` 409 (raised by
 SP4.8's guard) · `report.not_built` 404 · `report.bad_param` 422 · `party.not_found` 404. Reused from SP3: `record.*`,
-`auth.forbidden`, `agent.*`.
+`auth.forbidden`, `agent.*`, `idempotency.key_required` 400, `idempotency.key_reused` 422,
+`company.fiscal_year_unsupported` 422 (route 36). `period.blocked` 422 also answers a refusing `IYearCloseGuard`
+(route 30). No new code unless D4 adds a cap (`company.limit` 422).
 
 ### 5.3 Routes (`ROUTES`; BFF `/bff/v1` + path → API `/internal/v1` + path)
 
@@ -426,14 +600,18 @@ SP4.8's guard) · `report.not_built` 404 · `report.bad_param` 422 · `party.not
 | 27 | GET `/periods/checklist?month=` | session | `ledger.read` | yes | — | → `{items: ChecklistItem[]}` (all six) | period.invalid | — | L5 |
 | 28 | POST `/periods/{month}/close` | session | `ledger.period.close` | no | — / none (row lock, §4.6) | `ClosePeriodBody` → `PeriodsView` | not_found, already_closed, order, blocked, warnings | `period.close` | L5 |
 | 29 | POST `/periods/{month}/reopen` | session | `ledger.period.reopen` | no | — / none (row lock) | `ReasonBody` → `PeriodsView` | not_found, not_closed, reason_required, year_closed, reopen_order | `period.reopen` | L5 |
-| 30 | POST `/periods/year/{year}/close` | session | `ledger.period.close` | no | — / none (year lock) | `{}` → `PeriodsView` | not_found, year_already_closed, year_months_open, year_not_ended, year_order | `period.year_close` | L5 |
+| 30 | POST `/periods/year/{year}/close` | session | `ledger.period.close` | no | — / none (year lock) | `{}` → `PeriodsView` | not_found, year_already_closed, year_months_open, year_not_ended, year_order, blocked (an `IYearCloseGuard`) | `period.year_close` | L5 |
 | 31 | POST `/periods/year/{year}/reopen` | session | `ledger.period.reopen` | no | — / none (year lock) | `ReasonBody` → `PeriodsView` | year_not_closed, filing.locked, reason_required, year_order | `period.year_reopen` | L5 |
 | 32 | GET `/reports/trial-balance` | session | `report.read` | yes | — | `TbQuery` → `ReportModel` | report.bad_param | — | L6 |
 | 33 | GET `/reports/general-ledger` | session | `report.read` | yes | — | `GlQuery` → `ReportModel` | bad_param, ledger.account_not_found, party.not_found | — | L6 |
 | 34 | GET `/reports/general-journal` | session | `ledger.read` | yes | — | `GjQuery` → `ReportModel` | bad_param | — | L6 |
 | 35 | GET `/reports/{trial-balance\|general-ledger\|general-journal}/export` | session | as 32–34 | yes | — | same query → `text/csv; charset=utf-8` (BOM, CRLF, headers in the `locale` cookie's language, formula cells prefixed `'`, plain negative money kept) | as 32–34 | — | L6 |
+| 36 | POST `/companies` | session | none — `rule: 'signed-in user'` (D4) | no | required (company id derived from user + key, §4.10a) / — | `CreateCompanyBody` → `CreatedCompany` (201; a replay returns the first body) | record.invalid (+fieldErrors), company.fiscal_year_unsupported, idempotency.key_required, idempotency.key_reused | `company.create` (in the NEW company) | L8 |
 
 `/reports/{kind}` for any other kind stays on MSW (SP4.9); the real API answers it 404 `report.not_built`.
+
+Route 36 lives in `ledger.ts` because `platform.ts` is frozen (SP3; a new route there = ADR + version) and the
+ledger template is what a new company is made of; SP4.11's wizard calls it.
 
 Routes 28–31 carry no `version` (a deliberate exception to master plan §2.5 "every mutable resource carries
 `version`", as in the approved mock): they are state-guarded commands taken under the exclusive period / year lock of
@@ -461,7 +639,9 @@ Ledger-owned (SP4.1 builds them as property tests over the kernel; later modules
 | L-I1 | Every entry: Σ debit = Σ credit in satang; each amount ≥ 0, 2 dp, one side per line; every account exists in the entry's company and is postable (#1) — app check + the deferred DB trigger | `KernelBalanceTests` incl. a raw `INSERT` that bypasses the app and fails at COMMIT (L2) |
 | L-I2 | A stored entry is never updated or deleted (UPDATE / DELETE / TRUNCATE raise as `teas_app` and `teas_migrator`); a correction is reversal + new entry | `JournalAppendOnlyTests` (L1) |
 | L-I3 | A reversal is the exact mirror of its original (same lines, sides swapped, rule + " (กลับรายการ)"), same source, one per original | `ReversalMirrorTests` (L2) |
-| L-I7 | Every entry has `posted_at`; an entry dated in a closed month was posted at or before that month's `closed_at` — except `source_kind ∈ {opening, year_close}` (#7, AC6 carry) | `ClosedPeriodPostingTests` incl. a barrier race close ∥ issue (L2, L5) |
+| L-I7 | Every entry has `posted_at`; an entry dated in a closed month was posted at or before that month's `closed_at` — except entries whose stored `placement ∈ {at_date, year_close}` (#7, AC6 carry; R4). Keyed on the stored placement, never on `source_kind` | `ClosedPeriodPostingTests` incl. a barrier race close ∥ issue (L2, L5) |
+| L-I30 | `placement = at_date` comes only from the three allow-listed callers of §4.3 and never lands in a closed year | architecture test on `Placement.AtDate` call sites (L2) + `PlacementTests` |
+| L-I31 | Route 36: one company per (user, key); the new company holds exactly the template counts (§12), one active admin member (the caller), one `company.create` audit row, one idempotency row with status 201; a replay or a parallel duplicate writes nothing; a failure in any initializer leaves no `companies` row | `CompanyCreateTests` (L8), incl. a 2-way barrier race on one key |
 | L-I8 | Placement: `Strict` never writes into a closed month or year; `Late` lands on `FirstOpenDate` (or a floor) with `late = true`; no `Late` / `AtDate` entry lands in a closed year | `PlacementTests` (L2) |
 | L-I22 | A line naming a party carries `party_id` of a party of the same company (#22) | `PartyLineTests` (L2) |
 | L-I23 | A line on an item control account (by role, L-F6) carries `party_id` and `open_item_id` (#23 shape); the fit of the item's type is the owner module's test | `OpenItemTagTests` (L2) |
@@ -481,10 +661,26 @@ Owned elsewhere, built on this kernel (listed so the owners inherit them; the ha
 | 4, 4b, 4c, 4e, 24 | control account (by role) = Σ open items of its kind, per party; tagged balance of an item = its stored balance | SP4.3 (AR), SP4.4 (AP, EmployeePayable), SP4.5 (deposits / prepayments), SP4.11 (OB items) |
 | 4d | input VAT per claim period | SP4.4 |
 | 5, 6, 12, numbering, look | conversions; links same company + journal presence; approval; gap-free series; seller / look snapshot | SP4.2 |
-| 8, 8b, 13, 14 | receipts / vouchers, WHT receivable, bank reconciliation, settlement records | SP4.3 / 4.4 / 4.5 |
+| 8, 8b, 13, 14 | receipts / vouchers, WHT receivable (8b minus the CIT year entries' credits, L-F17), bank reconciliation, settlement records | SP4.3 / 4.4 / 4.5; SP4.8 for the 8b amendment |
 | 9, 10, 11, 11b | billing statements, notes, WT, paid-up records | SP4.3 / 4.4 |
 | 15 | JV: no controlled account, journal = lines, reversal mirror, accrual pair nets to zero | SP4.2 (D7) — the kernel's `ManualScope.Jv` check is L-I's |
 | 16, 17, 18, 20, 21 | OB, schedules, assets, filings, payroll | SP4.11, 4.6, 4.6, 4.8, 4.7 |
+
+**Money invariants from the 2026-12 rulings** (each owner turns its row into a named property test over this kernel;
+amounts in satang; "stored" = frozen on the document at issue, never recomputed — L-F20). Every entry below also
+satisfies L-I1 (Σ Dr = Σ Cr).
+
+| # | Invariant | Owner | Source |
+|---|---|---|---|
+| M-1 | Per document and tax code: the `OutputVat` credit of its entry = the `VAT_r` STORED on the document = `round_half_away_from_zero(Σ base_r × r, 2)` computed once at issue; Dr AR = document total = Σ line net + Σ `VAT_r` (exclusive prices); Σ display line VAT = `VAT_r` | SP4.3 | ADR-0014 d1 |
+| M-2 | A CN / DN's VAT leg per code = the note's STORED per-code VAT (from stored figures of the invoice and its live notes); the cumulative CN VAT per code ≤ the invoice's `VAT_r` + live DN VAT; nothing re-derives a note after issue | SP4.3 (+ SP4.4 mirror) | ADR-0014 d1, ADR-0011 |
+| M-3 | ภ.พ.30 payment: Dr `VatPayable` = the exact tax due = Cr bank (paid) + Cr `VatPaymentRounding` (exact − paid); for a ภ.พ.30 paid ∈ {exact, whole-baht truncation of exact} so 0.00 ≤ rounding < 1.00; for every other return paid = exact and there is no rounding leg | SP4.8 + SP4.5 | ADR-0014 d2 |
+| M-4 | Deposit that forms part of the price: Σ `OutputVat` on its deposits + `OutputVat` on the final invoice = the VAT on the full price, to the satang; `CustomerDeposit` carries the NET deposit (ex VAT) and the final invoice clears it exactly (Dr `CustomerDeposit` = the deposit's stored net); cash received = Σ deposits gross + the invoice's AR. Returnable-container and qualifying rent deposits: no VAT leg | SP4.3 / SP4.5 | ADR-0012 d1 |
+| M-5 | Vendor advance that is consideration: WHT on the advance + WHT on the rest = WHT on the full consideration (same income type and rate); `VendorPrepayment` carries the GROSS advance and is cleared exactly on application; AP of the bill clears exactly; cash paid = gross − WHT on each payment | SP4.4 / SP4.5 | ADR-0012 d2 |
+| M-6 | Netting with WHT: Dr AP cleared + Dr `WhtReceivable` = Cr AR cleared + Cr `WhtPayable`; each party's open items clear by exactly the netted amounts | SP4.5 | ADR-0012 d3 |
+| M-7 | CIT year entry of year y (at most one live per company-year): Dr `CitExpense` = CIT of y = Cr `PrepaidCit` applied + Cr `WhtReceivable` credited + Cr `CitPayable`, with the `CitPayable` credit = max(0, CIT − prepaid of y − WHT credited). When CIT ≥ prepaid + WHT: after the ภ.ง.ด.50 is paid, the `PrepaidCit` and `CitPayable` lines tagged with year y's CIT record (`open_item_id`) net to 0. When prepaid + WHT > CIT (overpayment; ADR-0013 leaves refund vs carry-over to SP4.8): `CitPayable` of y is 0 and the unused amount stays on `PrepaidCit` (a current tax asset) tagged y until SP4.8 settles it — no role beyond the five of R1 is needed; a treatment that needs another role must be raised before the ledger freeze (a role added later = ADR + version). GL(`CitExpense`, y) = that entry's debit once SP4.8's `ControlExit` line is live (booked once). A year whose figures are all zero books the CIT record with NO entry (the kernel refuses an empty entry, §4.2) | SP4.8 | ADR-0013 |
+| M-8 | A payment's cash leg is a stored figure of the payment: re-posting its tax legs (correction, reissue, a rule change) never changes Σ `Cash` on its live entries; a re-derivation that would change it is refused, not posted | SP4.4 / SP4.5 | freeze-at-issue (L-F20) |
+| M-9 | Control accounts tie out by role (L-F6): AR, AP, `EmployeePayable`, `CustomerDeposit`, `VendorPrepayment` = Σ open items per party (mock #4…); `PrepaidCit` / `CitPayable` = Σ per CIT year; a ภ.พ.30's `VatPayable` credit (its VAT closing entry) = the `VatPayable` debit of its payment (exact amount, M-3) | SP4.3 / 4.4 / 4.5 / 4.8 | SP0 §5.2, ADR-0013, ADR-0014 |
 
 ## 7. Guards and their exits
 
@@ -493,7 +689,12 @@ Owned elsewhere, built on this kernel (listed so the owners inherit them; the ha
 | `period.closed` | issue / date move into a closed month | change the date to `FirstOpenDate` or later (named in the message); or reopen the month (`ledger.period.reopen` + reason) |
 | `period.year_closed` | posting / correcting / reversing into a closed year | reopen the year (`ledger.period.reopen` + reason), then reopen the month |
 | `filing.locked` on year reopen | ภ.พ.50 of the year finalized (SP4.8) | none in the app — **accepted dead-end, TX3a ruling 7** (amended return out of system, §1.4); the year's documents stay correctable only by later-period entries |
-| `ledger.control_account` | a JV / inline line on an account a document or screen owns | the message names the owner: RC / PV / bank line / asset register / opening balances / payroll run / year close / tax payment |
+| `ledger.control_account` | a JV / inline line on an account a document or screen owns | the message names the owner: RC / PV / bank line / asset register / opening balances / payroll run / year close / tax payment; an opening tax payable: the direct payment with evidence (rulings 77 / 78; SP4.8 / SP4.11) |
+| `ledger.control_account` on 1181 / 2155 (D-L1 ก; 5600 too once SP4.8 adds its `ControlExit` line) | a JV or bank-line line on the CIT accounts | the SP4.8 CIT page (ภ.ง.ด.51 payment, year entry, ภ.ง.ด.50 payment). Before SP4.8 ships there is NO in-app path: a CIT balance from before go-live comes in through the opening balance (`AtDate`, SP4.11); a ภ.ง.ด.51 paid after go-live waits as an unmatched bank line. **Scheduling constraint** for the roadmap: SP4.8 live before the pilot company's first ภ.ง.ด.51 due date after its cut-off (D5) |
+| `period.blocked` on year close (`IYearCloseGuard`, SP4.8) | the CIT record of the year is not booked | book it from the CIT page (an all-zero year books with no entry) (`AtDate` Dec 31 posts into a closed December of an open year, D-L2), then close the year |
+| `period.year_closed` on the CIT year entry or a ภ.พ.30 VAT closing entry | the year closed before the entry was posted (possible only for a year closed before SP4.8's guard existed, or under D-L2 ข / ค) | reopen the year (`ledger.period.reopen` + reason) — refused only once that year's ภ.ง.ด.50 is finalized (`filing.locked`, accepted dead-end, TX3a ruling 7), and SP4.8 refuses to finalize a ภ.ง.ด.50 whose year entry is missing, so that state cannot be reached in-app |
+| `idempotency.key_reused` (route 36) | the same key was sent with another body | send a new key (a new company) — the first company stays; the user may ignore it (no delete in v1) |
+| `company.fiscal_year_unsupported` (route 36) | start month ≠ 1 | pick January (ADR-0006) |
 | `ledger.account_invalid` | unknown, header or inactive account | pick a postable active account, or reactivate it (route 5) |
 | `posting.unresolved` | no rule for a role | add a rule (route 9); every role except FixedAsset / AccumulatedDepreciation has a keyless default from the template and it can never be deleted; a capex category needs its asset class rule |
 | `posting.invalid_rule` / `posting.class_mismatch` (kernel) | the rule's account became unusable / no longer fits | re-point the rule (route 10) or fix the account while unused (route 4) |
@@ -526,8 +727,11 @@ Owned elsewhere, built on this kernel (listed so the owners inherit them; the ha
 | `journal_entries.posted_at`, `late`, `date` | write | the clock, period states | close a month afterwards → L-I7 still holds |
 | `year_closes.net` + the closing entry's lines | year close | later entries, rules | a later JV on 3200 (dividend) does not change the closing entry or `net` |
 | `periods.acknowledged`, `closed_by`, `period_reopens` | close / reopen | the checklist providers | a provider's count changes after close → the stored list unchanged |
+| `journal_entries.placement` | write | the caller, the period states | reopen / close a month afterwards → L-I7 judged by the stored value |
+| Every amount a builder passes (`VAT_r` per code, a note's per-code VAT, deposit VAT, WHT, the CIT computation's figures, a payment's cash) | the owner's issue / finalize | rates, rules, the documents a figure was computed from | owned by each builder's module (§6 M-1..M-8); the kernel stores exactly what it is given and computes no amount (L-F20) |
+| The new company's starting rows (route 36) | creation | the template catalog (a later template version) | a template change never touches an existing company (no re-seed path; `seed-ledger` only fills a company with 0 accounts) |
 
-## 9. Charter statements contradicted or extended by the approved mock (for ADR-0008)
+## 9. Charter statements contradicted or extended by the approved mock (recorded in ADR-0008, written 2026-12-11)
 
 | # | SP0 | Charter says | Approved mock (ruling) | Disposition |
 |---|---|---|---|---|
@@ -537,11 +741,12 @@ Owned elsewhere, built on this kernel (listed so the owners inherit them; the ha
 | C-4 | §5.2 item 3 | the posting date's period is open | exceptions: OB at a closed cut-off (D-10), the year-close entry and its reversal (Dec 31 in closed months), the system auto-reversal dated next month | ADR-0008 |
 | C-5 | §5.2 item 4 | "class allowed for the role" checked by the kernel | the mock checks fit only when a rule is saved; the kernel here re-checks (hardening, `posting.class_mismatch`) because a free-role account's class can still change while unused | this spec (no behaviour change for valid data) |
 | C-6 | §5.4 | code and class editable until first used | also sub-class, postable, parent class; a controlled account's class never changes even unused; code changes refused while claimed (AC2) | ADR-0008 |
-| C-7 | §5.5 | one resolution order for every role and level | 20 control roles only at company default, frozen once posted; a control account serves only its role (ST2b) | ADR-0008 |
+| C-7 | §5.5 | one resolution order for every role and level | 23 control roles (the mock's 20 + the three CIT roles, §4.4a) only at company default, frozen once posted; a control account serves only its role (ST2b) | ADR-0008 |
 | C-8 | §5.6 | account dimension rules (no exceptions) | not retroactive (only faults a change introduces, judged per line); CN / DN / PCN / PDN exempt from account rules (ST2b r4–r5) | ADR-0008 |
 | C-9 | §5.8 | fiscal year = 12 months from the start month; year close into retained earnings | calendar only (ADR-0006); closes through 3300 (found by sub-class, not a §5.5 role) then 3200 | ADR-0006 / ADR-0008 |
 | C-10 | §5.8 | a correction in a closed period posts in the current open period | not into a closed YEAR: refused (AC6 "final means final", notes-only edits included) | ADR-0008 |
 | C-11 | §5.3 | journal line has `tax_code`, `source_line` | no tax code on lines (registers read documents, I12); source line kept as `source_line_id` | this spec |
+| C-12 | §5.2 item 3, §5.8 | the posting date's period is open; a correction in a closed period posts in the current open period | two more `AtDate` entries land in a closed month of an open year: the ภ.พ.30 VAT closing entry (ruling 44 ข) and the CIT year entry (ADR-0013) — D-L2 | ADR-0008 (once Ham rules D-L2) |
 
 **Obligation (SP3 P3a, ruling 5):** the first SP4.1 route that can emit `money.out_of_range` (422, thrown by `Money.Of`) adds that code to its module contract (an ADR and a contract version bump); it is a backend-only code in the .NET registry until then.
 
@@ -559,6 +764,9 @@ Owned elsewhere, built on this kernel (listed so the owners inherit them; the ha
 - [ ] Shipped screens match the approved mockups — COA, posting settings, dimensions, period close, TB / GL / GJ vs SP1c screenshots
 - [ ] Parity checklist rows ticked: M-07 expense categories, M-08 / L-02 chart of accounts, FG-10a posting mapping, L-03 close / reopen, FG-14b reopen history (data side), RP-02 TB, RP-05 GL, RP-13 export (TB / GL / GJ)
 - [ ] §6 invariants have their named tests; §12 deploy probe passes on staging
+- [ ] Route 36 live; `deploy/db/seed-staging.sql`, `seed-ci.sql` and the compose `seed` service gone; CI and staging make
+  their companies through route 36 (L8)
+- [ ] Golden runner: comparator self-tests green; every scenario reported pass / skip-with-module, 0 fail (L9)
 
 ## 11. Verification gates (exact commands; SP3 §10 creates them)
 
@@ -573,6 +781,8 @@ From PowerShell, each line alone (no `&&`):
 | OpenAPI current | `dotnet build backend/src/Teas.Api -c Release` then `git diff --exit-code docs/api/openapi.v1.json` |
 | frontend | from `frontend/`: `corepack pnpm gen:api` · `corepack pnpm typecheck` · `corepack pnpm lint` · `corepack pnpm test` · `corepack pnpm e2e accounting settings-posting settings-dimensions reports --workers=1` (nothing on :3100 first) |
 | contract freeze | `node tools/check-contract-freeze.mjs` |
+| golden (L9) | `dotnet test backend/tests/Teas.Integration.Tests -c Release --filter "FullyQualifiedName~Golden"` |
+| no superuser seed (L8) | `git ls-files deploy/db` lists no `seed-*.sql`; `Select-String -Path deploy/compose.coolify.yml,deploy/db/postgres.Dockerfile,.github/workflows/backend.yml -Pattern 'seed-(staging|ci)'` finds nothing |
 
 Integration tests share the local DB: every task from L1 on runs them sequentially, never beside another dispatch
 that runs integration tests (SP3 §11). L0 (frontend only) may run beside an SP3 or SP4.2 backend task. The orchestrator
@@ -583,76 +793,128 @@ runs the full suites (Tier 1 rule); a worker reports build + focused evidence.
 1. Migrator: `SELECT count(*) FROM teas.ledger_templates` = 1 and its `sha256` = the file's (printed by the migrator).
 2. As `teas_migrator` with `app.system = on` (read only): `SELECT count(*) FROM teas.companies c WHERE NOT EXISTS
    (SELECT 1 FROM teas.accounts a WHERE a.company_id = c.id)` → 0. If not 0: run `Teas.Migrator seed-ledger
-   --all-missing` and repeat; it prints per company the rows inserted (accounts 66, posting rules 49, categories 9,
-   dimension types 2, values 5, periods 12).
-3. Staging: create a company through the onboarding / factory path → the same five counts for it; `GET
-   /bff/v1/records/account?limit=100` through the PUBLIC domain returns 66 rows; `GET /bff/v1/periods` returns 12 months.
+   --all-missing` and repeat; it prints per company the rows inserted (accounts 69, posting rules 54, categories 9,
+   dimension types 2, values 5, periods 12). On staging this back-fills the two companies the old superuser seed made
+   (L-F19).
+3. Staging, through the PUBLIC domain with the admin's session: `POST /bff/v1/companies` (an `Idempotency-Key`) → 201
+   `{companyId}`; the SAME request again → 201 with the same body and no new company (`GET /bff/v1/me` memberships
+   count +1, not +2); `POST /bff/v1/me/active-company`; then `GET /bff/v1/records/account?limit=100` returns 69 rows,
+   `GET /bff/v1/periods` 12 months, `GET /bff/v1/settings/posting/rules` 54 rules (37 keyless defaults).
 4. Staging: post a test JV once SP4.2 is live → TB through the public domain shows Σ Dr = Σ Cr, tie-out diff `0.00`.
 5. As `teas_app` via `psql`, no GUC: `SELECT count(*) FROM teas.journal_lines` → 0 (RLS); `UPDATE teas.journal_lines SET
    debit = debit` under a company GUC → error from the append-only trigger.
 
 ## 13. Tasks
 
-Order: L0 → L1 → L2 → L3 → L4 → L5 → L6 → L7. L0 is frontend-only (may run beside SP3 backend tasks or SP4.2 D0 only if
-their file sets are disjoint — they are not: both touch `domain/types.ts` re-exports → L0 before D0). From L1 every task
-runs integration tests on the shared local DB — sequential only.
+Order: L0 → L1 → L2 → L3 → L4 → L5 → L6 → L7; L8 after L1; L9's comparator any time, its runner after L8. L0 is
+frontend-only (may run beside SP3 backend tasks or SP4.2 D0 only if their file sets are disjoint — they are not: both
+touch `domain/types.ts` re-exports → L0 before D0). From L1 every task runs integration tests on the shared local DB —
+sequential only.
+
+**Labels (R9).** Decision ids: **D4**, **D5**, **D9** are the roadmap's (`docs/plans/2026-12-10-teas2-roadmap.md` §8:
+D4 = company-create in P1 and who may create, D9 = Ham approves this spec); **D-L1**, **D-L2** are this spec's (§14).
+They are not SP4.2's task ids D0–D10.
+
+- `DECISION-FREE` — may be built and merged before Ham re-approves. Where an open decision only changes a constant, the
+  task builds the recommended branch and the flip list (§4.4a; §4.3 last paragraph) is the whole change if Ham decides
+  otherwise.
+- `NEEDS <ids>` — blocked until those decisions are made.
+
+| Task | Label |
+|---|---|
+| L0 build (steps 1–5) | DECISION-FREE (built on D-L1 ก; flip list §4.4a) |
+| L0 freeze (step 6, `FROZEN.json`) | NEEDS D9, D-L1, D4 (ADR-0003: a module freezes when Ham approves its spec; D4 decides whether route 36 is in it) |
+| L1 | DECISION-FREE (template built on D-L1 ก) |
+| L2, L3, L4, L6 | DECISION-FREE |
+| L5 | DECISION-FREE (the `IYearCloseGuard` seam is built either way; only SP4.8's registration depends on D-L1) |
+| L7 | NEEDS D9 (the live switch serves the frozen contract); D4 through L8 (the §12 probe creates a company by route 36) |
+| L8 | NEEDS D4 (the `rule` of route 36; the rest is built either way) |
+| L9 comparator + harness | DECISION-FREE |
+| L9 expected-file code updates | NEEDS D9 (they write this spec's account codes into the fixtures) |
+| L9 fresh-company scenarios (S-19, S-21..S-34) | NEEDS D4 (they create their company through route 36); S-31 / S-31b also NEED D-L1, D-L2 (who posts the CIT entries, and their dates) |
 
 ### Task L0: Freeze the ledger contract (frontend; master plan C2)
 
-**Depends on:** SP3 P0 landed (platform contract frozen); Ham approves this spec. **Blast cap:** 24 files; API changes:
-§5.1 deltas only.
+**Label:** steps 1–5 DECISION-FREE (built on D-L1 ก; flip list §4.4a); step 6 NEEDS D9, D-L1, D4.
+**Depends on:** SP3 P0 landed (platform contract frozen). **Blast cap:** 30 files (was 24; the R1 / R2 mock changes add
+6); API changes: §5.1 deltas only, routes 1–35 (route 36 and its types are L8's).
 **Files:** Create `frontend/src/contract/ledger.ts`, `frontend/src/contract/ledger.contract.test.ts`. Modify (re-export /
 conform): `domain/types.ts`, `domain/reports.ts`, `lib/api/endpoints.ts` (`PostableAccount` import; typed
 `createRecord`/`updateRecord` overloads for `'account'`), `records/accounts.ts`, `records/posting-rules.ts` (typed
 `create` / `update` bodies), `records/dimensions.ts` (typed bodies), `records/expense-categories.ts` (typed bodies),
-`mocks/engine/posting.ts` (import `AccountingRole`, `ACCOUNTING_ROLES`), `mocks/records/posting-rules.ts` (import
-`CONTROL_ROLES`; the `posting.control_in_use` text per §7), `mocks/engine/close.ts` (`period.year_already_closed` 409),
-`mocks/records/accounts.ts` (`toRow` returns `AccountRow`), the matching kit callers of the typed bodies, `th.json` /
-`en.json` (new code titles if the frontend maps codes — it shows the server title; add only if a test needs it).
+`mocks/engine/posting.ts` (import `AccountingRole`, `ACCOUNTING_ROLES`; five `ROLE_FIT` rows, §4.4a),
+`mocks/records/posting-rules.ts` (import `CONTROL_ROLES`; the `posting.control_in_use` text per §7),
+`mocks/engine/close.ts` (`period.year_already_closed` 409), `mocks/records/accounts.ts` (`toRow` returns `AccountRow`),
+`mocks/fixtures/coa.ts` (1181 and 2155 rows with their `control_role`, 5420; 5600 unchanged; `DBD_BY_CODE` /
+`PL_BY_CODE` per §4.4a), `mocks/fixtures/posting-profiles.ts` (five `DEFAULTS` rows), `messages/th.json` /
+`en.json` (`roleNames` for the five roles — the posting settings page renders `roleNames.<role>`), the matching kit
+callers of the typed bodies, and the mock tests that count accounts / rules / roles.
 **Rules:** move, do not retype; old import paths keep working. `ROUTES` = §5.3 rows 1–35 exactly; route 35 is three
 entries. `AccountRow` is a `type` alias (assignable to `RecordRow`). No behaviour change except the two named texts /
-codes.
+codes and the R1 / R2 chart and roles; `controlExit` is NOT changed (§4.4: its two new lines ship with their exits in
+SP4.8 / SP4.11). Footgun: troubles-wiki "`seed()` dies with
+`ledger.account_invalid` right after adding an account to `fixtures/coa.ts`" (a comment inside the array row) — check
+`seed()` right after editing the chart; and "A new seed document breaks absolute-number assertions" — assert deltas.
 - [ ] **Step 1: Failing tests** — every `ROUTES` entry has an MSW handler and every MSW handler under `/records/account`,
   `/accounting/journal-accounts`, `/finance/postable-accounts`, `/settings/posting`, `/settings/expense-categories`,
-  `/settings/dimensions`, `/periods`, `/reports/{trial-balance,general-ledger,general-journal}` has a `ROUTES` entry;
-  `CONTROL_ROLES` has 20 roles, `ACCOUNTING_ROLES` 34; closing a closed year in the mock answers 409
-  `period.year_already_closed`; `AccountRow` assignable to `RecordRow` (type test).
+  `/settings/dimensions`, `/periods`, `/reports/{trial-balance,general-ledger,general-journal}` has a
+  `ROUTES` entry; `CONTROL_ROLES` has 23 roles, `ACCOUNTING_ROLES` 39, `ROLE_FIT` covers all 39 (the `Record` type
+  enforces it); `chartOfAccounts()` has 69 rows, `postingRulesFor(c, {})` 54; a JV line on 1181 or 2155 is refused (and a JV line on 5600 still posts)
+  with the owner text; every role has a `roleNames` entry in both languages; closing a closed year in the mock answers
+  409 `period.year_already_closed`; `AccountRow` assignable to `RecordRow` (type test); the group-06 CIT unit tests
+  (`mocks/engine/filings/cit-engine.test.ts`, JVs on 5600) stay green unchanged.
 - [ ] **Steps 2–5**: run → FAIL → implement → PASS; `corepack pnpm typecheck`, `lint`, focused `test`, e2e `accounting
-  settings-posting settings-dimensions reports --workers=1`. Controller runs the full unit suite.
-- [ ] **Step 6: Controller commits** `feat(contract): freeze the ledger contract v1.0`, then the `FROZEN.json` entry.
+  settings-posting settings-dimensions reports tax --workers=1` (`tax` = the five `tax-*.spec.ts` files: the group-06
+  CIT / WHT / payment flows read the chart and roles L0 changes). Controller runs the full unit suite.
+- [ ] **Step 6 (NEEDS D9, D-L1, D4): Controller commits** `feat(contract): freeze the ledger contract v1.0`, then the
+  `FROZEN.json` entry — only after Ham re-approves; if D-L1 ≠ ก, the §4.4a flip lands first in the same branch; if D4
+  puts company-create in P1, L8's contract part (route 36, `CreateCompanyBody`, `CreatedCompany`) lands first so the
+  frozen contract carries it (a route added after the freeze = ADR + version).
 
 ### Task L1: Schema, RLS, append-only journal, template catalog, company initializer
 
-**Depends on:** L0; SP3 P6. **Blast cap:** 22 files. **Tier 2:** Opus review (schema / RLS / runtime security).
-**Files:** migrations `0101_ledger_core` (§4.9 tables, triggers, grants, indexes, the balance trigger),
-`backend/src/Teas.Migrator/Catalog/ledger-template.thai-sme.v1.json` + catalog sync, `rls-allowlist.txt`
-(`ledger_templates`), verb `seed-ledger`, `Teas.App/Ledger/LedgerCompanyInitializer.cs` (registered in SP3's
-`CompanyFactory` hook list), `TenantRowFactory` methods for every new tenant table, EF mappings,
+**Label:** DECISION-FREE (template built on D-L1 ก; flip list §4.4a).
+**Depends on:** L0 steps 1–5; SP3 P6. **Blast cap:** 24 files (was 22: the factory seam adds 2). **Tier 2:** Opus review
+(schema / RLS / runtime security).
+**Files:** migrations `0101_ledger_core` (§4.9 tables incl. `journal_entries.placement`, triggers, grants, indexes, the
+balance trigger), `backend/src/Teas.Migrator/Catalog/ledger-template.thai-sme.v1.json` + catalog sync,
+`rls-allowlist.txt` (`ledger_templates`), verb `seed-ledger`, `Teas.App/Ledger/LedgerCompanyInitializer.cs`,
+`Teas.App/Platform/Companies/ICompanyInitializer.cs` (new) and `CompanyService.cs` (`CompanyFactory` runs the registered
+initializers in `Order` after the member insert, inside its transaction and `Enter` scope — SP3 has no such list today,
+L-F18), DI registration, `TenantRowFactory` methods for every new tenant table, EF mappings,
 `frontend/src/contract/ledger-template.test.ts` (JSON = mock `chartOfAccounts()`, `postingRulesFor` minus bank keys,
 `EXPENSE_CATEGORIES`, seed dimension types / values), tests.
-**Rules:** §4.9, §4.10 exactly; the template JSON is the mock's data, no edits (D-15-3 values stay `[SP-R]`-tagged in a
-`"sources"` field).
+**Rules:** §4.9, §4.10 exactly; the template JSON is the mock's data after L0, no edits (the `"sources"` field per R11).
+Footgun: every SP3 test that creates a company through `CompanyFactory` now gets the ledger rows — a test that counts
+rows of a generic tenant table must assert a delta or filter by its own rows (troubles-wiki "A new seed document breaks
+absolute-number assertions" is the same shape).
 - [ ] **Step 1: Failing tests** — S9-style generated RLS test covers the eight new tenant tables; UPDATE / DELETE /
   TRUNCATE on `journal_entries` / `journal_lines` / `period_reopens` raise as `teas_app` and `teas_migrator`; a raw
-  unbalanced insert fails at COMMIT; `year_closes` update of a non-reopen column raises; `CompanyFactory.Create` →
-  counts 66 / 49 / 9 / 2 / 5 / 12; an initializer forced to run before `Enter` fails WITH CHECK (proves ordering);
-  `seed-ledger --all-missing` twice → second run inserts 0; template parity vitest.
+  unbalanced insert fails at COMMIT; a `placement` outside the four values fails the CHECK; `year_closes` update of a
+  non-reopen column raises; `CompanyFactory.CreateAsync` → counts 69 / 54 / 9 / 2 / 5 / 12 (re-counted from the mock, §4.5);
+  initializers run in `Order`; an initializer that throws leaves no `companies` row; an initializer forced to run
+  before `Enter` fails WITH CHECK (proves ordering); `seed-ledger --all-missing` twice → second run inserts 0; template
+  parity vitest.
 - [ ] **Steps 2–5**, gates: build, architecture, integration (focused `Ledger`), frontend focused test. **Step 6:**
   controller commits `feat(ledger): schema, append-only journal and the chart-of-accounts template`.
 
 ### Task L2: Posting kernel, resolver, placement, period locks
 
+**Label:** DECISION-FREE.
 **Depends on:** L1. **Blast cap:** 18 files. **Tier 2:** Opus review (money) + blind acceptance tester (§6 L-I1 / I3 / I7 /
-I8 / I22 / I23 / I26 from this spec only).
+I8 / I22 / I23 / I26 / I30 from this spec only).
 **Files:** `Teas.Domain/Ledger/**` (roles, fit, control exit, merge, mirror, rule label), `Teas.App/Ledger/LedgerKernel.cs`,
 `PostingResolver.cs`, `PeriodGate.cs` (locks + placement), `LedgerProperties.cs` (test harness), a test-only
 `SourceKind.Test` endpoint registered in the test host only (like SP3 P4), tests.
-**Rules:** §4.2–§4.4, §4.6 locks; architecture test: only `LedgerKernel` calls `PostingResolver.Resolve`, only
-`LedgerKernel` inserts into `journal_*`.
+**Rules:** §4.2–§4.4, §4.6 locks; architecture tests: only `LedgerKernel` calls `PostingResolver.Resolve`, only
+`LedgerKernel` inserts into `journal_*`, and `Placement.AtDate` appears only in the allow-listed caller namespaces of §4.3
+(in SP4.1: the kernel itself and the test endpoint; SP4.8 / SP4.11 add theirs to the list); the kernel stores
+`placement` on every entry.
 - [ ] **Step 1: Failing tests** — merge / drop-zero / opposite-side / order (mock `ledgerFor` vectors: a CN line with
   negative VAT posts credit-side); resolver precedence over all five levels + default keys (SV-02 item rule beats the
   default, ST2c r4); `posting.unresolved`, `posting.invalid_rule`, kernel `posting.class_mismatch`; `ManualScope.Jv` on
-  1130, 2160, 3300, 3900, 1121, 1210 → `ledger.control_account` with the owner text; party / open-item tags; `1.005`
+  1130, 2160, 3300, 3900, 1121, 1210, 1181, 2155 → `ledger.control_account` with the owner text; an `AtDate`
+  entry into a closed month of an open year posts with `placement = at_date` and L-I7 holds; party / open-item tags; `1.005`
   refused before SQL; placement table §4.3 (Strict / Late / AtDate / YearClose; floor hook fed by a test floor; shift →
   floor → shift); reversal modes; closed-year refusal on every `ReversalWhen` except `YearEnd`; barrier race: close of
   month M ∥ post into M → either the post fails `period.closed` or it commits before `closed_at` (L-I7) — 50 runs;
@@ -661,6 +923,7 @@ I8 / I22 / I23 / I26 from this spec only).
 
 ### Task L3: Chart of accounts routes and account claims
 
+**Label:** DECISION-FREE.
 **Depends on:** L2. **Blast cap:** 12 files. **Files:** `Teas.App/Ledger/Accounts/**` (validate, create, update,
 setActive, claims: rules + control role), `Endpoints/Ledger/AccountsEndpoints.cs` (routes 1–7), conformance lines, tests.
 **Rules:** §4.5; mock `mocks/records/accounts.ts` refusals and Thai texts verbatim; generic record handler order 404 →
@@ -674,6 +937,7 @@ setActive, claims: rules + control role), `Endpoints/Ledger/AccountsEndpoints.cs
 
 ### Task L4: Posting rules, expense categories, dimensions, account rules, preview engine
 
+**Label:** DECISION-FREE.
 **Depends on:** L3. **Blast cap:** 20 files. **Tier 2:** Opus review.
 **Files:** `Teas.App/Ledger/{PostingRules,ExpenseCategories,Dimensions}/**`, `DimensionJudge.cs`, `PostingPreview.cs`
 (registry of `IPostingPreviewBuilder`), endpoints (routes 8–25), conformance lines, tests.
@@ -692,22 +956,26 @@ retroactive) — exposed for SP4.2, which calls it before number allocation.
 
 ### Task L5: Periods, checklist registry, close / reopen, year close / reopen
 
-**Depends on:** L4. **Blast cap:** 14 files. **Tier 2:** Opus review (money) + blind acceptance tester (L-I19, L-I27, §7
-period rows).
+**Label:** DECISION-FREE.
+**Depends on:** L4. **Blast cap:** 15 files (was 14: `IYearCloseGuard`). **Tier 2:** Opus review (money) + blind
+acceptance tester (L-I19, L-I27, §7 period rows).
 **Files:** `Teas.App/Ledger/Periods/**` (`EnsureYear`, close, reopen, `ChecklistRegistry`, `YearClose` builder,
-`IYearReopenGuard`, `IFiscalYearLock` registration replacing SP3's interim), endpoints (routes 26–31), tests.
+`IYearReopenGuard`, `IYearCloseGuard`, `IFiscalYearLock` registration replacing SP3's interim), endpoints (routes
+26–31), tests.
 **Rules:** §4.6, §4.7; mock `engine/close.ts` texts; locks per §4.6.
 - [ ] **Step 1: Failing tests** — order prefix; blocking refuses with each `href`; warnings must match exactly
   (appeared / changed / extra → `period.warnings`); acknowledged frozen; reopen only the latest closed of an open year;
   reason required; year close sweep identity incl. a dividend JV on 3200 (L-I19 stated on the entry, not Δ3200);
   empty closing entry allowed; year order both ways; `period.year_already_closed` 409; reopen year reverses on Dec 31 and
-  restores every P&L balance; a test `IYearReopenGuard` → 409 `filing.locked`; checklist returns six codes with
+  restores every P&L balance; a test `IYearReopenGuard` → 409 `filing.locked`; a test `IYearCloseGuard` → 422
+  `period.blocked` with its text and href and nothing written; checklist returns six codes with
   `note` for unregistered providers; `fiscalYearLocked` true after a close; race: close ∥ close of the same month →
   one 200, one 409.
 - [ ] **Steps 2–5**, gates as L3. **Step 6:** `feat(ledger): period close, reopen and the year-end close`.
 
 ### Task L6: Trial balance, general ledger, general journal, CSV
 
+**Label:** DECISION-FREE.
 **Depends on:** L5. **Blast cap:** 10 files. **Files:** `Teas.App/Ledger/Reports/{Tb,Gl,Gj,Csv}.cs`,
 `LedgerReportEndpoints.cs` (routes 32–35), conformance, tests.
 **Rules:** mock `engine/reports/{trial-balance,general-ledger}.ts`, `engine/journal.ts generalJournal`, `reportCsv`
@@ -722,7 +990,9 @@ before `from`, party by id, filter note; GJ source labels: a document's `number 
 
 ### Task L7: Live switch, e2e, SP4.1 gate
 
-- [ ] `frontend/src/contract/live-routes.ts` += routes 1–35 (hybrid mode) as LITERAL paths (`/records/account`,
+**Label:** NEEDS D9, D4 (via L8). **Depends on:** L0 step 6, L6, L8.
+
+- [ ] `frontend/src/contract/live-routes.ts` += routes 1–35, and 36 if L8 landed (hybrid mode) as LITERAL paths (`/records/account`,
   `/records/account/{id}`, …): the hybrid wrapper passes a request through only on an exact match, because MSW serves
   `/records/:kind` for every kind with one generic handler (customer / vendor / item stay on MSW until SP4.2 D9).
   MSW keeps every other route. Note: routes
@@ -735,6 +1005,108 @@ before `from`, party by id, filter note; GJ source labels: a document's `number 
   invariants, tenancy / RLS, concurrency, contract conformance) — the ledger is extreme blast radius.
 - [ ] Staging deploy + §12 probe through the public domain. DoD §10 ticked with evidence; demo to Ham.
 
+### Task L8: Company create through the API; retire the superuser seeds (roadmap P1 task 3)
+
+**Label:** NEEDS D4 (whether company-create is in P1 at all, and route 36's `rule`).
+**Depends on:** L1 (initializer seam + ledger initializer); L0 steps 1–5 (`ledger.ts` exists). If SP4.2 task D1 has landed,
+its `DocumentsCompanyInitializer` (Order 200) runs too — the counts test then includes its rows. Must land before L0
+step 6 if D4 puts it in P1 (route 36 is part of the frozen contract).
+**Blast cap:** 20 files. **Tier 2:** Opus review (tenancy / RLS, idempotency, the deploy change).
+**Files:** `backend/src/Teas.App/Platform/Companies/CompanyService.cs` (split `CompanyFactory` into
+`InsertMembersAndInitializeAsync(id, adminUserId, …)` — joins the caller's transaction and scope — and `CreateAsync`
+— NewGuid + `Enter` + own transaction + the former; existing callers unchanged), `CompanyCreate.cs` (new, §4.10a),
+`backend/src/Teas.Api/Endpoints/Ledger/CompanyEndpoints.cs` (route 36), conformance line,
+`backend/tests/Teas.Integration.Tests/Ledger/CompanyCreateTests.cs`, DI registration; contract + mock:
+`frontend/src/contract/ledger.ts` (route 36 in `ROUTES`, `CreateCompanyBody`, `CreatedCompany` — §5.1, §5.3),
+`ledger.contract.test.ts`, a `POST /companies` MSW handler in `frontend/src/mocks/handlers/` (the mock `onboard` minus
+bank account and cut-off, same derived id per user + key; the `POST /onboarding` handler stays); deploy: `deploy/compose.coolify.yml` (drop the
+`seed` service and its line in the header comment), `deploy/db/postgres.Dockerfile` (drop the `COPY …seed-staging.sql`
+line and its comment), delete `deploy/db/seed-staging.sql` and `deploy/db/seed-ci.sql`, `deploy/README.md` §6 (runbook:
+the admin sets a password from the migrator's link, signs in, creates companies in the app or by route 36; the two
+companies the old seed made are back-filled once by `seed-ledger --all-missing`); CI: `.github/workflows/backend.yml`
+(drop the `psql … seed-ci.sql` line; step name; in the existing "Row counts after the e2e" step add
+`company.create` audit rows ≥ 2 and `accounts` rows = 2 × the §12 account count), `frontend/e2e/platform-live.spec.ts` (after the admin sets the password:
+two `POST /bff/v1/companies` through the page's request context with fixed `Idempotency-Key`s, then the existing
+company-switch steps; the header comment); `troubles-wiki.md` (the "CI/dev SQL seed" entry: superseded — no seed).
+**Rules:** §4.10, §4.10a exactly. Not `IdempotencyRunner` (L-F18). Body validated before any DB access. The command's
+scope is `Enter(newId, user)` whatever the session holds. No company delete.
+- [ ] **Step 1: Failing tests** (`CompanyCreateTests`, real API host `AuthHost`, as `teas_app`) — a user with no
+  membership creates → 201 `{companyId}`; `GET /me` lists it with role admin; the new company holds the §12 counts, one
+  `company.create` audit row, one idempotency row with 201; the same key + same body → 201 with byte-identical body,
+  nothing written; same key + another body → 422 `idempotency.key_reused`, nothing written; 2-way barrier race on one
+  key → one company, two identical 201s; missing key → 400; `fiscalYearStartMonth: 4` → 422
+  `company.fiscal_year_unsupported`, nothing written; bad TIN → 422 `fieldErrors.taxId`; a member of company A creates
+  B → A untouched, the session still on A, B listed in `GET /me`; an API key → 403 `agent.forbidden_action` before the
+  body, its rejected row in the key's company; a test initializer that throws → 500, no `companies` / `idempotency_records`
+  row, and the same key then succeeds; after the idempotency row is deleted (the 7-day cleanup, SP3 §4.3) the same key
+  → 201 with the same `{companyId}` and nothing written; `CompanyFactory.CreateAsync` (tests) still works and still gets
+  the counts; mock: `POST /companies` twice with one key → one company.
+- [ ] **Steps 2–5**, gates: build, architecture, integration (`FullyQualifiedName~Ledger`), the "no superuser seed" gate
+  (§11), CI green on the composed stack (the e2e makes its own companies). **Step 6:** controller commits
+  `feat(ledger): create a company through the API; drop the superuser seeds`.
+- [ ] **Deploy (with L7 or before it):** staging redeploy; `seed-ledger --all-missing` once (prints the two back-filled
+  companies — ledger rows only: the starting rows of SP4.2's initializer need SP4.2's own back-fill for them); §12 step
+  3 through the public domain.
+
+### Task L9: Golden-fixture runner through the API (roadmap P1 task 5)
+
+**Label:** comparator + harness DECISION-FREE; the expected-file code updates NEED D9; fresh-company scenarios NEED D4
+(route 36); S-31 / S-31b dates NEED D-L1, D-L2.
+**Depends on:** comparator: nothing; runner: L8 (route 36) and L6 (route 34, the journal capture).
+**Blast cap:** 12 files. **Tier 2:** Sonnet review (test code; the comparator is the money-relevant part).
+**Where it runs:** `backend/tests/Teas.Integration.Tests/Golden/` on the real API host (`AuthHost`: Staging environment,
+BFF secret, `FakeTimeProvider`, `teas_app`, template clone) — "through the API" = HTTP to the real pipeline, with a
+deterministic clock and no clock override in production code. A Tier-4 staging leg may reuse the op mapping later (not
+this task).
+**Files:** `Golden/GoldenComparator.cs`, `Golden/GoldenComparatorTests.cs`, `Golden/GoldenOps.cs` (op → handler or
+`NotLive(owner)`), `Golden/GoldenClient.cs` (sign-in, `Idempotency-Key` per command, placeholder numbering),
+`Golden/GoldenScenarioTests.cs`, the test project file (copy `fixtures/golden/**` to the output), and
+`fixtures/golden/teas2-expected/S-25*.json`, `S-28*.json`, `S-29*.json`, `S-31*.json` (codes only — below).
+**Run model** (`fixtures/golden/README.md`, Ham 2026-12-10): one run fixes the clock at D+0 = 2026-12-10 10:00
+Bangkok (`Clock.SetUtcNow(2026-12-10T03:00:00Z)`); a step's ISO date or named month goes into the request body (past
+dates post: `Strict` checks only closed months; January 2026 rows exist because company creation runs `EnsureYear` for
+2026). S-01..S-18 and S-20 share one company per key, created once through route 36 in capture order; S-19 and
+S-21..S-34 each get a fresh company through route 36. Company identity (name, TIN, VAT flag) comes from the file that
+`scenarios.json` `companies` points at (`frontend/src/mocks/fixtures/companies.json`); parties are created through
+SP4.2's party routes (live with SP4.2 task D2).
+**Comparator** (the README rules, each a self-test with a hand-made actual): free text ignored (`description`,
+`accountNameTh`, `remark`, pnd30 `warnings`); `held` paths skipped (exact JSON path); money compared as decimals; document
+numbers normalised to `{SERIES}#n` by first appearance per file; `layoutInterim` paths compared per account (code, or
+role where the code is null) on net Dr − Cr plus the set of entry dates, except accounts listed in `layoutGross`, compared
+on gross Dr and gross Cr; an account only in the actual output that nets to 0 is ignored; a held amount / code / entry
+inside a `layoutInterim` path drops that account on both sides; a held `docDate` drops that entry's date. A line with
+`role` and `accountCode: null` is matched through the company's keyless default rule for the role (`GET
+/settings/posting/rules`); the label `Bank` resolves to the scenario's bank account's GL code (§4.4a).
+**Op owners** (an op is live only when its owner's live-switch task adds it to `GoldenOps.Live`):
+
+| Ops | Owner |
+|---|---|
+| `create-and-post`, `receipt-for`, `cancel-and-reissue`, `credit-note`, `billing-note-issue`, `standalone-receipt`, `invoice-issue`, `customer-deposit` | SP4.3 (`customer-deposit` with SP4.5) |
+| `vendor-invoice-and-post`, `payment-voucher-for`, `payment-voucher`, `expense-claim-pay`, `vendor-advance` | SP4.4 (`vendor-advance` with SP4.5) |
+| `netting` | SP4.5 |
+| `asset-acquire`, `depreciation-run`, `asset-dispose`, `tax-depreciation` | SP4.6 (`tax-depreciation` with SP4.8) |
+| `payroll-run` | SP4.7 |
+| `preview-filings`, `cit-year`, `pnd51`, `pnd50-pay` | SP4.8 |
+| captures: `journal` (route 34, filtered by the scenario's sources) | SP4.1 — live in L9 |
+| captures: registers, `document-totals`, `wht-certificate`, `pp36`, `pnd1`, `sso`, `pnd30`, `pnd3`, `pnd53`, `pnd54`, `cit-computation` | SP4.3 / 4.4 / 4.7 / 4.8 |
+
+Every one of the 43 scenarios has at least one op owned by SP4.3 or later, so in P1 the runner passes NO scenario end
+to end; that is expected, not a failure (see §14 note on the roadmap's P1 exit).
+**Expected-file updates (NEED D9):** in S-28 / S-28b replace `accountCode: null` of `CustomerDeposit` with `2140`, in
+S-29 / S-29b `VendorPrepayment` with `1140`, in S-25 / S-25b `BonusExpense` with `5420`, in S-31 / S-31b `PrepaidCit`
+with `1181` and `CitPayable` with `2155`; drop the matching `held` account-code paths; each file's `notes` cites "SP4.1
+re-sync 2026-12-11 R2". `Bank` stays a role label. S-31's three `docDate`s stay held until D-L1 / D-L2 are ruled; then
+they are the ภ.ง.ด.51 payment date of its step, Dec 31 of the tax year, and the ภ.ง.ด.50 payment date of its step.
+- [ ] **Step 1: Failing tests** — comparator self-tests: each README rule above passes on an equal pair and fails on a
+  single tampered value (a held path tampered still passes; a free-text change passes; a `layoutGross` account with
+  equal net but different gross fails; an actual-only zero-net account passes); `GoldenScenarioTests.All` writes
+  `golden-report.json` (scenario → pass | fail + diff | skipped + op + owner) and asserts: 0 fail; every skip names an op
+  whose owner is not in `GoldenOps.LiveModules`; a scenario whose ops are all live must pass; the report lists all 43.
+- [ ] **Steps 2–5**, gates: build, integration (`FullyQualifiedName~Golden`). **Step 6:** controller commits
+  `test(golden): run the golden scenarios through the API`.
+- [ ] **Each later module's live-switch task** adds its ops to `GoldenOps.Live` and its owner to `LiveModules`; its gate
+  requires its scenarios to pass.
+
 ## 14. Open questions for Ham
 
 | # | Question | Recommendation |
@@ -746,6 +1118,30 @@ before `from`, party by id, filter note; GJ source labels: a document's `number 
 | Q-L5 | Checklist codes whose module is not live answer `count 0` with a "not active yet" note (mock pattern). OK, or hide them until their module ships? | Keep the note (all six always shown) |
 | Q-L6 | Record every row of §9 (C-1 … C-11) in ADR-0008 (mock-era rulings that amend SP0) together with the master plan's list? | Yes |
 
+Re-sync 2026-12-11 — open for Ham (Thai one-page version: `docs/specs/SP4.1-decisions-th.md`):
+
+| # | Question | Options | Recommendation |
+|---|---|---|---|
+| D4 (roadmap) | Move company-create from SP4.11 into P1 (route 36, L8), and who may create a company? | ก any signed-in user, who becomes its admin · ข only a user the server operator marks (a new CLI verb + a user flag) · ค keep it in SP4.11; staging keeps the superuser seed until then | ก: SP3 has no self-signup, so every user was invited or bootstrapped; a company is sealed by RLS and its creator is its admin; it removes the superuser seed now |
+| D-L1 | Who posts the three CIT entries of ADR-0013 (ภ.ง.ด.51 paid → prepaid CIT; year end → CIT expense against prepaid, WHT receivable and CIT payable; ภ.ง.ด.50 paid → clears CIT payable)? | ก the system, from SP4.8's CIT pages; once those ship a JV can no longer touch 1181 / 2155 / 5600, and the year cannot close until its CIT record is booked (an all-zero year books with no entry) · ข the user by JV, as the mock does today · ค the system posts the two payments, the user books the year entry by JV | ก: ADR-0013's invariant (CIT booked once; prepaid and payable 0 after ภ.ง.ด.50) can only be enforced if the system writes every leg; ข / ค need a JV to credit 1180, which breaks the receipt tie and the "no JV on a tax control account" rule (rulings 77 / 78); golden S-31 expects system entries |
+| D-L2 | Two system entries carry a fixed past date: the ภ.พ.30 VAT closing on the tax month's last day (ruling 44 ข) and the CIT year entry on Dec 31 (ADR-0013). If that month is already closed when they post: | ก post into the closed month as long as the YEAR is open (like the opening balance; L-I7 exempts them by stored placement) · ข refuse to close the month until they are posted (ภ.พ.30 before the month's close; the CIT entry before December's close — which holds every month of the next year open until the CIT is done, often until April) · ค refuse the posting; the user reopens the month, posts, closes again | ก: the VAT closing only moves balances between tax accounts (no profit effect), the CIT is computed after the year's books by nature, and ข would block the next year's monthly closes for months |
+
+Notes for the orchestrator (not Ham decisions):
+- **Roadmap P1 exit vs L9.** The roadmap's P1 exit is "the golden runner green on every scenario SP4.1 / 4.2 cover".
+  None of the 43 scenarios is covered end to end by SP4.1 + SP4.2 (every one has an op owned by SP4.3+, L9 table), so
+  that criterion is met vacuously. Suggested P1 exit instead: comparator self-tests green, every scenario reported, 0
+  fail, and the expected files updated with the codes this spec decides.
+- **SP4.2 conflict (not this file).** SP4.2 §4.15 seeds `settlement_tolerance` at 0.00 / 0.00 for a new company; ruling
+  26 ก (2026-12-08) keeps the tolerances as built, 1.00 rounding / 100.00 per document (the mock seeds those). SP4.2's
+  designer owns the fix; route 36 runs whatever SP4.2's initializer seeds.
+- **SP0 lines still unaligned** (charter text, not edited here; listed in ADR-0006 / 0008): §5.8 "12 months from the start
+  month" (ADR-0006), §5.2 item 5 (C-1), §5.9 "one click on any journal entry" (C-2).
+- **SP4.2 back-fill.** `seed-ledger --all-missing` back-fills ledger rows only. The two staging companies the old
+  superuser seed made also need SP4.2's initializer rows (numbering, approval policy, tolerance …) by SP4.2's own
+  back-fill before route 36 replaces the seed (L8 deploy step).
+- **Scheduling constraint from D-L1 ก:** SP4.8 must be live before the pilot company's first ภ.ง.ด.51 due date after its
+  cut-off (D5); until then a ภ.ง.ด.51 payment can only wait as an unmatched bank line (§7).
+
 ## 15. Attempt log
 
 - 2026-10-27 — drafted (opus designer) from SP0, the master plan (approved), SP3 (approved), the SP1c mock at main
@@ -754,6 +1150,11 @@ before `from`, party by id, filter note; GJ source labels: a document's `number 
   dimensions,expense-categories,…}.ts`, `mocks/handlers/**`, `mocks/fixtures/{coa,posting-profiles,expense-categories}.ts`),
   the 00 / 01 / 05 / 09 group plans, briefs, reports and Opus reviews (digested), and troubles-wiki. Docs only;
   nothing built or run.
+- 2026-12-11 — re-synced (opus designer, roadmap P1 task 1) with ADR-0009..0014, HAM-RULINGS-2026-12, DECISIONS.md, the
+  carried items, SP0 as aligned 2026-12-10, `fixtures/golden/` (README, `scenarios.json`, `teas2-expected/`), the SP2
+  plan's ADR table, SP3 (`CompanyService.cs`, `IdempotencyRunner.cs`, `Program.cs` limiter, `AuthHost`), SP4.2 §4.15,
+  `deploy/` and the CI workflow. Changes: the "Re-sync 2026-12-11" table at the top. ADR-0006 / 0007 / 0008 written.
+  Docs only; nothing built or run.
 
 ## Ham rulings 2026-10-27
 
