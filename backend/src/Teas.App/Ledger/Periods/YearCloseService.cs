@@ -35,7 +35,7 @@ public sealed class YearCloseService(TeasDbContext db, PeriodService periods, IL
     IEnumerable<IYearCloseGuard> closeGuards, IEnumerable<IYearReopenGuard> reopenGuards)
 {
     const string SweepRule = "ปิดบัญชีสิ้นปี: ปิดบัญชีรายได้/ค่าใช้จ่ายเข้าบัญชีกำไรขาดทุน";
-    const string PlClasses = "('sales-revenue','other-income','cost-of-sales','selling-admin-expense','other-expense','finance-cost','income-tax')";
+    static readonly string PlClasses = "(" + string.Join(",", LedgerKernel.PlClasses.Select(c => $"'{c}'")) + ")";
 
     static bool TryYear(string s, out int year) => int.TryParse(s, out year) && s.Length == 4 && year >= 1000;
 

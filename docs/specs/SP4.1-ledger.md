@@ -335,9 +335,12 @@ has ledger rows until a company exists):
   not make stays without rows (route 26 answers its empty view; close / reopen of its months 404). It checks these
   bounds on an unlocked read and takes P only to insert. No entry may be dated before the first row (L5 review G1; task L5b, due before the first
   SP4.2 / SP4.8 poster): the kernel refuses every placement there (Strict, Late, AtDate, reversals) with 422
-  `period.closed` naming the first month and the exit (close / reopen a month of first−1 while nothing is closed makes
-  that year), except the opening balance (`SourceKind.Opening`) and its reversal, which carry no revenue / expense line
-  (the kernel refuses one that does: `ledger.invariant`). L5 refuses Strict there once any row is closed; L5b does the rest. Route 26 with no `year` asks for the year of the first open row, else latest+1, else the business year
+  `period.closed` naming the first month and the exit (a close of a first−1 month while nothing is closed makes that
+  year; with no rows at all, route 26 makes the business year), except the opening balance posted `AtDate`
+  (`SourceKind.Opening`, covered by the L-I30 call-site scan) and its `AtOriginalExempt` reversal. An opening balance
+  dated before the first row carries no revenue / expense line (kernel backstop `ledger.invariant`; the SP4.11 wizard
+  refuses it with a user text first); one dated inside the rows may (mid-year start, mock `opening.ts`), and that year's
+  close sweeps it (L5b review B4). L5 refuses Strict there once any row is closed; L5b does the rest. Route 26 with no `year` asks for the year of the first open row, else latest+1, else the business year
   (amended 2026-12-17, L5 review B1: a year skipped by the old rule could never be closed). Posting never creates rows (mock: a month with no row is open and does not enter the close order).
 - **Locks** (advisory, transaction-scoped; key = `hashtextextended(company_id::text || '|' || k, 0)`, `k` = `'Y'||year` or
   the month): the kernel takes `pg_advisory_xact_lock_shared` on the entry's year key, then its month key, before
@@ -1060,12 +1063,13 @@ acceptance tester (L-I19, L-I27, §7 period rows).
 
 ### Task L5b: Nothing dated before the first period row (L5 review G1)
 
-**Label:** DECISION-FREE (Fable 2026-12-17). **Depends on:** L5. **Blast cap:** 4 files. **Tier 2:** Opus review.
+**Label:** DECISION-FREE (Fable 2026-12-17). **Depends on:** L5. **Blast cap:** 8 files (was 4: four existing test files post before their company's first row; their setup moves into the books, assertions unchanged). **Tier 2:** Opus review.
 **Files:** `PeriodGate.cs` / `LedgerKernel.cs`, the period tests. **Rules:** §4.6 "No entry may be dated before the first row".
-- [ ] **Step 1: Failing tests** — Strict / Late / AtDate (CIT-style 5600 line) / a reversal dated before the first row
+- [x] **Step 1: Failing tests** — Strict / Late / AtDate (CIT-style 5600 line) / a reversal dated before the first row
   are refused `period.closed` with the exit, closed rows or not; the opening balance and its reversal pass; an opening
   entry with a revenue / expense line → `ledger.invariant`; a pre-first post ∥ the first close cannot strand a line.
-- [ ] **Steps 2–5**, gates as L3.
+- [x] **Steps 2–5**, gates as L3 (build -warnaserror 0/0; Domain 79; Architecture 27; Integration 681 passed / 1 skipped; OpenAPI unchanged). Nine existing tests changed setup only (their entries moved into the books or written raw; no assertion touched).
+- [x] **Review** (2026-12-16): opus round 1 REJECT (B4: an inside-rows opening balance with P&L refused, the mock allows it), round 2 APPROVE; plus month keys pinned to the invariant culture (a th-TH host made "2569-06" and let a post into a closed month), th-TH test RED first.
 
 ### Task L6: Trial balance, general ledger, general journal, CSV
 

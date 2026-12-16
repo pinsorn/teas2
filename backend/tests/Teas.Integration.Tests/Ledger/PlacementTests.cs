@@ -65,6 +65,7 @@ public sealed class PlacementTests : LedgerTestBase
         await H.CloseMonthAsync("2026-11");
         var posted = H.Run(k => k.Post(Intent("2026-11-20", Placement.AtDate, EntryKind.Original, null, ManualScope.None, new AccountLine("5110", 100, 0, "a"), new AccountLine("4200", 0, 100, "b"))));
         Assert.Equal((D("2026-11-20"), false), (posted.Entry.Date, posted.Entry.Late));
+        await H.ExecAsync("INSERT INTO teas.periods (company_id, month, status) SELECT @c, '2025-' || lpad(m::text, 2, '0'), 'open' FROM generate_series(1, 12) m");   // 2025 has rows (nothing predates the first row)
         await H.CloseYearAsync(2025);
         var e = Refused(() => H.Run(k => k.Post(Intent("2025-06-20", Placement.AtDate, EntryKind.Original, null, ManualScope.None, new AccountLine("5110", 100, 0, "a"), new AccountLine("4200", 0, 100, "b")))));
         Assert.Equal("period.year_closed", e.Code);
@@ -147,6 +148,7 @@ public sealed class PlacementTests : LedgerTestBase
     [Fact]
     public async Task EveryReversalWhenButYearEndRefusesAnOriginalInAClosedYear()
     {
+        await H.ExecAsync("INSERT INTO teas.periods (company_id, month, status) SELECT @c, '2025-' || lpad(m::text, 2, '0'), 'open' FROM generate_series(1, 12) m");   // 2025 has rows (nothing predates the first row)
         var strict = H.Run(k => k.Post(Simple("2025-06-10", Placement.Strict)));
         var atDate = H.Run(k => k.Post(Simple("2025-06-11", Placement.AtDate)));
         var yc = await H.CloseYearAsync(2025);   // the year's own closing entry, source year_close
