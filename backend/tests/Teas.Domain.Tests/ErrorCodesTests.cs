@@ -7,11 +7,22 @@ public class ErrorCodesTests
     // Backend-only codes the frozen frontend table does not list (money.out_of_range is thrown by Money.Of, SP3 P3).
     static readonly Dictionary<string, int> BackendOnly = new() { ["money.out_of_range"] = 422 };
 
-    static string FrozenTs()
+    static string FrozenTs(string file = "platform.ts")
     {
         var d = new DirectoryInfo(AppContext.BaseDirectory);
         while (d != null && !File.Exists(Path.Combine(d.FullName, "global.json"))) d = d.Parent;
-        return File.ReadAllText(Path.Combine(d!.Parent!.FullName, "frontend", "src", "contract", "platform.ts"));
+        return File.ReadAllText(Path.Combine(d!.Parent!.FullName, "frontend", "src", "contract", file));
+    }
+
+    // the frozen block `export const <name> = { 'code': 422, ... } as const` as code -> statuses
+    static Dictionary<string, int[]> FrozenBlock(string ts, string name)
+    {
+        var block = ts[ts.IndexOf("export const " + name, StringComparison.Ordinal)..];
+        block = block[..block.IndexOf("} as const", StringComparison.Ordinal)];
+        var frozen = new Dictionary<string, int[]>();
+        foreach (Match m in Regex.Matches(block, @"'([a-z0-9_.]+)':\s*(\[[^\]]*\]|\d+)"))
+            frozen[m.Groups[1].Value] = Regex.Matches(m.Groups[2].Value, @"\d+").Select(x => int.Parse(x.Value)).ToArray();
+        return frozen;
     }
 
     [Fact]
@@ -29,16 +40,19 @@ public class ErrorCodesTests
     [Fact]
     public void RegistryEqualsTheFrozenFrontendTablePlusTheBackendOnlyCodes()
     {
-        var ts = FrozenTs();
-        var block = ts[ts.IndexOf("export const ERROR_CODES", StringComparison.Ordinal)..];
-        block = block[..block.IndexOf("} as const", StringComparison.Ordinal)];
-        var frozen = new Dictionary<string, int[]>();
-        foreach (Match m in Regex.Matches(block, @"'([a-z0-9_.]+)':\s*(\[[^\]]*\]|\d+)"))
-            frozen[m.Groups[1].Value] = Regex.Matches(m.Groups[2].Value, @"\d+").Select(x => int.Parse(x.Value)).ToArray();
+        var frozen = FrozenBlock(FrozenTs(), "ERROR_CODES");
         Assert.True(frozen.Count > 40, "parsed the frozen table: " + frozen.Count);
 
         var expected = frozen.ToDictionary(kv => kv.Key, kv => kv.Value);
         foreach (var (c, s) in BackendOnly) expected[c] = [s];
+        // SP4.1: the ledger-owned codes are frozen in contract/ledger.ts; the registry holds the ones the backend throws so far (each with the frozen status)
+        var ledger = FrozenBlock(FrozenTs("ledger.ts"), "LEDGER_ERROR_CODES");
+        Assert.True(ledger.Count > 40, "parsed the frozen ledger table: " + ledger.Count);
+        foreach (var code in ErrorCodes.All.Keys.Where(k => !expected.ContainsKey(k)))
+        {
+            Assert.True(ledger.ContainsKey(code), code + " is neither in platform.ts nor in LEDGER_ERROR_CODES");
+            expected[code] = ledger[code];
+        }
         Assert.Equal(expected.Keys.Order(), ErrorCodes.All.Keys.Order());
         foreach (var (code, statuses) in expected)
         {

@@ -101,7 +101,8 @@ static class McpHost
         {
             // arguments that do not bind are the same record.invalid a REST body gets, as a tool error (the JSON-RPC envelope stays intact)
             var t = e as TeasException ?? new TeasException("record.invalid");
-            text = JsonSerializer.Serialize(new { code = t.Code, status = t.Status, title = ErrorCodes.All[t.Code].En, detail = t.Detail }, JsonSerializerOptions.Web);
+            if (t.Status == 500) h.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("Teas.Api.Mcp").LogError(e, "{Code}: {Detail}", t.Code, t.Detail);   // the detail is for the log, never the client
+            text = JsonSerializer.Serialize(new { code = t.Code, status = t.Status, title = ErrorCodes.All[t.Code].En, detail = t.Status == 500 ? null : t.Detail }, JsonSerializerOptions.Web);
             error = true;
         }
         var result = new Dictionary<string, object?> { ["content"] = new[] { new { type = "text", text } }, ["isError"] = error };

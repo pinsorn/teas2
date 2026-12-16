@@ -59,7 +59,7 @@ auto-reversing accrual are JV-document commands in SP4.2 (mock: `reverseJv`, `po
 | L-F2 | troubles-wiki "TypeError … `settles` link's `from` can be a SETTLEMENT RECORD" + "a GL helper that sums only `st.journals` misses settlement journals" | TB, GL, every GL tie | the mock has five journal stores unioned by `companyEntries`; the backend has ONE table pair (`journal_entries`, `journal_lines`) keyed by `source_kind` + `source_id`; every reader reads that table, never a per-module store |
 | L-F3 | troubles-wiki "A report tie-out is red after cancelling a document on the real clock" | any "when did the reversal hit the GL" | there is no computed `withReversal` in the backend: a reversal exists only as a stored entry; readers read `journal_entries.date`, never `cancel.at` |
 | L-F4 | troubles-wiki "An invariant GL(X) = Σ documents goes red after an opening balance" | every document-vs-GL tie (SP4.3+) | the property-test harness (L2) exposes `GlBySource(company, account, excludeSourceKinds)`; a tie subtracts what `source_kind = 'opening'` posted, as the mock's `obGl` / `obCredit` do |
-| L-F5 | `numeric(18,2)` silently ROUNDS `1.005` to `1.01` on insert | kernel | sub-satang never reaches the DB: the kernel takes `Money` (SP3 P1, refuses 3 dp) and the domain test feeds `1.005` → refused before SQL |
+| L-F5 | `numeric(18,2)` silently ROUNDS `1.005` to `1.01` on insert | kernel | sub-satang never reaches the DB: the kernel takes `long` satang (§4.2), so a third decimal cannot exist past `Satang.Parse`, which refuses `1.005` before SQL (amended 2026-12-16, L2 review) |
 | L-F6 | Invariants keyed on literal codes (`1130`, `2110`, `2180`, `1170`) in the mock's `checkInvariants` 4 / 4b / 4c / 4e, while `itemKinds` resolves by role | invariant tests, control-account checks | the backend resolves a control account by ROLE (`ControlAccounts(company)` = the keyless default rule of each item role ∪ accounts with `control_role`), never by code (a company may map AR elsewhere while unused) |
 | L-F7 | `period.year_closed` is thrown with 409 (already closed, `closeYear`) AND 422 (posting into a closed year) in the mock; SP3's registry maps one code → one status | error registry | split: `period.year_already_closed` 409 for `closeYear`; `period.year_closed` stays 422 (contract delta §5.1; mock conforms in L0) |
 | L-F8 | AC2 F1: renaming header 1100 emptied the bank GL list (engine code keyed on a header code) | any account lookup | find accounts by `class` + `sub_class` / role, never by a parent or header code |
@@ -120,12 +120,17 @@ public sealed record PostingIntent(PostingSource Source, EntryKind Kind, Busines
 public sealed record PostedEntry(Guid EntryId, JournalEntryPreview Entry, IReadOnlyDictionary<string,string> AccountBySourceLine);
 
 public interface ILedgerKernel {
-  PostedEntry Post(PostingIntent intent);                    // validates, places, locks, writes, returns the stored entry
-  JournalEntryPreview Preview(PostingIntent intent);         // the SAME pipeline without locks or writes ("ดู JE")
-  PostedEntry Reverse(Guid entryId, ReversalWhen when);      // exact mirror of a stored entry (§4.3)
+  Task<PostedEntry> PostAsync(PostingIntent intent, CancellationToken ct);            // validates, places, locks, writes, returns the stored entry
+  Task<JournalEntryPreview> PreviewAsync(PostingIntent intent, CancellationToken ct); // the SAME pipeline without locks or writes ("ดู JE")
+  Task<PostedEntry> ReverseAsync(Guid entryId, ReversalWhen when, CancellationToken ct); // exact mirror of a stored entry (§4.3)
 }
 public enum ReversalWhen { Today, Original, AtOriginalExempt, YearEnd }   // user cancel | correction | OB | year reopen
 ```
+Async (amended 2026-12-16, L2 review): the kernel, `PostingResolver`, `PeriodGate` and `IPlacementFloor` are async with a `CancellationToken` (SP3 is async
+throughout; sync DB IO would hold a pool thread per query). `PostingIntent` gains `bool Verbatim` (default false, step 3).
+`PreviewAsync` runs resolve, merge, placement AND validation (no locks, no writes) and returns, BESIDE the preview (never inside the contract's `JournalEntryPreview`), per resolved role line the winning rule `{role, level, key, accountCode, accountName, rule}` as resolved in the same call (L4 explains it and may not resolve or re-read rules itself);
+it may throw on an unresolved role (L4 catches it into `missing`). Never bind `PostingIntent` from a request body outside the
+test host: a builder makes it.
 
 Pipeline of `Post` (one transaction — the caller's command transaction; the kernel never opens its own):
 1. **Resolve** every `RoleLine` through `PostingResolver.Resolve(role, ctx ∪ {companyId})` (§4.4). `AccountLine`s are
@@ -135,6 +140,10 @@ Pipeline of `Post` (one transaction — the caller's command transaction; the ke
    another company → 500 `ledger.invariant` (bug, never user input).
 3. **Merge** lines by key `(code, rule, partyId, openItemId, canonical(dimensions))`, summing `debit − credit`; a net 0
    line is dropped; a negative net posts on the credit side (never a negative amount); line order = first appearance.
+   Inputs are SIGNED (amended 2026-12-16, L2 review): a negative debit is a credit and is never refused for its sign (mock `ledgerFor`: a CN line with
+   a negative VAT posts on the opposite side). A `Verbatim` intent (user-entered journals: JV, bank-line journals; mock
+   invariant 15 "journal = lines") skips the merge: lines are stored as entered, in order, a zero line dropped, each with
+   exactly one side > 0 (else `ledger.invariant`; the route validates user input first).
 4. **Place** the date (§4.3), taking the period locks (§4.6).
 5. **Validate** (every check is a named test, §6): Σ debit = Σ credit (`ledger.invariant` 500 — a builder bug); each
    amount ≥ 0, 2 dp, one side only; every account exists in the company, is postable (`ledger.account_invalid` 422);
@@ -169,7 +178,7 @@ Which `SourceKind` the ruling-driven entries use (no new member; the enum is clo
 | Placement | Used by | Rule |
 |---|---|---|
 | `Strict` | issue; a revise that moves the date (SP4.2) | `YearClosed` → 422 `period.year_closed` (exit: reopen the year); month closed → 422 `period.closed` naming the month and `FirstOpenDate` (exit: change the date or reopen). The kernel never checks "future": the document engine does (`doc.future_date`), because the auto-reversal is a future-dated system entry |
-| `Late` | correction entries, every reversal except the OB and year rows below | `YearClosed(date)` → 422 `period.year_closed`; month closed → date := `FirstOpenDate`, `late = true`; then every registered `IPlacementFloor` (SP4.5 bank go-live) may move the date later (sets `late`); then the closed-month shift again (the mock applies shift → floor → shift) |
+| `Late` | correction entries, every reversal except the OB and year rows below | `YearClosed(date)` → 422 `period.year_closed`; month closed → date := `FirstOpenDate`, `late = true`; then every registered `IPlacementFloor` (SP4.5 bank go-live) may move the date later (sets `late`); then the closed-month shift again (the mock applies shift → floor → shift); the second shift moves to the first open month ON OR AFTER the floored date's month, never earlier than the floor (Fable ruling 2026-12-16, L2 acceptance divergence: `FirstOpenDate` alone could pull a floored date back before the floor) |
 | `AtDate` | exactly three callers (architecture test on the call sites): the opening balance (D-10 exemption, SP4.11); the ภ.พ.30 month-end VAT closing entry (ruling 44 ข, SP4.8); the CIT year entry dated Dec 31 (ADR-0013, SP4.8). The last two are decision D-L2 (§14; Ham 2026-12-11, ก: only for entries the system posts itself). The opening balance is the separate, earlier D-10 exemption (SP4.11), not D-L2. No user-posted document, JV or bank line ever gets `AtDate` | the date as asked, in any month state; `YearClosed` → 422 `period.year_closed` ("the D-10 exemption ends at a closed year", AC6); exempt from L-I7 by its stored placement |
 | `YearClose` | the closing entry and its reversal | the year's twelve months are closed by precondition; no month check; exempt from L-I7 |
 
@@ -183,10 +192,16 @@ as a new entry of the same source with `kind = Reversal`, `reverses_entry_id = e
 
 | `when` | Date asked | Then |
 |---|---|---|
-| `Today` (user cancel) | the business date, unless the original's month is closed → `FirstOpenDate`, late | `Late` placement |
+| `Today` (user cancel; `FirstOpenDate` is anchored on the business date, the original's month only triggers it) | the business date, unless the original's month is closed → `FirstOpenDate`, late | `Late` placement |
 | `Original` (correction, plan cancel, system cancel) | the original entry's date | `Late` placement |
 | `AtOriginalExempt` (OB revise / cancel) | the original's date | `AtDate` placement |
 | `YearEnd` (year reopen) | Dec 31 of the year | `YearClose` placement |
+
+The kernel verifies every exemption itself; a caller cannot claim one (amended 2026-12-16, L2 review), else 500 `ledger.invariant`:
+`Placement.YearClose` only with `SourceKind.YearClose` and a Dec 31 date; `ReversalWhen.YearEnd` only on an original whose
+`source_kind` is `year_close`; `AtOriginalExempt` only on an original whose placement is `at_date`; `Today` / `Original` never on
+a `year_close` original; `Post` never takes `Kind = Reversal` (only `Reverse` writes one, with `reverses_entry_id`). The
+allow-listed-caller architecture scan (L-I30) covers `AtDate`, `AtOriginalExempt`, `YearEnd` and `Placement.YearClose`.
 
 Every `when` except `YearEnd` first refuses an original dated in a closed year (422 `period.year_closed`, AC6 F4 — one
 guard on every reversal path: settlement, transfer, fee, undispose, reissue). A second reversal of the same entry →
@@ -237,8 +252,8 @@ guard on every reversal path: settlement, transfer, fee, undispose, reissue). A 
 
 | Role | Default account (template) | `ROLE_FIT` | Control role | Posted by | Why |
 |---|---|---|---|---|---|
-| `PrepaidCit` | 1181 ภาษีเงินได้นิติบุคคลจ่ายล่วงหน้า (sub-class `tax-asset`, under 1100, `control_role = PrepaidCit`) | CA (current asset), sub-class `tax-asset` only | yes | SP4.8: ภ.ง.ด.51 payment (Dr); CIT year entry (Cr) | ADR-0013 d1–d2 |
-| `CitPayable` | 2155 ภาษีเงินได้นิติบุคคลค้างจ่าย (sub-class `tax-liability`, under 2100, `control_role = CitPayable`) | CL (current liability), sub-class `tax-liability` only | yes | SP4.8: CIT year entry (Cr); ภ.ง.ด.50 payment (Dr) | ADR-0013 d2–d3 |
+| `PrepaidCit` | 1181 ภาษีเงินได้นิติบุคคลจ่ายล่วงหน้า (sub-class `tax-asset`, under 1100, `control_role = PrepaidCit`) | sub-class `tax-asset` only (fit by sub-class, as the mock's ROLE_FIT) (amended 2026-12-16, L2 review) | yes | SP4.8: ภ.ง.ด.51 payment (Dr); CIT year entry (Cr) | ADR-0013 d1–d2 |
+| `CitPayable` | 2155 ภาษีเงินได้นิติบุคคลค้างจ่าย (sub-class `tax-liability`, under 2100, `control_role = CitPayable`) | sub-class `tax-liability` only (fit by sub-class, as the mock's ROLE_FIT) (amended 2026-12-16, L2 review) | yes | SP4.8: CIT year entry (Cr); ภ.ง.ด.50 payment (Dr) | ADR-0013 d2–d3 |
 | `CitExpense` | 5600 ภาษีเงินได้นิติบุคคล (exists; class `income-tax`, sub-class `expense` and no `control_role`, both unchanged — an account `control_role` would refuse today's approved JV on 5600 through the mock resolver, `posting.ts:72`) | EXP | yes (`CONTROL_ROLES` membership: default level only, the rule frozen once 5600 holds postings) | SP4.8: CIT year entry (Dr) | ADR-0013 "booked once"; the JV refusal is SP4.8's `ControlExit` line (§4.4) |
 | `VatPaymentRounding` | 4200 รายได้อื่น (exists) | REV (sales revenue or other income) | no | SP4.8: ภ.พ.30 payment, Cr `exact − paid` ∈ [0.00, 1.00) | ADR-0014 d2; the mock's `RoundingDifference` resolves to expense 5210, so it is not this role |
 | `BonusExpense` | 5420 โบนัส (sub-class `payroll-expense`, under 5000; statutory mapping = 5400's: `pl-administrative-expenses`, `p50-sga-employee`) | EXP | no | SP4.7: a pay run's bonus lines | golden S-25 / S-25b assert `BonusExpense` Dr 90,000.00 apart from 5400 |
@@ -302,7 +317,7 @@ has ledger rows until a company exists):
 - **Locks** (advisory, transaction-scoped; key = `hashtextextended(company_id::text || '|' || k, 0)`, `k` = `'Y'||year` or
   the month): the kernel takes `pg_advisory_xact_lock_shared` on the entry's year key, then its month key, before
   reading the period state; month close / reopen take the year key SHARED then the month key EXCLUSIVE; year close /
-  reopen take the year key EXCLUSIVE. Always year → month (no lock cycle). A PG deadlock (`40P01`) maps to 409
+  reopen take the year key EXCLUSIVE. Always year → month (no lock cycle). The kernel asserts its transaction is READ COMMITTED (or unspecified): the barrier depends on it (amended 2026-12-16, L2 review). A PG deadlock (`40P01`) maps to 409
   `record.version_conflict` (retry).
 - **Close a month**: 404 `period.not_found` (malformed month or no row); 409 `period.already_closed`; 422 `period.order`
   if an earlier row is open (closed months are a prefix of the rows); checklist (§4.7) computed AFTER the lock:
@@ -674,7 +689,7 @@ Ledger-owned (SP4.1 builds them as property tests over the kernel; later modules
 | L-I22 | A line naming a party carries `party_id` of a party of the same company (#22) | `PartyLineTests` (L2) |
 | L-I23 | A line on an item control account (by role, L-F6) carries `party_id` and `open_item_id` (#23 shape); the fit of the item's type is the owner module's test | `OpenItemTagTests` (L2) |
 | L-I25 | A dimension tag on a stored line names a type AND a value of that company, active or not (#25); account rules are NOT judged on stored lines | `DimensionTagTests` (L4) |
-| L-I26 | `AccountBySourceLine` returned by `Post` equals the account the stored line of that source line carries (one resolution) | `PostedAccountTests` (L2; SP4.4 adds "issued purchase line has `postedAccount`") |
+| L-I26 | every stored `source_line_id` s has `AccountBySourceLine[s]` = the account of its stored line (one resolution); a merge keeps the first line's `source_line_id` (mock parity) (amended 2026-12-16, L2 review) | `PostedAccountTests` (L2; SP4.4 adds "issued purchase line has `postedAccount`") |
 | L-I19 | Year close (#19): one live per company-year; dated Dec 31; its twelve months closed; per-account line = −(that account's year balance from the other entries); nothing else swept; 3200 line = Σ revenue − Σ expense = stored `net`; afterwards every revenue / expense account and 3300 is 0 for the year; a reopened one has exactly its mirror on Dec 31 | `YearCloseInvariantTests` with single-fault tampers (L5) |
 | L-I27 | Closed months are a prefix of the company's period rows; `acknowledged` equals the warnings at close | `PeriodOrderTests` (L5) |
 | L-I28 | TB: Σ debit column = Σ credit column computed separately, diff never forced (tie-out shows a corruption); GL closing (unfiltered) = TB of the account | `TbGlTieTests` (L6) |
@@ -931,7 +946,7 @@ absolute-number assertions" is the same shape).
 ### Task L2: Posting kernel, resolver, placement, period locks
 
 **Label:** DECISION-FREE.
-**Depends on:** L1. **Blast cap:** 18 files. **Tier 2:** Opus review (money) + blind acceptance tester (§6 L-I1 / I3 / I7 /
+**Depends on:** L1. **Blast cap:** 28 files (was 27: review round 2 adds `McpHost.cs`; was 18: review round 1 adds `ProblemHandling`, the six blind acceptance-test files and the async conversion's callers). **Tier 2:** Opus review (money) + blind acceptance tester (§6 L-I1 / I3 / I7 /
 I8 / I22 / I23 / I26 / I30 from this spec only).
 **Files:** `Teas.Domain/Ledger/**` (roles, fit, control exit, merge, mirror, rule label), `Teas.App/Ledger/LedgerKernel.cs`,
 `PostingResolver.cs`, `PeriodGate.cs` (locks + placement), `LedgerProperties.cs` (test harness), a test-only
@@ -940,7 +955,7 @@ I8 / I22 / I23 / I26 / I30 from this spec only).
 `LedgerKernel` inserts into `journal_*`, and `Placement.AtDate` appears only in the allow-listed caller namespaces of §4.3
 (in SP4.1: the kernel itself and the test endpoint; SP4.8 / SP4.11 add theirs to the list); the kernel stores
 `placement` on every entry.
-- [ ] **Step 1: Failing tests** — merge / drop-zero / opposite-side / order (mock `ledgerFor` vectors: a CN line with
+- [x] **Step 1: Failing tests** (RED by mutation, plus the blind acceptance tests written from this spec; §15) — merge / drop-zero / opposite-side / order (mock `ledgerFor` vectors: a CN line with
   negative VAT posts credit-side); resolver precedence over all five levels + default keys (SV-02 item rule beats the
   default, ST2c r4); `posting.unresolved`, `posting.invalid_rule`, kernel `posting.class_mismatch`; `ManualScope.Jv` on
   1130, 2160, 3300, 3900, 1121, 1210, 1181, 2155 → `ledger.control_account` with the owner text; an `AtDate`
@@ -949,7 +964,7 @@ I8 / I22 / I23 / I26 / I30 from this spec only).
   floor → shift); reversal modes; closed-year refusal on every `ReversalWhen` except `YearEnd`; barrier race: close of
   month M ∥ post into M → either the post fails `period.closed` or it commits before `closed_at` (L-I7) — 50 runs;
   `AccountBySourceLine` = stored line account.
-- [ ] **Steps 2–5**, gates: build, unit, architecture, integration. **Step 6:** `feat(ledger): posting kernel, resolver and period gate`.
+- [x] **Steps 2–5** (2026-12-16: build -warnaserror clean, Domain 79, architecture 27, integration full 520 + 1 skipped (pre-existing), races 2 × 50 with 0 L-I7 violations; opus review round 1 REJECT, round 2 APPROVE + should-fixes applied), gates: build, unit, architecture, integration. **Step 6:** `feat(ledger): posting kernel, resolver and period gate`.
 
 ### Task L3: Chart of accounts routes and account claims
 
@@ -1019,6 +1034,9 @@ before `from`, party by id, filter note; GJ source labels: a document's `number 
 - [ ] **Steps 2–5**, gates as L3. **Step 6:** `feat(ledger): trial balance, general ledger and general journal`.
 
 ### Task L7: Live switch, e2e, SP4.1 gate
+
+(L2 review note: `ledger.control_account` carries the owner text in the problem's `detail`; `period-close/page.tsx` and
+`settlements/[id]/page.tsx` show only the title today — L7 renders `detail`.)
 
 **Label:** NEEDS D9. **Depends on:** L0 step 6, L6, L8.
 

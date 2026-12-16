@@ -171,6 +171,56 @@ public class ArchitectureTests
         Assert.Equal(["e.f_g"], UnregisteredCodes("const string Missing = \"e.f_g\"; const string Path = \"/internal/v1\"; const string Ok = \"record.not_found\";", registry));
     }
 
+    // SP4.1 4.2 / L2: three choke points of the ledger. Each scan takes (relative path, text) pairs so a planted violation proves the scanner bites.
+    static readonly Regex ResolverCall = new(@"\.ResolveAsync\s*\(");
+    static readonly Regex ResolverType = new(@"\bPostingResolver\b");
+    static readonly Regex JournalInsert = new(@"INSERT\s+INTO\s+(teas\.)?journal_", RegexOptions.IgnoreCase);
+    static readonly Regex AtDateName = new(@"\b(AtDate|AtOriginalExempt|YearEnd)\b|\bPlacement\s*\.\s*YearClose\b");
+
+    static List<string> ResolverBreaches(IEnumerable<(string Path, string Text)> files) => files
+        .Where(f => ResolverCall.IsMatch(f.Text) && ResolverType.IsMatch(f.Text) && !f.Path.EndsWith("/Ledger/LedgerKernel.cs")                                                   // only the kernel calls Resolve
+                 || ResolverType.IsMatch(f.Text) && !new[] { "/Ledger/LedgerKernel.cs", "/Ledger/PostingResolver.cs", "/TeasDbContext.cs" }.Any(a => f.Path.EndsWith(a)))
+        .Select(f => f.Path).ToList();
+
+    static List<string> JournalInsertBreaches(IEnumerable<(string Path, string Text)> files) => files
+        .Where(f => JournalInsert.IsMatch(f.Text) && !f.Path.EndsWith("/Ledger/LedgerKernel.cs")).Select(f => f.Path).ToList();   // only the kernel inserts into journal_*
+
+    static List<string> AtDateBreaches(IEnumerable<(string Path, string Text)> files) => files
+        .Where(f => AtDateName.IsMatch(f.Text) && !f.Path.Contains("/Teas.Domain/Ledger/")
+                 && !new[] { "/Ledger/LedgerKernel.cs", "/Ledger/PeriodGate.cs" }.Any(a => f.Path.EndsWith(a)))                                 // the exemption names (AtDate, AtOriginalExempt, YearEnd, Placement.YearClose): the kernel, the gate and the domain types only
+        .Select(f => f.Path).ToList();
+
+    static List<(string Path, string Text)> SrcFiles()
+    {
+        var sep = Path.DirectorySeparatorChar;
+        return Directory.EnumerateFiles(Path.Combine(Backend, "src"), "*.cs", SearchOption.AllDirectories)
+            .Where(f => !f.Contains($"{sep}obj{sep}") && !f.Contains($"{sep}bin{sep}"))
+            .Select(f => (f.Replace('\\', '/'), File.ReadAllText(f))).ToList();
+    }
+
+    [Fact]
+    public void OnlyTheKernelResolvesRolesAndInsertsJournalRowsAndAtDateStaysInTheAllowList()
+    {
+        var files = SrcFiles();
+        Assert.Contains(files, f => f.Path.EndsWith("/Ledger/LedgerKernel.cs"));   // the scan really sees the kernel
+        Assert.Empty(ResolverBreaches(files));
+        Assert.Empty(JournalInsertBreaches(files));
+        Assert.Empty(AtDateBreaches(files));
+    }
+
+    [Fact]
+    public void TheLedgerChokePointScannersFlagAPlantedViolation()
+    {
+        (string, string) K(string p, string t) => (p, t);
+        Assert.Equal(["/src/Teas.App/Docs/Issue.cs"], ResolverBreaches([K("/src/Teas.App/Ledger/LedgerKernel.cs", "resolver.ResolveAsync(c, r, x, ct)"), K("/src/Teas.App/Docs/Issue.cs", "PostingResolver r; r.ResolveAsync(c, r, x, ct)")]));
+        Assert.Equal(["/src/Teas.App/Docs/Issue.cs"], ResolverBreaches([K("/src/Teas.App/Docs/Issue.cs", "new PostingResolver(db)")]));
+        Assert.Equal(["/src/Teas.App/Docs/Issue.cs", "/src/Teas.App/Docs/Raw.cs"], JournalInsertBreaches([K("/src/Teas.App/Ledger/LedgerKernel.cs", "INSERT INTO teas.journal_lines"),
+            K("/src/Teas.App/Docs/Issue.cs", "\"insert  into\n journal_entries (a)\""), K("/src/Teas.App/Docs/Raw.cs", "INSERT INTO teas.journal_lines")]));
+        Assert.Equal(["/src/Teas.App/Docs/Issue.cs"], AtDateBreaches([K("/src/Teas.Domain/Ledger/LedgerTypes.cs", "AtDate"), K("/src/Teas.App/Ledger/PeriodGate.cs", "Placement.AtDate"), K("/src/Teas.App/Docs/Issue.cs", "Placement.AtDate")]));
+        Assert.Equal(["/src/Teas.App/Docs/A.cs", "/src/Teas.App/Docs/B.cs", "/src/Teas.App/Docs/C.cs"], AtDateBreaches([K("/src/Teas.App/Docs/A.cs", "ReversalWhen.AtOriginalExempt"), K("/src/Teas.App/Docs/B.cs", "ReversalWhen.YearEnd"), K("/src/Teas.App/Docs/C.cs", "Placement.YearClose")]));
+        Assert.Empty(AtDateBreaches([K("/src/Teas.App/Docs/Issue.cs", "var atDate = 1; AtDates")]));   // whole-word match only
+    }
+
     // SP3 4.6 / P5: every contract route is registered through RouteBuilder.MapRoute, which carries its RouteSpec (public / session / a permission),
     // and the route guards are wired into the pipeline. A raw Map* call is an undeclared route unless it is one of the probes outside the contract.
     // This scan is a LINT (it does not chase every Map overload). The guarantee is the runtime rule in RouteAuthorization: an endpoint without a

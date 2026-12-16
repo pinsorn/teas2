@@ -177,3 +177,10 @@
 | 2026-12-16 | Review SP4.1 L1 schema, RLS, append-only journal, template catalog, company initializer | opus-reviewer | schema / RLS / runtime security; money invariant (balance trigger scope) |
 | 2026-12-16 | SP4.1 L1 review round 1 fixes (balance guard: line_count + journal_lines constraint trigger + scope fail-closed; seed year TZ; DI test; year_closes partial reopen; CHECKs) | sonnet-implementer (warm) | opus REJECT on money invariant; Fable amended §4.9 design, worker types it |
 | 2026-12-16 | Re-review SP4.1 L1 round 2 (balance guard probes A-F, round-1 findings) | opus-reviewer (warm) | money invariant re-verify |
+| 2026-12-16 | SP4.1 L2 posting kernel, resolver, placement, period locks | sonnet-implementer | money footgun; spec airtight (opus-designed §4.2–4.6 + amended §4.9); opus review + blind acceptance tester follow |
+| 2026-12-16 | SP4.1 L2 blind acceptance tests (L-I1/I3/I7/I8/I22/I23/I26/I30, spec only) | acceptance-tester | spec §13 L2 Tier 2 requires it; breaks author-tests-own-code bias |
+| 2026-12-16 | SP4.1 L2 acceptance tests: adapt to real signatures, split <600 lines, run vs implementation | acceptance-tester (warm) | blind tests now run; divergences adjudicated by Fable |
+| 2026-12-16 | Review SP4.1 L2 posting kernel (money, placement, resolver, control exits, Today reversal adjudication, sync IO) | opus-reviewer | money Tier-2 (spec §13 L2) |
+| 2026-12-16 | SP4.1 L2 review round 1 fixes (exemption guards B1, signed inputs, floor rule, 40P01, RC assert, Verbatim, async kernel, Preview winners, tests) | sonnet-implementer (warm) | opus REJECT (B1 money exemption trust) + 2 acceptance divergences; Fable amended §4.2/4.3/4.6 |
+| 2026-12-16 | Re-review SP4.1 L2 round 2 (B1 guards, async, N3, spec match) | opus-reviewer (warm) | money re-verify |
+| 2026-12-16 | SP4.1 L2 round 2 should-fixes (L-I26 AccountLine map, Preview validates, RuleWinner fields beside preview, MCP 5xx detail, nits) | sonnet-implementer (warm) | opus round 2 APPROVE with should-fix; Fable reviews the small diff personally |
