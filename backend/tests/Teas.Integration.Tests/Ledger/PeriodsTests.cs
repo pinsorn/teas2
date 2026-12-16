@@ -57,7 +57,7 @@ static class L5
                 await cmd.ExecuteNonQueryAsync();
             }
             await Run("INSERT INTO teas.journal_entries (company_id, id, source_kind, source_id, seq, kind, date, posted_at, placement, line_count) VALUES (@c, @i, 'test', @s, 1, 'original', @d, now(), @p, 2)",
-                ("i", id), ("s", Guid.NewGuid()), ("d", DateOnly.Parse(date)), ("p", placement));
+                ("i", id), ("s", Guid.NewGuid()), ("d", DateOnly.Parse(date, System.Globalization.CultureInfo.InvariantCulture)), ("p", placement));
             foreach (var (no, code, d, c) in new[] { (1, dr, satang / 100m, 0m), (2, cr, 0m, satang / 100m) })
                 await Run("INSERT INTO teas.journal_lines (company_id, entry_id, line_no, account_id, account_code, account_name, debit, credit, rule) SELECT @c, @i, @n, id, code, name_th, @dr, @cr, 'raw' FROM teas.accounts WHERE company_id = @c AND code = @k",
                     ("i", id), ("n", no), ("dr", d), ("cr", c), ("k", code));
@@ -526,22 +526,7 @@ public sealed class PeriodOrderTests(AuthFixture fx) : IClassFixture<AuthFixture
         Assert.Equal("ledger.invariant", e2.Code);
     }
 
-    [Fact]
-    public async Task AThaiHostCultureDoesNotTurnTheMonthKeyIntoABuddhistYearSoAClosedMonthStaysClosed()
-    {
-        var c = await L4.NewAsync(H);
-        await L5.CloseMonthsAsync(H, c.Accountant, 2026, 6);   // 2026-01 .. 2026-06
-        var (cur, ui) = (System.Globalization.CultureInfo.CurrentCulture, System.Globalization.CultureInfo.CurrentUICulture);
-        try
-        {
-            var th = new System.Globalization.CultureInfo("th-TH");
-            System.Globalization.CultureInfo.CurrentCulture = th; System.Globalization.CultureInfo.CurrentUICulture = th;
-            Assert.Equal("2569-06", new DateOnly(2026, 6, 15).ToString("yyyy-MM"));   // the premise: this host culture really formats a Buddhist year
-            var e = await Assert.ThrowsAsync<Teas.Domain.TeasException>(() => KernelPostAsync(c, Teas.Domain.Ledger.SourceKind.Test, "2026-06-15", Teas.Domain.Ledger.Placement.Strict, Pair));
-            Assert.Equal("period.closed", e.Code);
-        }
-        finally { System.Globalization.CultureInfo.CurrentCulture = cur; System.Globalization.CultureInfo.CurrentUICulture = ui; }
-    }
+    // the th-TH host-culture test (L5b) lives in ThaiHostCultureTests (ReportsTests.cs): it sets the process-wide culture, so it runs alone
 
     [Fact]
     public async Task OnlyTheOpeningAtDateAndItsAtOriginalExemptReversalPredateTheFirstRow()   // L5b review S7

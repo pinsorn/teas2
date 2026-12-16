@@ -107,7 +107,7 @@ public sealed class LedgerHost : IAsyncDisposable
 
     // ---- intents
 
-    public static BusinessDate D(string iso) => new(DateOnly.ParseExact(iso, "yyyy-MM-dd"));
+    public static BusinessDate D(string iso) => new(DateOnly.ParseExact(iso, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture));
     public static readonly ResolveContext NoCtx = new();
 
     public static PostingIntent Intent(string date, Placement placement, EntryKind kind = EntryKind.Original, Guid? source = null, ManualScope manual = ManualScope.None, params IntentLine[] lines) =>

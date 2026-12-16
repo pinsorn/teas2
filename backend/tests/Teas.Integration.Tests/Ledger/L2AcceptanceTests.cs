@@ -149,7 +149,7 @@ public sealed partial class L2AcceptanceTests : IAsyncLifetime
     static PostingSource Src(Guid? id = null) => new(SourceKind.Test, id ?? Guid.NewGuid());
 
     static PostingIntent Intent(PostingSource s, string date, Placement p, IEnumerable<IntentLine> lines, ManualScope m = ManualScope.None, EntryKind kind = EntryKind.Original, int? revision = null) =>
-        new(s, kind, new BusinessDate(DateOnly.Parse(date)), p, revision, m, lines.ToList());
+        new(s, kind, new BusinessDate(DateOnly.Parse(date, System.Globalization.CultureInfo.InvariantCulture)), p, revision, m, lines.ToList());
 
     static AccountLine A(string code, long dr, long cr, string rule = "test", Guid? party = null, Guid? oi = null, Dictionary<string, string>? dims = null, string? sl = null) =>
         new(code, dr, cr, rule, party, oi, dims, sl, null);
