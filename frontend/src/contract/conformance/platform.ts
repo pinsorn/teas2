@@ -2,7 +2,7 @@
 // A mismatch is a `tsc` error in `pnpm typecheck`. One line per route is added by the task that makes the route live, e.g.
 //   type _me = Assert<Same<Me, Gen.paths['/me']['get']['responses'][200]['content']['application/json']>>;
 // (routes.test.ts fails a documented route that has no line here). Not frozen: this file only reads the frozen ones.
-import type { AccountBody, AccountRow, ChecklistItem, ClosePeriodBody, PeriodMonth, PeriodsView, ReasonBody, AccountRuleRow, JournalLinePreview, DimensionTypeBody, DimensionTypeRow, DimensionValueBody, DimensionValueRow, DimensionsView, ExpenseCategoriesView, ExpenseCategoryBody, ExpenseCategoryItem, PostableAccount, PostingPreviewRequest, PostingPreviewResult, PostingRuleBody, PostingRuleRow, PostingRulesView, RecordActiveBody, UpdateAccountBody, UpdateDimensionTypeBody, UpdateDimensionValueBody, UpdateExpenseCategoryBody, UpdatePostingRuleBody } from '../ledger';
+import type { ReportModel, ReportRow, TieOut, AccountBody, AccountRow, ChecklistItem, ClosePeriodBody, PeriodMonth, PeriodsView, ReasonBody, AccountRuleRow, JournalLinePreview, DimensionTypeBody, DimensionTypeRow, DimensionValueBody, DimensionValueRow, DimensionsView, ExpenseCategoriesView, ExpenseCategoryBody, ExpenseCategoryItem, PostableAccount, PostingPreviewRequest, PostingPreviewResult, PostingRuleBody, PostingRuleRow, PostingRulesView, RecordActiveBody, UpdateAccountBody, UpdateDimensionTypeBody, UpdateDimensionValueBody, UpdateExpenseCategoryBody, UpdatePostingRuleBody } from '../ledger';
 import type { ApiKeyBody, ApiKeyCreated, ApiKeyRow, ApiKeysView, ApiProblem, CompanyContactBody, CompanyFiscalBody, CompanyIdentityBody, CompanyImagesBody, CompanyNotesBody, CompanyPayrollBody, CompanySettings, InviteBody, LinkInfo,
   LoginResult, Me, Page, ProfileView, RoleBody, RoleRow, SessionRow, SessionState, SetPasswordBody, UpdateMemberBody, UpdateRoleBody, UserRow, WhoAmI } from '../platform';
 import type { DocType } from '@/domain/types';
@@ -165,3 +165,15 @@ type RuleW = Record<string, string>;
 export type _accountRules = Assert<Same<{ items: (Omit<AccountRuleRow, 'rules'> & { rules: RuleW })[] }, Res<Gen.paths['/settings/dimensions/account-rules']['get']>>>;
 export type _accountRulesPut = Assert<Same<Omit<AccountRuleRow, 'rules'> & { rules: RuleW }, Res<Gen.paths['/settings/dimensions/account-rules/{code}']['put']>>>;
 export type _accountRulesReq = Assert<Same<{ rules: RuleW | null; version: number }, Req<Gen.paths['/settings/dimensions/account-rules/{code}']['put']>>>;
+
+// ---- SP4.1 L6: routes 32-35 (reports). The wire type is DERIVED from the frozen contract (every literal widened to its base type: OpenAPI has no literal unions for kind / align / level), so a contract change shows here;
+// only what is not on the wire yet is dropped: a row's `chips` and a tie-out's `reconciling` belong to later reports. The three CSV routes answer text/csv (a string).
+type Csv<O> = O extends { responses: { 200: { content: { 'text/csv': infer R } } } } ? R : never;
+type Wide<T> = T extends string ? string : T extends number ? number : T extends readonly (infer U)[] ? Wide<U>[] : T extends object ? { [K in keyof T]: Wide<T[K]> } : T;
+type ReportModelW = Wide<Omit<ReportModel, 'rows' | 'tieOuts'> & { rows: Omit<ReportRow, 'chips'>[]; tieOuts?: Omit<TieOut, 'reconciling'>[] }>;
+export type _trialBalance = Assert<Same<ReportModelW, Res<Gen.paths['/reports/trial-balance']['get']>>>;
+export type _generalLedger = Assert<Same<ReportModelW, Res<Gen.paths['/reports/general-ledger']['get']>>>;
+export type _generalJournal = Assert<Same<ReportModelW, Res<Gen.paths['/reports/general-journal']['get']>>>;
+export type _trialBalanceCsv = Assert<Same<string, Csv<Gen.paths['/reports/trial-balance/export']['get']>>>;
+export type _generalLedgerCsv = Assert<Same<string, Csv<Gen.paths['/reports/general-ledger/export']['get']>>>;
+export type _generalJournalCsv = Assert<Same<string, Csv<Gen.paths['/reports/general-journal/export']['get']>>>;

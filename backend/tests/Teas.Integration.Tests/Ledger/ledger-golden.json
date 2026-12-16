@@ -1,0 +1,5005 @@
+{
+ "divergences": {
+  "labelSuffixes": [
+   {
+    "mock": " · สมุดรายวันทั่วไป",
+    "ours": " · เอกสาร",
+    "why": "a document title needs the document table (SP4.2)"
+   },
+   {
+    "mock": " · ใบแจ้งหนี้",
+    "ours": " · เอกสาร",
+    "why": "a document title needs the document table (SP4.2)"
+   },
+   {
+    "mock": " · ยอดยกมา",
+    "ours": " · เอกสาร",
+    "why": "an opening is a document of the SP4.2 table"
+   },
+   {
+    "mock": " · รายการเดินบัญชี",
+    "ours": " · เอกสาร",
+    "why": "a bank journal label needs the bank tables"
+   },
+   {
+    "mock": " · หักกลบ/ปรับปรุงการชำระ",
+    "ours": " · เอกสาร",
+    "why": "a settlement text needs the settlement table"
+   }
+  ],
+  "ignoreKeys": {
+   "kinds": [
+    "general-ledger",
+    "general-journal"
+   ],
+   "keys": [
+    "href",
+    "links"
+   ],
+   "why": "a source href needs the source directory (SP4.2 / SP4.5 / SP4.8)"
+  },
+  "emptyCases": {
+   "gj source document type": "JV filter: SP4.2",
+   "gj source non-JV document type": "IV filter: SP4.2"
+  }
+ },
+ "parties": [
+  {
+   "id": "00000000-0000-0000-0000-000000000101",
+   "kind": "vendor",
+   "code": "V-001",
+   "name": "ผู้ขาย ก"
+  },
+  {
+   "id": "00000000-0000-0000-0000-000000000102",
+   "kind": "customer",
+   "code": "C-001",
+   "name": "ลูกค้า ข"
+  }
+ ],
+ "entries": [
+  {
+   "source": {
+    "kind": "Document",
+    "id": "00000000-0000-0000-0000-000000000001"
+   },
+   "kind": "original",
+   "date": "2026-01-10",
+   "placement": "Strict",
+   "lines": [
+    {
+     "accountCode": "1130",
+     "debit": "10700.00",
+     "credit": "0.00",
+     "rule": "ขาย: AR → 1130",
+     "partyId": "00000000-0000-0000-0000-000000000102",
+     "openItemId": "00000000-0000-0000-0000-000000000901"
+    },
+    {
+     "accountCode": "4100",
+     "debit": "0.00",
+     "credit": "10000.00",
+     "rule": "ขาย: Revenue → 4100",
+     "dimensions": {
+      "project": "P-A"
+     }
+    },
+    {
+     "accountCode": "2151",
+     "debit": "0.00",
+     "credit": "700.00",
+     "rule": "ขาย: OutputVat → 2151"
+    }
+   ]
+  },
+  {
+   "source": {
+    "kind": "BankJournal",
+    "id": "00000000-0000-0000-0000-000000000011"
+   },
+   "kind": "original",
+   "date": "2026-01-25",
+   "placement": "Strict",
+   "lines": [
+    {
+     "accountCode": "1121",
+     "debit": "10700.00",
+     "credit": "0.00",
+     "rule": "รับชำระ: Cash → 1121"
+    },
+    {
+     "accountCode": "1130",
+     "debit": "0.00",
+     "credit": "10700.00",
+     "rule": "รับชำระ: AR → 1130",
+     "partyId": "00000000-0000-0000-0000-000000000102",
+     "openItemId": "00000000-0000-0000-0000-000000000901"
+    }
+   ]
+  },
+  {
+   "source": {
+    "kind": "Document",
+    "id": "00000000-0000-0000-0000-000000000002"
+   },
+   "kind": "original",
+   "date": "2026-02-14",
+   "placement": "Strict",
+   "lines": [
+    {
+     "accountCode": "5110",
+     "debit": "5000.00",
+     "credit": "0.00",
+     "rule": "ซื้อ: Expense → 5110",
+     "partyId": "00000000-0000-0000-0000-000000000101",
+     "dimensions": {
+      "project": "P-A",
+      "department": "D-01"
+     }
+    },
+    {
+     "accountCode": "1170",
+     "debit": "350.00",
+     "credit": "0.00",
+     "rule": "ซื้อ: InputVat → 1170"
+    },
+    {
+     "accountCode": "1110",
+     "debit": "0.00",
+     "credit": "5350.00",
+     "rule": "ซื้อ: Cash → 1110"
+    }
+   ]
+  },
+  {
+   "source": {
+    "kind": "Document",
+    "id": "00000000-0000-0000-0000-000000000002"
+   },
+   "kind": "reversal",
+   "date": "2026-02-14",
+   "placement": "Late",
+   "reverses": 2,
+   "lines": [
+    {
+     "accountCode": "5110",
+     "debit": "0.00",
+     "credit": "5000.00",
+     "rule": "ซื้อ: Expense → 5110 (กลับรายการ)",
+     "partyId": "00000000-0000-0000-0000-000000000101",
+     "dimensions": {
+      "project": "P-A",
+      "department": "D-01"
+     }
+    },
+    {
+     "accountCode": "1170",
+     "debit": "0.00",
+     "credit": "350.00",
+     "rule": "ซื้อ: InputVat → 1170 (กลับรายการ)"
+    },
+    {
+     "accountCode": "1110",
+     "debit": "5350.00",
+     "credit": "0.00",
+     "rule": "ซื้อ: Cash → 1110 (กลับรายการ)"
+    }
+   ]
+  },
+  {
+   "source": {
+    "kind": "Document",
+    "id": "00000000-0000-0000-0000-000000000003"
+   },
+   "kind": "original",
+   "date": "2026-03-05",
+   "placement": "Strict",
+   "lines": [
+    {
+     "accountCode": "5120",
+     "debit": "2000.00",
+     "credit": "0.00",
+     "rule": "ซื้อ: Expense → 5120",
+     "partyId": "00000000-0000-0000-0000-000000000101",
+     "dimensions": {
+      "project": "P-B"
+     }
+    },
+    {
+     "accountCode": "1110",
+     "debit": "0.00",
+     "credit": "2000.00",
+     "rule": "ซื้อ: Cash → 1110"
+    }
+   ]
+  },
+  {
+   "source": {
+    "kind": "Document",
+    "id": "00000000-0000-0000-0000-000000000003"
+   },
+   "kind": "correction",
+   "date": "2026-03-05",
+   "placement": "Late",
+   "revision": 1,
+   "lines": [
+    {
+     "accountCode": "5120",
+     "debit": "2500.00",
+     "credit": "0.00",
+     "rule": "ซื้อ: Expense → 5120",
+     "partyId": "00000000-0000-0000-0000-000000000101",
+     "dimensions": {
+      "project": "P-B"
+     }
+    },
+    {
+     "accountCode": "1110",
+     "debit": "0.00",
+     "credit": "2500.00",
+     "rule": "ซื้อ: Cash → 1110"
+    }
+   ]
+  },
+  {
+   "source": {
+    "kind": "Settlement",
+    "id": "abcdef01-0000-0000-0000-00000000ab21"
+   },
+   "kind": "original",
+   "date": "2026-04-02",
+   "placement": "Strict",
+   "lines": [
+    {
+     "accountCode": "5200",
+     "debit": "100.00",
+     "credit": "0.00",
+     "rule": "ค่าธรรมเนียม: BankFee → 5200"
+    },
+    {
+     "accountCode": "1121",
+     "debit": "0.00",
+     "credit": "100.00",
+     "rule": "ค่าธรรมเนียม: Cash → 1121"
+    }
+   ]
+  },
+  {
+   "source": {
+    "kind": "Document",
+    "id": "00000000-0000-0000-0000-000000000004"
+   },
+   "kind": "original",
+   "date": "2026-06-30",
+   "placement": "Strict",
+   "lines": [
+    {
+     "accountCode": "1110",
+     "debit": "21400.00",
+     "credit": "0.00",
+     "rule": "ขาย: Cash → 1110"
+    },
+    {
+     "accountCode": "4100",
+     "debit": "0.00",
+     "credit": "20000.00",
+     "rule": "ขาย: Revenue → 4100"
+    },
+    {
+     "accountCode": "2151",
+     "debit": "0.00",
+     "credit": "1400.00",
+     "rule": "ขาย: OutputVat → 2151"
+    }
+   ]
+  },
+  {
+   "source": {
+    "kind": "Document",
+    "id": "00000000-0000-0000-0000-000000000005"
+   },
+   "kind": "original",
+   "date": "2026-12-31",
+   "placement": "Strict",
+   "lines": [
+    {
+     "accountCode": "5400",
+     "debit": "8000.00",
+     "credit": "0.00",
+     "rule": "เงินเดือน: SalaryExpense → 5400"
+    },
+    {
+     "accountCode": "1110",
+     "debit": "0.00",
+     "credit": "8000.00",
+     "rule": "เงินเดือน: Cash → 1110"
+    }
+   ]
+  },
+  {
+   "source": {
+    "kind": "Document",
+    "id": "00000000-0000-0000-0000-000000000006",
+    "docType": "IV"
+   },
+   "kind": "original",
+   "date": "2026-05-20",
+   "placement": "Strict",
+   "lines": [
+    {
+     "accountCode": "1130",
+     "debit": "1070.00",
+     "credit": "0.00",
+     "rule": "ขาย: AR → 1130",
+     "partyId": "00000000-0000-0000-0000-000000000102",
+     "openItemId": "00000000-0000-0000-0000-000000000902"
+    },
+    {
+     "accountCode": "4100",
+     "debit": "0.00",
+     "credit": "1000.00",
+     "rule": "ขาย: Revenue → 4100"
+    },
+    {
+     "accountCode": "2151",
+     "debit": "0.00",
+     "credit": "70.00",
+     "rule": "ขาย: OutputVat → 2151"
+    }
+   ]
+  },
+  {
+   "source": {
+    "kind": "Opening",
+    "id": "00000000-0000-0000-0000-000000000041",
+    "docType": "OB"
+   },
+   "kind": "original",
+   "date": "2026-01-01",
+   "placement": "AtDate",
+   "lines": [
+    {
+     "accountCode": "1110",
+     "debit": "5000.00",
+     "credit": "0.00",
+     "rule": "ยอดยกมา: 1110"
+    },
+    {
+     "accountCode": "3100",
+     "debit": "0.00",
+     "credit": "5000.00",
+     "rule": "ยอดยกมา: 3100"
+    }
+   ]
+  },
+  {
+   "source": {
+    "kind": "YearClose",
+    "id": "00000000-0000-0000-0000-000000000031"
+   },
+   "kind": "original",
+   "date": "2026-12-31",
+   "placement": "YearClose",
+   "lines": [
+    {
+     "accountCode": "4100",
+     "debit": "31000.00",
+     "credit": "0.00",
+     "rule": "ปิดบัญชี"
+    },
+    {
+     "accountCode": "5120",
+     "debit": "0.00",
+     "credit": "4500.00",
+     "rule": "ปิดบัญชี"
+    },
+    {
+     "accountCode": "5200",
+     "debit": "0.00",
+     "credit": "100.00",
+     "rule": "ปิดบัญชี"
+    },
+    {
+     "accountCode": "5400",
+     "debit": "0.00",
+     "credit": "8000.00",
+     "rule": "ปิดบัญชี"
+    },
+    {
+     "accountCode": "3200",
+     "debit": "0.00",
+     "credit": "18400.00",
+     "rule": "ปิดบัญชี"
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "name": "tb year end",
+   "url": "/reports/trial-balance?asOf=2026-12-31",
+   "kind": "trial-balance",
+   "model": {
+    "kind": "trial-balance",
+    "titleKey": "reports.tb.title",
+    "asOf": "2026-12-31",
+    "params": {
+     "asOf": "2026-12-31"
+    },
+    "columns": [
+     {
+      "key": "code",
+      "labelKey": "reports.tb.code",
+      "kind": "text"
+     },
+     {
+      "key": "name",
+      "labelKey": "reports.tb.name",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1110",
+       "name": "เงินสด",
+       "debit": "13900.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1110&to=2026-12-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1121",
+       "name": "ธ.กสิกรไทย กระแสรายวัน",
+       "debit": "10600.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1121&to=2026-12-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1130",
+       "name": "ลูกหนี้การค้า",
+       "debit": "1070.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1130&to=2026-12-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1170",
+       "name": "ภาษีซื้อ",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1170&to=2026-12-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "2151",
+       "name": "ภาษีขาย",
+       "debit": "0.00",
+       "credit": "2170.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=2151&to=2026-12-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "3100",
+       "name": "ทุนจดทะเบียน",
+       "debit": "0.00",
+       "credit": "5000.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=3100&to=2026-12-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "3200",
+       "name": "กำไรสะสม",
+       "debit": "0.00",
+       "credit": "18400.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=3200&to=2026-12-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "4100",
+       "name": "รายได้จากการขายและบริการ",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=4100&to=2026-12-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5110",
+       "name": "ค่าเช่า",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5110&to=2026-12-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5120",
+       "name": "ค่าบริการวิชาชีพ",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5120&to=2026-12-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5200",
+       "name": "ค่าธรรมเนียมธนาคาร",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5200&to=2026-12-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5400",
+       "name": "เงินเดือน",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5400&to=2026-12-31"
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "code": "",
+       "name": "",
+       "debit": "25570.00",
+       "credit": "25570.00"
+      }
+     }
+    ],
+    "tieOuts": [
+     {
+      "labelKey": "reports.tb.balanced",
+      "left": "25570.00",
+      "right": "25570.00",
+      "diff": "0.00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "tb mid year",
+   "url": "/reports/trial-balance?asOf=2026-03-31",
+   "kind": "trial-balance",
+   "model": {
+    "kind": "trial-balance",
+    "titleKey": "reports.tb.title",
+    "asOf": "2026-03-31",
+    "params": {
+     "asOf": "2026-03-31"
+    },
+    "columns": [
+     {
+      "key": "code",
+      "labelKey": "reports.tb.code",
+      "kind": "text"
+     },
+     {
+      "key": "name",
+      "labelKey": "reports.tb.name",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1110",
+       "name": "เงินสด",
+       "debit": "500.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1110&to=2026-03-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1121",
+       "name": "ธ.กสิกรไทย กระแสรายวัน",
+       "debit": "10700.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1121&to=2026-03-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1130",
+       "name": "ลูกหนี้การค้า",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1130&to=2026-03-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1170",
+       "name": "ภาษีซื้อ",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1170&to=2026-03-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "2151",
+       "name": "ภาษีขาย",
+       "debit": "0.00",
+       "credit": "700.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=2151&to=2026-03-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "3100",
+       "name": "ทุนจดทะเบียน",
+       "debit": "0.00",
+       "credit": "5000.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=3100&to=2026-03-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "4100",
+       "name": "รายได้จากการขายและบริการ",
+       "debit": "0.00",
+       "credit": "10000.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=4100&to=2026-03-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5110",
+       "name": "ค่าเช่า",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5110&to=2026-03-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5120",
+       "name": "ค่าบริการวิชาชีพ",
+       "debit": "4500.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5120&to=2026-03-31"
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "code": "",
+       "name": "",
+       "debit": "15700.00",
+       "credit": "15700.00"
+      }
+     }
+    ],
+    "tieOuts": [
+     {
+      "labelKey": "reports.tb.balanced",
+      "left": "15700.00",
+      "right": "15700.00",
+      "diff": "0.00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "tb include zero",
+   "url": "/reports/trial-balance?asOf=2026-01-31&includeZero=true",
+   "kind": "trial-balance",
+   "model": {
+    "kind": "trial-balance",
+    "titleKey": "reports.tb.title",
+    "asOf": "2026-01-31",
+    "params": {
+     "asOf": "2026-01-31",
+     "includeZero": "true"
+    },
+    "columns": [
+     {
+      "key": "code",
+      "labelKey": "reports.tb.code",
+      "kind": "text"
+     },
+     {
+      "key": "name",
+      "labelKey": "reports.tb.name",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1110",
+       "name": "เงินสด",
+       "debit": "5000.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1110&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1120",
+       "name": "เงินฝากธนาคาร",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1120&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1121",
+       "name": "ธ.กสิกรไทย กระแสรายวัน",
+       "debit": "10700.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1121&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1122",
+       "name": "ธ.ไทยพาณิชย์ ออมทรัพย์",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1122&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1123",
+       "name": "เงินฝากธนาคาร (สำรอง)",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1123&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1130",
+       "name": "ลูกหนี้การค้า",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1130&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1140",
+       "name": "เงินจ่ายล่วงหน้าผู้ขาย",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1140&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1150",
+       "name": "ค่าใช้จ่ายจ่ายล่วงหน้า",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1150&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1170",
+       "name": "ภาษีซื้อ",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1170&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1171",
+       "name": "ภาษีซื้อยังไม่ถึงกำหนด",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1171&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1172",
+       "name": "ภาษีมูลค่าเพิ่มชำระเกินยกไป",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1172&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1180",
+       "name": "ภาษีถูกหัก ณ ที่จ่าย",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1180&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1181",
+       "name": "ภาษีเงินได้นิติบุคคลจ่ายล่วงหน้า",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1181&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1210",
+       "name": "อุปกรณ์สำนักงาน",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1210&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1211",
+       "name": "ค่าเสื่อมราคาสะสม-อุปกรณ์",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1211&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1220",
+       "name": "ยานพาหนะ",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1220&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1221",
+       "name": "ค่าเสื่อมราคาสะสม-ยานพาหนะ",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1221&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "2110",
+       "name": "เจ้าหนี้การค้า",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=2110&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "2120",
+       "name": "ค่าใช้จ่ายค้างจ่าย",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=2120&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "2131",
+       "name": "ภาษีหัก ณ ที่จ่ายค้างจ่าย ภ.ง.ด.3",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=2131&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "2132",
+       "name": "ภาษีหัก ณ ที่จ่ายค้างจ่าย ภ.ง.ด.53",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=2132&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "2133",
+       "name": "ภาษีหัก ณ ที่จ่ายค้างจ่าย ภ.ง.ด.1",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=2133&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "2134",
+       "name": "ภาษีหัก ณ ที่จ่ายค้างจ่าย ภ.ง.ด.54",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=2134&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "2135",
+       "name": "ภาษีหัก ณ ที่จ่ายค้างจ่าย ภ.ง.ด.2",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=2135&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "2140",
+       "name": "เงินรับล่วงหน้าจากลูกค้า",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=2140&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "2151",
+       "name": "ภาษีขาย",
+       "debit": "0.00",
+       "credit": "700.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=2151&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "2152",
+       "name": "ภาษีมูลค่าเพิ่มค้างจ่าย ภ.พ.36",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=2152&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "2153",
+       "name": "ภาษีเงินได้พนักงานค้างจ่าย",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=2153&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "2154",
+       "name": "ภาษีมูลค่าเพิ่มค้างจ่าย ภ.พ.30",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=2154&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "2155",
+       "name": "ภาษีเงินได้นิติบุคคลค้างจ่าย",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=2155&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "2160",
+       "name": "เงินประกันสังคมค้างจ่าย",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=2160&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "2170",
+       "name": "เงินเดือนค้างจ่าย",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=2170&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "2180",
+       "name": "เจ้าหนี้พนักงาน",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=2180&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "2190",
+       "name": "เงินหักจากพนักงานรอนำส่ง",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=2190&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "3100",
+       "name": "ทุนจดทะเบียน",
+       "debit": "0.00",
+       "credit": "5000.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=3100&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "3200",
+       "name": "กำไรสะสม",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=3200&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "3300",
+       "name": "กำไร(ขาดทุน)ปีปัจจุบัน",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=3300&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "3900",
+       "name": "ส่วนเกินทุนยอดยกมา",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=3900&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "4100",
+       "name": "รายได้จากการขายและบริการ",
+       "debit": "0.00",
+       "credit": "10000.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=4100&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "4110",
+       "name": "รับคืนสินค้า/ลดหนี้",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=4110&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "4120",
+       "name": "ส่วนลดจ่าย",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=4120&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "4200",
+       "name": "รายได้อื่น",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=4200&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "4210",
+       "name": "กำไรจากการจำหน่ายสินทรัพย์",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=4210&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5100",
+       "name": "ต้นทุนและค่าใช้จ่าย",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5100&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5110",
+       "name": "ค่าเช่า",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5110&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5120",
+       "name": "ค่าบริการวิชาชีพ",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5120&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5130",
+       "name": "ค่าโฆษณา",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5130&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5140",
+       "name": "ค่าขนส่ง",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5140&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5150",
+       "name": "ค่ารับรอง",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5150&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5160",
+       "name": "ค่าวัสดุสิ้นเปลือง",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5160&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5170",
+       "name": "ภาษีซื้อที่ขอคืนไม่ได้",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5170&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5180",
+       "name": "ภาษีหัก ณ ที่จ่ายออกแทน",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5180&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5200",
+       "name": "ค่าธรรมเนียมธนาคาร",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5200&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5210",
+       "name": "ผลต่างจากการปัดเศษ",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5210&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5220",
+       "name": "หนี้สูญ/ตัดจำหน่ายเล็กน้อย",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5220&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5300",
+       "name": "ค่าเสื่อมราคา",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5300&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5400",
+       "name": "เงินเดือน",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5400&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5410",
+       "name": "เงินสมทบประกันสังคม",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5410&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5420",
+       "name": "โบนัส",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5420&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5500",
+       "name": "ขาดทุนจากการจำหน่ายสินทรัพย์",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5500&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5600",
+       "name": "ภาษีเงินได้นิติบุคคล",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5600&to=2026-01-31"
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "code": "",
+       "name": "",
+       "debit": "15700.00",
+       "credit": "15700.00"
+      }
+     }
+    ],
+    "tieOuts": [
+     {
+      "labelKey": "reports.tb.balanced",
+      "left": "15700.00",
+      "right": "15700.00",
+      "diff": "0.00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "tb dimension",
+   "url": "/reports/trial-balance?asOf=2026-12-31&dimension=project:P-A",
+   "kind": "trial-balance",
+   "model": {
+    "kind": "trial-balance",
+    "titleKey": "reports.tb.title",
+    "asOf": "2026-12-31",
+    "params": {
+     "asOf": "2026-12-31",
+     "dimension": "project:P-A"
+    },
+    "columns": [
+     {
+      "key": "code",
+      "labelKey": "reports.tb.code",
+      "kind": "text"
+     },
+     {
+      "key": "name",
+      "labelKey": "reports.tb.name",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "4100",
+       "name": "รายได้จากการขายและบริการ",
+       "debit": "0.00",
+       "credit": "10000.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=4100&to=2026-12-31&dimension=project%3AP-A"
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5110",
+       "name": "ค่าเช่า",
+       "debit": "0.00",
+       "credit": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5110&to=2026-12-31&dimension=project%3AP-A"
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "code": "",
+       "name": "",
+       "debit": "0.00",
+       "credit": "10000.00"
+      }
+     }
+    ],
+    "tieOuts": [
+     {
+      "labelKey": "reports.tb.balanced",
+      "left": "0.00",
+      "right": "10000.00",
+      "diff": "-10000.00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "tb group by project",
+   "url": "/reports/trial-balance?asOf=2026-12-31&groupBy=project",
+   "kind": "trial-balance",
+   "model": {
+    "kind": "trial-balance",
+    "titleKey": "reports.tb.title",
+    "asOf": "2026-12-31",
+    "params": {
+     "asOf": "2026-12-31",
+     "groupBy": "project"
+    },
+    "columns": [
+     {
+      "key": "code",
+      "labelKey": "reports.tb.code",
+      "kind": "text"
+     },
+     {
+      "key": "name",
+      "labelKey": "reports.tb.name",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "dim:P-A",
+      "labelKey": "reports.tb.net",
+      "label": "P-A",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "dim:P-B",
+      "labelKey": "reports.tb.net",
+      "label": "P-B",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "dimNone",
+      "labelKey": "reports.tb.net",
+      "label": "ไม่ระบุ",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1110",
+       "name": "เงินสด",
+       "debit": "13900.00",
+       "credit": "0.00",
+       "dim:P-A": "0.00",
+       "dim:P-B": "0.00",
+       "dimNone": "13900.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1110&to=2026-12-31",
+      "links": {
+       "dim:P-A": "/reports/financial-statements?tab=gl&account=1110&to=2026-12-31&dimension=project%3AP-A",
+       "dim:P-B": "/reports/financial-statements?tab=gl&account=1110&to=2026-12-31&dimension=project%3AP-B"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1121",
+       "name": "ธ.กสิกรไทย กระแสรายวัน",
+       "debit": "10600.00",
+       "credit": "0.00",
+       "dim:P-A": "0.00",
+       "dim:P-B": "0.00",
+       "dimNone": "10600.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1121&to=2026-12-31",
+      "links": {
+       "dim:P-A": "/reports/financial-statements?tab=gl&account=1121&to=2026-12-31&dimension=project%3AP-A",
+       "dim:P-B": "/reports/financial-statements?tab=gl&account=1121&to=2026-12-31&dimension=project%3AP-B"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1130",
+       "name": "ลูกหนี้การค้า",
+       "debit": "1070.00",
+       "credit": "0.00",
+       "dim:P-A": "0.00",
+       "dim:P-B": "0.00",
+       "dimNone": "1070.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1130&to=2026-12-31",
+      "links": {
+       "dim:P-A": "/reports/financial-statements?tab=gl&account=1130&to=2026-12-31&dimension=project%3AP-A",
+       "dim:P-B": "/reports/financial-statements?tab=gl&account=1130&to=2026-12-31&dimension=project%3AP-B"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "1170",
+       "name": "ภาษีซื้อ",
+       "debit": "0.00",
+       "credit": "0.00",
+       "dim:P-A": "0.00",
+       "dim:P-B": "0.00",
+       "dimNone": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=1170&to=2026-12-31",
+      "links": {
+       "dim:P-A": "/reports/financial-statements?tab=gl&account=1170&to=2026-12-31&dimension=project%3AP-A",
+       "dim:P-B": "/reports/financial-statements?tab=gl&account=1170&to=2026-12-31&dimension=project%3AP-B"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "2151",
+       "name": "ภาษีขาย",
+       "debit": "0.00",
+       "credit": "2170.00",
+       "dim:P-A": "0.00",
+       "dim:P-B": "0.00",
+       "dimNone": "-2170.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=2151&to=2026-12-31",
+      "links": {
+       "dim:P-A": "/reports/financial-statements?tab=gl&account=2151&to=2026-12-31&dimension=project%3AP-A",
+       "dim:P-B": "/reports/financial-statements?tab=gl&account=2151&to=2026-12-31&dimension=project%3AP-B"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "3100",
+       "name": "ทุนจดทะเบียน",
+       "debit": "0.00",
+       "credit": "5000.00",
+       "dim:P-A": "0.00",
+       "dim:P-B": "0.00",
+       "dimNone": "-5000.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=3100&to=2026-12-31",
+      "links": {
+       "dim:P-A": "/reports/financial-statements?tab=gl&account=3100&to=2026-12-31&dimension=project%3AP-A",
+       "dim:P-B": "/reports/financial-statements?tab=gl&account=3100&to=2026-12-31&dimension=project%3AP-B"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "3200",
+       "name": "กำไรสะสม",
+       "debit": "0.00",
+       "credit": "18400.00",
+       "dim:P-A": "0.00",
+       "dim:P-B": "0.00",
+       "dimNone": "-18400.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=3200&to=2026-12-31",
+      "links": {
+       "dim:P-A": "/reports/financial-statements?tab=gl&account=3200&to=2026-12-31&dimension=project%3AP-A",
+       "dim:P-B": "/reports/financial-statements?tab=gl&account=3200&to=2026-12-31&dimension=project%3AP-B"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "4100",
+       "name": "รายได้จากการขายและบริการ",
+       "debit": "0.00",
+       "credit": "0.00",
+       "dim:P-A": "-10000.00",
+       "dim:P-B": "0.00",
+       "dimNone": "10000.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=4100&to=2026-12-31",
+      "links": {
+       "dim:P-A": "/reports/financial-statements?tab=gl&account=4100&to=2026-12-31&dimension=project%3AP-A",
+       "dim:P-B": "/reports/financial-statements?tab=gl&account=4100&to=2026-12-31&dimension=project%3AP-B"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5110",
+       "name": "ค่าเช่า",
+       "debit": "0.00",
+       "credit": "0.00",
+       "dim:P-A": "0.00",
+       "dim:P-B": "0.00",
+       "dimNone": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5110&to=2026-12-31",
+      "links": {
+       "dim:P-A": "/reports/financial-statements?tab=gl&account=5110&to=2026-12-31&dimension=project%3AP-A",
+       "dim:P-B": "/reports/financial-statements?tab=gl&account=5110&to=2026-12-31&dimension=project%3AP-B"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5120",
+       "name": "ค่าบริการวิชาชีพ",
+       "debit": "0.00",
+       "credit": "0.00",
+       "dim:P-A": "0.00",
+       "dim:P-B": "4500.00",
+       "dimNone": "-4500.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5120&to=2026-12-31",
+      "links": {
+       "dim:P-A": "/reports/financial-statements?tab=gl&account=5120&to=2026-12-31&dimension=project%3AP-A",
+       "dim:P-B": "/reports/financial-statements?tab=gl&account=5120&to=2026-12-31&dimension=project%3AP-B"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5200",
+       "name": "ค่าธรรมเนียมธนาคาร",
+       "debit": "0.00",
+       "credit": "0.00",
+       "dim:P-A": "0.00",
+       "dim:P-B": "0.00",
+       "dimNone": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5200&to=2026-12-31",
+      "links": {
+       "dim:P-A": "/reports/financial-statements?tab=gl&account=5200&to=2026-12-31&dimension=project%3AP-A",
+       "dim:P-B": "/reports/financial-statements?tab=gl&account=5200&to=2026-12-31&dimension=project%3AP-B"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "code": "5400",
+       "name": "เงินเดือน",
+       "debit": "0.00",
+       "credit": "0.00",
+       "dim:P-A": "0.00",
+       "dim:P-B": "0.00",
+       "dimNone": "0.00"
+      },
+      "href": "/reports/financial-statements?tab=gl&account=5400&to=2026-12-31",
+      "links": {
+       "dim:P-A": "/reports/financial-statements?tab=gl&account=5400&to=2026-12-31&dimension=project%3AP-A",
+       "dim:P-B": "/reports/financial-statements?tab=gl&account=5400&to=2026-12-31&dimension=project%3AP-B"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "code": "",
+       "name": "",
+       "debit": "25570.00",
+       "credit": "25570.00",
+       "dim:P-A": "-10000.00",
+       "dim:P-B": "4500.00",
+       "dimNone": "5500.00"
+      }
+     }
+    ],
+    "tieOuts": [
+     {
+      "labelKey": "reports.tb.balanced",
+      "left": "25570.00",
+      "right": "25570.00",
+      "diff": "0.00"
+     },
+     {
+      "labelKey": "reports.tb.columns",
+      "left": "0.00",
+      "right": "0.00",
+      "diff": "0.00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "tb before every entry",
+   "url": "/reports/trial-balance?asOf=2025-12-31",
+   "kind": "trial-balance",
+   "model": {
+    "kind": "trial-balance",
+    "titleKey": "reports.tb.title",
+    "asOf": "2025-12-31",
+    "params": {
+     "asOf": "2025-12-31"
+    },
+    "columns": [
+     {
+      "key": "code",
+      "labelKey": "reports.tb.code",
+      "kind": "text"
+     },
+     {
+      "key": "name",
+      "labelKey": "reports.tb.name",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [],
+    "tieOuts": [
+     {
+      "labelKey": "reports.tb.balanced",
+      "left": "0.00",
+      "right": "0.00",
+      "diff": "0.00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "gl cash unfiltered",
+   "url": "/reports/general-ledger?account=1110",
+   "kind": "general-ledger",
+   "model": {
+    "kind": "general-ledger",
+    "titleKey": "reports.gl.title",
+    "params": {
+     "account": "1110"
+    },
+    "columns": [
+     {
+      "key": "date",
+      "labelKey": "reports.gl.date",
+      "kind": "date"
+     },
+     {
+      "key": "doc",
+      "labelKey": "reports.gl.doc",
+      "kind": "text"
+     },
+     {
+      "key": "desc",
+      "labelKey": "reports.gl.desc",
+      "kind": "text"
+     },
+     {
+      "key": "party",
+      "labelKey": "reports.gl.party",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "balance",
+      "labelKey": "reports.gl.balance",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "date": "",
+       "doc": "",
+       "party": "",
+       "debit": "",
+       "credit": "",
+       "desc": "ยอดยกมา",
+       "balance": "0.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-01-01",
+       "doc": "00000000-0000-0000-0000-000000000041 · ยอดยกมา",
+       "desc": "ยอดยกมา: 1110",
+       "party": "",
+       "debit": "5000.00",
+       "credit": "",
+       "balance": "5000.00"
+      },
+      "links": {
+       "doc": "/accounting/opening-balances/00000000-0000-0000-0000-000000000041"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-02-14",
+       "doc": "00000000-0000-0000-0000-000000000002 · สมุดรายวันทั่วไป",
+       "desc": "ซื้อ: Cash → 1110",
+       "party": "",
+       "debit": "",
+       "credit": "5350.00",
+       "balance": "-350.00"
+      },
+      "links": {
+       "doc": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000002"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-02-14",
+       "doc": "00000000-0000-0000-0000-000000000002 · สมุดรายวันทั่วไป",
+       "desc": "ซื้อ: Cash → 1110 (กลับรายการ) (กลับรายการ)",
+       "party": "",
+       "debit": "5350.00",
+       "credit": "",
+       "balance": "5000.00"
+      },
+      "links": {
+       "doc": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000002"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-03-05",
+       "doc": "00000000-0000-0000-0000-000000000003 · สมุดรายวันทั่วไป",
+       "desc": "ซื้อ: Cash → 1110",
+       "party": "",
+       "debit": "",
+       "credit": "2000.00",
+       "balance": "3000.00"
+      },
+      "links": {
+       "doc": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000003"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-03-05",
+       "doc": "00000000-0000-0000-0000-000000000003 · สมุดรายวันทั่วไป",
+       "desc": "ซื้อ: Cash → 1110 (แก้ไข)",
+       "party": "",
+       "debit": "",
+       "credit": "2500.00",
+       "balance": "500.00"
+      },
+      "links": {
+       "doc": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000003"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-06-30",
+       "doc": "00000000-0000-0000-0000-000000000004 · สมุดรายวันทั่วไป",
+       "desc": "ขาย: Cash → 1110",
+       "party": "",
+       "debit": "21400.00",
+       "credit": "",
+       "balance": "21900.00"
+      },
+      "links": {
+       "doc": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000004"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-12-31",
+       "doc": "00000000-0000-0000-0000-000000000005 · สมุดรายวันทั่วไป",
+       "desc": "เงินเดือน: Cash → 1110",
+       "party": "",
+       "debit": "",
+       "credit": "8000.00",
+       "balance": "13900.00"
+      },
+      "links": {
+       "doc": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000005"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "date": "",
+       "doc": "",
+       "desc": "ยอดยกไป",
+       "party": "",
+       "debit": "31750.00",
+       "credit": "17850.00",
+       "balance": "13900.00"
+      }
+     }
+    ],
+    "tieOuts": [
+     {
+      "labelKey": "reports.gl.tie",
+      "left": "13900.00",
+      "right": "13900.00",
+      "diff": "0.00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "gl cash range",
+   "url": "/reports/general-ledger?account=1110&from=2026-03-01&to=2026-12-30",
+   "kind": "general-ledger",
+   "model": {
+    "kind": "general-ledger",
+    "titleKey": "reports.gl.title",
+    "params": {
+     "account": "1110",
+     "from": "2026-03-01",
+     "to": "2026-12-30"
+    },
+    "columns": [
+     {
+      "key": "date",
+      "labelKey": "reports.gl.date",
+      "kind": "date"
+     },
+     {
+      "key": "doc",
+      "labelKey": "reports.gl.doc",
+      "kind": "text"
+     },
+     {
+      "key": "desc",
+      "labelKey": "reports.gl.desc",
+      "kind": "text"
+     },
+     {
+      "key": "party",
+      "labelKey": "reports.gl.party",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "balance",
+      "labelKey": "reports.gl.balance",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "date": "",
+       "doc": "",
+       "party": "",
+       "debit": "",
+       "credit": "",
+       "desc": "ยอดยกมา",
+       "balance": "5000.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-03-05",
+       "doc": "00000000-0000-0000-0000-000000000003 · สมุดรายวันทั่วไป",
+       "desc": "ซื้อ: Cash → 1110",
+       "party": "",
+       "debit": "",
+       "credit": "2000.00",
+       "balance": "3000.00"
+      },
+      "links": {
+       "doc": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000003"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-03-05",
+       "doc": "00000000-0000-0000-0000-000000000003 · สมุดรายวันทั่วไป",
+       "desc": "ซื้อ: Cash → 1110 (แก้ไข)",
+       "party": "",
+       "debit": "",
+       "credit": "2500.00",
+       "balance": "500.00"
+      },
+      "links": {
+       "doc": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000003"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-06-30",
+       "doc": "00000000-0000-0000-0000-000000000004 · สมุดรายวันทั่วไป",
+       "desc": "ขาย: Cash → 1110",
+       "party": "",
+       "debit": "21400.00",
+       "credit": "",
+       "balance": "21900.00"
+      },
+      "links": {
+       "doc": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000004"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "date": "",
+       "doc": "",
+       "desc": "ยอดยกไป",
+       "party": "",
+       "debit": "21400.00",
+       "credit": "4500.00",
+       "balance": "21900.00"
+      }
+     }
+    ],
+    "tieOuts": [
+     {
+      "labelKey": "reports.gl.tie",
+      "left": "21900.00",
+      "right": "21900.00",
+      "diff": "0.00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "gl revenue",
+   "url": "/reports/general-ledger?account=4100",
+   "kind": "general-ledger",
+   "model": {
+    "kind": "general-ledger",
+    "titleKey": "reports.gl.title",
+    "params": {
+     "account": "4100"
+    },
+    "columns": [
+     {
+      "key": "date",
+      "labelKey": "reports.gl.date",
+      "kind": "date"
+     },
+     {
+      "key": "doc",
+      "labelKey": "reports.gl.doc",
+      "kind": "text"
+     },
+     {
+      "key": "desc",
+      "labelKey": "reports.gl.desc",
+      "kind": "text"
+     },
+     {
+      "key": "party",
+      "labelKey": "reports.gl.party",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "balance",
+      "labelKey": "reports.gl.balance",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "date": "",
+       "doc": "",
+       "party": "",
+       "debit": "",
+       "credit": "",
+       "desc": "ยอดยกมา",
+       "balance": "0.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-01-10",
+       "doc": "00000000-0000-0000-0000-000000000001 · สมุดรายวันทั่วไป",
+       "desc": "ขาย: Revenue → 4100",
+       "party": "",
+       "debit": "",
+       "credit": "10000.00",
+       "balance": "10000.00"
+      },
+      "links": {
+       "doc": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000001"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-05-20",
+       "doc": "00000000-0000-0000-0000-000000000006 · ใบแจ้งหนี้",
+       "desc": "ขาย: Revenue → 4100",
+       "party": "",
+       "debit": "",
+       "credit": "1000.00",
+       "balance": "11000.00"
+      },
+      "links": {
+       "doc": "/sales/invoices/00000000-0000-0000-0000-000000000006"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-06-30",
+       "doc": "00000000-0000-0000-0000-000000000004 · สมุดรายวันทั่วไป",
+       "desc": "ขาย: Revenue → 4100",
+       "party": "",
+       "debit": "",
+       "credit": "20000.00",
+       "balance": "31000.00"
+      },
+      "links": {
+       "doc": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000004"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-12-31",
+       "doc": "ปิดบัญชีสิ้นปี 2569",
+       "desc": "ปิดบัญชี",
+       "party": "",
+       "debit": "31000.00",
+       "credit": "",
+       "balance": "0.00"
+      },
+      "links": {
+       "doc": "/accounting/period-close"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "date": "",
+       "doc": "",
+       "desc": "ยอดยกไป",
+       "party": "",
+       "debit": "31000.00",
+       "credit": "31000.00",
+       "balance": "0.00"
+      }
+     }
+    ],
+    "tieOuts": [
+     {
+      "labelKey": "reports.gl.tie",
+      "left": "0.00",
+      "right": "0.00",
+      "diff": "0.00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "gl expense by party",
+   "url": "/reports/general-ledger?account=5120&party=00000000-0000-0000-0000-000000000101",
+   "kind": "general-ledger",
+   "model": {
+    "kind": "general-ledger",
+    "titleKey": "reports.gl.title",
+    "params": {
+     "account": "5120",
+     "party": "00000000-0000-0000-0000-000000000101"
+    },
+    "columns": [
+     {
+      "key": "date",
+      "labelKey": "reports.gl.date",
+      "kind": "date"
+     },
+     {
+      "key": "doc",
+      "labelKey": "reports.gl.doc",
+      "kind": "text"
+     },
+     {
+      "key": "desc",
+      "labelKey": "reports.gl.desc",
+      "kind": "text"
+     },
+     {
+      "key": "party",
+      "labelKey": "reports.gl.party",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "balance",
+      "labelKey": "reports.gl.balance",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "date": "",
+       "doc": "",
+       "party": "",
+       "debit": "",
+       "credit": "",
+       "desc": "ยอดยกมา",
+       "balance": "0.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-03-05",
+       "doc": "00000000-0000-0000-0000-000000000003 · สมุดรายวันทั่วไป",
+       "desc": "ซื้อ: Expense → 5120",
+       "party": "ผู้ขาย ก",
+       "debit": "2000.00",
+       "credit": "",
+       "balance": "2000.00"
+      },
+      "links": {
+       "doc": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000003"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-03-05",
+       "doc": "00000000-0000-0000-0000-000000000003 · สมุดรายวันทั่วไป",
+       "desc": "ซื้อ: Expense → 5120 (แก้ไข)",
+       "party": "ผู้ขาย ก",
+       "debit": "2500.00",
+       "credit": "",
+       "balance": "4500.00"
+      },
+      "links": {
+       "doc": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000003"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "date": "",
+       "doc": "",
+       "desc": "ยอดยกไป",
+       "party": "",
+       "debit": "4500.00",
+       "credit": "0.00",
+       "balance": "4500.00"
+      }
+     }
+    ],
+    "tieOuts": [],
+    "notes": [
+     "ยอดยกมาและยอดยกไปคำนวณจากรายการที่ตรงกับตัวกรอง (คู่ค้า / มิติ) เท่านั้น"
+    ]
+   }
+  },
+  {
+   "name": "gl expense by dimension",
+   "url": "/reports/general-ledger?account=5110&dimension=project:P-A",
+   "kind": "general-ledger",
+   "model": {
+    "kind": "general-ledger",
+    "titleKey": "reports.gl.title",
+    "params": {
+     "account": "5110",
+     "dimension": "project:P-A"
+    },
+    "columns": [
+     {
+      "key": "date",
+      "labelKey": "reports.gl.date",
+      "kind": "date"
+     },
+     {
+      "key": "doc",
+      "labelKey": "reports.gl.doc",
+      "kind": "text"
+     },
+     {
+      "key": "desc",
+      "labelKey": "reports.gl.desc",
+      "kind": "text"
+     },
+     {
+      "key": "party",
+      "labelKey": "reports.gl.party",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "balance",
+      "labelKey": "reports.gl.balance",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "date": "",
+       "doc": "",
+       "party": "",
+       "debit": "",
+       "credit": "",
+       "desc": "ยอดยกมา",
+       "balance": "0.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-02-14",
+       "doc": "00000000-0000-0000-0000-000000000002 · สมุดรายวันทั่วไป",
+       "desc": "ซื้อ: Expense → 5110",
+       "party": "ผู้ขาย ก",
+       "debit": "5000.00",
+       "credit": "",
+       "balance": "5000.00"
+      },
+      "links": {
+       "doc": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000002"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-02-14",
+       "doc": "00000000-0000-0000-0000-000000000002 · สมุดรายวันทั่วไป",
+       "desc": "ซื้อ: Expense → 5110 (กลับรายการ) (กลับรายการ)",
+       "party": "ผู้ขาย ก",
+       "debit": "",
+       "credit": "5000.00",
+       "balance": "0.00"
+      },
+      "links": {
+       "doc": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000002"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "date": "",
+       "doc": "",
+       "desc": "ยอดยกไป",
+       "party": "",
+       "debit": "5000.00",
+       "credit": "5000.00",
+       "balance": "0.00"
+      }
+     }
+    ],
+    "tieOuts": [],
+    "notes": [
+     "ยอดยกมาและยอดยกไปคำนวณจากรายการที่ตรงกับตัวกรอง (คู่ค้า / มิติ) เท่านั้น"
+    ]
+   }
+  },
+  {
+   "name": "gl receivable by customer",
+   "url": "/reports/general-ledger?account=1130&party=00000000-0000-0000-0000-000000000102&from=2026-01-20",
+   "kind": "general-ledger",
+   "model": {
+    "kind": "general-ledger",
+    "titleKey": "reports.gl.title",
+    "params": {
+     "account": "1130",
+     "from": "2026-01-20",
+     "party": "00000000-0000-0000-0000-000000000102"
+    },
+    "columns": [
+     {
+      "key": "date",
+      "labelKey": "reports.gl.date",
+      "kind": "date"
+     },
+     {
+      "key": "doc",
+      "labelKey": "reports.gl.doc",
+      "kind": "text"
+     },
+     {
+      "key": "desc",
+      "labelKey": "reports.gl.desc",
+      "kind": "text"
+     },
+     {
+      "key": "party",
+      "labelKey": "reports.gl.party",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "balance",
+      "labelKey": "reports.gl.balance",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "date": "",
+       "doc": "",
+       "party": "",
+       "debit": "",
+       "credit": "",
+       "desc": "ยอดยกมา",
+       "balance": "10700.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-01-25",
+       "doc": "00000000-0000-0000-0000-000000000011 · รายการเดินบัญชี",
+       "desc": "รับชำระ: AR → 1130",
+       "party": "ลูกค้า ข",
+       "debit": "",
+       "credit": "10700.00",
+       "balance": "0.00"
+      },
+      "links": {
+       "doc": "/finance/bank-accounts/acc"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-05-20",
+       "doc": "00000000-0000-0000-0000-000000000006 · ใบแจ้งหนี้",
+       "desc": "ขาย: AR → 1130",
+       "party": "ลูกค้า ข",
+       "debit": "1070.00",
+       "credit": "",
+       "balance": "1070.00"
+      },
+      "links": {
+       "doc": "/sales/invoices/00000000-0000-0000-0000-000000000006"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "date": "",
+       "doc": "",
+       "desc": "ยอดยกไป",
+       "party": "",
+       "debit": "1070.00",
+       "credit": "10700.00",
+       "balance": "1070.00"
+      }
+     }
+    ],
+    "tieOuts": [],
+    "notes": [
+     "ยอดยกมาและยอดยกไปคำนวณจากรายการที่ตรงกับตัวกรอง (คู่ค้า / มิติ) เท่านั้น"
+    ]
+   }
+  },
+  {
+   "name": "gl cash from exactly an entry date",
+   "url": "/reports/general-ledger?account=1110&from=2026-02-14",
+   "kind": "general-ledger",
+   "model": {
+    "kind": "general-ledger",
+    "titleKey": "reports.gl.title",
+    "params": {
+     "account": "1110",
+     "from": "2026-02-14"
+    },
+    "columns": [
+     {
+      "key": "date",
+      "labelKey": "reports.gl.date",
+      "kind": "date"
+     },
+     {
+      "key": "doc",
+      "labelKey": "reports.gl.doc",
+      "kind": "text"
+     },
+     {
+      "key": "desc",
+      "labelKey": "reports.gl.desc",
+      "kind": "text"
+     },
+     {
+      "key": "party",
+      "labelKey": "reports.gl.party",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "balance",
+      "labelKey": "reports.gl.balance",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "date": "",
+       "doc": "",
+       "party": "",
+       "debit": "",
+       "credit": "",
+       "desc": "ยอดยกมา",
+       "balance": "5000.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-02-14",
+       "doc": "00000000-0000-0000-0000-000000000002 · สมุดรายวันทั่วไป",
+       "desc": "ซื้อ: Cash → 1110",
+       "party": "",
+       "debit": "",
+       "credit": "5350.00",
+       "balance": "-350.00"
+      },
+      "links": {
+       "doc": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000002"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-02-14",
+       "doc": "00000000-0000-0000-0000-000000000002 · สมุดรายวันทั่วไป",
+       "desc": "ซื้อ: Cash → 1110 (กลับรายการ) (กลับรายการ)",
+       "party": "",
+       "debit": "5350.00",
+       "credit": "",
+       "balance": "5000.00"
+      },
+      "links": {
+       "doc": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000002"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-03-05",
+       "doc": "00000000-0000-0000-0000-000000000003 · สมุดรายวันทั่วไป",
+       "desc": "ซื้อ: Cash → 1110",
+       "party": "",
+       "debit": "",
+       "credit": "2000.00",
+       "balance": "3000.00"
+      },
+      "links": {
+       "doc": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000003"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-03-05",
+       "doc": "00000000-0000-0000-0000-000000000003 · สมุดรายวันทั่วไป",
+       "desc": "ซื้อ: Cash → 1110 (แก้ไข)",
+       "party": "",
+       "debit": "",
+       "credit": "2500.00",
+       "balance": "500.00"
+      },
+      "links": {
+       "doc": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000003"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-06-30",
+       "doc": "00000000-0000-0000-0000-000000000004 · สมุดรายวันทั่วไป",
+       "desc": "ขาย: Cash → 1110",
+       "party": "",
+       "debit": "21400.00",
+       "credit": "",
+       "balance": "21900.00"
+      },
+      "links": {
+       "doc": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000004"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "row",
+      "cells": {
+       "date": "2026-12-31",
+       "doc": "00000000-0000-0000-0000-000000000005 · สมุดรายวันทั่วไป",
+       "desc": "เงินเดือน: Cash → 1110",
+       "party": "",
+       "debit": "",
+       "credit": "8000.00",
+       "balance": "13900.00"
+      },
+      "links": {
+       "doc": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000005"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "date": "",
+       "doc": "",
+       "desc": "ยอดยกไป",
+       "party": "",
+       "debit": "26750.00",
+       "credit": "17850.00",
+       "balance": "13900.00"
+      }
+     }
+    ],
+    "tieOuts": [
+     {
+      "labelKey": "reports.gl.tie",
+      "left": "13900.00",
+      "right": "13900.00",
+      "diff": "0.00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "gl equity after the year close",
+   "url": "/reports/general-ledger?account=3200&from=2027-01-01",
+   "kind": "general-ledger",
+   "model": {
+    "kind": "general-ledger",
+    "titleKey": "reports.gl.title",
+    "params": {
+     "account": "3200",
+     "from": "2027-01-01"
+    },
+    "columns": [
+     {
+      "key": "date",
+      "labelKey": "reports.gl.date",
+      "kind": "date"
+     },
+     {
+      "key": "doc",
+      "labelKey": "reports.gl.doc",
+      "kind": "text"
+     },
+     {
+      "key": "desc",
+      "labelKey": "reports.gl.desc",
+      "kind": "text"
+     },
+     {
+      "key": "party",
+      "labelKey": "reports.gl.party",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "balance",
+      "labelKey": "reports.gl.balance",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "date": "",
+       "doc": "",
+       "party": "",
+       "debit": "",
+       "credit": "",
+       "desc": "ยอดยกมา",
+       "balance": "18400.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "date": "",
+       "doc": "",
+       "desc": "ยอดยกไป",
+       "party": "",
+       "debit": "0.00",
+       "credit": "0.00",
+       "balance": "18400.00"
+      }
+     }
+    ],
+    "tieOuts": [
+     {
+      "labelKey": "reports.gl.tie",
+      "left": "18400.00",
+      "right": "18400.00",
+      "diff": "0.00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "gl cash after an opening",
+   "url": "/reports/general-ledger?account=1110&from=2026-01-02&to=2026-01-31",
+   "kind": "general-ledger",
+   "model": {
+    "kind": "general-ledger",
+    "titleKey": "reports.gl.title",
+    "params": {
+     "account": "1110",
+     "from": "2026-01-02",
+     "to": "2026-01-31"
+    },
+    "columns": [
+     {
+      "key": "date",
+      "labelKey": "reports.gl.date",
+      "kind": "date"
+     },
+     {
+      "key": "doc",
+      "labelKey": "reports.gl.doc",
+      "kind": "text"
+     },
+     {
+      "key": "desc",
+      "labelKey": "reports.gl.desc",
+      "kind": "text"
+     },
+     {
+      "key": "party",
+      "labelKey": "reports.gl.party",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "balance",
+      "labelKey": "reports.gl.balance",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "date": "",
+       "doc": "",
+       "party": "",
+       "debit": "",
+       "credit": "",
+       "desc": "ยอดยกมา",
+       "balance": "5000.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "date": "",
+       "doc": "",
+       "desc": "ยอดยกไป",
+       "party": "",
+       "debit": "0.00",
+       "credit": "0.00",
+       "balance": "5000.00"
+      }
+     }
+    ],
+    "tieOuts": [
+     {
+      "labelKey": "reports.gl.tie",
+      "left": "5000.00",
+      "right": "5000.00",
+      "diff": "0.00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "gl no lines",
+   "url": "/reports/general-ledger?account=5300",
+   "kind": "general-ledger",
+   "model": {
+    "kind": "general-ledger",
+    "titleKey": "reports.gl.title",
+    "params": {
+     "account": "5300"
+    },
+    "columns": [
+     {
+      "key": "date",
+      "labelKey": "reports.gl.date",
+      "kind": "date"
+     },
+     {
+      "key": "doc",
+      "labelKey": "reports.gl.doc",
+      "kind": "text"
+     },
+     {
+      "key": "desc",
+      "labelKey": "reports.gl.desc",
+      "kind": "text"
+     },
+     {
+      "key": "party",
+      "labelKey": "reports.gl.party",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "balance",
+      "labelKey": "reports.gl.balance",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [],
+    "tieOuts": []
+   }
+  },
+  {
+   "name": "gj all",
+   "url": "/reports/general-journal",
+   "kind": "general-journal",
+   "model": {
+    "kind": "general-journal",
+    "titleKey": "reports.gj.title",
+    "params": {},
+    "columns": [
+     {
+      "key": "entry",
+      "labelKey": "reports.gj.entry",
+      "kind": "text"
+     },
+     {
+      "key": "date",
+      "labelKey": "reports.gj.date",
+      "kind": "date"
+     },
+     {
+      "key": "rule",
+      "labelKey": "reports.gj.rule",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000041 · ยอดยกมา",
+       "date": "2026-01-01",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/opening-balances/00000000-0000-0000-0000-000000000041"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1110 เงินสด",
+       "date": "",
+       "rule": "ยอดยกมา: 1110",
+       "debit": "5000.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "3100 ทุนจดทะเบียน",
+       "date": "",
+       "rule": "ยอดยกมา: 3100",
+       "debit": "",
+       "credit": "5000.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000001 · สมุดรายวันทั่วไป",
+       "date": "2026-01-10",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000001"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1130 ลูกหนี้การค้า · ลูกค้า ข",
+       "date": "",
+       "rule": "ขาย: AR → 1130",
+       "debit": "10700.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "4100 รายได้จากการขายและบริการ",
+       "date": "",
+       "rule": "ขาย: Revenue → 4100",
+       "debit": "",
+       "credit": "10000.00"
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "2151 ภาษีขาย",
+       "date": "",
+       "rule": "ขาย: OutputVat → 2151",
+       "debit": "",
+       "credit": "700.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000011 · รายการเดินบัญชี",
+       "date": "2026-01-25",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/finance/bank-accounts/acc"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1121 ธ.กสิกรไทย กระแสรายวัน",
+       "date": "",
+       "rule": "รับชำระ: Cash → 1121",
+       "debit": "10700.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1130 ลูกหนี้การค้า · ลูกค้า ข",
+       "date": "",
+       "rule": "รับชำระ: AR → 1130",
+       "debit": "",
+       "credit": "10700.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000002 · สมุดรายวันทั่วไป",
+       "date": "2026-02-14",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000002"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5110 ค่าเช่า · ผู้ขาย ก",
+       "date": "",
+       "rule": "ซื้อ: Expense → 5110",
+       "debit": "5000.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1170 ภาษีซื้อ",
+       "date": "",
+       "rule": "ซื้อ: InputVat → 1170",
+       "debit": "350.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1110 เงินสด",
+       "date": "",
+       "rule": "ซื้อ: Cash → 1110",
+       "debit": "",
+       "credit": "5350.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000002 · สมุดรายวันทั่วไป (กลับรายการ)",
+       "date": "2026-02-14",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000002"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5110 ค่าเช่า · ผู้ขาย ก",
+       "date": "",
+       "rule": "ซื้อ: Expense → 5110 (กลับรายการ)",
+       "debit": "",
+       "credit": "5000.00"
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1170 ภาษีซื้อ",
+       "date": "",
+       "rule": "ซื้อ: InputVat → 1170 (กลับรายการ)",
+       "debit": "",
+       "credit": "350.00"
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1110 เงินสด",
+       "date": "",
+       "rule": "ซื้อ: Cash → 1110 (กลับรายการ)",
+       "debit": "5350.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000003 · สมุดรายวันทั่วไป",
+       "date": "2026-03-05",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000003"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5120 ค่าบริการวิชาชีพ · ผู้ขาย ก",
+       "date": "",
+       "rule": "ซื้อ: Expense → 5120",
+       "debit": "2000.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1110 เงินสด",
+       "date": "",
+       "rule": "ซื้อ: Cash → 1110",
+       "debit": "",
+       "credit": "2000.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000003 · สมุดรายวันทั่วไป (แก้ไข)",
+       "date": "2026-03-05",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000003"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5120 ค่าบริการวิชาชีพ · ผู้ขาย ก",
+       "date": "",
+       "rule": "ซื้อ: Expense → 5120",
+       "debit": "2500.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1110 เงินสด",
+       "date": "",
+       "rule": "ซื้อ: Cash → 1110",
+       "debit": "",
+       "credit": "2500.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "ABCDEF01-0000-0000-0000-00000000AB21 · หักกลบ/ปรับปรุงการชำระ",
+       "date": "2026-04-02",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/finance/settlements/abcdef01-0000-0000-0000-00000000ab21"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5200 ค่าธรรมเนียมธนาคาร",
+       "date": "",
+       "rule": "ค่าธรรมเนียม: BankFee → 5200",
+       "debit": "100.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1121 ธ.กสิกรไทย กระแสรายวัน",
+       "date": "",
+       "rule": "ค่าธรรมเนียม: Cash → 1121",
+       "debit": "",
+       "credit": "100.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000006 · ใบแจ้งหนี้",
+       "date": "2026-05-20",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/sales/invoices/00000000-0000-0000-0000-000000000006"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1130 ลูกหนี้การค้า · ลูกค้า ข",
+       "date": "",
+       "rule": "ขาย: AR → 1130",
+       "debit": "1070.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "4100 รายได้จากการขายและบริการ",
+       "date": "",
+       "rule": "ขาย: Revenue → 4100",
+       "debit": "",
+       "credit": "1000.00"
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "2151 ภาษีขาย",
+       "date": "",
+       "rule": "ขาย: OutputVat → 2151",
+       "debit": "",
+       "credit": "70.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000004 · สมุดรายวันทั่วไป",
+       "date": "2026-06-30",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000004"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1110 เงินสด",
+       "date": "",
+       "rule": "ขาย: Cash → 1110",
+       "debit": "21400.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "4100 รายได้จากการขายและบริการ",
+       "date": "",
+       "rule": "ขาย: Revenue → 4100",
+       "debit": "",
+       "credit": "20000.00"
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "2151 ภาษีขาย",
+       "date": "",
+       "rule": "ขาย: OutputVat → 2151",
+       "debit": "",
+       "credit": "1400.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000005 · สมุดรายวันทั่วไป",
+       "date": "2026-12-31",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000005"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5400 เงินเดือน",
+       "date": "",
+       "rule": "เงินเดือน: SalaryExpense → 5400",
+       "debit": "8000.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1110 เงินสด",
+       "date": "",
+       "rule": "เงินเดือน: Cash → 1110",
+       "debit": "",
+       "credit": "8000.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "ปิดบัญชีสิ้นปี 2569",
+       "date": "2026-12-31",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/period-close"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "4100 รายได้จากการขายและบริการ",
+       "date": "",
+       "rule": "ปิดบัญชี",
+       "debit": "31000.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5120 ค่าบริการวิชาชีพ",
+       "date": "",
+       "rule": "ปิดบัญชี",
+       "debit": "",
+       "credit": "4500.00"
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5200 ค่าธรรมเนียมธนาคาร",
+       "date": "",
+       "rule": "ปิดบัญชี",
+       "debit": "",
+       "credit": "100.00"
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5400 เงินเดือน",
+       "date": "",
+       "rule": "ปิดบัญชี",
+       "debit": "",
+       "credit": "8000.00"
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "3200 กำไรสะสม",
+       "date": "",
+       "rule": "ปิดบัญชี",
+       "debit": "",
+       "credit": "18400.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "entry": "",
+       "date": "",
+       "rule": "",
+       "debit": "103170.00",
+       "credit": "103170.00"
+      }
+     }
+    ],
+    "tieOuts": [
+     {
+      "labelKey": "reports.gj.balanced",
+      "left": "103170.00",
+      "right": "103170.00",
+      "diff": "0.00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "gj range",
+   "url": "/reports/general-journal?from=2026-02-01&to=2026-03-31",
+   "kind": "general-journal",
+   "model": {
+    "kind": "general-journal",
+    "titleKey": "reports.gj.title",
+    "params": {
+     "from": "2026-02-01",
+     "to": "2026-03-31"
+    },
+    "columns": [
+     {
+      "key": "entry",
+      "labelKey": "reports.gj.entry",
+      "kind": "text"
+     },
+     {
+      "key": "date",
+      "labelKey": "reports.gj.date",
+      "kind": "date"
+     },
+     {
+      "key": "rule",
+      "labelKey": "reports.gj.rule",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000002 · สมุดรายวันทั่วไป",
+       "date": "2026-02-14",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000002"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5110 ค่าเช่า · ผู้ขาย ก",
+       "date": "",
+       "rule": "ซื้อ: Expense → 5110",
+       "debit": "5000.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1170 ภาษีซื้อ",
+       "date": "",
+       "rule": "ซื้อ: InputVat → 1170",
+       "debit": "350.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1110 เงินสด",
+       "date": "",
+       "rule": "ซื้อ: Cash → 1110",
+       "debit": "",
+       "credit": "5350.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000002 · สมุดรายวันทั่วไป (กลับรายการ)",
+       "date": "2026-02-14",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000002"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5110 ค่าเช่า · ผู้ขาย ก",
+       "date": "",
+       "rule": "ซื้อ: Expense → 5110 (กลับรายการ)",
+       "debit": "",
+       "credit": "5000.00"
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1170 ภาษีซื้อ",
+       "date": "",
+       "rule": "ซื้อ: InputVat → 1170 (กลับรายการ)",
+       "debit": "",
+       "credit": "350.00"
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1110 เงินสด",
+       "date": "",
+       "rule": "ซื้อ: Cash → 1110 (กลับรายการ)",
+       "debit": "5350.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000003 · สมุดรายวันทั่วไป",
+       "date": "2026-03-05",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000003"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5120 ค่าบริการวิชาชีพ · ผู้ขาย ก",
+       "date": "",
+       "rule": "ซื้อ: Expense → 5120",
+       "debit": "2000.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1110 เงินสด",
+       "date": "",
+       "rule": "ซื้อ: Cash → 1110",
+       "debit": "",
+       "credit": "2000.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000003 · สมุดรายวันทั่วไป (แก้ไข)",
+       "date": "2026-03-05",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000003"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5120 ค่าบริการวิชาชีพ · ผู้ขาย ก",
+       "date": "",
+       "rule": "ซื้อ: Expense → 5120",
+       "debit": "2500.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1110 เงินสด",
+       "date": "",
+       "rule": "ซื้อ: Cash → 1110",
+       "debit": "",
+       "credit": "2500.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "entry": "",
+       "date": "",
+       "rule": "",
+       "debit": "15200.00",
+       "credit": "15200.00"
+      }
+     }
+    ],
+    "tieOuts": [
+     {
+      "labelKey": "reports.gj.balanced",
+      "left": "15200.00",
+      "right": "15200.00",
+      "diff": "0.00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "gj account prefix",
+   "url": "/reports/general-journal?account=51",
+   "kind": "general-journal",
+   "model": {
+    "kind": "general-journal",
+    "titleKey": "reports.gj.title",
+    "params": {
+     "account": "51"
+    },
+    "columns": [
+     {
+      "key": "entry",
+      "labelKey": "reports.gj.entry",
+      "kind": "text"
+     },
+     {
+      "key": "date",
+      "labelKey": "reports.gj.date",
+      "kind": "date"
+     },
+     {
+      "key": "rule",
+      "labelKey": "reports.gj.rule",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000002 · สมุดรายวันทั่วไป",
+       "date": "2026-02-14",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000002"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5110 ค่าเช่า · ผู้ขาย ก",
+       "date": "",
+       "rule": "ซื้อ: Expense → 5110",
+       "debit": "5000.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000002 · สมุดรายวันทั่วไป (กลับรายการ)",
+       "date": "2026-02-14",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000002"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5110 ค่าเช่า · ผู้ขาย ก",
+       "date": "",
+       "rule": "ซื้อ: Expense → 5110 (กลับรายการ)",
+       "debit": "",
+       "credit": "5000.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000003 · สมุดรายวันทั่วไป",
+       "date": "2026-03-05",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000003"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5120 ค่าบริการวิชาชีพ · ผู้ขาย ก",
+       "date": "",
+       "rule": "ซื้อ: Expense → 5120",
+       "debit": "2000.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000003 · สมุดรายวันทั่วไป (แก้ไข)",
+       "date": "2026-03-05",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000003"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5120 ค่าบริการวิชาชีพ · ผู้ขาย ก",
+       "date": "",
+       "rule": "ซื้อ: Expense → 5120",
+       "debit": "2500.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "ปิดบัญชีสิ้นปี 2569",
+       "date": "2026-12-31",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/period-close"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5120 ค่าบริการวิชาชีพ",
+       "date": "",
+       "rule": "ปิดบัญชี",
+       "debit": "",
+       "credit": "4500.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "entry": "",
+       "date": "",
+       "rule": "",
+       "debit": "9500.00",
+       "credit": "9500.00"
+      }
+     }
+    ],
+    "tieOuts": [
+     {
+      "labelKey": "reports.gj.balanced",
+      "left": "46200.00",
+      "right": "46200.00",
+      "diff": "0.00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "gj source bank",
+   "url": "/reports/general-journal?source=BANK",
+   "kind": "general-journal",
+   "model": {
+    "kind": "general-journal",
+    "titleKey": "reports.gj.title",
+    "params": {
+     "source": "BANK"
+    },
+    "columns": [
+     {
+      "key": "entry",
+      "labelKey": "reports.gj.entry",
+      "kind": "text"
+     },
+     {
+      "key": "date",
+      "labelKey": "reports.gj.date",
+      "kind": "date"
+     },
+     {
+      "key": "rule",
+      "labelKey": "reports.gj.rule",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000011 · รายการเดินบัญชี",
+       "date": "2026-01-25",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/finance/bank-accounts/acc"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1121 ธ.กสิกรไทย กระแสรายวัน",
+       "date": "",
+       "rule": "รับชำระ: Cash → 1121",
+       "debit": "10700.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1130 ลูกหนี้การค้า · ลูกค้า ข",
+       "date": "",
+       "rule": "รับชำระ: AR → 1130",
+       "debit": "",
+       "credit": "10700.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "entry": "",
+       "date": "",
+       "rule": "",
+       "debit": "10700.00",
+       "credit": "10700.00"
+      }
+     }
+    ],
+    "tieOuts": [
+     {
+      "labelKey": "reports.gj.balanced",
+      "left": "10700.00",
+      "right": "10700.00",
+      "diff": "0.00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "gj source year close",
+   "url": "/reports/general-journal?source=YC",
+   "kind": "general-journal",
+   "model": {
+    "kind": "general-journal",
+    "titleKey": "reports.gj.title",
+    "params": {
+     "source": "YC"
+    },
+    "columns": [
+     {
+      "key": "entry",
+      "labelKey": "reports.gj.entry",
+      "kind": "text"
+     },
+     {
+      "key": "date",
+      "labelKey": "reports.gj.date",
+      "kind": "date"
+     },
+     {
+      "key": "rule",
+      "labelKey": "reports.gj.rule",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "ปิดบัญชีสิ้นปี 2569",
+       "date": "2026-12-31",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/period-close"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "4100 รายได้จากการขายและบริการ",
+       "date": "",
+       "rule": "ปิดบัญชี",
+       "debit": "31000.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5120 ค่าบริการวิชาชีพ",
+       "date": "",
+       "rule": "ปิดบัญชี",
+       "debit": "",
+       "credit": "4500.00"
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5200 ค่าธรรมเนียมธนาคาร",
+       "date": "",
+       "rule": "ปิดบัญชี",
+       "debit": "",
+       "credit": "100.00"
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5400 เงินเดือน",
+       "date": "",
+       "rule": "ปิดบัญชี",
+       "debit": "",
+       "credit": "8000.00"
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "3200 กำไรสะสม",
+       "date": "",
+       "rule": "ปิดบัญชี",
+       "debit": "",
+       "credit": "18400.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "entry": "",
+       "date": "",
+       "rule": "",
+       "debit": "31000.00",
+       "credit": "31000.00"
+      }
+     }
+    ],
+    "tieOuts": [
+     {
+      "labelKey": "reports.gj.balanced",
+      "left": "31000.00",
+      "right": "31000.00",
+      "diff": "0.00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "gj source settlement",
+   "url": "/reports/general-journal?source=STL",
+   "kind": "general-journal",
+   "model": {
+    "kind": "general-journal",
+    "titleKey": "reports.gj.title",
+    "params": {
+     "source": "STL"
+    },
+    "columns": [
+     {
+      "key": "entry",
+      "labelKey": "reports.gj.entry",
+      "kind": "text"
+     },
+     {
+      "key": "date",
+      "labelKey": "reports.gj.date",
+      "kind": "date"
+     },
+     {
+      "key": "rule",
+      "labelKey": "reports.gj.rule",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "ABCDEF01-0000-0000-0000-00000000AB21 · หักกลบ/ปรับปรุงการชำระ",
+       "date": "2026-04-02",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/finance/settlements/abcdef01-0000-0000-0000-00000000ab21"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5200 ค่าธรรมเนียมธนาคาร",
+       "date": "",
+       "rule": "ค่าธรรมเนียม: BankFee → 5200",
+       "debit": "100.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1121 ธ.กสิกรไทย กระแสรายวัน",
+       "date": "",
+       "rule": "ค่าธรรมเนียม: Cash → 1121",
+       "debit": "",
+       "credit": "100.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "entry": "",
+       "date": "",
+       "rule": "",
+       "debit": "100.00",
+       "credit": "100.00"
+      }
+     }
+    ],
+    "tieOuts": [
+     {
+      "labelKey": "reports.gj.balanced",
+      "left": "100.00",
+      "right": "100.00",
+      "diff": "0.00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "gj source opening",
+   "url": "/reports/general-journal?source=OB",
+   "kind": "general-journal",
+   "model": {
+    "kind": "general-journal",
+    "titleKey": "reports.gj.title",
+    "params": {
+     "source": "OB"
+    },
+    "columns": [
+     {
+      "key": "entry",
+      "labelKey": "reports.gj.entry",
+      "kind": "text"
+     },
+     {
+      "key": "date",
+      "labelKey": "reports.gj.date",
+      "kind": "date"
+     },
+     {
+      "key": "rule",
+      "labelKey": "reports.gj.rule",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000041 · ยอดยกมา",
+       "date": "2026-01-01",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/opening-balances/00000000-0000-0000-0000-000000000041"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1110 เงินสด",
+       "date": "",
+       "rule": "ยอดยกมา: 1110",
+       "debit": "5000.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "3100 ทุนจดทะเบียน",
+       "date": "",
+       "rule": "ยอดยกมา: 3100",
+       "debit": "",
+       "credit": "5000.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "entry": "",
+       "date": "",
+       "rule": "",
+       "debit": "5000.00",
+       "credit": "5000.00"
+      }
+     }
+    ],
+    "tieOuts": [
+     {
+      "labelKey": "reports.gj.balanced",
+      "left": "5000.00",
+      "right": "5000.00",
+      "diff": "0.00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "gj source document type",
+   "url": "/reports/general-journal?source=JV",
+   "kind": "general-journal",
+   "model": {
+    "kind": "general-journal",
+    "titleKey": "reports.gj.title",
+    "params": {
+     "source": "JV"
+    },
+    "columns": [
+     {
+      "key": "entry",
+      "labelKey": "reports.gj.entry",
+      "kind": "text"
+     },
+     {
+      "key": "date",
+      "labelKey": "reports.gj.date",
+      "kind": "date"
+     },
+     {
+      "key": "rule",
+      "labelKey": "reports.gj.rule",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000001 · สมุดรายวันทั่วไป",
+       "date": "2026-01-10",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000001"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1130 ลูกหนี้การค้า · ลูกค้า ข",
+       "date": "",
+       "rule": "ขาย: AR → 1130",
+       "debit": "10700.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "4100 รายได้จากการขายและบริการ",
+       "date": "",
+       "rule": "ขาย: Revenue → 4100",
+       "debit": "",
+       "credit": "10000.00"
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "2151 ภาษีขาย",
+       "date": "",
+       "rule": "ขาย: OutputVat → 2151",
+       "debit": "",
+       "credit": "700.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000002 · สมุดรายวันทั่วไป",
+       "date": "2026-02-14",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000002"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5110 ค่าเช่า · ผู้ขาย ก",
+       "date": "",
+       "rule": "ซื้อ: Expense → 5110",
+       "debit": "5000.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1170 ภาษีซื้อ",
+       "date": "",
+       "rule": "ซื้อ: InputVat → 1170",
+       "debit": "350.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1110 เงินสด",
+       "date": "",
+       "rule": "ซื้อ: Cash → 1110",
+       "debit": "",
+       "credit": "5350.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000002 · สมุดรายวันทั่วไป (กลับรายการ)",
+       "date": "2026-02-14",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000002"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5110 ค่าเช่า · ผู้ขาย ก",
+       "date": "",
+       "rule": "ซื้อ: Expense → 5110 (กลับรายการ)",
+       "debit": "",
+       "credit": "5000.00"
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1170 ภาษีซื้อ",
+       "date": "",
+       "rule": "ซื้อ: InputVat → 1170 (กลับรายการ)",
+       "debit": "",
+       "credit": "350.00"
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1110 เงินสด",
+       "date": "",
+       "rule": "ซื้อ: Cash → 1110 (กลับรายการ)",
+       "debit": "5350.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000003 · สมุดรายวันทั่วไป",
+       "date": "2026-03-05",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000003"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5120 ค่าบริการวิชาชีพ · ผู้ขาย ก",
+       "date": "",
+       "rule": "ซื้อ: Expense → 5120",
+       "debit": "2000.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1110 เงินสด",
+       "date": "",
+       "rule": "ซื้อ: Cash → 1110",
+       "debit": "",
+       "credit": "2000.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000003 · สมุดรายวันทั่วไป (แก้ไข)",
+       "date": "2026-03-05",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000003"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5120 ค่าบริการวิชาชีพ · ผู้ขาย ก",
+       "date": "",
+       "rule": "ซื้อ: Expense → 5120",
+       "debit": "2500.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1110 เงินสด",
+       "date": "",
+       "rule": "ซื้อ: Cash → 1110",
+       "debit": "",
+       "credit": "2500.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000004 · สมุดรายวันทั่วไป",
+       "date": "2026-06-30",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000004"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1110 เงินสด",
+       "date": "",
+       "rule": "ขาย: Cash → 1110",
+       "debit": "21400.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "4100 รายได้จากการขายและบริการ",
+       "date": "",
+       "rule": "ขาย: Revenue → 4100",
+       "debit": "",
+       "credit": "20000.00"
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "2151 ภาษีขาย",
+       "date": "",
+       "rule": "ขาย: OutputVat → 2151",
+       "debit": "",
+       "credit": "1400.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000005 · สมุดรายวันทั่วไป",
+       "date": "2026-12-31",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/accounting/journal-vouchers/00000000-0000-0000-0000-000000000005"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "5400 เงินเดือน",
+       "date": "",
+       "rule": "เงินเดือน: SalaryExpense → 5400",
+       "debit": "8000.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1110 เงินสด",
+       "date": "",
+       "rule": "เงินเดือน: Cash → 1110",
+       "debit": "",
+       "credit": "8000.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "entry": "",
+       "date": "",
+       "rule": "",
+       "debit": "55300.00",
+       "credit": "55300.00"
+      }
+     }
+    ],
+    "tieOuts": [
+     {
+      "labelKey": "reports.gj.balanced",
+      "left": "55300.00",
+      "right": "55300.00",
+      "diff": "0.00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "gj source non-JV document type",
+   "url": "/reports/general-journal?source=IV",
+   "kind": "general-journal",
+   "model": {
+    "kind": "general-journal",
+    "titleKey": "reports.gj.title",
+    "params": {
+     "source": "IV"
+    },
+    "columns": [
+     {
+      "key": "entry",
+      "labelKey": "reports.gj.entry",
+      "kind": "text"
+     },
+     {
+      "key": "date",
+      "labelKey": "reports.gj.date",
+      "kind": "date"
+     },
+     {
+      "key": "rule",
+      "labelKey": "reports.gj.rule",
+      "kind": "text"
+     },
+     {
+      "key": "debit",
+      "labelKey": "reports.tb.debit",
+      "kind": "money",
+      "align": "end"
+     },
+     {
+      "key": "credit",
+      "labelKey": "reports.tb.credit",
+      "kind": "money",
+      "align": "end"
+     }
+    ],
+    "rows": [
+     {
+      "level": 0,
+      "kind": "group",
+      "cells": {
+       "entry": "00000000-0000-0000-0000-000000000006 · ใบแจ้งหนี้",
+       "date": "2026-05-20",
+       "rule": "",
+       "debit": "",
+       "credit": ""
+      },
+      "href": "/sales/invoices/00000000-0000-0000-0000-000000000006"
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "1130 ลูกหนี้การค้า · ลูกค้า ข",
+       "date": "",
+       "rule": "ขาย: AR → 1130",
+       "debit": "1070.00",
+       "credit": ""
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "4100 รายได้จากการขายและบริการ",
+       "date": "",
+       "rule": "ขาย: Revenue → 4100",
+       "debit": "",
+       "credit": "1000.00"
+      }
+     },
+     {
+      "level": 1,
+      "kind": "row",
+      "cells": {
+       "entry": "2151 ภาษีขาย",
+       "date": "",
+       "rule": "ขาย: OutputVat → 2151",
+       "debit": "",
+       "credit": "70.00"
+      }
+     },
+     {
+      "level": 0,
+      "kind": "total",
+      "cells": {
+       "entry": "",
+       "date": "",
+       "rule": "",
+       "debit": "1070.00",
+       "credit": "1070.00"
+      }
+     }
+    ],
+    "tieOuts": [
+     {
+      "labelKey": "reports.gj.balanced",
+      "left": "1070.00",
+      "right": "1070.00",
+      "diff": "0.00"
+     }
+    ]
+   }
+  }
+ ]
+}

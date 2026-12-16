@@ -1,3 +1,4 @@
+// size-reason: the L4 rule, category and dimension scenarios with their races and the frozen-after-posting checks share one fixture and one set of helpers
 using System.Net;
 using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
@@ -472,12 +473,23 @@ public sealed class FrozenAfterPostingTests(AuthFixture fx) : IClassFixture<Auth
         Task<string?> Tb() => H.ScalarAsync<string>("SELECT string_agg(a || '=' || s, ',' ORDER BY a) FROM (SELECT account_code a, sum(debit) - sum(credit) s FROM teas.journal_lines WHERE company_id = @c GROUP BY account_code) x", P8.P("c", c.Company));
         var (lines, tb) = (await Snapshot(), await Tb());
         Assert.Contains("5110:50.00:0.00", lines);
+        // SP4.1 L6: the three reports read the stored lines, so their figures stand through the same edits
+        async Task<string> Reports() => string.Join("\n", await Task.WhenAll(
+            new[] { "/reports/trial-balance?groupBy=department", "/reports/general-ledger?account=5110", "/reports/general-journal" }.Select(async p => (await Send(HttpMethod.Get, p, null, c.Accountant)).Raw)));
+        foreach (var p in new[] { "/reports/trial-balance?groupBy=department", "/reports/general-ledger?account=5110", "/reports/general-journal" })
+        {
+            var r = await Send(HttpMethod.Get, p, null, c.Accountant);
+            Assert.Equal(HttpStatusCode.OK, r.Status);
+            Assert.Contains("50.00", r.Raw);   // each report shows the posted 50.00 on its own
+        }
+        var reports = await Reports();
         Assert.Equal(HttpStatusCode.OK, (await Send(HttpMethod.Put, "/settings/expense-categories/rent", new { nameTh = "ค่าเช่าใหม่", recoverableVat = false, accountCode = "5120", version = 1 }, c.Accountant)).Status);
         Assert.Equal(HttpStatusCode.OK, (await Send(HttpMethod.Put, "/settings/dimensions/account-rules/5110", new { rules = new { department = "forbidden" }, version = 1 }, c.Admin)).Status);
         Assert.Equal(HttpStatusCode.OK, (await Send(HttpMethod.Put, "/settings/dimensions/department", new { nameTh = "ฝ่าย", version = 1 }, c.Admin)).Status);
         Assert.Equal(HttpStatusCode.OK, (await Send(HttpMethod.Put, "/settings/dimensions/department/values/D-01", new { nameTh = "ออกแบบใหม่", active = false, version = 1 }, c.Admin)).Status);
         Assert.Equal(lines, await Snapshot());
         Assert.Equal(tb, await Tb());
+        Assert.Equal(reports, await Reports());
     }
 }
 

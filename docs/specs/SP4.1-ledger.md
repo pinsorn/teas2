@@ -1074,17 +1074,19 @@ acceptance tester (L-I19, L-I27, §7 period rows).
 ### Task L6: Trial balance, general ledger, general journal, CSV
 
 **Label:** DECISION-FREE.
-**Depends on:** L5. **Blast cap:** 10 files. **Files:** `Teas.App/Ledger/Reports/{Tb,Gl,Gj,Csv}.cs`,
+**Depends on:** L5. **Blast cap:** 20 files (was 10; 14 after the implementer's plumbing overrun — registration, error codes, RBAC exemption, conformance, golden fixture + test — ruled acceptable by Fable 2026-12-16; 20 for the review round 1 fixes: both th-TH culture tests in one non-parallel collection, test-side date parses pinned to the invariant culture, `TbGlTieTests`, L-I29 report figures in `FrozenAfterPostingTests`; spec and OpenAPI counted). **Files:** `Teas.App/Ledger/Reports/{Tb,Gl,Gj,Csv}.cs`,
 `LedgerReportEndpoints.cs` (routes 32–35), conformance, tests.
 **Rules:** mock `engine/reports/{trial-balance,general-ledger}.ts`, `engine/journal.ts generalJournal`, `reportCsv`
 verbatim (TB `dimension` `type:value`, `groupBy` columns + the second tie-out; GL natural side, opening from entries
 before `from`, party by id, filter note; GJ source labels: a document's `number · titleTh`, `BANK`, `STL`, `YC`
 "ปิดบัญชีสิ้นปี <BE year>", a filing form); dates validated as real calendar dates (`2026-02-30` → 422); CSV per L-F12.
-- [ ] **Step 1: Failing tests** — golden models from the mock: seed a fixed set of entries through the kernel and compare
+- [x] **Step 1: Failing tests** — golden models from the mock: seed a fixed set of entries through the kernel and compare
   the JSON model with the mock's output for the same entries (fixture exported once by a vitest helper,
   `frontend/src/mocks/engine/reports/ledger-golden.test.ts` writes `backend/tests/.../ledger-golden.json`); L-I28; CSV
   BOM + CRLF + formula guard; TB / GL `report.read`, GJ `ledger.read`; other kinds → 404 `report.not_built`.
-- [ ] **Steps 2–5**, gates as L3. **Step 6:** `feat(ledger): trial balance, general ledger and general journal`.
+- Source labels (L6 review S1 / S3): until SP4.2 / SP4.5 / SP4.8 tables exist, GJ labels a document, bank, settlement or filing source as `{source id} · เอกสาร` (settlement ids upper-cased, as the mock) with no href, and the GJ `source` filter for a document type or a filing form returns nothing (kind-level filters — BANK, STL, YC, OB — work). Those specs each provide a source directory entry (label, document type / form, href) that `Gj` reads; none may re-derive a label from editable data.
+- [x] **Steps 2–5**, gates as L3 (build -warnaserror 0 warn; Domain 79; Arch 27; integration 695 pass / 1 skip, twice in a row; OpenAPI drift nil; FE typecheck + contract and golden 183). **Step 6:** `feat(ledger): trial balance, general ledger and general journal`.
+- [x] **Review** (2026-12-16): opus round 1 REJECT (B1: the th-TH report test set the process-wide culture while other classes ran — the flaky L5 race test parsed 2025 as 1482; S1 the GJ source filter over-returned), round 2 APPROVE; both th-TH tests now run alone in the ThaiCulture collection, test-side date parses pinned to the invariant culture.
 
 ### Task L7: Live switch, e2e, SP4.1 gate
 

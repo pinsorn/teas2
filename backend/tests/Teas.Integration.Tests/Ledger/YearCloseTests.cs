@@ -133,7 +133,7 @@ static class YearBooks
             async Task Entry(Guid id, Guid source, int seq, string kind, string date, Guid? reverses, List<(string Code, long Dr, long Cr)> ls)
             {
                 await Run("INSERT INTO teas.journal_entries (company_id, id, source_kind, source_id, seq, kind, date, posted_at, placement, line_count, reverses_entry_id) VALUES (@c, @i, 'year_close', @s, @q, @k, @d, now(), 'year_close', @n, @rv)",
-                    ("i", id), ("s", source), ("q", seq), ("k", kind), ("d", DateOnly.Parse(date)), ("n", ls.Count), ("rv", (object?)reverses ?? DBNull.Value));
+                    ("i", id), ("s", source), ("q", seq), ("k", kind), ("d", DateOnly.Parse(date, System.Globalization.CultureInfo.InvariantCulture)), ("n", ls.Count), ("rv", (object?)reverses ?? DBNull.Value));
                 var no = 0;
                 foreach (var (code, dr, cr) in ls)
                     await Run("INSERT INTO teas.journal_lines (company_id, entry_id, line_no, account_id, account_code, account_name, debit, credit, rule) SELECT @c, @i, @n, id, code, name_th, @dr, @cr, 'raw' FROM teas.accounts WHERE company_id = @c AND code = @k",
@@ -144,7 +144,7 @@ static class YearBooks
             await Entry(close, source, 1, "original", entryDate ?? end, null, lines);
             if (reversal is not null) await Entry(rev, source, 2, "reversal", reversalDate ?? end, close, reversal);
             await Run("INSERT INTO teas.year_closes (company_id, id, year, date, net, entry_id, closed_at, closed_by, reopened_at, reopen_reason, reopened_by, reversal_entry_id) VALUES (@c, @id, @y, @d, @n, @e, now(), '{\"name\":\"t\"}', @ra, @rr, @rb::jsonb, @re)",
-                ("id", source), ("y", year), ("d", DateOnly.Parse(end)), ("n", netSatang / 100m), ("e", close),
+                ("id", source), ("y", year), ("d", DateOnly.Parse(end, System.Globalization.CultureInfo.InvariantCulture)), ("n", netSatang / 100m), ("e", close),
                 ("ra", reversal is null ? DBNull.Value : h.Clock.GetUtcNow()), ("rr", reversal is null ? DBNull.Value : "tamper"), ("rb", reversal is null ? DBNull.Value : "{\"name\":\"t\"}"), ("re", reversal is null ? DBNull.Value : rev));
             return 0;
         }, commit: true);
@@ -397,7 +397,7 @@ public sealed class YearCloseInvariantTests(AuthFixture fx) : IClassFixture<Auth
                 await cmd.ExecuteNonQueryAsync();
             }
             await Run("INSERT INTO teas.journal_entries (company_id, id, source_kind, source_id, seq, kind, date, posted_at, placement, line_count) VALUES (@c, @i, 'test', @i, 1, 'original', @d, now(), 'at_date', 2)",
-                ("i", id), ("d", DateOnly.Parse(date)));
+                ("i", id), ("d", DateOnly.Parse(date, System.Globalization.CultureInfo.InvariantCulture)));
             foreach (var (no, code, d, k) in new[] { (1, dr, 5m, 0m), (2, cr, 0m, 5m) })
                 await Run("INSERT INTO teas.journal_lines (company_id, entry_id, line_no, account_id, account_code, account_name, debit, credit, rule) SELECT @c, @i, @n, id, code, name_th, @dr, @cr, 'raw' FROM teas.accounts WHERE company_id = @c AND code = @k",
                     ("i", id), ("n", no), ("dr", d), ("cr", k), ("k", code));
