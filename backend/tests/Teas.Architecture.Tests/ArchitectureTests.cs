@@ -187,7 +187,7 @@ public class ArchitectureTests
 
     static List<string> AtDateBreaches(IEnumerable<(string Path, string Text)> files) => files
         .Where(f => AtDateName.IsMatch(f.Text) && !f.Path.Contains("/Teas.Domain/Ledger/")
-                 && !new[] { "/Ledger/LedgerKernel.cs", "/Ledger/PeriodGate.cs" }.Any(a => f.Path.EndsWith(a)))                                 // the exemption names (AtDate, AtOriginalExempt, YearEnd, Placement.YearClose): the kernel, the gate and the domain types only
+                 && !new[] { "/Ledger/LedgerKernel.cs", "/Ledger/PeriodGate.cs", "/Ledger/Periods/YearCloseService.cs" }.Any(a => f.Path.EndsWith(a)))   // the exemption names (AtDate, AtOriginalExempt, YearEnd, Placement.YearClose): the kernel, the gate, the year close (its one caller of YearClose / YearEnd) and the domain types only
         .Select(f => f.Path).ToList();
 
     static List<(string Path, string Text)> SrcFiles()

@@ -293,6 +293,32 @@ public sealed class AuditCoverageTests(AuthFixture fx) : IClassFixture<AuthFixtu
             return new(["dimension.rules.update"], () => L4.Send(H, HttpMethod.Put, "/settings/dimensions/account-rules/5110", new { rules = new { department = "required" }, version = 1 }, c.Admin),
                 () => L4.Send(H, HttpMethod.Put, "/settings/dimensions/account-rules/9999", new { rules = new { }, version = 1 }, c.Admin));
         },
+        ["POST /periods/{month}/close"] = async () =>
+        {
+            var c = await L4.NewAsync(H);
+            return new(["period.close"], () => L5.Close(H, c.Accountant, "2026-01"), () => L5.Close(H, c.Accountant, "2030-01"));
+        },
+        ["POST /periods/{month}/reopen"] = async () =>
+        {
+            var c = await L4.NewAsync(H);
+            await L5.Close(H, c.Accountant, "2026-01");
+            return new(["period.reopen"], () => L5.Reopen(H, c.Accountant, "2026-01", "แก้ไข"), () => L5.Reopen(H, c.Accountant, "2026-02", "แก้ไข"));
+        },
+        ["POST /periods/year/{year}/close"] = async () =>
+        {
+            var c = await L4.NewAsync(H);
+            await L5.SeedYearAsync(H, c, 2025);
+            await L5.CloseMonthsAsync(H, c.Accountant, 2025);
+            return new(["period.year_close"], () => L5.CloseYear(H, c.Accountant, 2025), () => L5.CloseYear(H, c.Accountant, 2030));
+        },
+        ["POST /periods/year/{year}/reopen"] = async () =>
+        {
+            var c = await L4.NewAsync(H);
+            await L5.SeedYearAsync(H, c, 2025);
+            await L5.CloseMonthsAsync(H, c.Accountant, 2025);
+            await L5.CloseYear(H, c.Accountant, 2025);
+            return new(["period.year_reopen"], () => L5.ReopenYear(H, c.Accountant, 2025, "แก้ไข"), () => L5.ReopenYear(H, c.Accountant, 2030, "แก้ไข"));
+        },
     };
 
     /// <summary>A company with one header account (an unused, unclaimed one) and a signed-in accountant (the admin role holds no ledger right).</summary>
@@ -316,6 +342,7 @@ public sealed class AuditCoverageTests(AuthFixture fx) : IClassFixture<AuthFixtu
         "POST /settings/posting/rules", "PUT /settings/posting/rules/{id}", "DELETE /settings/posting/rules/{id}", "POST /settings/expense-categories", "PUT /settings/expense-categories/{code}",
         "DELETE /settings/expense-categories/{code}", "POST /settings/dimensions", "PUT /settings/dimensions/{key}", "DELETE /settings/dimensions/{key}", "POST /settings/dimensions/{key}/values",
         "PUT /settings/dimensions/{key}/values/{code}", "DELETE /settings/dimensions/{key}/values/{code}", "PUT /settings/dimensions/account-rules/{code}",
+        "POST /periods/{month}/close", "POST /periods/{month}/reopen", "POST /periods/year/{year}/close", "POST /periods/year/{year}/reopen",
     ];
 
     public static TheoryData<string> Keys() { var d = new TheoryData<string>(); foreach (var k in AllKeys) d.Add(k); return d; }

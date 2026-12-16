@@ -1775,6 +1775,227 @@
           }
         }
       }
+    },
+    "/periods": {
+      "get": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PeriodsView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/periods/checklist": {
+      "get": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "parameters": [
+          {
+            "name": "month",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChecklistView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/periods/{month}/close": {
+      "post": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "parameters": [
+          {
+            "name": "month",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ClosePeriodBody"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PeriodsView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/periods/{month}/reopen": {
+      "post": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "parameters": [
+          {
+            "name": "month",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ReasonBody"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PeriodsView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/periods/year/{year}/close": {
+      "post": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PeriodsView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/periods/year/{year}/reopen": {
+      "post": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ReasonBody"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PeriodsView"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1961,6 +2182,22 @@
             "items": {
               "$ref": "#/components/schemas/AccountRuleRow"
             }
+          }
+        }
+      },
+      "AckItem": {
+        "required": [
+          "code",
+          "count"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -2185,6 +2422,63 @@
           },
           "type": {
             "type": "string"
+          }
+        }
+      },
+      "BusinessDate": { },
+      "ChecklistItem": {
+        "required": [
+          "code",
+          "severity",
+          "count",
+          "labelTh",
+          "href"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "labelTh": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "ChecklistView": {
+        "required": [
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChecklistItem"
+            }
+          }
+        }
+      },
+      "ClosePeriodBody": {
+        "type": "object",
+        "properties": {
+          "acknowledge": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AckItem"
+            }
           }
         }
       },
@@ -3066,6 +3360,108 @@
           }
         }
       },
+      "PeriodMonthView": {
+        "required": [
+          "month",
+          "status",
+          "acknowledged",
+          "reopened",
+          "inClosedYear"
+        ],
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "acknowledged": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChecklistItem"
+            }
+          },
+          "reopened": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReopenView"
+            }
+          },
+          "inClosedYear": {
+            "type": "boolean"
+          },
+          "closedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "closedBy": {
+            "type": "string"
+          }
+        }
+      },
+      "PeriodNext": {
+        "required": [
+          "closeYear",
+          "reopenYear"
+        ],
+        "type": "object",
+        "properties": {
+          "closeYear": {
+            "type": "boolean"
+          },
+          "reopenYear": {
+            "type": "boolean"
+          },
+          "close": {
+            "type": "string"
+          },
+          "reopen": {
+            "type": "string"
+          }
+        }
+      },
+      "PeriodsView": {
+        "required": [
+          "year",
+          "years",
+          "months",
+          "yearReopened",
+          "next"
+        ],
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "years": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "months": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PeriodMonthView"
+            }
+          },
+          "yearReopened": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReopenView"
+            }
+          },
+          "next": {
+            "$ref": "#/components/schemas/PeriodNext"
+          },
+          "yearClose": {
+            "$ref": "#/components/schemas/YearCloseView"
+          }
+        }
+      },
       "PostableAccount": {
         "required": [
           "code",
@@ -3317,6 +3713,14 @@
           }
         }
       },
+      "ReasonBody": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
       "RecoveryCodesBody": {
         "required": [
           "recoveryCodes"
@@ -3364,6 +3768,26 @@
           "ok",
           "totp_required"
         ]
+      },
+      "ReopenView": {
+        "required": [
+          "at",
+          "reason",
+          "by"
+        ],
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "by": {
+            "type": "string"
+          }
+        }
       },
       "RoleAccepts": {
         "required": [
@@ -3916,6 +4340,47 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          }
+        }
+      },
+      "YearCloseView": {
+        "required": [
+          "id",
+          "year",
+          "date",
+          "closedAt",
+          "closedBy",
+          "net",
+          "lines"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "date": {
+            "$ref": "#/components/schemas/BusinessDate"
+          },
+          "closedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "closedBy": {
+            "type": "string"
+          },
+          "net": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/JournalLinePreview"
             }
           }
         }

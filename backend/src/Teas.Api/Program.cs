@@ -71,6 +71,9 @@ if (!string.IsNullOrWhiteSpace(cs))
     builder.Services.AddScoped<Teas.App.Ledger.Dimensions.DimensionService>();
     builder.Services.AddScoped<Teas.App.Ledger.PostingPreviewService>();
     builder.Services.AddScoped<Teas.App.Ledger.DimensionJudge>();
+    builder.Services.AddScoped<Teas.App.Ledger.Periods.ChecklistRegistry>();   // SP4.1 L5; SP4.x register their IChecklistProvider / IYearCloseGuard / IYearReopenGuard next to these
+    builder.Services.AddScoped<Teas.App.Ledger.Periods.PeriodService>();
+    builder.Services.AddScoped<Teas.App.Ledger.Periods.YearCloseService>();
     builder.Services.AddSingleton(new Teas.App.Platform.Members.PublicLinkBase(builder.Configuration["TEAS_PUBLIC_URL"] ?? "http://localhost:3000"));   // the base of the invite / reset links
     builder.Services.AddSingleton(new Teas.App.Platform.Files.FileStoreOptions(builder.Configuration["TEAS_FILES_DIR"] ?? "files"));
     if (builder.Configuration["TEAS_JOBS_DISABLED"] != "true") builder.Services.AddHostedService<JobRunnerService>();   // test hosts switch it off
@@ -135,6 +138,7 @@ internalV1.MapKeysRoutes();
 internalV1.MapAccountsRoutes();
 internalV1.MapPostingRoutes();
 internalV1.MapDimensionRoutes();
+internalV1.MapPeriodRoutes();
 // The machine surface: /api/v1 (REST key) and /mcp (MCP key), agent routes only. Not BFF routes: authenticated by key alone.
 app.MapMachineRoutes();
 

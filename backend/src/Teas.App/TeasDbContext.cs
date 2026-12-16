@@ -42,6 +42,7 @@ public static class TeasDataExtensions
         services.AddScoped<Platform.Companies.ICompanyInitializer, Ledger.LedgerCompanyInitializer>();   // SP4.1 (Order 100); SP4.2's joins here at Order 200
         services.AddScoped<Ledger.PostingResolver>();   // SP4.1 L2: only LedgerKernel calls it
         services.AddScoped<Ledger.PeriodGate>();
+        services.AddScoped<Platform.Companies.IFiscalYearLock, Ledger.Periods.LedgerFiscalYearLock>();   // SP4.1 L5 (replaces SP3's interim "never locked")
         services.AddScoped<Ledger.ILedgerKernel, Ledger.LedgerKernel>();
         services.AddScoped<Platform.Keys.KeyService>();
         services.AddSingleton(sp => new Platform.Jobs.JobRunner(sp.GetRequiredService<IServiceScopeFactory>(), sp.GetRequiredService<TimeProvider>(), connectionString));
