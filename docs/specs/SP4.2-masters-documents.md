@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Re-synced with the closed SP-R research 2026-12-11, for Ham's re-approval (first approved 2026-10-27, before SP-R closed). Q-R1 and Q-R2 decided by Ham 2026-12-11, option ก (HAM-RULINGS-2026-12 §13; `docs/specs/SP4.2-decisions-th.md`) |
+| Status | Re-approved by Ham 2026-12-11 (D9, PR #40). Re-synced with the closed SP-R research 2026-12-11 (first approved 2026-10-27, before SP-R closed). Q-R1 and Q-R2 decided by Ham 2026-12-11, option ก (HAM-RULINGS-2026-12 §13; `docs/specs/SP4.2-decisions-th.md`) |
 | Owner | Ham |
 | Implements | `docs/specs/SP0-charter.md` §3.1–3.2, §5.14, §6.2 I2 (stored side) / I4 / I5 (engine side), §6.3, §7.1–7.12 (engine; type-specific parts stay with their modules), §9.3, §11.4 item 3; master plan `docs/plans/2026-10-27-sp2-contract-freeze.md` §2.3 (`documents.ts`), §2.6, §2.7, §3.1 row 3, §5 B-1 / B-3 / B-6, Ham rulings 2026-10-27 (Q-M2 JV is the first descriptor, Q-M4 agent caps, Q-M5 custom fields dropped, Q-M7 one approval threshold per type); ADR-0002, ADR-0009 … ADR-0014 and the Ham rulings of 2026-12-08 / 2026-12-10 (`docs/research/tax/HAM-RULINGS-2026-12.md`) where they touch masters, the engine, numbering, issue / cancel / correct or the frozen fields |
 | Depends on | SP3 (built), SP4.1 (built: kernel, resolver, `DimensionJudge`, periods, `parties` core, `ControlExit`). D0a / D0 may run while SP4.1 builds (frontend only) |

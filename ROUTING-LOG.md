@@ -170,3 +170,8 @@
 | 2026-12-11 | Ham decisions into SP4.2 spec + both decisions-th files (Q-R1, Q-R2 one-click) | sonnet-implementer (warm) | docs, warm context from SP0 task |
 | 2026-12-11 | SP4.1 L0 review fixes (CIT role fit, §5.3 table test, D-L1 tests, route 6 permission) | sonnet-implementer (warm) | opus APPROVE with should-fix; same area, warm context |
 | 2026-12-11 | SP4.1 spec: Ham's D4/D-L1/D-L2 + review rulings (CIT role fit, 5600 sub-class, M-1 inclusive, L0 cap 32) | sonnet-implementer (warm) | docs; disjoint from the code fixes |
+| 2026-12-16 | Docs (HAM-RULINGS §13 item 7, D9 re-approval headers, evidence-check design notes) + SP4.1 L0 step 6 (route 36 contract, FROZEN.json) | sonnet-implementer | contract freeze after Ham's D9; small frontend-only diff |
+| 2026-12-16 | SP4.1 L1 schema, RLS, append-only journal, template catalog, company initializer | sonnet-implementer | spec airtight (opus-designed §4.9); opus review to follow (schema / RLS) |
+| 2026-12-16 | Review SP4.1 L0 step 6 freeze + route 36 contract (company create, D4) | opus-reviewer | frozen surface + auth rule (security) |
+| 2026-12-16 | SP4.1 L0 step 6 review fixes (session unchanged after route 36, UUID keys, admin test, FROZEN files incl scalars/route-spec, spec wording, HAM-RULINGS D9 addendum) | sonnet-implementer (warm) | opus APPROVE with should-fix; same area |
+| 2026-12-16 | Review SP4.1 L1 schema, RLS, append-only journal, template catalog, company initializer | opus-reviewer | schema / RLS / runtime security; money invariant (balance trigger scope) |

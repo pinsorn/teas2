@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Re-synced 2026-12-11 for Ham's re-approval (roadmap P1 task 1, decision D9). First approved 2026-10-27, before SP-R closed; nothing of it was built (no `contract/ledger.ts`, no ledger migration). D4, D-L1 and D-L2 decided by Ham 2026-12-11, option ก (HAM-RULINGS-2026-12 §13); D9 (his re-approval of this spec) is still open |
+| Status | Re-approved by Ham 2026-12-11 (D9, PR #40); the opening balance's `AtDate` stays under the D-10 exemption (Ham 2026-12-11; HAM-RULINGS-2026-12 §13 addendum). Re-synced 2026-12-11 (roadmap P1 task 1, decision D9). First approved 2026-10-27, before SP-R closed; nothing of it was built (no `contract/ledger.ts`, no ledger migration). D4, D-L1 and D-L2 decided by Ham 2026-12-11, option ก (HAM-RULINGS-2026-12 §13) |
 | Owner | Ham |
 | Implements | `docs/specs/SP0-charter.md` §5.1–5.8 (§5.9 reverse / accrual: see §2), §5.13 (GL binding rule), §6.2 I12 (GL side), §10.3, §11.4 item 2; master plan `docs/plans/2026-10-27-sp2-contract-freeze.md` §2.3 (`ledger.ts`), §3.1 row 2, Ham rulings 2026-10-27 (Q-M2 JV → SP4.2, Q-M3 calendar year); ADR-0006 / 0007 / 0008 (written 2026-12-11) and ADR-0009..0014 where they touch the ledger; `docs/research/tax/HAM-RULINGS-2026-12.md`; roadmap `docs/plans/2026-12-10-teas2-roadmap.md` P1 tasks 1, 3, 5 |
 | Depends on | SP3 (platform contract frozen; built and deployed to staging). L8 also SP4.2 task D1 if it landed first (its initializer joins the same seam) |
@@ -829,7 +829,7 @@ They are not SP4.2's task ids D0–D10.
 | Task | Label |
 |---|---|
 | L0 build (steps 1–5) | DECISION-FREE (built on D-L1 ก; flip list §4.4a) |
-| L0 freeze (step 6, `FROZEN.json`) | NEEDS D9 (ADR-0003: a module freezes when Ham approves its spec; D-L1 ก and D4 ก are decided, so route 36 is in it) |
+| L0 freeze (step 6, `FROZEN.json`) | DONE in the L0 step 6 PR (D9: Ham re-approved 2026-12-11; D-L1 ก and D4 ก are decided, so route 36 is in it) |
 | L1 | DECISION-FREE (template built on D-L1 ก) |
 | L2, L3, L4, L6 | DECISION-FREE |
 | L5 | DECISION-FREE (the `IYearCloseGuard` seam is built either way; only SP4.8's registration depends on D-L1) |
@@ -841,9 +841,9 @@ They are not SP4.2's task ids D0–D10.
 
 ### Task L0: Freeze the ledger contract (frontend; master plan C2)
 
-**Label:** steps 1–5 DECISION-FREE (built on D-L1 ก; flip list §4.4a); step 6 NEEDS D9.
+**Label:** steps 1–5 DECISION-FREE (built on D-L1 ก; flip list §4.4a); step 6 done (D9 decided).
 **Depends on:** SP3 P0 landed (platform contract frozen). **Blast cap:** 32 files (was 24; the R1 / R2 mock changes add
-6; the review fixes add 2); API changes: §5.1 deltas only, routes 1–35 (route 36 and its types are L8's).
+6; the review fixes add 2); API changes: §5.1 deltas only, routes 1–36 (38 `ROUTES` entries; route 36's contract and mock handler land in step 6).
 **Files:** Create `frontend/src/contract/ledger.ts`, `frontend/src/contract/ledger.contract.test.ts`. Modify (re-export /
 conform): `domain/types.ts`, `domain/reports.ts`, `lib/api/endpoints.ts` (`PostableAccount` import; typed
 `createRecord`/`updateRecord` overloads for `'account'`), `records/accounts.ts`, `records/posting-rules.ts` (typed
@@ -855,7 +855,7 @@ conform): `domain/types.ts`, `domain/reports.ts`, `lib/api/endpoints.ts` (`Posta
 `PL_BY_CODE` per §4.4a), `mocks/fixtures/posting-profiles.ts` (five `DEFAULTS` rows), `messages/th.json` /
 `en.json` (`roleNames` for the five roles — the posting settings page renders `roleNames.<role>`), the matching kit
 callers of the typed bodies, and the mock tests that count accounts / rules / roles.
-**Rules:** move, do not retype; old import paths keep working. `ROUTES` = §5.3 rows 1–35 exactly; route 35 is three
+**Rules:** move, do not retype; old import paths keep working. `ROUTES` = §5.3 rows 1–36 exactly (38 entries); route 35 is three
 entries. `AccountRow` is a `type` alias (assignable to `RecordRow`). No behaviour change except the two named texts /
 codes and the R1 / R2 chart and roles; `controlExit` is NOT changed (§4.4: its two new lines ship with their exits in
 SP4.8 / SP4.11). Footgun: troubles-wiki "`seed()` dies with
@@ -872,7 +872,7 @@ SP4.8 / SP4.11). Footgun: troubles-wiki "`seed()` dies with
 - [x] **Steps 2–5** (2026-12-11, evidence in §15; the full unit suite was run once here as discovery, the controller's run stays the gate): run → FAIL → implement → PASS; `corepack pnpm typecheck`, `lint`, focused `test`, e2e `accounting
   settings-posting settings-dimensions reports tax --workers=1` (`tax` = the five `tax-*.spec.ts` files: the group-06
   CIT / WHT / payment flows read the chart and roles L0 changes). Controller runs the full unit suite.
-- [ ] **Step 6 (NEEDS D9): Controller commits** `feat(contract): freeze the ledger contract v1.0`, then the
+- [x] **Step 6 (D9 decided: Ham re-approved 2026-12-11, PR #40) — committed in the L0 step 6 PR, `FROZEN.json` entry included; evidence in §15: Controller commits** `feat(contract): freeze the ledger contract v1.0`, then the
   `FROZEN.json` entry — only after Ham re-approves. D-L1 ก is decided, so the §4.4a flip is not needed. D4 ก is decided:
   L8's contract part (route 36, `CreateCompanyBody`, `CreatedCompany`) lands first so the frozen contract carries it
   (a route added after the freeze = ADR + version), and the route count in `ledger.contract.test.ts` goes from 37 to
@@ -1020,6 +1020,8 @@ before `from`, party by id, filter note; GJ source labels: a document's `number 
 its `DocumentsCompanyInitializer` (Order 200) runs too — the counts test then includes its rows. Must land before L0
 step 6 (D4 ก puts it in P1; route 36 is part of the frozen contract).
 **Blast cap:** 20 files. **Tier 2:** Opus review (tenancy / RLS, idempotency, the deploy change).
+
+Route 36's contract (types, ROUTES row, frozen) and its mock handler landed in L0 step 6; L8 builds the backend only.
 **Files:** `backend/src/Teas.App/Platform/Companies/CompanyService.cs` (split `CompanyFactory` into
 `InsertMembersAndInitializeAsync(id, adminUserId, …)` — joins the caller's transaction and scope — and `CreateAsync`
 — NewGuid + `Enter` + own transaction + the former; existing callers unchanged), `CompanyCreate.cs` (new, §4.10a),
@@ -1162,7 +1164,7 @@ Notes for the orchestrator (not Ham decisions):
   plan's ADR table, SP3 (`CompanyService.cs`, `IdempotencyRunner.cs`, `Program.cs` limiter, `AuthHost`), SP4.2 §4.15,
   `deploy/` and the CI workflow. Changes: the "Re-sync 2026-12-11" table at the top. ADR-0006 / 0007 / 0008 written.
   Docs only; nothing built or run.
-- 2026-12-11 — L0 steps 1–5 built (sonnet implementer, worktree T2-p1). Step 6 (FROZEN.json) NOT done: waits for Ham's re-approval.
+- 2026-12-11 — L0 steps 1–5 built (sonnet implementer, worktree T2-p1). Step 6 (FROZEN.json) was left for Ham's re-approval; done in the entry below.
   RED first: `contract/ledger.contract.test.ts` (module missing) and `close.test.ts` (409 `period.year_already_closed`). Built:
   `contract/ledger.ts` (types moved verbatim + the §5.1 deltas + `LEDGER_ERROR_CODES` (53 codes, a naming choice of this task) + `ROUTES`
   = 37 entries (rows 1–35, row 35 three entries); route 36 / `CreateCompanyBody` / `CreatedCompany` left to L8); old modules re-export;
@@ -1171,6 +1173,13 @@ Notes for the orchestrator (not Ham decisions):
   bodies, `createRecord` / `updateRecord` / `setRecordActive` typed for kind `account`. Gates: `typecheck` (incl. `gen:api`, no OpenAPI
   change), `lint` 0 warnings, `contract:check` ok, full vitest 190 files / 2971 passed / 4 skipped, e2e `accounting settings-posting
   settings-dimensions reports tax --workers=1` 459 passed.
+- 2026-12-11 — L0 step 6 (sonnet implementer, worktree T2-p1): L8's contract part first, then the freeze entry. `ledger.ts`: route 36 as the 38th
+  `ROUTES` entry (`POST /companies`, `rule: 'signed-in user'`, `agent: false`, idempotency required), `CreateCompanyBody`, `CreatedCompany`.
+  Mock: `POST /bff/v1/companies` (`handlers/auth.ts`; `onboard(..., route36)` in `engine/auth.ts`: template `thai-sme`, no bank, no cut-off; one
+  new-company slot `co-new`, so one key = that company, replay = first body, another body = 422 `idempotency.key_reused`; the per-user + key
+  derived id is the backend's). `ledger.contract.test.ts`: 37 -> 38, spec rows 1–36, route 36 mock tests. `FROZEN.json` `ledger` entry
+  (`ledger.ts` + `../domain/types.ts#DocType`, hash from `tools/check-contract-freeze.mjs --hash ledger`). Gates: `typecheck`, `lint`,
+  `contract:check` ("contract freeze ok"), `vitest run src/contract src/mocks/engine src/mocks/records` all green. L8's other steps are not done.
 
 ## Ham rulings 2026-10-27
 

@@ -244,14 +244,16 @@ type Body = Record<string, unknown>;
 const str = (v: unknown): string => (typeof v === 'string' ? v.trim() : '');
 
 /** Creates `co-new` through the company and bank commands (identity / fiscal sections, the bank-account record), gives it the chart template, posting rules, tax types and an administrator membership for the signed-in user. All or nothing. */
-export function onboard(st: MockState, actor: Actor, v: Body): { companyId: string; cutoff: string } {
+/** `route36` = POST /companies (SP4.1 section 4.10a): template `thai-sme`, no bank account, no cut-off. */
+export function onboard(st: MockState, actor: Actor, v: Body, route36 = false): { companyId: string; cutoff: string } {
   refuseAgent(actor);
   const id = 'co-new';
+  // mock-only for route 36 too: the one `co-new` slot makes a second company 409 `company.exists`; it is NOT a contract error (the backend creates any number)
   if (st.companies.some((c) => c.id === id)) throw err(409, 'company.exists', 'มีบริษัทที่สร้างจากหน้านี้แล้ว รีเซ็ตข้อมูลตัวอย่างเพื่อเริ่มใหม่');
   const snap = structuredClone(st);
   try {
     const e: Record<string, string[]> = {};
-    if (v.template !== 'sme-th') e.template = ['ต้องเลือกแม่แบบผังบัญชี'];
+    if (v.template !== (route36 ? 'thai-sme' : 'sme-th')) e.template = ['ต้องเลือกแม่แบบผังบัญชี'];
     if (typeof v.vatRegistered !== 'boolean') e.vatRegistered = ['ต้องเลือกสถานะ VAT'];
     if (Object.keys(e).length) throw new FieldErrors(e);
     const co: Company = { id, legalNameTh: str(v.legalNameTh), taxId: '', branchCode: '00000', vatRegistered: v.vatRegistered === true, address: '-', fiscalYearStartMonth: MONTHS_OK, defaultNotes: { ...DEFAULT_NOTES } };
@@ -262,6 +264,8 @@ export function onboard(st: MockState, actor: Actor, v: Body): { companyId: stri
     st.settlementTolerance.push({ companyId: id, rounding: '1.00', smallWriteOff: '100.00' });
     updateCompany(st, actor, id, 'identity', { legalNameTh: v.legalNameTh, taxId: v.taxId, branchCode: v.branchCode, address: v.address, confirm: true });
     updateCompany(st, actor, id, 'fiscal', { fiscalYearStartMonth: v.fiscalYearStartMonth });
+    let cutoff = '';
+    if (!route36) {
     const bank = (v.bank ?? {}) as Body, kind = bank.kind === 'cash' ? 'cash' : 'bank';
     const row = { ...bank, kind, accountCode: kind === 'cash' ? '1110' : '1121' };
     const be = bankAccountImpl.validate(row, st, id);
@@ -269,9 +273,11 @@ export function onboard(st: MockState, actor: Actor, v: Body): { companyId: stri
     const made = bankAccountImpl.create(st, id, row);
     const acct = st.bankAccounts.find((b) => b.id === made.id)!;
     acct.default = true; // the first account is the one new receipts and payments start with
-    const cutoff = str(v.cutoff), limit = new Date(Date.parse(`${firstOpenMonthStart(st, id)}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
+    cutoff = str(v.cutoff);
+    const limit = new Date(Date.parse(`${firstOpenMonthStart(st, id)}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(cutoff) || Number.isNaN(Date.parse(cutoff))) throw new FieldErrors({ cutoff: ['ต้องระบุวันตัดยอดยกมา'] });
     if (cutoff > limit) throw new FieldErrors({ cutoff: [`วันตัดยอดต้องไม่เกิน ${limit} (วันก่อนเริ่มงวดบัญชีแรกที่ยังเปิดอยู่)`] });
+    }
     const name = st.companies.find((c) => c.id === id)!.legalNameTh;
     st.staff.push({ id: 'usr-new-1', companyId: id, userId: actor.id, name: actor.name, email: credOf(st, actor.id).email, roleId: 'admin', position: 'ผู้ดูแลระบบ', active: true, version: 1, invitePending: false });
     st.memberships.push({ userId: actor.id, companyId: id, companyName: name, role: 'admin' as Role });
