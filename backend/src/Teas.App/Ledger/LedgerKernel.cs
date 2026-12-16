@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using Npgsql;
 using NpgsqlTypes;
+using Teas.App.Ledger.PostingRules;
 using Teas.App.Platform;
 using Teas.App.Platform.Auth;
 using Teas.App.Platform.Concurrency;
@@ -116,7 +117,7 @@ public sealed class LedgerKernel(TeasDbContext db, TenantScope scope, TimeProvid
 
     // ---------------------------------------------------------------- step 5: validate
 
-    async Task ValidateAsync(Guid company, PostingIntent intent, Built b, CancellationToken ct)
+    async Task ValidateAsync(Guid company, PostingIntent intent, Built b, bool post, CancellationToken ct)
     {
         if (b.Lines.Count == 0 && !(intent.Source.Kind == SourceKind.YearClose && intent.Placement == Placement.YearClose))
             throw Invariant("an entry with no line is refused (only the year close may be empty)");
@@ -153,7 +154,11 @@ public sealed class LedgerKernel(TeasDbContext db, TenantScope scope, TimeProvid
         var tags = b.Lines.SelectMany(l => l.Dimensions ?? new Dictionary<string, string>()).Distinct().ToList();
         if (tags.Count > 0)
         {
-            var known = (await QueryAsync(TxSql.Cmd(db, "SELECT type_key, code FROM teas.dimension_values WHERE company_id = @c", TxSql.P("c", company)), r => (r.GetString(0), r.GetString(1)), ct)).ToHashSet();
+            // a Post holds its tagged values FOR SHARE to commit: a value / type delete locks FOR UPDATE and re-checks "in use" afterwards, so it waits for this posting and then sees its tags (L-I25)
+            var known = post
+                ? (await QueryAsync(TxSql.Cmd(db, "SELECT type_key, code FROM teas.dimension_values WHERE company_id = @c AND (type_key, code) IN (SELECT * FROM unnest(@k::text[], @v::text[])) ORDER BY type_key, code FOR SHARE",
+                    TxSql.P("c", company), TxSql.P("k", tags.Select(t => t.Key).ToArray()), TxSql.P("v", tags.Select(t => t.Value).ToArray())), r => (r.GetString(0), r.GetString(1)), ct)).ToHashSet()
+                : (await QueryAsync(TxSql.Cmd(db, "SELECT type_key, code FROM teas.dimension_values WHERE company_id = @c", TxSql.P("c", company)), r => (r.GetString(0), r.GetString(1)), ct)).ToHashSet();
             foreach (var t in tags.Where(t => !known.Contains((t.Key, t.Value)))) throw Invariant($"dimension tag {t.Key}={t.Value} is not a type and value of this company");
         }
     }
@@ -165,16 +170,19 @@ public sealed class LedgerKernel(TeasDbContext db, TenantScope scope, TimeProvid
         var company = Company;
         var b = await BuildAsync(company, intent, lockAccounts: false, ct);
         var placed = await gate.PlaceAsync(company, intent.Placement, intent.Date, b.Lines.Select(l => l.Code).ToArray(), intent.Source.Kind, locks: false, ct);
-        await ValidateAsync(company, intent, b, ct);   // the SAME pipeline: validation takes no locks and writes nothing
+        await ValidateAsync(company, intent, b, post: false, ct);   // the SAME pipeline: validation takes no locks and writes nothing
         return new PostingPreview(ToPreview(intent.Kind, placed, null, intent.Revision, b.Lines), b.Winners);
     }
 
     public async Task<PostedEntry> PostAsync(PostingIntent intent, CancellationToken ct)
     {
         var company = Company;
+        try { await PostingConfig.LockSharedAsync(db, company, ct); }   // before it resolves: a rule write that re-points a control account waits for this posting, then sees it
+        catch (PostgresException e) when (e.SqlState == PostgresErrorCodes.DeadlockDetected) { throw PeriodGate.Deadlock(); }
         var b = await BuildAsync(company, intent, lockAccounts: true, ct);
         var placed = await gate.PlaceAsync(company, intent.Placement, intent.Date, b.Lines.Select(l => l.Code).ToArray(), intent.Source.Kind, locks: true, ct);
-        await ValidateAsync(company, intent, b, ct);
+        try { await ValidateAsync(company, intent, b, post: true, ct); }
+        catch (PostgresException e) when (e.SqlState == PostgresErrorCodes.DeadlockDetected) { throw PeriodGate.Deadlock(); }   // the tagged values are locked in key order, but another command may hold them the other way round
         var (id, postedAt) = await WriteAsync(company, intent.Source, intent.Kind, placed, intent.Placement, intent.Revision, null, b.Lines, ct);
         return new PostedEntry(id, ToPreview(intent.Kind, placed, postedAt, intent.Revision, b.Lines), b.AccountBySourceLine);
     }

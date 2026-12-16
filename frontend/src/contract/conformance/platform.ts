@@ -2,7 +2,7 @@
 // A mismatch is a `tsc` error in `pnpm typecheck`. One line per route is added by the task that makes the route live, e.g.
 //   type _me = Assert<Same<Me, Gen.paths['/me']['get']['responses'][200]['content']['application/json']>>;
 // (routes.test.ts fails a documented route that has no line here). Not frozen: this file only reads the frozen ones.
-import type { AccountBody, AccountRow, PostableAccount, RecordActiveBody, UpdateAccountBody } from '../ledger';
+import type { AccountBody, AccountRow, AccountRuleRow, JournalLinePreview, DimensionTypeBody, DimensionTypeRow, DimensionValueBody, DimensionValueRow, DimensionsView, ExpenseCategoriesView, ExpenseCategoryBody, ExpenseCategoryItem, PostableAccount, PostingPreviewRequest, PostingPreviewResult, PostingRuleBody, PostingRuleRow, PostingRulesView, RecordActiveBody, UpdateAccountBody, UpdateDimensionTypeBody, UpdateDimensionValueBody, UpdateExpenseCategoryBody, UpdatePostingRuleBody } from '../ledger';
 import type { ApiKeyBody, ApiKeyCreated, ApiKeyRow, ApiKeysView, ApiProblem, CompanyContactBody, CompanyFiscalBody, CompanyIdentityBody, CompanyImagesBody, CompanyNotesBody, CompanyPayrollBody, CompanySettings, InviteBody, LinkInfo,
   LoginResult, Me, Page, ProfileView, RoleBody, RoleRow, SessionRow, SessionState, SetPasswordBody, UpdateMemberBody, UpdateRoleBody, UserRow, WhoAmI } from '../platform';
 import type { DocType } from '@/domain/types';
@@ -104,3 +104,46 @@ export type _accountActiveReq = Assert<Same<RecordActiveBody, Req<Gen.paths['/re
 export type _journalAccounts = Assert<Same<PostableAccount[], Res<Gen.paths['/accounting/journal-accounts']['get']>>>;
 export type _journalAccountsQuery = Assert<Same<{ for?: string }, QueryOpt<Gen.paths['/accounting/journal-accounts']['get']>>>;
 export type _postableAccounts = Assert<Same<PostableAccount[], Res<Gen.paths['/finance/postable-accounts']['get']>>>;
+
+// ---- SP4.1 L4: routes 8-25 of ledger.ts (posting rules, categories, dimensions, account rules). On the wire the contract's string unions (level, role, docType, dimension rule) are plain strings:
+// the server checks them against the contract lists and answers the mock's field error, not a binding failure.
+type L = { level: string };
+type RuleRowW = Omit<PostingRuleRow, 'level'> & L;
+type PreviewW = Omit<PostingPreviewResult, 'winners' | 'journal'> & { winners: (Omit<PostingPreviewResult['winners'][number], 'level'> & L)[] };
+export type _rules = Assert<Same<{ items: RuleRowW[]; roles: { role: string; accepts: string; accountCodes: string[] }[]; accounts: PostingRulesView['accounts'] }, Res<Gen.paths['/settings/posting/rules']['get']>>>;
+export type _ruleCreate = Assert<Same<RuleRowW, Res201<Gen.paths['/settings/posting/rules']['post']>>>;
+export type _ruleCreateReq = Assert<Same<Omit<PostingRuleBody, 'level' | 'role'> & L & { role: string }, Req<Gen.paths['/settings/posting/rules']['post']>>>;
+export type _ruleUpdate = Assert<Same<RuleRowW, Res<Gen.paths['/settings/posting/rules/{id}']['put']>>>;
+export type _ruleUpdateReq = Assert<Same<UpdatePostingRuleBody, Req<Gen.paths['/settings/posting/rules/{id}']['put']>>>;
+export type _ruleDelete = Assert<Same<{ ok: true }, Res<Gen.paths['/settings/posting/rules/{id}']['delete']>>>;
+export type _ruleDeleteQuery = Assert<Same<{ version: number }, Query<Gen.paths['/settings/posting/rules/{id}']['delete']>>>;
+export type _preview = Assert<Same<PreviewW, Omit<Res<Gen.paths['/settings/posting/preview']['post']>, 'journal'>>>;
+export type _previewLine = Assert<Same<JournalLinePreview, Gen.components['schemas']['JournalLinePreview']>>;   // the engine's own lines: the wire reuses the contract's
+type PreviewEntryW = { date: string; kind: string; late?: boolean; lines: JournalLinePreview[] };
+export type _previewEntries = Assert<Same<{ entries: PreviewEntryW[] }, { entries: { date: string; kind: string; late?: boolean; lines: Gen.components['schemas']['JournalLinePreview'][] }[] }>>;
+export type _previewJournal = Assert<Same<{ entries: PreviewEntryW[] }, Res<Gen.paths['/settings/posting/preview']['post']>['journal']>>;
+export type _previewReq = Assert<Same<Omit<PostingPreviewRequest, 'docType'> & { docType: string }, Req<Gen.paths['/settings/posting/preview']['post']>>>;
+export type _categories = Assert<Same<ExpenseCategoriesView, Res<Gen.paths['/settings/expense-categories']['get']>>>;
+export type _categoryCreate = Assert<Same<ExpenseCategoryItem, Res201<Gen.paths['/settings/expense-categories']['post']>>>;
+export type _categoryCreateReq = Assert<Same<Omit<ExpenseCategoryBody, 'recoverableVat'> & { recoverableVat: boolean | null }, Req<Gen.paths['/settings/expense-categories']['post']>>>;
+export type _categoryUpdate = Assert<Same<ExpenseCategoryItem, Res<Gen.paths['/settings/expense-categories/{code}']['put']>>>;
+export type _categoryUpdateReq = Assert<Same<Omit<UpdateExpenseCategoryBody, 'recoverableVat'> & { recoverableVat: boolean | null }, Req<Gen.paths['/settings/expense-categories/{code}']['put']>>>;
+export type _categoryDelete = Assert<Same<{ ok: true }, Res<Gen.paths['/settings/expense-categories/{code}']['delete']>>>;
+export type _categoryDeleteQuery = Assert<Same<{ version: number }, Query<Gen.paths['/settings/expense-categories/{code}']['delete']>>>;
+export type _dimensions = Assert<Same<DimensionsView, Res<Gen.paths['/settings/dimensions']['get']>>>;
+export type _dimensionCreate = Assert<Same<DimensionTypeRow, Res201<Gen.paths['/settings/dimensions']['post']>>>;
+export type _dimensionCreateReq = Assert<Same<DimensionTypeBody, Req<Gen.paths['/settings/dimensions']['post']>>>;
+export type _dimensionUpdate = Assert<Same<DimensionTypeRow, Res<Gen.paths['/settings/dimensions/{key}']['put']>>>;
+export type _dimensionUpdateReq = Assert<Same<UpdateDimensionTypeBody, Req<Gen.paths['/settings/dimensions/{key}']['put']>>>;
+export type _dimensionDelete = Assert<Same<{ ok: true }, Res<Gen.paths['/settings/dimensions/{key}']['delete']>>>;
+export type _dimensionDeleteQuery = Assert<Same<{ version: number }, Query<Gen.paths['/settings/dimensions/{key}']['delete']>>>;
+export type _valueCreate = Assert<Same<DimensionValueRow, Res201<Gen.paths['/settings/dimensions/{key}/values']['post']>>>;
+export type _valueCreateReq = Assert<Same<DimensionValueBody, Req<Gen.paths['/settings/dimensions/{key}/values']['post']>>>;
+export type _valueUpdate = Assert<Same<DimensionValueRow, Res<Gen.paths['/settings/dimensions/{key}/values/{code}']['put']>>>;
+export type _valueUpdateReq = Assert<Same<UpdateDimensionValueBody, Req<Gen.paths['/settings/dimensions/{key}/values/{code}']['put']>>>;
+export type _valueDelete = Assert<Same<{ ok: true }, Res<Gen.paths['/settings/dimensions/{key}/values/{code}']['delete']>>>;
+export type _valueDeleteQuery = Assert<Same<{ version: number }, Query<Gen.paths['/settings/dimensions/{key}/values/{code}']['delete']>>>;
+type RuleW = Record<string, string>;
+export type _accountRules = Assert<Same<{ items: (Omit<AccountRuleRow, 'rules'> & { rules: RuleW })[] }, Res<Gen.paths['/settings/dimensions/account-rules']['get']>>>;
+export type _accountRulesPut = Assert<Same<Omit<AccountRuleRow, 'rules'> & { rules: RuleW }, Res<Gen.paths['/settings/dimensions/account-rules/{code}']['put']>>>;
+export type _accountRulesReq = Assert<Same<{ rules: RuleW | null; version: number }, Req<Gen.paths['/settings/dimensions/account-rules/{code}']['put']>>>;

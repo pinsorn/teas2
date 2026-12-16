@@ -1195,6 +1195,586 @@
           }
         }
       }
+    },
+    "/settings/posting/rules": {
+      "get": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostingRulesView"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostingRuleBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostingRuleRow"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/settings/posting/rules/{id}": {
+      "put": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePostingRuleBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostingRuleRow"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkTrueBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/settings/posting/preview": {
+      "post": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostingPreviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostingPreviewResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/settings/expense-categories": {
+      "get": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExpenseCategoriesView"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExpenseCategoryBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExpenseCategoryItem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/settings/expense-categories/{code}": {
+      "put": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateExpenseCategoryBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExpenseCategoryItem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkTrueBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/settings/dimensions": {
+      "get": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DimensionsView"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DimensionTypeBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DimensionTypeRow"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/settings/dimensions/{key}": {
+      "put": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDimensionTypeBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DimensionTypeRow"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkTrueBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/settings/dimensions/{key}/values": {
+      "post": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DimensionValueBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DimensionValueRow"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/settings/dimensions/{key}/values/{code}": {
+      "put": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDimensionValueBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DimensionValueRow"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkTrueBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/settings/dimensions/account-rules": {
+      "get": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountRulesList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/settings/dimensions/account-rules/{code}": {
+      "put": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountRulesBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountRuleRow"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1318,6 +1898,69 @@
           },
           "dimensionRules": {
             "type": "string"
+          }
+        }
+      },
+      "AccountRuleRow": {
+        "required": [
+          "code",
+          "nameTh",
+          "version",
+          "rules"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameTh": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rules": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "AccountRulesBody": {
+        "required": [
+          "rules",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "rules": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "AccountRulesList": {
+        "required": [
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AccountRuleRow"
+            }
           }
         }
       },
@@ -1787,6 +2430,114 @@
           }
         }
       },
+      "DimensionsView": {
+        "required": [
+          "maxTypes",
+          "types"
+        ],
+        "type": "object",
+        "properties": {
+          "maxTypes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DimensionTypeRow"
+            }
+          }
+        }
+      },
+      "DimensionTypeBody": {
+        "required": [
+          "key",
+          "nameTh"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "nameTh": {
+            "type": "string"
+          }
+        }
+      },
+      "DimensionTypeRow": {
+        "required": [
+          "key",
+          "nameTh",
+          "version",
+          "inUse",
+          "values"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "nameTh": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "inUse": {
+            "type": "boolean"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DimensionValueRow"
+            }
+          }
+        }
+      },
+      "DimensionValueBody": {
+        "required": [
+          "code",
+          "nameTh"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameTh": {
+            "type": "string"
+          }
+        }
+      },
+      "DimensionValueRow": {
+        "required": [
+          "code",
+          "nameTh",
+          "active",
+          "version",
+          "inUse"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameTh": {
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "inUse": {
+            "type": "boolean"
+          }
+        }
+      },
       "DocType": {
         "enum": [
           "QT",
@@ -1834,6 +2585,115 @@
         "type": "object",
         "properties": {
           "code": {
+            "type": "string"
+          }
+        }
+      },
+      "ExpenseCategoriesView": {
+        "required": [
+          "items",
+          "assetClasses"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExpenseCategoryItem"
+            }
+          },
+          "assetClasses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ExpenseCategoryBody": {
+        "required": [
+          "code",
+          "nameTh",
+          "recoverableVat"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameTh": {
+            "type": "string"
+          },
+          "recoverableVat": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "accountCode": {
+            "type": "string"
+          },
+          "capex": {
+            "type": "boolean"
+          },
+          "assetClass": {
+            "type": "string"
+          },
+          "defaultWhtType": {
+            "type": "string"
+          },
+          "parent": {
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ExpenseCategoryItem": {
+        "required": [
+          "code",
+          "nameTh",
+          "recoverableVat",
+          "capex",
+          "active",
+          "version",
+          "inUse"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameTh": {
+            "type": "string"
+          },
+          "recoverableVat": {
+            "type": "boolean"
+          },
+          "capex": {
+            "type": "boolean"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "inUse": {
+            "type": "boolean"
+          },
+          "accountCode": {
+            "type": "string"
+          },
+          "assetClass": {
+            "type": "string"
+          },
+          "defaultWhtType": {
+            "type": "string"
+          },
+          "parent": {
             "type": "string"
           }
         }
@@ -1928,6 +2788,50 @@
           "lastLoginAt": {
             "type": "string",
             "format": "date-time"
+          }
+        }
+      },
+      "JournalLinePreview": {
+        "required": [
+          "accountCode",
+          "accountName",
+          "debit",
+          "credit",
+          "rule"
+        ],
+        "type": "object",
+        "properties": {
+          "accountCode": {
+            "type": "string"
+          },
+          "accountName": {
+            "type": "string"
+          },
+          "debit": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "credit": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "partyName": {
+            "type": "string"
+          },
+          "partyId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "openItemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "dimensions": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
           }
         }
       },
@@ -2181,6 +3085,209 @@
           }
         }
       },
+      "PostingPreviewRequest": {
+        "required": [
+          "docType"
+        ],
+        "type": "object",
+        "properties": {
+          "docType": {
+            "type": "string"
+          },
+          "itemId": {
+            "type": "string"
+          },
+          "expenseCategory": {
+            "type": "string"
+          },
+          "partyId": {
+            "type": "string"
+          }
+        }
+      },
+      "PostingPreviewResult": {
+        "required": [
+          "winners",
+          "journal",
+          "missing"
+        ],
+        "type": "object",
+        "properties": {
+          "winners": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PreviewWinner"
+            }
+          },
+          "journal": {
+            "$ref": "#/components/schemas/PreviewJournal"
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "PostingRuleBody": {
+        "required": [
+          "level",
+          "role",
+          "accountCode"
+        ],
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "accountCode": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          }
+        }
+      },
+      "PostingRuleRow": {
+        "required": [
+          "id",
+          "level",
+          "role",
+          "accountCode",
+          "accountName",
+          "version",
+          "required"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "accountCode": {
+            "type": "string"
+          },
+          "accountName": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "key": {
+            "type": "string"
+          }
+        }
+      },
+      "PostingRulesView": {
+        "required": [
+          "items",
+          "roles",
+          "accounts"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostingRuleRow"
+            }
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoleAccepts"
+            }
+          },
+          "accounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RuleAccount"
+            }
+          }
+        }
+      },
+      "PreviewEntry": {
+        "required": [
+          "date",
+          "kind",
+          "lines"
+        ],
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/JournalLinePreview"
+            }
+          },
+          "late": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PreviewJournal": {
+        "required": [
+          "entries"
+        ],
+        "type": "object",
+        "properties": {
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PreviewEntry"
+            }
+          }
+        }
+      },
+      "PreviewWinner": {
+        "required": [
+          "role",
+          "accountCode",
+          "accountName",
+          "rule",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "accountCode": {
+            "type": "string"
+          },
+          "accountName": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          }
+        }
+      },
       "ProfileView": {
         "required": [
           "userId",
@@ -2257,6 +3364,28 @@
           "ok",
           "totp_required"
         ]
+      },
+      "RoleAccepts": {
+        "required": [
+          "role",
+          "accepts",
+          "accountCodes"
+        ],
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "accepts": {
+            "type": "string"
+          },
+          "accountCodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
       },
       "RoleBody": {
         "required": [
@@ -2348,6 +3477,21 @@
             }
           },
           "description": {
+            "type": "string"
+          }
+        }
+      },
+      "RuleAccount": {
+        "required": [
+          "code",
+          "nameTh"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameTh": {
             "type": "string"
           }
         }
@@ -2528,6 +3672,81 @@
           }
         }
       },
+      "UpdateDimensionTypeBody": {
+        "required": [
+          "nameTh",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "nameTh": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "UpdateDimensionValueBody": {
+        "required": [
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nameTh": {
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean"
+          }
+        }
+      },
+      "UpdateExpenseCategoryBody": {
+        "required": [
+          "nameTh",
+          "recoverableVat",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "nameTh": {
+            "type": "string"
+          },
+          "recoverableVat": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "accountCode": {
+            "type": "string"
+          },
+          "capex": {
+            "type": "boolean"
+          },
+          "assetClass": {
+            "type": "string"
+          },
+          "defaultWhtType": {
+            "type": "string"
+          },
+          "parent": {
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean"
+          }
+        }
+      },
       "UpdateMemberBody": {
         "required": [
           "version"
@@ -2549,6 +3768,22 @@
           },
           "signatureDataUrl": {
             "$ref": "#/components/schemas/OptionalOfstring"
+          }
+        }
+      },
+      "UpdatePostingRuleBody": {
+        "required": [
+          "accountCode",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "accountCode": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
