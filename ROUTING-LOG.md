@@ -186,3 +186,6 @@
 | 2026-12-16 | SP4.1 L2 round 2 should-fixes (L-I26 AccountLine map, Preview validates, RuleWinner fields beside preview, MCP 5xx detail, nits) | sonnet-implementer (warm) | opus round 2 APPROVE with should-fix; Fable reviews the small diff personally |
 | 2026-12-16 | Staging web basic auth labels in compose.coolify.yml + README (Ham 13:47Z) | haiku-laborer | security config but exact text designed by Fable from Coolify source (labels picked up by fqdnLabelsForTraefik; escape-labels must be OFF); sonnet-reviewer to follow |
 | 2026-12-16 | Review staging basic-auth compose + README (security, Coolify-source correctness, YAML, README) | sonnet-reviewer | Ham's self-merge rule needs a reviewer APPROVE; config-only diff |
+| 2026-12-16 | SP4.1 L3 chart-of-accounts routes and account claims | sonnet-implementer | spec airtight, proven route pattern (SP3); opus review to follow (cap 12) |
+| 2026-12-16 | Review SP4.1 L3 accounts (RBAC/PermissionByQuery, contract parity, deactivate race, tests) | opus-reviewer | money/security-adjacent routes + a kernel race question |
+| 2026-12-16 | SP4.1 L3 round 1 fixes (in-use freeze race: lock then re-read + kernel FOR SHARE on Post; parent FOR SHARE; 40P01; L-F8 test; cursor 500; nits) | sonnet-implementer (warm) | opus REJECT B1 proven on PG; spec amended (§4.5 Concurrency, cap 14) |
