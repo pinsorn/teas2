@@ -37,6 +37,9 @@ public static class RouteDeclaration
         spec.Method != "GET" && spec.Audit is null && !NotAudited.Contains($"{spec.Method} {spec.Path}") ? $"{spec.Method} {spec.Path} declares no Audit command" : null;
 }
 
+/// <summary>Route metadata: the permission the route needs instead of its <see cref="RouteSpec.Permission"/> when the query string has <c>Key=Value</c> (SP4.1 route 6: <c>?for=OB</c> needs <c>doc.OB.create</c>).</summary>
+public sealed record PermissionByQuery(string Key, string Value, string Permission);
+
 public static class RouteGuards
 {
     /// <summary>The BFF secret check, then the rate limiter (after the secret, so a client-IP header set by the BFF can be trusted: P10), then session authentication, then API-key authentication of the machine surface (each fills the actor and the company scope), then RouteAuthorization. All decided by endpoint metadata, never by path.</summary>
@@ -78,7 +81,7 @@ public sealed class RouteAuthorization(RequestDelegate next)
         var isAgent = who.Kind == "agent";
         if (isAgent && !spec.Agent)
             await RefuseAsync(http, spec, scope, audit, spec.Path.StartsWith("/settings", StringComparison.Ordinal) ? "agent.forbidden_setting" : "agent.forbidden_action", null);
-        if (spec.Permission is { } needed)
+        if ((endpoint.Metadata.GetMetadata<PermissionByQuery>() is { } alt && http.Request.Query[alt.Key] == alt.Value ? alt.Permission : spec.Permission) is { } needed)
         {
             var held = None;
             if (scope.Current.CompanyId is not null)

@@ -4,7 +4,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LIVE_ROUTES } from '../live-routes';
-import { ROUTES } from '../platform';
+import { ROUTES as LEDGER_ROUTES } from '../ledger';
+import { ROUTES as PLATFORM_ROUTES } from '../platform';
+
+const ROUTES = [...PLATFORM_ROUTES, ...LEDGER_ROUTES];   // every module's frozen routes (SP4.1 adds the ledger's)
 
 const doc = JSON.parse(readFileSync(join(process.cwd(), '..', 'docs', 'api', 'openapi.v1.json'), 'utf8')) as {
   paths: Record<string, Record<string, unknown>>;

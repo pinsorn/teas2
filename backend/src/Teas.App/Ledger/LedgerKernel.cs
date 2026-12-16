@@ -46,7 +46,7 @@ public sealed class LedgerKernel(TeasDbContext db, TenantScope scope, TimeProvid
     sealed record Built(List<LedgerLine> Lines, List<RuleWinner> Winners, Dictionary<string, string> AccountBySourceLine, Dictionary<string, AccountFacts> Accounts,
         List<(AccountingRole Role, AccountFacts Account)> RoleChecks, List<AccountFacts> ManualAccounts);
 
-    async Task<Built> BuildAsync(Guid company, PostingIntent intent, CancellationToken ct)
+    async Task<Built> BuildAsync(Guid company, PostingIntent intent, bool lockAccounts, CancellationToken ct)
     {
         if (intent.Kind == EntryKind.Reversal) throw Invariant("Post never takes Kind = Reversal; only Reverse writes one");   // the kernel verifies the exemption itself (4.3)
         var winners = new List<RuleWinner>();
@@ -72,7 +72,7 @@ public sealed class LedgerKernel(TeasDbContext db, TenantScope scope, TimeProvid
             }
         }
 
-        var accounts = await LoadAccountsAsync(company, draft.Select(d => d.Line.Code).Distinct().ToArray(), ct);
+        var accounts = await LoadAccountsAsync(company, draft.Select(d => d.Line.Code).Distinct().ToArray(), lockAccounts, ct);
         var parties = await LoadPartiesAsync(company, draft.Select(d => d.Line.PartyId).OfType<Guid>().Distinct().ToArray(), ct);
         var roleChecks = new List<(AccountingRole, AccountFacts)>();
         var manual = new List<AccountFacts>();
@@ -97,11 +97,18 @@ public sealed class LedgerKernel(TeasDbContext db, TenantScope scope, TimeProvid
         return kept;
     }
 
-    async Task<Dictionary<string, AccountFacts>> LoadAccountsAsync(Guid company, string[] codes, CancellationToken ct) =>
-        (await QueryAsync(TxSql.Cmd(db, "SELECT id, code, name_th, class, sub_class, control_role, postable, active FROM teas.accounts WHERE company_id = @c AND code = ANY(@codes)",
-                TxSql.P("c", company), TxSql.P("codes", codes)),
-            r => new AccountFacts(r.GetGuid(0), r.GetString(1), r.GetString(2), r.GetString(3), r.GetString(4), r.IsDBNull(5) ? null : r.GetString(5), r.GetBoolean(6), r.GetBoolean(7)), ct))
-        .ToDictionary(a => a.Code);
+    /// <summary>Post reads its accounts FOR SHARE (held to commit): an account write (code / class / postable freeze, deactivation) locks the row FOR UPDATE and so serializes with an in-flight posting both ways. Preview stays lock-free.</summary>
+    async Task<Dictionary<string, AccountFacts>> LoadAccountsAsync(Guid company, string[] codes, bool share, CancellationToken ct)
+    {
+        try
+        {
+            return (await QueryAsync(TxSql.Cmd(db, "SELECT id, code, name_th, class, sub_class, control_role, postable, active FROM teas.accounts WHERE company_id = @c AND code = ANY(@codes) ORDER BY code" + (share ? " FOR SHARE" : ""),
+                    TxSql.P("c", company), TxSql.P("codes", codes)),
+                r => new AccountFacts(r.GetGuid(0), r.GetString(1), r.GetString(2), r.GetString(3), r.GetString(4), r.IsDBNull(5) ? null : r.GetString(5), r.GetBoolean(6), r.GetBoolean(7)), ct))
+            .ToDictionary(a => a.Code);
+        }
+        catch (PostgresException e) when (e.SqlState == PostgresErrorCodes.DeadlockDetected) { throw PeriodGate.Deadlock(); }
+    }
 
     async Task<Dictionary<Guid, string>> LoadPartiesAsync(Guid company, Guid[] ids, CancellationToken ct) =>
         ids.Length == 0 ? [] : (await QueryAsync(TxSql.Cmd(db, "SELECT id, name FROM teas.parties WHERE company_id = @c AND id = ANY(@ids)", TxSql.P("c", company), TxSql.P("ids", ids)),
@@ -156,7 +163,7 @@ public sealed class LedgerKernel(TeasDbContext db, TenantScope scope, TimeProvid
     public async Task<PostingPreview> PreviewAsync(PostingIntent intent, CancellationToken ct)
     {
         var company = Company;
-        var b = await BuildAsync(company, intent, ct);
+        var b = await BuildAsync(company, intent, lockAccounts: false, ct);
         var placed = await gate.PlaceAsync(company, intent.Placement, intent.Date, b.Lines.Select(l => l.Code).ToArray(), intent.Source.Kind, locks: false, ct);
         await ValidateAsync(company, intent, b, ct);   // the SAME pipeline: validation takes no locks and writes nothing
         return new PostingPreview(ToPreview(intent.Kind, placed, null, intent.Revision, b.Lines), b.Winners);
@@ -165,7 +172,7 @@ public sealed class LedgerKernel(TeasDbContext db, TenantScope scope, TimeProvid
     public async Task<PostedEntry> PostAsync(PostingIntent intent, CancellationToken ct)
     {
         var company = Company;
-        var b = await BuildAsync(company, intent, ct);
+        var b = await BuildAsync(company, intent, lockAccounts: true, ct);
         var placed = await gate.PlaceAsync(company, intent.Placement, intent.Date, b.Lines.Select(l => l.Code).ToArray(), intent.Source.Kind, locks: true, ct);
         await ValidateAsync(company, intent, b, ct);
         var (id, postedAt) = await WriteAsync(company, intent.Source, intent.Kind, placed, intent.Placement, intent.Revision, null, b.Lines, ct);

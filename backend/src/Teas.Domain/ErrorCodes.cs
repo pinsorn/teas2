@@ -65,6 +65,13 @@ public static class ErrorCodes
         ["posting.unresolved"] = new(422, "ไม่พบกฎการลงบัญชีสำหรับบทบาทนี้", "No posting rule resolves this role"),
         ["posting.invalid_rule"] = new(422, "กฎบัญชีชี้ไปยังบัญชีที่ไม่มีหรือลงบัญชีไม่ได้", "The posting rule points at an account that is missing or not postable"),
         ["posting.class_mismatch"] = new(422, "หมวดของบัญชีไม่ตรงกับบทบาทที่กำหนด", "The account class does not fit the role"),
+        ["account.in_use"] = new(422, "บัญชีนี้มีรายการบัญชีแล้ว แก้ส่วนนี้ไม่ได้", "The account has journal lines; this part is frozen"),
+        ["account.controlled"] = new(422, "บัญชีควบคุมเปลี่ยนหมวดบัญชีหรือประเภทย่อยไม่ได้", "A control account cannot change class or sub-class"),
+        ["account.mapped"] = new(409, "บัญชีนี้ถูกกำหนดในกฎการลงบัญชีหรือเป็นบัญชีควบคุม", "A posting rule or control role uses the account"),
+        ["account.bank_bound"] = new(409, "บัญชีนี้ผูกกับบัญชีธนาคารหรือเงินสด", "A bank or cash account is bound to it"),
+        ["account.scheduled"] = new(409, "บัญชีนี้ถูกใช้ในตารางตัดจ่าย", "An amortisation schedule uses the account"),
+        ["account.has_children"] = new(409, "บัญชีนี้ยังมีบัญชีย่อยที่ใช้งานอยู่", "The account still has active sub-accounts"),
+        ["account.has_balance"] = new(409, "บัญชีนี้ยังมียอดคงเหลือ", "The account still has a balance"),
         ["period.closed"] = new(422, "งวดบัญชีนี้ปิดแล้ว", "The accounting period is closed"),
         ["period.year_closed"] = new(422, "ปีบัญชีนี้ปิดแล้ว", "The accounting year is closed"),
         // backend-only (not in the frozen frontend table): thrown by Money.Of

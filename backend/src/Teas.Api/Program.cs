@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.RateLimiting;
 using Npgsql;
 using Teas.Api.Endpoints;
+using Teas.Api.Endpoints.Ledger;
 using Teas.Api.Machine;
 using Teas.Api.OpenApi;
 using Teas.Api.Problems;
@@ -62,6 +63,9 @@ var cs = builder.Configuration.GetConnectionString("Teas");
 if (!string.IsNullOrWhiteSpace(cs))
 {
     builder.Services.AddTeasData(cs);
+    builder.Services.AddScoped<Teas.App.Ledger.Accounts.AccountService>();   // SP4.1 L3; SP4.2 / SP4.6 add their IAccountClaim next to these
+    builder.Services.AddScoped<Teas.App.Ledger.Accounts.IAccountClaim, Teas.App.Ledger.Accounts.RuleClaim>();
+    builder.Services.AddScoped<Teas.App.Ledger.Accounts.IAccountClaim, Teas.App.Ledger.Accounts.ControlRoleClaim>();
     builder.Services.AddSingleton(new Teas.App.Platform.Members.PublicLinkBase(builder.Configuration["TEAS_PUBLIC_URL"] ?? "http://localhost:3000"));   // the base of the invite / reset links
     builder.Services.AddSingleton(new Teas.App.Platform.Files.FileStoreOptions(builder.Configuration["TEAS_FILES_DIR"] ?? "files"));
     if (builder.Configuration["TEAS_JOBS_DISABLED"] != "true") builder.Services.AddHostedService<JobRunnerService>();   // test hosts switch it off
@@ -123,6 +127,7 @@ internalV1.MapCompanySettingsRoutes();
 internalV1.MapUsersRoutes();
 internalV1.MapRolesRoutes();
 internalV1.MapKeysRoutes();
+internalV1.MapAccountsRoutes();
 // The machine surface: /api/v1 (REST key) and /mcp (MCP key), agent routes only. Not BFF routes: authenticated by key alone.
 app.MapMachineRoutes();
 
