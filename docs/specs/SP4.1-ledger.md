@@ -507,7 +507,7 @@ static Guid CompanyIdFor(Guid userId, Guid key) {            // same user + same
 }
 // body bound and validated BEFORE any DB access (422 record.invalid + fieldErrors; 422 company.fiscal_year_unsupported)
 var id = CompanyIdFor(user, key);
-var hash = Idempotency.Hash(request, rawBody);              // request = "POST /companies"
+var hash = Idempotency.Hash(request, rawBody);              // request = "POST /companies"; as built (L8 review Q2): the bound body re-serialised, as POST /records/account — whitespace / order / unknown members replay, never a false key_reused
 using (scope.Enter(id, user))                                 // replaces the session's scope (null or another company)
 {
   await using var tx = await db.Database.BeginTransactionAsync(ct);
@@ -1114,7 +1114,7 @@ before `from`, party by id, filter note; GJ source labels: a document's `number 
 **Depends on:** L1 (initializer seam + ledger initializer); L0 steps 1–5 (`ledger.ts` exists). If SP4.2 task D1 has landed,
 its `DocumentsCompanyInitializer` (Order 200) runs too — the counts test then includes its rows. Must land before L0
 step 6 (D4 ก puts it in P1; route 36 is part of the frozen contract).
-**Blast cap:** 20 files. **Tier 2:** Opus review (tenancy / RLS, idempotency, the deploy change).
+**Blast cap:** 21 files (was 20: the audit-coverage case, the regenerated OpenAPI, route 36 in `live-routes.ts` + `proxy.test.ts` for the CI e2e, one `compose.ci.yml` comment — ruled by Fable 2026-12-16; the two deleted seed files and the spec counted). **Tier 2:** Opus review (tenancy / RLS, idempotency, the deploy change).
 
 Route 36's contract (types, ROUTES row, frozen) and its mock handler landed in L0 step 6; L8 builds the backend only.
 **Files:** `backend/src/Teas.App/Platform/Companies/CompanyService.cs` (split `CompanyFactory` into
@@ -1135,7 +1135,7 @@ two `POST /bff/v1/companies` through the page's request context with fixed `Idem
 company-switch steps; the header comment); `troubles-wiki.md` (the "CI/dev SQL seed" entry: superseded — no seed).
 **Rules:** §4.10, §4.10a exactly. Not `IdempotencyRunner` (L-F18). Body validated before any DB access. The command's
 scope is `Enter(newId, user)` whatever the session holds. No company delete.
-- [ ] **Step 1: Failing tests** (`CompanyCreateTests`, real API host `AuthHost`, as `teas_app`) — a user with no
+- [x] **Step 1: Failing tests** (RED = route unmapped, 11 of 12 failed with 404 / no 500; GREEN 12/12; mutation-checked: the key_reused hash compare; `CompanyCreateTests`, real API host `AuthHost`, as `teas_app`) — a user with no
   membership creates → 201 `{companyId}`; `GET /me` lists it with role admin; the new company holds the §12 counts, one
   `company.create` audit row, one idempotency row with 201; the same key + same body → 201 with byte-identical body,
   nothing written; same key + another body → 422 `idempotency.key_reused`, nothing written; 2-way barrier race on one
@@ -1146,9 +1146,8 @@ scope is `Enter(newId, user)` whatever the session holds. No company delete.
   row, and the same key then succeeds; after the idempotency row is deleted (the 7-day cleanup, SP3 §4.3) the same key
   → 201 with the same `{companyId}` and nothing written; `CompanyFactory.CreateAsync` (tests) still works and still gets
   the counts; mock: `POST /companies` twice with one key → one company.
-- [ ] **Steps 2–5**, gates: build, architecture, integration (`FullyQualifiedName~Ledger`), the "no superuser seed" gate
-  (§11), CI green on the composed stack (the e2e makes its own companies). **Step 6:** controller commits
-  `feat(ledger): create a company through the API; drop the superuser seeds`.
+- [x] **Steps 2–5**, gates: build -warnaserror 0/0; Domain 79; Architecture 27; integration 709 passed / 1 skip; OpenAPI drift nil; typecheck + vitest 221; the no-seed gate after `git rm` of the two seed files. The composed-stack e2e runs first on CI (no Docker locally).
+- [x] **Review** (2026-12-16): opus round 1 REJECT (the e2e added a login + logout to a flow already at the 20/min auth limit; runbook gaps on hybrid staging), round 2 APPROVE. As built: the CI e2e creates its companies through the page session after the UI sign-in; `seed-ledger --all-missing` runs in the migrator command on every deploy (idempotent), so the two companies of the old seed get their chart on the next deploy with no manual step; the API-key refusal is proven on the real route through `AgentHook`.
 - [ ] **Deploy (with L7 or before it):** staging redeploy; `seed-ledger --all-missing` once (prints the two back-filled
   companies — ledger rows only: the starting rows of SP4.2's initializer need SP4.2's own back-fill for them); §12 step
   3 through the public domain.

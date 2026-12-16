@@ -2304,6 +2304,35 @@
           }
         }
       }
+    },
+    "/companies": {
+      "post": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCompanyBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedCompany"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -3029,6 +3058,54 @@
           "version": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "CreateCompanyBody": {
+        "required": [
+          "legalNameTh",
+          "taxId",
+          "branchCode",
+          "address",
+          "vatRegistered",
+          "fiscalYearStartMonth",
+          "template"
+        ],
+        "type": "object",
+        "properties": {
+          "legalNameTh": {
+            "type": "string"
+          },
+          "taxId": {
+            "type": "string"
+          },
+          "branchCode": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "vatRegistered": {
+            "type": "boolean"
+          },
+          "fiscalYearStartMonth": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "template": {
+            "type": "string"
+          }
+        }
+      },
+      "CreatedCompany": {
+        "required": [
+          "companyId"
+        ],
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string",
+            "format": "uuid"
           }
         }
       },

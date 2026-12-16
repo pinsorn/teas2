@@ -166,9 +166,9 @@ public sealed partial class CompanyService(TeasDbContext db, TenantScope scope, 
     [GeneratedRegex(@"^https?://\S+$")] private static partial Regex WebsiteRule();
 
     /// <summary>Thai taxpayer id: 13 digits, check digit = (11 - sum(d[i] * (13 - i)) mod 11) mod 10 (the frontend's isValidTin).</summary>
-    static bool ValidTin(string tin) => tin.Length == 13 && tin.All(char.IsAsciiDigit) && (11 - tin.Take(12).Select((d, i) => (d - '0') * (13 - i)).Sum() % 11) % 10 == tin[12] - '0';
+    internal static bool ValidTin(string tin) => tin.Length == 13 && tin.All(char.IsAsciiDigit) && (11 - tin.Take(12).Select((d, i) => (d - '0') * (13 - i)).Sum() % 11) % 10 == tin[12] - '0';
 
-    static string? Clean(string? v) => string.IsNullOrWhiteSpace(v) ? null : v.Trim();
+    internal static string? Clean(string? v) => string.IsNullOrWhiteSpace(v) ? null : v.Trim();
 
     static NpgsqlParameter T(string n, string? v) => Q.N(n, NpgsqlDbType.Text, v);
 
@@ -298,14 +298,23 @@ public sealed class CompanyFactory(TeasDbContext db, TenantScope scope, IEnumera
         await using var tx = await db.Database.BeginTransactionAsync(ct);
         await Q.ExecAsync(db, "INSERT INTO teas.companies (id, name, tax_id, branch_code, address, vat_registered) VALUES (@i, @n, @t, @b, @a, @v)", ct,
             TxSql.P("i", id), TxSql.P("n", legalNameTh), TxSql.P("t", taxId), TxSql.P("b", branchCode), TxSql.P("a", address), TxSql.P("v", vatRegistered));
+        await InsertMembersAndInitializeAsync(id, adminUserId, ct);
+        await tx.CommitAsync(ct);
+        return id;
+    }
+
+    /// <summary>The rest of a creation, in the CALLER's transaction and <c>Enter(id, admin)</c> scope, after the <c>companies</c> row exists: the admin member, then the initializers in Order.
+    /// Route 36 (<see cref="CompanyCreate"/>) runs the same code (L-F18).</summary>
+    public async Task InsertMembersAndInitializeAsync(Guid id, Guid adminUserId, CancellationToken ct = default)
+    {
+        if (db.Database.CurrentTransaction is null || scope.Current.CompanyId != id)
+            throw new InvalidOperationException("InsertMembersAndInitializeAsync runs inside the creating transaction, under TenantScope.Enter(id, admin)");
         // the admin's login row is global; the member row is this company's
         if (await Q.ExecAsync(db, "INSERT INTO teas.company_members (company_id, user_id, email, name, role_id) SELECT @i, id, email, display_name, 'admin' FROM teas.users WHERE id = @u", ct,
                 TxSql.P("i", id), TxSql.P("u", adminUserId)) != 1)
             throw new TeasException("record.not_found", "the administrator does not exist");
         // the module initializers (ledger chart, ...) write their starting rows here: same transaction, same Enter scope (an exception rolls the company back)
         foreach (var init in initializers.OrderBy(i => i.Order)) await init.InitAsync(id, ct);
-        await tx.CommitAsync(ct);
-        return id;
     }
 }
 

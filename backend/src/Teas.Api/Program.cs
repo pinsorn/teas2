@@ -141,6 +141,7 @@ internalV1.MapPostingRoutes();
 internalV1.MapDimensionRoutes();
 internalV1.MapPeriodRoutes();
 internalV1.MapLedgerReportRoutes();
+internalV1.MapCompanyRoutes();
 // The machine surface: /api/v1 (REST key) and /mcp (MCP key), agent routes only. Not BFF routes: authenticated by key alone.
 app.MapMachineRoutes();
 

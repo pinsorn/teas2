@@ -39,6 +39,7 @@ public static class TeasDataExtensions
         services.AddScoped<Platform.Members.MemberService>();   // needs a PublicLinkBase (TEAS_PUBLIC_URL) from the host
         services.AddScoped<Platform.Companies.CompanyService>();
         services.AddScoped<Platform.Companies.CompanyFactory>();
+        services.AddScoped<Platform.Companies.CompanyCreate>();   // SP4.1 L8, route 36
         services.AddScoped<Platform.Companies.ICompanyInitializer, Ledger.LedgerCompanyInitializer>();   // SP4.1 (Order 100); SP4.2's joins here at Order 200
         services.AddScoped<Ledger.PostingResolver>();   // SP4.1 L2: only LedgerKernel calls it
         services.AddScoped<Ledger.PeriodGate>();

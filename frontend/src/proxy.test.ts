@@ -28,9 +28,10 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllEnvs());
 
 describe('live routes', () => {
-  it('are routes 1-33: every contract route that is not a machine (key) route', () => {
-    expect(LIVE_ROUTES).toHaveLength(33);
-    expect(LIVE_ROUTES).toEqual(ROUTES.filter((r) => r.auth !== 'key').map(({ method, path }) => ({ method, path })));
+  it('are routes 1-33 (every contract route that is not a machine (key) route) and route 36, company create (SP4.1 L8)', () => {
+    expect(LIVE_ROUTES).toHaveLength(34);
+    expect(LIVE_ROUTES).toEqual([...ROUTES.filter((r) => r.auth !== 'key').map(({ method, path }) => ({ method, path })), { method: 'POST', path: '/companies' }]);
+    expect(isLiveRoute('POST', '/companies')).toBe(true);
   });
   it('match by method and path template; a parameter is one segment', () => {
     expect(isLiveRoute('POST', '/auth/links/abc')).toBe(true);

@@ -67,7 +67,7 @@ jobs:
           $COMPOSE up -d --wait postgres
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f deploy/db/bootstrap-roles.sql
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE teas OWNER teas_migrator"
-      - name: Migrate, create the first admin (one-time link on stdout) and give them two companies
+      - name: Migrate and create the first admin (one-time link on stdout); the e2e creates their companies through the API
         run: |
           MIGRATED="$($COMPOSE run --rm -T migrator migrate)"   # builds deploy/backend/Dockerfile (target migrator) on first use
           echo "$MIGRATED"
@@ -78,7 +78,6 @@ jobs:
           LINK="$($COMPOSE run --rm -T migrator bootstrap-admin --email "$TEAS_E2E_ADMIN_EMAIL" --name 'CI Admin')"
           echo "$LINK" | grep -qEx 'http://localhost:3000/link/[A-Za-z0-9_-]+'   # exactly one line, nothing else on stdout
           echo "TEAS_E2E_ADMIN_LINK=$LINK" >> "$GITHUB_ENV"
-          psql -h localhost -U postgres -d teas -v ON_ERROR_STOP=1 -v email="$TEAS_E2E_ADMIN_EMAIL" -f deploy/db/seed-ci.sql
       - name: Start the API and the web (hybrid build)
         run: |
           $COMPOSE up -d --build api web
@@ -112,6 +111,9 @@ jobs:
           count() { psql -h localhost -U postgres -d teas -tAc "$1"; }
           test "$(count "SELECT count(*) FROM teas.audit_log WHERE command = 'user.invite'")" -ge 1
           test "$(count "SELECT count(*) FROM teas.audit_log WHERE command = 'connect.key.create'")" -ge 1
+          # SP4.1 L8: the companies were made by route 36 (no SQL seed): their audit rows, and each one gets the initializer chart (69 accounts; spec section 12)
+          test "$(count "SELECT count(*) FROM teas.audit_log WHERE command = 'company.create' AND result = 'ok'")" -ge 2
+          test "$(count "SELECT count(*) FROM teas.accounts")" = "$(( 69 * $(count "SELECT count(*) FROM teas.companies") ))"
           test "$(count "SELECT count(*) FROM teas.users WHERE totp_secret_enc IS NOT NULL")" -ge 1
           $COMPOSE exec -T api sh -c 'ls /data/dp-keys | grep -q "^key-"'   # the Data Protection key ring lives on the volume
       - uses: actions/upload-artifact@v4

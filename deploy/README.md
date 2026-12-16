@@ -94,7 +94,7 @@ Never set `TEAS_TEST_ADMIN_PW` outside a dev box or CI.
 | Name | Value |
 |---|---|
 | `NEXT_PUBLIC_API_MOCKING` | `enabled` (the mock worker answers every route that is not live yet) |
-| `NEXT_PUBLIC_API_MODE` | `hybrid` (live routes 1-33 go to the API; `mock` is the default of the SP1 preview) |
+| `NEXT_PUBLIC_API_MODE` | `hybrid` (live routes 1-33 and 36 go to the API; `mock` is the default of the SP1 preview) |
 
 **teas-web** (runtime)
 
@@ -119,7 +119,7 @@ A new named volume is created writable for the non-root user. An existing volume
 1. Deploy `teas-postgres`; section 2 the first time only.
 2. Run `teas-migrator`. It prints `schema is at ...` and `catalog permissions=N roleTemplates=M`, then exits. **Write N and M down** (probe step 1).
 3. Deploy `teas-api`, then `teas-web`. The API refuses to start on a schema other than its own, so a migrator run always precedes an API deploy.
-4. First deploy only: create the first admin and give them a company (section 6).
+4. First deploy only: create the first admin, then the admin creates a company (section 6).
 
 ## 5. Traefik routes (SP3 4.8)
 
@@ -143,8 +143,19 @@ keep that default, and behind a CDN trust only the CDN's ranges. If the staging 
 
 ## 6. First admin (staging only, by hand)
 
-`bootstrap-admin` creates the user with no company, and SP3 has no company-creation route, so the staging seed gives them companies (`deploy/db/seed-ci.sql` is the model:
-run it as the Postgres superuser with `-v email=<admin email>`; it ends in a row-count probe that fails unless the admin is in exactly two companies).
+`bootstrap-admin` creates the user with no company. There is no seed: no superuser script writes a company. The admin opens the set-password link (below), sets a password and signs in.
+On the hybrid staging build a user with no company is sent to the mock-only `/onboarding` wizard, which makes no real company: create the first company from the browser console of the signed-in page
+(same origin, the session cookie, a JSON body and an `Idempotency-Key`; the BFF asks for nothing else: it refuses a non-JSON body or a foreign `Origin`, and the browser sets `Origin` itself; under the staging basic auth the page already holds the credentials):
+
+```js
+const key = crypto.randomUUID();   // keep it: the same key + the same body again returns the same company, a new key makes a second one
+await (await fetch('/bff/v1/companies', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json', 'idempotency-key': key },
+  body: JSON.stringify({ legalNameTh: '<company name>', taxId: '<13-digit tax id>', branchCode: '00000', address: '<address>', vatRegistered: true, fiscalYearStartMonth: 1, template: 'thai-sme' }) })).json()   // { companyId }
+```
+
+Then switch to it: `await fetch('/bff/v1/me/active-company', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ companyId: '<companyId>' }) })`, and reload.
+The migrator's `seed-ledger --all-missing` runs after every migrate (compose command): a company made before SP4.1 (on the first staging, the two the old superuser seed made) gets its chart on that deploy;
+it prints each company it filled, skips every company that has accounts, and exits 0 when nothing is missing (safe to repeat).
 The migrator's verbs run from the image Coolify built for `teas-migrator`, on the Coolify host:
 
 ```
@@ -180,9 +191,10 @@ Run after every deploy. `H=https://<host>`; add `-u '<basic-auth user>:<password
    curl -s -w '\n%{http_code}\n' "$H/api/v1/whoami"                       # 401, code connect.key_invalid
    curl -s -o /dev/null -w '%{http_code}\n' -X POST -H 'content-type: application/json' -H 'origin: https://evil.example' -d '{}' "$H/bff/v1/auth/logout"   # 403
    ```
-5. **Staging only, the first sign-in**: open the bootstrap link in a browser, set the password, sign in; `GET $H/bff/v1/me` (with the session cookie) returns the user, and
+5. **Staging only, the first sign-in** (a user with no company writes no audit row, so the order matters): open the bootstrap link in a browser, set the password, sign in, create a company (section 6), sign out and sign in again; `GET $H/bff/v1/me` (with the session cookie) returns the user with one membership, and
    ```
-   psql -U postgres -d teas -tAc "SELECT count(*) FROM teas.audit_log WHERE command = 'auth.login'"   # >= 1
+   psql -U postgres -d teas -tAc "SELECT count(*) FROM teas.audit_log WHERE command = 'auth.login'"      # >= 1
+   psql -U postgres -d teas -tAc "SELECT count(*) FROM teas.audit_log WHERE command = 'company.create'"   # >= 1
    ```
 6. **Logs** (Coolify, both services): no real `/auth/links/` token appears in the web or the API log. The route template `/auth/links/{token}` (the literal text `{token}`, logged at startup or in route tables) is not a token and does not fail this step.
 
@@ -192,7 +204,7 @@ A failed probe line is a failed deploy: do not hand the staging URL to anyone.
 
 # Test stack (one Coolify resource)
 
-`deploy/compose.coolify.yml` runs Postgres, migrator, seed, API and web as ONE Coolify Docker Compose resource (base directory `/deploy`, compose location `/compose.coolify.yml`).
+`deploy/compose.coolify.yml` runs Postgres, migrator, API and web as ONE Coolify Docker Compose resource (base directory `/deploy`, compose location `/compose.coolify.yml`).
 Coolify generates the `SERVICE_PASSWORD_*` secrets itself. Set the domains and variables below, then deploy.
 
 **Domains.** On `web`: `https://<web-host>:3000`. On `api`, paste this single string into its domain field (replace `<web-host>`; port 8080 before each path):

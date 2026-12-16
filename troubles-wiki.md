@@ -327,7 +327,7 @@ Entry format — terse, greppable by symptom:
 
 ## A CI/dev SQL seed under `deploy/` cannot call `set_config` (architecture test F3)
 - Symptom: `RlsContextIsSetOnlyInTenantScope` fails with the path of a new `.sql` file.
-- Fix: do not exempt it. A CI-only seed runs as the Postgres superuser of the service container (bypasses RLS, needs no tenant scope) and ends with a row-count probe, e.g. `deploy/db/seed-ci.sql`.
+- Fix (superseded by SP4.1 L8): there is no SQL seed any more. `deploy/db/seed-ci.sql` and `seed-staging.sql` are deleted; a company is created only by `POST /companies` (route 36) or `CompanyFactory` in tests, so the ledger initializer's rows are written under the company's own RLS scope. A superuser seed bypasses RLS and hid exactly that (L-F19). Do not add a new one.
 
 ## `fetch` to port 9 (or 1, 7, 19 ...) in a vitest test: "bad port"
 - Symptom: every request fails with `TypeError: fetch failed ... bad port` before MSW or the network is involved.
