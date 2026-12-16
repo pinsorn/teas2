@@ -68,9 +68,12 @@ public sealed class RlsTests : IAsyncLifetime
         foreach (var table in tables)
         {
             var key = TenantRowFactory.KeyColumn(table);
-            Assert.Equal(1, await _db.AsAppAsync(In(a), (c, tx) => CountAsync(c, tx, table)));
+            // a ledger inserter writes an entry AND its lines, so a table may hold more than one row per company: A's rows, none of B's, system = A + B
+            var nA = await _db.AsAppAsync(In(a), (c, tx) => CountAsync(c, tx, table));
+            var nB = await _db.AsAppAsync(In(b), (c, tx) => CountAsync(c, tx, table));
+            Assert.True(nA >= 1 && nA == nB, $"{table}: A sees {nA}, B sees {nB}");
             Assert.Equal(0, await _db.AsAppAsync(In(a), (c, tx) => CountAsync(c, tx, table, $"{key} = @k", b)));
-            Assert.Equal(2, await _db.AsAppAsync(System, (c, tx) => CountAsync(c, tx, table)));
+            Assert.Equal(nA + nB, await _db.AsAppAsync(System, (c, tx) => CountAsync(c, tx, table)));
             Assert.Equal(0, await _db.AsAppAsync(ScopeState.None, (c, tx) => CountAsync(c, tx, table)));
 
             var inB = await Assert.ThrowsAsync<PostgresException>(() =>

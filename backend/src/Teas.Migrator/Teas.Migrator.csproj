@@ -5,6 +5,9 @@
   <ItemGroup>
     <ProjectReference Include="..\Teas.App\Teas.App.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Catalog\ledger-template.thai-sme.v1.json" LogicalName="ledger-template.thai-sme.v1.json" />
+  </ItemGroup>
   <!-- SP3 4.5: every build exports the catalog to backend/artifacts/permissions.json (git-ignored); the frontend vitest compares it with the frozen contract. -->
   <Target Name="ExportPermissions" AfterTargets="Build">
     <Exec Command="dotnet &quot;$(TargetPath)&quot; export-permissions &quot;$(MSBuildThisFileDirectory)..\..\artifacts\permissions.json&quot;" />

@@ -376,7 +376,7 @@ month cannot close before its ภ.พ.30") would add a blocking code — a contr
 | `dimension_types` | tenant | `company_id`, `key` (PK with company), `name_th` (`UNIQUE (company_id, name_th)`), `version` |
 | `dimension_values` | tenant | `company_id`, `type_key`, `code`, `name_th`, `active`, `version`; PK `(company_id, type_key, code)` |
 | `parties` (core; SP4.2 adds the master columns) | tenant | `company_id`, `id`, `kind ('customer'\|'vendor'\|'employee')`, `code`, `name`, `party_group NULL`, `active`, `version`; `UNIQUE (company_id, kind, code)` |
-| `journal_entries` | tenant, append-only | `company_id`, `id`, `source_kind`, `source_id`, `seq int` (`UNIQUE (company_id, source_kind, source_id, seq)`), `kind`, `date`, `posted_at`, `placement text NOT NULL CHECK (placement IN ('strict','late','at_date','year_close'))` (R4; server-side only — not in any contract view type), `late bool` (`CHECK (NOT late OR placement = 'late')`: only a `Late` placement that moved the date sets it), `revision int NULL`, `reverses_entry_id NULL` (`UNIQUE` where not null) |
+| `journal_entries` | tenant, append-only | `company_id`, `id`, `source_kind text NOT NULL CHECK (source_kind IN ('document','opening','year_close','settlement','bank_journal','filing','payroll_payment','test'))` (the §4.2 `SourceKind` member in snake_case), `source_id`, `seq int` (`UNIQUE (company_id, source_kind, source_id, seq)`), `kind text NOT NULL CHECK (kind IN ('original','reversal','correction'))` (the §4.2 member in lowercase), `date`, `posted_at`, `placement text NOT NULL CHECK (placement IN ('strict','late','at_date','year_close'))` (R4; server-side only — not in any contract view type), `line_count int NOT NULL` (the balance guard below; server-side only), `late bool` (`CHECK (NOT late OR placement = 'late')`: only a `Late` placement that moved the date sets it), `revision int NULL`, `reverses_entry_id NULL` (`UNIQUE` where not null) |
 | `journal_lines` | tenant, append-only | `company_id`, `entry_id`, `line_no` (PK with entry), `account_id`, `account_code`, `account_name` (snapshot), `debit`, `credit` (`CHECK (debit >= 0 AND credit >= 0 AND (debit > 0) <> (credit > 0))`), `role NULL`, `rule text`, `rule_level NULL`, `rule_key NULL`, `party_id NULL`, `party_name NULL`, `open_item_id NULL`, `dimensions jsonb NOT NULL DEFAULT '{}'`, `source_line_id NULL`, `description NULL` |
 | `periods` | tenant | `(company_id, month char(7)) PK`, `status`, `closed_at NULL`, `closed_by jsonb NULL`, `acknowledged jsonb NOT NULL DEFAULT '[]'`, `version` |
 | `period_reopens` | tenant, append-only | `company_id`, `id`, `month`, `at`, `reason`, `by jsonb` |
@@ -390,21 +390,43 @@ Grants: `teas_app` holds SELECT only on `ledger_templates` (a catalog, like SP3'
 Append-only: `journal_entries`, `journal_lines`, `period_reopens` get the SP3 `audit_log` treatment (BEFORE UPDATE OR
 DELETE row trigger and BEFORE TRUNCATE statement trigger that raise; `teas_app` holds INSERT, SELECT only).
 `year_closes`: UPDATE allowed only from `reopened_at IS NULL` to setting the four `reopen*` / `reversal_entry_id`
-columns (trigger compares every other column). Balance at commit:
+columns, all four set in ONE update (the trigger compares every other column and raises unless `reopened_at`,
+`reopened_by`, `reopen_reason` and `reversal_entry_id` are all NOT NULL after it; a partial reopen is refused).
+
+`journal_entries.line_count int NOT NULL CHECK (line_count >= 2 OR (line_count = 0 AND placement = 'year_close'))`:
+the kernel writes the number of stored (merged) lines; an empty entry exists only as the year close (§4.2 step 5).
+Balance and completeness at commit (L-I1, L-I2; amended 2026-12-16 after the L1 review: the first design checked only
+the entry insert, so a later transaction could append lines to a committed entry, and a scope change before COMMIT
+hid the lines from the check):
 
 ```sql
 CREATE FUNCTION teas.journal_entry_balanced() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE dr numeric(18,2); cr numeric(18,2);
+DECLARE e uuid; co uuid := NEW.company_id; want int; n int; dr numeric(18,2); cr numeric(18,2);
 BEGIN
-  SELECT coalesce(sum(debit),0), coalesce(sum(credit),0) INTO dr, cr
-    FROM teas.journal_lines WHERE company_id = NEW.company_id AND entry_id = NEW.id;
-  IF dr <> cr THEN RAISE EXCEPTION 'ledger.invariant: entry % unbalanced (Dr % / Cr %)', NEW.id, dr, cr; END IF;
+  IF TG_TABLE_NAME = 'journal_entries' THEN e := NEW.id; ELSE e := NEW.entry_id; END IF; -- a CASE naming both fails to plan
+  IF NOT teas.is_system() AND teas.current_company() IS DISTINCT FROM co THEN
+    RAISE EXCEPTION 'ledger.invariant: entry % committed outside its company scope', e;
+  END IF;
+  SELECT line_count INTO want FROM teas.journal_entries WHERE company_id = co AND id = e;
+  SELECT count(*), coalesce(sum(debit),0), coalesce(sum(credit),0) INTO n, dr, cr
+    FROM teas.journal_lines WHERE company_id = co AND entry_id = e;
+  IF n IS DISTINCT FROM want OR dr <> cr THEN
+    RAISE EXCEPTION 'ledger.invariant: entry % has % of % lines (Dr % / Cr %)', e, n, want, dr, cr;
+  END IF;
   RETURN NULL;
 END $$;
 CREATE CONSTRAINT TRIGGER journal_entry_balanced AFTER INSERT ON teas.journal_entries
   DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION teas.journal_entry_balanced();
+CREATE CONSTRAINT TRIGGER journal_line_balanced AFTER INSERT ON teas.journal_lines
+  DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION teas.journal_entry_balanced();
 ```
-(It runs as `teas_app` under the inserting command's GUC, so RLS shows it exactly that company's lines.)
+(The function names are SP3's scope helpers; use the repo's actual names if they differ.) A deferred trigger runs
+under the GUC current AT COMMIT, not the inserting command's, and `TenantScope` disposal re-applies the outer scope
+inside the transaction: so the check refuses an entry committed outside its own company (or system) scope instead of
+trusting RLS to show its lines, and every writer COMMITS BEFORE disposing its scope (as `CompanyFactory` does). An
+appended line (even a balanced pair) changes the count and is refused, so a stored entry never changes (L-I2). Never
+`SET CONSTRAINTS … IMMEDIATE` on these triggers. Ceiling: one count / sum per line at commit, O(lines²) per entry,
+fine for SME entries; if a very large entry is ever slow, dedupe per entry within the transaction.
 
 ### 4.10 Runtime security context (SP3 §4.3 extended)
 
@@ -882,28 +904,28 @@ SP4.8 / SP4.11). Footgun: troubles-wiki "`seed()` dies with
 ### Task L1: Schema, RLS, append-only journal, template catalog, company initializer
 
 **Label:** DECISION-FREE (template built on D-L1 ก; flip list §4.4a).
-**Depends on:** L0 steps 1–5; SP3 P6. **Blast cap:** 24 files (was 22: the factory seam adds 2). **Tier 2:** Opus review
+**Depends on:** L0 steps 1–5; SP3 P6. **Blast cap:** 27 files (was 24: review round 1 adds `RlsTests.cs`, `MeAndCompanyTests.cs` and this spec; was 22 before that: the factory seam adds 2). **Tier 2:** Opus review
 (schema / RLS / runtime security).
 **Files:** migrations `0101_ledger_core` (§4.9 tables incl. `journal_entries.placement`, triggers, grants, indexes, the
 balance trigger), `backend/src/Teas.Migrator/Catalog/ledger-template.thai-sme.v1.json` + catalog sync,
 `rls-allowlist.txt` (`ledger_templates`), verb `seed-ledger`, `Teas.App/Ledger/LedgerCompanyInitializer.cs`,
 `Teas.App/Platform/Companies/ICompanyInitializer.cs` (new) and `CompanyService.cs` (`CompanyFactory` runs the registered
 initializers in `Order` after the member insert, inside its transaction and `Enter` scope — SP3 has no such list today,
-L-F18), DI registration, `TenantRowFactory` methods for every new tenant table, EF mappings,
+L-F18), DI registration, `TenantRowFactory` methods for every new tenant table, no EF mappings (the repo writes raw SQL, as SP3),
 `frontend/src/contract/ledger-template.test.ts` (JSON = mock `chartOfAccounts()`, `postingRulesFor` minus bank keys,
 `EXPENSE_CATEGORIES`, seed dimension types / values), tests.
 **Rules:** §4.9, §4.10 exactly; the template JSON is the mock's data after L0, no edits (the `"sources"` field per R11).
 Footgun: every SP3 test that creates a company through `CompanyFactory` now gets the ledger rows — a test that counts
 rows of a generic tenant table must assert a delta or filter by its own rows (troubles-wiki "A new seed document breaks
 absolute-number assertions" is the same shape).
-- [ ] **Step 1: Failing tests** — S9-style generated RLS test covers the eight new tenant tables; UPDATE / DELETE /
+- [x] **Step 1: Failing tests** (RED round 0 + round 1, see §15) — S9-style generated RLS test covers the eleven new tenant tables; UPDATE / DELETE /
   TRUNCATE on `journal_entries` / `journal_lines` / `period_reopens` raise as `teas_app` and `teas_migrator`; a raw
   unbalanced insert fails at COMMIT; a `placement` outside the four values fails the CHECK; `year_closes` update of a
   non-reopen column raises; `CompanyFactory.CreateAsync` → counts 69 / 54 / 9 / 2 / 5 / 12 (re-counted from the mock, §4.5);
   initializers run in `Order`; an initializer that throws leaves no `companies` row; an initializer forced to run
   before `Enter` fails WITH CHECK (proves ordering); `seed-ledger --all-missing` twice → second run inserts 0; template
   parity vitest.
-- [ ] **Steps 2–5**, gates: build, architecture, integration (focused `Ledger`), frontend focused test. **Step 6:**
+- [x] **Steps 2–5** (2026-12-16: build -warnaserror clean, arch 25, Ledger 60/60, SP3 set 84 + 1 skipped, template vitest 6/6; opus review round 2 APPROVE), gates: build, architecture, integration (focused `Ledger`), frontend focused test. **Step 6:**
   controller commits `feat(ledger): schema, append-only journal and the chart-of-accounts template`.
 
 ### Task L2: Posting kernel, resolver, placement, period locks
@@ -1180,6 +1202,15 @@ Notes for the orchestrator (not Ham decisions):
   derived id is the backend's). `ledger.contract.test.ts`: 37 -> 38, spec rows 1–36, route 36 mock tests. `FROZEN.json` `ledger` entry
   (`ledger.ts` + `../domain/types.ts#DocType`, hash from `tools/check-contract-freeze.mjs --hash ledger`). Gates: `typecheck`, `lint`,
   `contract:check` ("contract freeze ok"), `vitest run src/contract src/mocks/engine src/mocks/records` all green. L8's other steps are not done.
+- 2026-12-16 — L1 built (sonnet implementer, worktree T2-l1), round 0 then review round 1. Not committed; checklist ticks are the controller's.
+  Round 0 RED: `RlsTests` + `StartupGuardTests` 8 failed / 24 on bare tables ("tenant tables without a TenantRowFactory method"); `LedgerSchemaTests` 13 of
+  34 failed "No exception was thrown" (no triggers) and the catalog row count 0; `LedgerCompanyInitializerTests` 4 of 8 failed with the factory loop disabled
+  (accounts 69 expected, 0 actual). Round 1 (Opus REJECT, the balance trigger watched only the entry insert): 9 of 48 failed before the fix: line appended
+  to a committed entry, balanced pair appended, scope cleared / switched before COMMIT, empty entry, `SET CONSTRAINTS ALL IMMEDIATE`, four partial year_closes
+  reopens; then `line_count` + the two constraint triggers + the scope check, 60 `Ledger` tests green. Also: seed year `BusinessYear(now)` (the old SQL gave 2027 for
+  2026-12-31 12:00Z under TimeZone Asia/Bangkok, checked in psql), template re-sync refuses a changed hash under one version, unknown parent = count mismatch,
+  `source_kind` / `kind` CHECKs (lowercase snake wire values; source_kind spelling is this task's choice: document, opening, year_close, settlement, bank_journal,
+  filing, payroll_payment, test), DI factory asserted in `MeAndCompanyTests`. Gates: build -warnaserror clean; architecture 25; `Ledger` 60; SP3 set 84 + 1 skipped; vitest 6.
 
 ## Ham rulings 2026-10-27
 

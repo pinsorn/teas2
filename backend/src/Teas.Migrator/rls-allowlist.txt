@@ -11,3 +11,4 @@ teas.recovery_codes      global: belongs to a user, read while signing in (no co
 teas.login_challenges    global: the second-factor step between password and session
 teas.auth_failures       global: the lockout counter, keyed by a hash of the email (an unknown email has one too)
 teas.user_links          global: invite / reset links are resolved before any session exists (token hash lookup)
+teas.ledger_templates    global COA template catalog, read-only reference: written only by the migrator catalog sync (teas_app: SELECT)
