@@ -526,7 +526,7 @@ public sealed class YearCloseInvariantTests(AuthFixture fx) : IClassFixture<Auth
     {
         var c = await L4.NewAsync(H);
         await L5.SeedYearAsync(H, c, 2025);
-        await YearBooks.PostOnAsync(H, c, "2024-12-10", new AccountLine("5170", 2000, 0, "x"), new AccountLine("1110", 0, 2000, "y"));
+        await L5.RawEntryAsync(H, c.Company, "2024-12-10", "5170", "1110", 2000);   // raw: no post can predate the first period row any more
         await YearBooks.PostOnAsync(H, c, "2025-03-10", new AccountLine("1110", 2000, 0, "x"), new AccountLine("5170", 0, 2000, "y"));   // 5170: zero over all time, Cr 20.00 in 2025
         await H.ExecAsync("UPDATE teas.accounts SET active = false WHERE company_id = @c AND code = '5170'", new ScopeState(c.Company, null, false), P8.P("c", c.Company));
         await L5.CloseMonthsAsync(H, c.Accountant, 2025);

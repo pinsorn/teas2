@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using Npgsql;
@@ -29,7 +30,7 @@ public sealed class PeriodGate(TeasDbContext db, TimeProvider clock, IEnumerable
     static string MonthLabelTh(string month) => $"{MonthsTh[int.Parse(month[5..7]) - 1]} {int.Parse(month[..4]) + 543}";
 
     public static string YearKey(int year) => "Y" + year;
-    public static string MonthKey(BusinessDate d) => d.Value.ToString("yyyy-MM");
+    public static string MonthKey(BusinessDate d) => d.Value.ToString("yyyy-MM", CultureInfo.InvariantCulture);
 
     /// <summary>The one place the lock key is built. Month close / reopen (L5) and the tests' stand-in closer take their locks through here too.</summary>
     public static async Task LockAsync(NpgsqlTransaction tx, Guid company, string key, bool exclusive, CancellationToken ct)
@@ -77,9 +78,9 @@ public sealed class PeriodGate(TeasDbContext db, TimeProvider clock, IEnumerable
         await using (var cmd = TxSql.Cmd(db, "SELECT year FROM teas.year_closes WHERE company_id = @c AND reopened_at IS NULL", TxSql.P("c", company)))
         await using (var r = await cmd.ExecuteReaderAsync(ct))
             while (await r.ReadAsync(ct)) years.Add(r.GetInt32(0));
-        // once any month is closed, a month before the first row counts as closed too (L5 review G1): the closed prefix is not a partial list
+        // the first row: nothing is dated before it (L5b). It only ever moves DOWN (rows are never deleted; EnsureYear adds first-1), so a stale read can only refuse, never strand a line: no lock is needed.
         string? floor;
-        await using (var cmd = TxSql.Cmd(db, "SELECT CASE WHEN bool_or(status = 'closed') THEN min(month) END FROM teas.periods WHERE company_id = @c", TxSql.P("c", company)))
+        await using (var cmd = TxSql.Cmd(db, "SELECT min(month) FROM teas.periods WHERE company_id = @c", TxSql.P("c", company)))
             floor = await cmd.ExecuteScalarAsync(ct) as string;
         return (months, years, floor);
     }
@@ -90,7 +91,7 @@ public sealed class PeriodGate(TeasDbContext db, TimeProvider clock, IEnumerable
         var today = BusinessDate.Today(clock).Value;
         var m = new DateOnly(today.Year, today.Month, 1);
         for (var i = 0; i < 1200; i++, m = m.AddMonths(1))
-            if (!closed.Contains(m.ToString("yyyy-MM"))) return new BusinessDate(m);
+            if (!closed.Contains(m.ToString("yyyy-MM", CultureInfo.InvariantCulture))) return new BusinessDate(m);
         return new BusinessDate(today);
     }
 
@@ -110,7 +111,7 @@ public sealed class PeriodGate(TeasDbContext db, TimeProvider clock, IEnumerable
     {
         if (!closed.Contains(MonthKey(from))) return from;
         var m = new DateOnly(from.Value.Year, from.Value.Month, 1).AddMonths(1);
-        while (closed.Contains(m.ToString("yyyy-MM"))) m = m.AddMonths(1);
+        while (closed.Contains(m.ToString("yyyy-MM", CultureInfo.InvariantCulture))) m = m.AddMonths(1);
         return new BusinessDate(m);
     }
 
@@ -120,9 +121,17 @@ public sealed class PeriodGate(TeasDbContext db, TimeProvider clock, IEnumerable
         if (placement == Placement.YearClose && (source != SourceKind.YearClose || asked.Value.Month != 12 || asked.Value.Day != 31))
             throw new TeasException("ledger.invariant", "the year-close placement belongs to the year close (source year_close, dated Dec 31)");   // the kernel verifies the exemption itself (4.3)
         if (placement != Placement.YearClose && years.Contains(asked.Value.Year)) throw YearClosed(asked);   // the D-10 exemption ends at a closed year (AC6)
+        // L5b: no entry before the first period row, whatever the placement; the one exemption is the opening balance posted AtDate (its AtOriginalExempt reversal is the same pair)
+        var exempt = source == SourceKind.Opening && placement == Placement.AtDate;
+        if (!exempt && firstRow is null)
+            throw new TeasException("period.closed", "ยังไม่มีงวดบัญชีของบริษัทนี้ ลงรายการไม่ได้ ทางออก: เปิดหน้างวดบัญชี ระบบจะสร้างปีบัญชีปัจจุบันให้");   // the books have no periods yet: route 26 makes the business year
+        if (!exempt && firstRow is not null && string.CompareOrdinal(MonthKey(asked), firstRow) < 0)
+            throw new TeasException("period.closed",
+                $"งวดบัญชี {MonthLabelTh(MonthKey(asked))} อยู่ก่อนงวดแรกของบัญชี ({MonthLabelTh(firstRow)}) ลงรายการลงวันที่ก่อนงวดแรกไม่ได้ ทางออก: เปลี่ยนวันที่เป็น {new BusinessDate(new DateOnly(int.Parse(firstRow[..4]), int.Parse(firstRow[5..7]), 1))} เป็นต้นไป"
+                + (closed.Count == 0 ? $" หรือปิดงวด ม.ค. {int.Parse(firstRow[..4]) - 1 + 543} (ตราบที่ยังไม่มีงวดใดปิด ระบบจะสร้างปีนั้นให้)" : ""));
         switch (placement)
         {
-            case Placement.Strict when closed.Contains(MonthKey(asked)) || (firstRow is not null && string.CompareOrdinal(MonthKey(asked), firstRow) < 0):
+            case Placement.Strict when closed.Contains(MonthKey(asked)):
                 throw new TeasException("period.closed",
                     $"งวดบัญชี {MonthLabelTh(MonthKey(asked))} ปิดแล้ว ออกเอกสารลงวันที่ในงวดนี้ไม่ได้ ให้เปลี่ยนวันที่เป็น {FirstOpenDate(closed)} เป็นต้นไป หรือขอเปิดงวดอีกครั้ง");
             case Placement.Late:

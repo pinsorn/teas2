@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using Npgsql;
@@ -112,7 +113,7 @@ public sealed partial class PeriodService(TeasDbContext db, TenantScope scope, I
         var rows = await RowsAsync(company, ct);
         var live = (await Q.ManyAsync(db, "SELECT year FROM teas.year_closes WHERE company_id = @c AND reopened_at IS NULL", r => r.GetInt32(0), ct, TxSql.P("c", company))).ToHashSet();
         var reopens = (await Q.ManyAsync(db, "SELECT month, at, reason, by ->> 'name' FROM teas.period_reopens WHERE company_id = @c AND month LIKE @y || '-%' ORDER BY at, id",
-            r => (Month: r.GetString(0), View: new ReopenView(r.GetFieldValue<DateTimeOffset>(1), r.GetString(2), r.GetString(3))), ct, TxSql.P("c", company), TxSql.P("y", year.ToString()))).ToLookup(x => x.Month, x => x.View);
+            r => (Month: r.GetString(0), View: new ReopenView(r.GetFieldValue<DateTimeOffset>(1), r.GetString(2), r.GetString(3))), ct, TxSql.P("c", company), TxSql.P("y", year.ToString(CultureInfo.InvariantCulture)))).ToLookup(x => x.Month, x => x.View);
         var months = rows.Where(r => r.Month.StartsWith(year + "-", StringComparison.Ordinal)).Select(r => new PeriodMonthView(r.Month, r.Status,
             JsonSerializer.Deserialize<List<ChecklistItem>>(r.Acknowledged, JsonSerializerOptions.Web)!, reopens[r.Month].ToList(), live.Contains(year), r.ClosedAt, r.ClosedBy)).ToList();
 

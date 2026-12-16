@@ -29,6 +29,9 @@ public interface ILedgerKernel
 /// </summary>
 public sealed class LedgerKernel(TeasDbContext db, TenantScope scope, TimeProvider clock, PostingResolver resolver, PeriodGate gate) : ILedgerKernel
 {
+    /// <summary>The revenue / expense classes: what a year close sweeps and what a pre-first opening balance may not carry.</summary>
+    internal static readonly string[] PlClasses = ["sales-revenue", "other-income", "cost-of-sales", "selling-admin-expense", "other-expense", "finance-cost", "income-tax"];
+
     static TeasException Invariant(string what) => new("ledger.invariant", what);
 
     Guid Company => scope.Current.CompanyId ?? throw new InvalidOperationException("the ledger needs TenantScope.Enter(company, ...)");
@@ -126,6 +129,13 @@ public sealed class LedgerKernel(TeasDbContext db, TenantScope scope, TimeProvid
         {
             if (!a.Postable) throw new TeasException("ledger.account_invalid", $"บัญชี {a.Code} เป็นบัญชีหมวด ลงรายการไม่ได้");
             if (!a.Active) throw new TeasException("ledger.account_invalid", $"บัญชี {a.Code} ปิดใช้งานแล้ว");
+        }
+        // an opening balance dated before the first period row carries no revenue / expense line (no year could ever sweep it); inside the rows a mid-year start may (L5b review B4)
+        if (intent.Source.Kind == SourceKind.Opening && b.Lines.Select(l => b.Accounts[l.Code]).FirstOrDefault(a => PlClasses.Contains(a.Class)) is { } pl)
+        {
+            var first = (await QueryAsync(TxSql.Cmd(db, "SELECT min(month) FROM teas.periods WHERE company_id = @c", TxSql.P("c", company)), r => r.IsDBNull(0) ? null : r.GetString(0), ct)).Single();
+            if (first is null || string.CompareOrdinal(PeriodGate.MonthKey(intent.Date), first) < 0)
+                throw Invariant($"an opening balance dated before the first period row carries no revenue or expense line ({pl.Code})");
         }
         foreach (var (role, a) in b.RoleChecks)
             if (!RoleFit.Fits(role, a))

@@ -1,3 +1,4 @@
+// size-reason: the period route scenarios, their races and the shared L5 helpers live together (one fixture, one set of helpers)
 using System.Net;
 using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
@@ -42,6 +43,26 @@ static class L5
     public static Task SeedYearAsync(AuthHost h, L4.Co c, int year) =>
         h.ExecAsync("INSERT INTO teas.periods (company_id, month, status) SELECT @c, @y || '-' || lpad(m::text, 2, '0'), 'open' FROM generate_series(1, 12) m",
             new ScopeState(c.Company, null, false), P8.P("c", c.Company), P8.P("y", year.ToString()));
+
+    /// <summary>A balanced two-line entry written raw: a state production can no longer reach (an entry dated before the company's first period row, L5b), kept for the tests that need one to exist.</summary>
+    public static Task RawEntryAsync(AuthHost h, Guid company, string date, string dr, string cr, long satang, string placement = "strict") =>
+        h.Db.AsAppAsync(new ScopeState(company, null, false), async (conn, tx) =>
+        {
+            var id = Guid.NewGuid();   // one transaction: the line-count check runs at its end
+            async Task Run(string sql, params (string, object)[] ps)
+            {
+                await using var cmd = new NpgsqlCommand(sql, conn, tx);
+                cmd.Parameters.AddWithValue("c", company);
+                foreach (var (n, v) in ps) cmd.Parameters.AddWithValue(n, v);
+                await cmd.ExecuteNonQueryAsync();
+            }
+            await Run("INSERT INTO teas.journal_entries (company_id, id, source_kind, source_id, seq, kind, date, posted_at, placement, line_count) VALUES (@c, @i, 'test', @s, 1, 'original', @d, now(), @p, 2)",
+                ("i", id), ("s", Guid.NewGuid()), ("d", DateOnly.Parse(date)), ("p", placement));
+            foreach (var (no, code, d, c) in new[] { (1, dr, satang / 100m, 0m), (2, cr, 0m, satang / 100m) })
+                await Run("INSERT INTO teas.journal_lines (company_id, entry_id, line_no, account_id, account_code, account_name, debit, credit, rule) SELECT @c, @i, @n, id, code, name_th, @dr, @cr, 'raw' FROM teas.accounts WHERE company_id = @c AND code = @k",
+                    ("i", id), ("n", no), ("dr", d), ("cr", c), ("k", code));
+            return 0;
+        }, commit: true);
 
     public static string[] Months(Res r) => r.Json.GetProperty("months").EnumerateArray().Select(m => m.GetProperty("status").GetString()!).ToArray();
 }
@@ -405,17 +426,190 @@ public sealed class PeriodOrderTests(AuthFixture fx) : IClassFixture<AuthFixture
         await held;
     }
 
+    // ---------------------------------------------------------------- L5b: nothing is dated before the first period row
+
+    static readonly Teas.Domain.Ledger.IntentLine[] Pair = [new Teas.Domain.Ledger.AccountLine("5110", 100, 0, "x"), new Teas.Domain.Ledger.AccountLine("1110", 0, 100, "y")];
+
+    async Task<Guid> KernelPostAsync(L4.Co c, Teas.Domain.Ledger.SourceKind kind, string date, Teas.Domain.Ledger.Placement placement, params Teas.Domain.Ledger.IntentLine[] lines)
+    {
+        var scope = L4.NewScope(H, c, out var ctx);
+        await using var _c = ctx;
+        using var _ = scope.Enter(c.Company, c.User);
+        await using var tx = await ctx.Database.BeginTransactionAsync();
+        var kernel = new Teas.App.Ledger.LedgerKernel(ctx, scope, H.Clock, new Teas.App.Ledger.PostingResolver(ctx), new Teas.App.Ledger.PeriodGate(ctx, H.Clock, []));
+        var posted = await kernel.PostAsync(new Teas.Domain.Ledger.PostingIntent(new Teas.Domain.Ledger.PostingSource(kind, Guid.NewGuid()), Teas.Domain.Ledger.EntryKind.Original,
+            new Teas.Domain.BusinessDate(DateOnly.ParseExact(date, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)), placement, null, Teas.Domain.Ledger.ManualScope.None, lines), CancellationToken.None);
+        await tx.CommitAsync();
+        return posted.EntryId;
+    }
+
+    async Task ReverseAsync(L4.Co c, Guid entry, Teas.Domain.Ledger.ReversalWhen when)
+    {
+        var scope = L4.NewScope(H, c, out var ctx);
+        await using var _c = ctx;
+        using var _ = scope.Enter(c.Company, c.User);
+        await using var tx = await ctx.Database.BeginTransactionAsync();
+        var kernel = new Teas.App.Ledger.LedgerKernel(ctx, scope, H.Clock, new Teas.App.Ledger.PostingResolver(ctx), new Teas.App.Ledger.PeriodGate(ctx, H.Clock, []));
+        await kernel.ReverseAsync(entry, when, CancellationToken.None);
+        await tx.CommitAsync();
+    }
+
+    static readonly Teas.Domain.Ledger.Placement[] AllPlacements = [Teas.Domain.Ledger.Placement.Strict, Teas.Domain.Ledger.Placement.Late, Teas.Domain.Ledger.Placement.AtDate];
+
+    async Task EveryPlacementBeforeTheFirstRowIsRefusedAsync(L4.Co c)
+    {
+        foreach (var p in AllPlacements)
+        {
+            var e = await Assert.ThrowsAsync<Teas.Domain.TeasException>(() => KernelPostAsync(c, Teas.Domain.Ledger.SourceKind.Test, "2025-06-10", p, Pair));
+            Assert.Equal("period.closed", e.Code);
+            Assert.Contains("ม.ค. 2569", e.Message);   // names the first month
+            Assert.Contains("ทางออก", e.Message);
+        }
+        // a CIT-style entry with a 5600 line
+        var cit = await Assert.ThrowsAsync<Teas.Domain.TeasException>(() => KernelPostAsync(c, Teas.Domain.Ledger.SourceKind.Test, "2025-06-10", Teas.Domain.Ledger.Placement.AtDate,
+            new Teas.Domain.Ledger.AccountLine("5600", 100, 0, "x"), new Teas.Domain.Ledger.AccountLine("1110", 0, 100, "y")));
+        Assert.Equal("period.closed", cit.Code);
+    }
+
     [Fact]
-    public async Task AStrictPostDatedBeforeTheFirstRowIsRefusedAsAClosedMonthOnceAnyMonthIsClosedAndAcceptedWhenNothingIs()
+    public async Task EveryPlacementDatedBeforeTheFirstRowIsRefusedWhetherOrNotAnyRowIsClosed()
     {
         var c = await L4.NewAsync(H);
-        var lines = new Teas.Domain.Ledger.IntentLine[] { new Teas.Domain.Ledger.AccountLine("5110", 100, 0, "x"), new Teas.Domain.Ledger.AccountLine("1110", 0, 100, "y") };
-        await YearBooks.PostOnAsync(H, c, "2025-06-10", lines);   // nothing closed: a month with no row is open
+        await EveryPlacementBeforeTheFirstRowIsRefusedAsync(c);
         Assert.Equal(HttpStatusCode.OK, (await L5.Close(H, c.Accountant, "2026-01")).Status);
-        var e = await Assert.ThrowsAsync<Teas.Domain.TeasException>(() => YearBooks.PostOnAsync(H, c, "2025-06-10", lines));
-        Assert.Equal("period.closed", e.Code);
-        Assert.Contains("ให้เปลี่ยนวันที่เป็น", e.Message);   // the closed-month exit
-        await YearBooks.PostOnAsync(H, c, "2025-06-10", Teas.Domain.Ledger.Placement.AtDate, lines);   // AtDate is unchanged: the opening balance
+        await EveryPlacementBeforeTheFirstRowIsRefusedAsync(c);
+        await KernelPostAsync(c, Teas.Domain.Ledger.SourceKind.Test, "2026-02-10", Teas.Domain.Ledger.Placement.AtDate, Pair);   // the first row's own year: not before it
+        Assert.Equal(0, await H.ScalarAsync<long>("SELECT count(*) FROM teas.journal_entries WHERE company_id = @c AND date < '2026-01-01'", P8.P("c", c.Company)));
+    }
+
+    [Fact]
+    public async Task AReversalDatedBeforeTheFirstRowIsRefused()
+    {
+        var c = await L4.NewAsync(H);
+        var id = Guid.NewGuid();   // an entry that predates the rule, written raw (no route can make one any more)
+        await H.Db.AsAppAsync(new ScopeState(c.Company, null, false), async (conn, tx) =>
+        {
+            async Task Run(string sql, params (string, object)[] ps)
+            {
+                await using var cmd = new NpgsqlCommand(sql, conn, tx);
+                cmd.Parameters.AddWithValue("c", c.Company);
+                foreach (var (n, v) in ps) cmd.Parameters.AddWithValue(n, v);
+                await cmd.ExecuteNonQueryAsync();
+            }
+            await Run("INSERT INTO teas.journal_entries (company_id, id, source_kind, source_id, seq, kind, date, posted_at, placement, line_count) VALUES (@c, @i, 'test', @s, 1, 'original', '2025-06-10', now(), 'at_date', 2)", ("i", id), ("s", Guid.NewGuid()));
+            await Run("INSERT INTO teas.journal_lines (company_id, entry_id, line_no, account_id, account_code, account_name, debit, credit, rule) SELECT @c, @i, 1, id, code, name_th, 1, 0, 'raw' FROM teas.accounts WHERE company_id = @c AND code = '5110'", ("i", id));
+            await Run("INSERT INTO teas.journal_lines (company_id, entry_id, line_no, account_id, account_code, account_name, debit, credit, rule) SELECT @c, @i, 2, id, code, name_th, 0, 1, 'raw' FROM teas.accounts WHERE company_id = @c AND code = '1110'", ("i", id));
+            return 0;
+        }, commit: true);
+        foreach (var when in new[] { Teas.Domain.Ledger.ReversalWhen.Original, Teas.Domain.Ledger.ReversalWhen.AtOriginalExempt })
+        {
+            var e = await Assert.ThrowsAsync<Teas.Domain.TeasException>(() => ReverseAsync(c, id, when));
+            Assert.Equal("period.closed", e.Code);
+        }
+    }
+
+    [Fact]
+    public async Task TheOpeningBalanceAndItsReversalMayPredateTheFirstRowButNotWithARevenueOrExpenseLine()
+    {
+        var c = await L4.NewAsync(H);
+        var opening = await KernelPostAsync(c, Teas.Domain.Ledger.SourceKind.Opening, "2025-06-10", Teas.Domain.Ledger.Placement.AtDate,
+            new Teas.Domain.Ledger.AccountLine("1110", 100, 0, "x"), new Teas.Domain.Ledger.AccountLine("3200", 0, 100, "y"));
+        await ReverseAsync(c, opening, Teas.Domain.Ledger.ReversalWhen.AtOriginalExempt);   // its reversal is exempt too
+        var e = await Assert.ThrowsAsync<Teas.Domain.TeasException>(() => KernelPostAsync(c, Teas.Domain.Ledger.SourceKind.Opening, "2025-06-10", Teas.Domain.Ledger.Placement.AtDate,
+            new Teas.Domain.Ledger.AccountLine("1110", 100, 0, "x"), new Teas.Domain.Ledger.AccountLine("4100", 0, 100, "y")));
+        Assert.Equal("ledger.invariant", e.Code);
+        // inside the rows a mid-year opening balance may carry year-to-date P&L (L5b review B4); the same entry before the first row may not
+        await KernelPostAsync(c, Teas.Domain.Ledger.SourceKind.Opening, "2026-02-10", Teas.Domain.Ledger.Placement.AtDate,
+            new Teas.Domain.Ledger.AccountLine("4100", 0, 100, "x"), new Teas.Domain.Ledger.AccountLine("1110", 100, 0, "y"));
+        var e2 = await Assert.ThrowsAsync<Teas.Domain.TeasException>(() => KernelPostAsync(c, Teas.Domain.Ledger.SourceKind.Opening, "2025-06-10", Teas.Domain.Ledger.Placement.AtDate,
+            new Teas.Domain.Ledger.AccountLine("4100", 0, 100, "x"), new Teas.Domain.Ledger.AccountLine("1110", 100, 0, "y")));
+        Assert.Equal("ledger.invariant", e2.Code);
+    }
+
+    [Fact]
+    public async Task AThaiHostCultureDoesNotTurnTheMonthKeyIntoABuddhistYearSoAClosedMonthStaysClosed()
+    {
+        var c = await L4.NewAsync(H);
+        await L5.CloseMonthsAsync(H, c.Accountant, 2026, 6);   // 2026-01 .. 2026-06
+        var (cur, ui) = (System.Globalization.CultureInfo.CurrentCulture, System.Globalization.CultureInfo.CurrentUICulture);
+        try
+        {
+            var th = new System.Globalization.CultureInfo("th-TH");
+            System.Globalization.CultureInfo.CurrentCulture = th; System.Globalization.CultureInfo.CurrentUICulture = th;
+            Assert.Equal("2569-06", new DateOnly(2026, 6, 15).ToString("yyyy-MM"));   // the premise: this host culture really formats a Buddhist year
+            var e = await Assert.ThrowsAsync<Teas.Domain.TeasException>(() => KernelPostAsync(c, Teas.Domain.Ledger.SourceKind.Test, "2026-06-15", Teas.Domain.Ledger.Placement.Strict, Pair));
+            Assert.Equal("period.closed", e.Code);
+        }
+        finally { System.Globalization.CultureInfo.CurrentCulture = cur; System.Globalization.CultureInfo.CurrentUICulture = ui; }
+    }
+
+    [Fact]
+    public async Task OnlyTheOpeningAtDateAndItsAtOriginalExemptReversalPredateTheFirstRow()   // L5b review S7
+    {
+        var c = await L4.NewAsync(H);
+        var opening = new Teas.Domain.Ledger.IntentLine[] { new Teas.Domain.Ledger.AccountLine("1110", 100, 0, "x"), new Teas.Domain.Ledger.AccountLine("3200", 0, 100, "y") };
+        var strict = await Assert.ThrowsAsync<Teas.Domain.TeasException>(() => KernelPostAsync(c, Teas.Domain.Ledger.SourceKind.Opening, "2025-06-10", Teas.Domain.Ledger.Placement.Strict, opening));
+        Assert.Equal("period.closed", strict.Code);
+        var id = await KernelPostAsync(c, Teas.Domain.Ledger.SourceKind.Opening, "2025-06-10", Teas.Domain.Ledger.Placement.AtDate, opening);
+        foreach (var when in new[] { Teas.Domain.Ledger.ReversalWhen.Original, Teas.Domain.Ledger.ReversalWhen.Today })
+            if (when == Teas.Domain.Ledger.ReversalWhen.Original)
+                Assert.Equal("period.closed", (await Assert.ThrowsAsync<Teas.Domain.TeasException>(() => ReverseAsync(c, id, when))).Code);
+        await ReverseAsync(c, id, Teas.Domain.Ledger.ReversalWhen.AtOriginalExempt);
+    }
+
+    [Fact]
+    public async Task TheExitTextNeverSaysReopenAndNamesTheCloseOfTheYearBelow()   // L5b review S8
+    {
+        var c = await L4.NewAsync(H);
+        var e = await Assert.ThrowsAsync<Teas.Domain.TeasException>(() => KernelPostAsync(c, Teas.Domain.Ledger.SourceKind.Test, "2025-06-10", Teas.Domain.Ledger.Placement.Strict, Pair));
+        Assert.DoesNotContain("เปิดงวด", e.Message);
+        Assert.Contains("ปิดงวด ม.ค. 2568", e.Message);   // only January of first-1 can close first
+        Assert.Contains("2026-01-01", e.Message);   // the first month's first day, whatever the culture
+    }
+
+    [Fact]
+    public async Task ACompanyWithNoPeriodRowsRefusesEveryPostButTheOpeningBalance()
+    {
+        var c = await L4.NewAsync(H);
+        await using (var conn = await H.Db.OpenMigratorAsync())
+        await using (var tx = await conn.BeginTransactionAsync())
+        {
+            await TenantScope.ApplyAsync(conn, tx, new ScopeState(c.Company, null, false));
+            await using var cmd = new NpgsqlCommand("DELETE FROM teas.periods WHERE company_id = @c", conn, tx);
+            cmd.Parameters.AddWithValue("c", c.Company);
+            await cmd.ExecuteNonQueryAsync();
+            await tx.CommitAsync();
+        }
+        foreach (var p in AllPlacements)
+        {
+            var e = await Assert.ThrowsAsync<Teas.Domain.TeasException>(() => KernelPostAsync(c, Teas.Domain.Ledger.SourceKind.Test, "2026-03-10", p, Pair));
+            Assert.Equal("period.closed", e.Code);
+            Assert.Contains("ยังไม่มีงวดบัญชี", e.Message);   // the books have no periods yet
+        }
+        await KernelPostAsync(c, Teas.Domain.Ledger.SourceKind.Opening, "2026-03-10", Teas.Domain.Ledger.Placement.AtDate,
+            new Teas.Domain.Ledger.AccountLine("1110", 100, 0, "x"), new Teas.Domain.Ledger.AccountLine("3200", 0, 100, "y"));
+    }
+
+    [Fact]
+    public async Task APostBeforeTheFirstRowRacingTheFirstCloseOrTheMakingOfTheYearBelowNeverStrandsALine()
+    {
+        for (var i = 0; i < 8; i++)
+        {
+            var c = await L4.NewAsync(H);
+            var gate = new TaskCompletionSource();
+            var post = Task.Run(async () =>
+            {
+                await gate.Task;
+                try { await KernelPostAsync(c, Teas.Domain.Ledger.SourceKind.Test, "2025-06-10", Teas.Domain.Ledger.Placement.Strict, Pair); return null; }
+                catch (Teas.Domain.TeasException e) { return e.Code; }
+            });
+            var close = Task.Run(async () => { await gate.Task; return await L5.Close(H, c.Accountant, i % 2 == 0 ? "2026-01" : "2025-01"); });   // the first close, or the one that makes the year below
+            gate.SetResult();
+            var (refused, closed) = (await post, await close);
+            Assert.Equal(HttpStatusCode.OK, closed.Status);
+            Assert.True(refused is null or "period.closed", $"run {i}: {refused}");
+            Assert.Equal(0, await H.ScalarAsync<long>("SELECT count(*) FROM teas.journal_entries e WHERE e.company_id = @c AND e.date < (SELECT min(month) || '-01' FROM teas.periods WHERE company_id = @c)::date", P8.P("c", c.Company)));
+        }
     }
 }
 

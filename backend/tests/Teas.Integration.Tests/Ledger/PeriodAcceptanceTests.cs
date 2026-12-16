@@ -175,7 +175,7 @@ public sealed class PeriodAcceptanceTests(PeriodFixture fx) : IClassFixture<Peri
         await Post(c, "2026-05-01", "5130", "1110", 50_000);          // an expense account that nets to zero over the year
         await Post(c, "2026-05-20", "1110", "5130", 50_000);
         await Post(c, "2026-11-20", "3200", "2190", 700_000, ManualScope.Jv);   // dividend: a JV on 3200 inside the year
-        await Post(c, "2025-12-31", "1110", "4100", 300_000);         // the day before: not this year's
+        await L5.RawEntryAsync(H, c.Company, "2025-12-31", "1110", "4100", 300_000);   // the day before: not this year's (raw: no post can predate the first period row any more)
         await Post(c, "2027-02-10", "1110", "4100", 999_900);         // the year after: not this year's
     }
 

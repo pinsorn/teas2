@@ -345,3 +345,8 @@ Entry format — terse, greppable by symptom:
 - Symptom: 6 `AgentSurfaceTests` (S10, whoami, MCP, tool list, kind mismatch, headers) answer `TooManyRequests` when the class runs; each passes alone.
 - Root cause: `S10NoInternalRouteAnswersOnTheMachinePathsEvenWithAValidKey` sends 2 requests per internal route to `/api/v1` and `/mcp`, and the production limiter is 300 / minute per IP shared by both; the L4 routes pushed the count over it.
 - Fix: `AuthHost` sets `TEAS_MACHINE_RATE_LIMIT` to 100000 (the tests that exercise the limiter set their own value).
+
+## A date or month key differs on a Thai-locale host (Buddhist year)
+- Symptom: on a host whose culture is th-TH, `date.ToString("yyyy-MM")` gives "2569-06" for June 2026 and `DateOnly.Parse("2026-01-01")` gives 1483-01-01; period lock keys and closed-month comparisons stop matching, so a post can pass a closed month. Tests on an en-US box never see it.
+- Root cause: .NET formats and parses with the current culture; th-TH uses the Thai Buddhist calendar.
+- Fix: every date / month string that is a key, a comparison or a wire value uses `CultureInfo.InvariantCulture` (or `ParseExact` with it), or is built from its parts (`new DateOnly(y, m, 1)`). A test that sets the thread culture to th-TH proves it (set only `CurrentCulture` / `CurrentUICulture` on the thread; `DefaultThreadCurrentCulture` is process-wide and breaks parallel tests).

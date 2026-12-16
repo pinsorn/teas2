@@ -181,7 +181,8 @@ public sealed partial class L2AcceptanceTests
     public async Task L_I3_EveryReversalExceptYearEndRefusesAnOriginalDatedInAClosedYear(ReversalWhen when)
     {
         var co = await NewCompanyAsync();
-        var original = await PostPair(co, "2025-06-10", when == ReversalWhen.AtOriginalExempt ? Placement.AtDate : Placement.Strict);   // 2025 has no period rows: months without a row are open
+        await Setup(co, "INSERT INTO teas.periods (company_id, month, status) SELECT @c, '2025-' || lpad(m::text, 2, '0'), 'open' FROM generate_series(1, 12) m");   // 2025 has rows (nothing predates the first row)
+        var original = await PostPair(co, "2025-06-10", when == ReversalWhen.AtOriginalExempt ? Placement.AtDate : Placement.Strict);   // 2025 has rows (seeded above), none closed yet
         await CloseYear(co, 2025);
         var before = await EntryCount(co);
         var e = await Refused(() => Reverse(co, original.EntryId, when));
@@ -193,6 +194,7 @@ public sealed partial class L2AcceptanceTests
     public async Task L_I3_YearEndStillReversesAYearEntryOfAClosedYear()
     {
         var co = await NewCompanyAsync();
+        await Setup(co, "INSERT INTO teas.periods (company_id, month, status) SELECT @c, '2025-' || lpad(m::text, 2, '0'), 'open' FROM generate_series(1, 12) m");   // 2025 has rows (nothing predates the first row)
         var yc = await Post(co, Intent(new PostingSource(SourceKind.YearClose, Guid.NewGuid()), "2025-12-31", Placement.YearClose, Pair()));
         await Setup(co, "INSERT INTO teas.year_closes (company_id, year, date, net, entry_id, closed_by) VALUES (@c, 2025, DATE '2025-12-31', 0, @e, '{}'::jsonb)", ("e", yc.EntryId));
         var rev = await Entry(co, (await Reverse(co, yc.EntryId, ReversalWhen.YearEnd)).EntryId);

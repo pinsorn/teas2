@@ -200,3 +200,8 @@
 | 2026-12-17 | L5 round 2 re-review | opus-reviewer (warm) | after B1/B2 fixes |
 | 2026-12-17 | SP4.1 L5 round 2 fixes (B3 no below-first rows from GET; G1 Strict before first row refused; barrier year close ∥ AtDate; nits) | sonnet-implementer (warm) | opus round 2 REJECT (B3 from Fable's spec amendment) |
 | 2026-12-17 | L5 round 3 re-review (B3/G1/N6-N8/S5/S6) | opus-reviewer (warm) | after round 2 REJECT |
+| 2026-12-17 | SP4.1 L5b nothing dated before the first period (kernel) | sonnet-implementer (warm, same area) | opus round 3 G1 remainder; before SP4.2 posters |
+| 2026-12-17 | Review SP4.1 L5b (before-first-row gate, Opening exemption, test setup edits) | opus-reviewer (warm) | money gate; spec Tier 2 |
+| 2026-12-16 | SP4.1 L5b review fixes (B4 Opening P&L only before first row; S7 exempt only Opening+AtDate / AtOriginalExempt; S8 exit text; nits) | sonnet-implementer (warm) | opus L5b REJECT B4 |
+| 2026-12-16 | L5b round 2 re-review | opus-reviewer (warm) | after B4 fix |
+| 2026-12-16 | L5b last items (InvariantCulture pin in period/kernel date formats + th-TH test; exit names January) | sonnet-implementer (warm) | opus round 2 APPROVE + culture finding |
