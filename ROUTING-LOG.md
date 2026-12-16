@@ -184,3 +184,5 @@
 | 2026-12-16 | SP4.1 L2 review round 1 fixes (exemption guards B1, signed inputs, floor rule, 40P01, RC assert, Verbatim, async kernel, Preview winners, tests) | sonnet-implementer (warm) | opus REJECT (B1 money exemption trust) + 2 acceptance divergences; Fable amended §4.2/4.3/4.6 |
 | 2026-12-16 | Re-review SP4.1 L2 round 2 (B1 guards, async, N3, spec match) | opus-reviewer (warm) | money re-verify |
 | 2026-12-16 | SP4.1 L2 round 2 should-fixes (L-I26 AccountLine map, Preview validates, RuleWinner fields beside preview, MCP 5xx detail, nits) | sonnet-implementer (warm) | opus round 2 APPROVE with should-fix; Fable reviews the small diff personally |
+| 2026-12-16 | Staging web basic auth labels in compose.coolify.yml + README (Ham 13:47Z) | haiku-laborer | security config but exact text designed by Fable from Coolify source (labels picked up by fqdnLabelsForTraefik; escape-labels must be OFF); sonnet-reviewer to follow |
+| 2026-12-16 | Review staging basic-auth compose + README (security, Coolify-source correctness, YAML, README) | sonnet-reviewer | Ham's self-merge rule needs a reviewer APPROVE; config-only diff |
