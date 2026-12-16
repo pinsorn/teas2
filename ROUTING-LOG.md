@@ -205,3 +205,7 @@
 | 2026-12-16 | SP4.1 L5b review fixes (B4 Opening P&L only before first row; S7 exempt only Opening+AtDate / AtOriginalExempt; S8 exit text; nits) | sonnet-implementer (warm) | opus L5b REJECT B4 |
 | 2026-12-16 | L5b round 2 re-review | opus-reviewer (warm) | after B4 fix |
 | 2026-12-16 | L5b last items (InvariantCulture pin in period/kernel date formats + th-TH test; exit names January) | sonnet-implementer (warm) | opus round 2 APPROVE + culture finding |
+| 2026-12-16 | SP4.1 L6 trial balance / GL / GJ / CSV (test-first) | sonnet-implementer (fresh) | report reads; opus review to follow (money tie-outs) |
+| 2026-12-16 | Review SP4.1 L6 reports + diagnose flaky YearClose ∥ AtDate (period.closed) | opus-reviewer (fresh) | money tie-outs; flaky in L5 code |
+| 2026-12-16 | SP4.1 L6 review fixes (B1 th-TH collection; S1 GJ filter; S2 golden; S4 RBAC paths; S5 TbGlTie + L-I29; S6 GL edges; S7 golden no-write; nits) | sonnet-implementer (warm) | opus L6 REJECT B1 |
+| 2026-12-16 | L6 round 2 re-review | opus-reviewer (warm) | after B1 fixes |
