@@ -73,7 +73,7 @@ internal static class DataUrls
 }
 
 /// <summary>SP3 P8 routes 15-19: Me, the company switch, and the company's own settings (one version for every section).</summary>
-public sealed partial class CompanyService(TeasDbContext db, TenantScope scope, IAudit audit, IFileStore files, SessionService sessions, EffectiveRights rights, TimeProvider clock)
+public sealed partial class CompanyService(TeasDbContext db, TenantScope scope, IAudit audit, IFileStore files, SessionService sessions, EffectiveRights rights, TimeProvider clock, IFiscalYearLock yearLock)
 {
     Guid? CompanyOrNull => scope.Current.CompanyId;
     Guid Company => scope.Current.CompanyId ?? throw new TeasException("auth.forbidden");
@@ -140,9 +140,8 @@ public sealed partial class CompanyService(TeasDbContext db, TenantScope scope, 
     static Dictionary<string, string> NotesOf(Row r) => JsonSerializer.Deserialize<Dictionary<string, string>>(r.Notes) ?? [];
 
     async Task<CompanySettingsView> ViewAsync(Guid id, Row r, CancellationToken ct) =>
-        new(id, r.Name, r.TaxId, r.Branch, r.Vat, r.Address, r.Month, false, r.NameEn, r.Phone, r.Sso, r.RegNo, r.Trade, r.Email, r.Website,
+        new(id, r.Name, r.TaxId, r.Branch, r.Vat, r.Address, r.Month, await yearLock.IsLockedAsync(id, ct), r.NameEn, r.Phone, r.Sso, r.RegNo, r.Trade, r.Email, r.Website,
             r.Capital is { } c ? Money.Of(c) : null, await DataUrls.ReadAsync(files, id, r.Logo, ct), await DataUrls.ReadAsync(files, id, r.Stamp, ct), NotesOf(r), r.Version);
-    // fiscalYearLocked is false until periods exist (SP4.1 closes them); nothing in SP3 can lock the fiscal year
 
     public async Task<CompanySettingsView> GetAsync(string id, CancellationToken ct = default)
     {
@@ -192,7 +191,7 @@ public sealed partial class CompanyService(TeasDbContext db, TenantScope scope, 
             CompanyIdentityBody b => Identity(row, b, vatRegisteredInBody),
             CompanyContactBody b => Contact(row, b),
             CompanyPayrollBody b => new Plan("sso_employer_account_no = @a", [T("a", Payroll(b))], new { ssoEmployerAccountNo = row.Sso }, new { ssoEmployerAccountNo = Clean(b.SsoEmployerAccountNo) }),
-            CompanyFiscalBody b => Fiscal(row, b),
+            CompanyFiscalBody b => await FiscalAsync(company, row, b, ct),
             CompanyNotesBody b => Notes(row, b),
             _ => await Images(company, row, (CompanyImagesChange)body, ct),
         };
@@ -240,11 +239,12 @@ public sealed partial class CompanyService(TeasDbContext db, TenantScope scope, 
         return sso;
     }
 
-    static Plan? Fiscal(Row row, CompanyFiscalBody b)
+    async Task<Plan?> FiscalAsync(Guid company, Row row, CompanyFiscalBody b, CancellationToken ct)
     {
         if (b.FiscalYearStartMonth is < 1 or > 12) throw Invalid.Fields(("fiscalYearStartMonth", "เดือนเริ่มต้นปีบัญชีต้องเป็น 1-12"));
         if (b.FiscalYearStartMonth == row.Month) return null;
-        // company.fiscal_year_locked arrives with closed periods (SP4.1). The engine supports the calendar year only (ADR-0006 interim): a value it would ignore is never stored.
+        if (await yearLock.IsLockedAsync(company, ct)) throw new TeasException("company.fiscal_year_locked");   // any closed period (SP4.1 L5)
+        // The engine supports the calendar year only (ADR-0006 interim): a value it would ignore is never stored.
         if (b.FiscalYearStartMonth != 1) throw new TeasException("company.fiscal_year_unsupported");
         return new Plan("fiscal_year_start_month = @m", [TxSql.P("m", b.FiscalYearStartMonth)], new { fiscalYearStartMonth = row.Month }, new { fiscalYearStartMonth = b.FiscalYearStartMonth });
     }
@@ -307,4 +307,10 @@ public sealed class CompanyFactory(TeasDbContext db, TenantScope scope, IEnumera
         await tx.CommitAsync(ct);
         return id;
     }
+}
+
+/// <summary>SP4.1 4.6: <c>CompanySettings.fiscalYearLocked</c> and the 409 of a fiscal-year change. SP3 never locked; the ledger implements it (any closed period).</summary>
+public interface IFiscalYearLock
+{
+    Task<bool> IsLockedAsync(Guid company, CancellationToken ct);
 }

@@ -2,7 +2,7 @@
 // A mismatch is a `tsc` error in `pnpm typecheck`. One line per route is added by the task that makes the route live, e.g.
 //   type _me = Assert<Same<Me, Gen.paths['/me']['get']['responses'][200]['content']['application/json']>>;
 // (routes.test.ts fails a documented route that has no line here). Not frozen: this file only reads the frozen ones.
-import type { AccountBody, AccountRow, AccountRuleRow, JournalLinePreview, DimensionTypeBody, DimensionTypeRow, DimensionValueBody, DimensionValueRow, DimensionsView, ExpenseCategoriesView, ExpenseCategoryBody, ExpenseCategoryItem, PostableAccount, PostingPreviewRequest, PostingPreviewResult, PostingRuleBody, PostingRuleRow, PostingRulesView, RecordActiveBody, UpdateAccountBody, UpdateDimensionTypeBody, UpdateDimensionValueBody, UpdateExpenseCategoryBody, UpdatePostingRuleBody } from '../ledger';
+import type { AccountBody, AccountRow, ChecklistItem, ClosePeriodBody, PeriodMonth, PeriodsView, ReasonBody, AccountRuleRow, JournalLinePreview, DimensionTypeBody, DimensionTypeRow, DimensionValueBody, DimensionValueRow, DimensionsView, ExpenseCategoriesView, ExpenseCategoryBody, ExpenseCategoryItem, PostableAccount, PostingPreviewRequest, PostingPreviewResult, PostingRuleBody, PostingRuleRow, PostingRulesView, RecordActiveBody, UpdateAccountBody, UpdateDimensionTypeBody, UpdateDimensionValueBody, UpdateExpenseCategoryBody, UpdatePostingRuleBody } from '../ledger';
 import type { ApiKeyBody, ApiKeyCreated, ApiKeyRow, ApiKeysView, ApiProblem, CompanyContactBody, CompanyFiscalBody, CompanyIdentityBody, CompanyImagesBody, CompanyNotesBody, CompanyPayrollBody, CompanySettings, InviteBody, LinkInfo,
   LoginResult, Me, Page, ProfileView, RoleBody, RoleRow, SessionRow, SessionState, SetPasswordBody, UpdateMemberBody, UpdateRoleBody, UserRow, WhoAmI } from '../platform';
 import type { DocType } from '@/domain/types';
@@ -16,6 +16,24 @@ export type Assert<T extends true> = T;
 export type _money = Assert<Same<Money, Gen.components['schemas']['Money']>>;
 export type _apiProblem = Assert<Same<ApiProblem, Gen.components['schemas']['ApiProblem']>>;
 
+
+// ---- SP4.1 L5: routes 26-31 of ledger.ts (periods). On the wire a checklist code / severity and a month's status are plain strings, and `reason` / `acknowledge` may be absent (the mock's `b.reason ?? ''`
+// answers period.reason_required; an absent list is "none acknowledged"). Route 30 binds no body.
+type ReqOpt<O> = O extends { requestBody?: { content: { 'application/json': infer B } } } ? B : never;   // the body is optional (and may be null) on the wire
+type ChecklistW = Omit<ChecklistItem, 'code' | 'severity'> & { code: string; severity: string };
+type MonthW = Omit<PeriodMonth, 'status' | 'acknowledged'> & { status: string; acknowledged: ChecklistW[] };
+// BusinessDate has no OpenAPI schema yet (its component is `{}`, so `date` reads `unknown`): the date of a year close is the only one of these routes.
+type PeriodsW = Omit<PeriodsView, 'months' | 'yearClose'> & { months: MonthW[]; yearClose?: Omit<NonNullable<PeriodsView['yearClose']>, 'date'> & { date: unknown } };
+export type _periods = Assert<Same<PeriodsW, Res<Gen.paths['/periods']['get']>>>;
+export type _checklist = Assert<Same<{ items: ChecklistW[] }, Res<Gen.paths['/periods/checklist']['get']>>>;
+export type _periodClose = Assert<Same<PeriodsW, Res<Gen.paths['/periods/{month}/close']['post']>>>;
+export type _periodCloseReq = Assert<Same<{ acknowledge?: { code: string; count: number }[] } | null, ReqOpt<Gen.paths['/periods/{month}/close']['post']>>>;
+export type _periodReopen = Assert<Same<PeriodsW, Res<Gen.paths['/periods/{month}/reopen']['post']>>>;
+export type _periodReopenReq = Assert<Same<Partial<ReasonBody> | null, ReqOpt<Gen.paths['/periods/{month}/reopen']['post']>>>;
+export type _yearClose = Assert<Same<PeriodsW, Res<Gen.paths['/periods/year/{year}/close']['post']>>>;
+export type _yearReopen = Assert<Same<PeriodsW, Res<Gen.paths['/periods/year/{year}/reopen']['post']>>>;
+export type _yearReopenReq = Assert<Same<Partial<ReasonBody> | null, ReqOpt<Gen.paths['/periods/year/{year}/reopen']['post']>>>;
+type _closeBodyFrozen = Assert<Same<ClosePeriodBody['acknowledge'][number]['count'], number>>;   // the frozen body's count stays a number
 // ---- P7: routes 1-14 (auth). Response = the 200 JSON body of the operation, Req = its JSON request body. Shapes that have no named frozen type are written
 // out from the ROUTES row of platform.ts (request / response column).
 type Res<O> = O extends { responses: { 200: { content: { 'application/json': infer R } } } } ? R : never;

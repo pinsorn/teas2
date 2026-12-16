@@ -19,6 +19,7 @@ public readonly record struct PlacedDate(BusinessDate Date, bool Late);
 /// <summary>
 /// SP4.1 4.3 (placement) and 4.6 (locks). Advisory locks are transaction-scoped, key = hashtextextended(company_id || '|' || k, 0), k = 'Y'||year or the month 'YYYY-MM':
 /// posters take the year key SHARED then the month key SHARED, closers the year key SHARED then the month key EXCLUSIVE, a year close the year key EXCLUSIVE; always year → month.
+/// The period commands (L5) add the chain key 'P' EXCLUSIVE first, and a year close the posting-config key (SHARED) before that: posting-config → P → year → month (posters never take P).
 /// The lock is its own statement and the period state is read AFTER it (READ COMMITTED: a later statement sees what the holder committed), so a poster either sees the
 /// month closed or commits before the closer proceeds (L-I7).
 /// </summary>
@@ -66,7 +67,7 @@ public sealed class PeriodGate(TeasDbContext db, TimeProvider clock, IEnumerable
         }
     }
 
-    async Task<(HashSet<string> Months, HashSet<int> Years)> StateAsync(Guid company, CancellationToken ct)
+    async Task<(HashSet<string> Months, HashSet<int> Years, string? Floor)> StateAsync(Guid company, CancellationToken ct)
     {
         var months = new HashSet<string>();
         var years = new HashSet<int>();
@@ -76,7 +77,11 @@ public sealed class PeriodGate(TeasDbContext db, TimeProvider clock, IEnumerable
         await using (var cmd = TxSql.Cmd(db, "SELECT year FROM teas.year_closes WHERE company_id = @c AND reopened_at IS NULL", TxSql.P("c", company)))
         await using (var r = await cmd.ExecuteReaderAsync(ct))
             while (await r.ReadAsync(ct)) years.Add(r.GetInt32(0));
-        return (months, years);
+        // once any month is closed, a month before the first row counts as closed too (L5 review G1): the closed prefix is not a partial list
+        string? floor;
+        await using (var cmd = TxSql.Cmd(db, "SELECT CASE WHEN bool_or(status = 'closed') THEN min(month) END FROM teas.periods WHERE company_id = @c", TxSql.P("c", company)))
+            floor = await cmd.ExecuteScalarAsync(ct) as string;
+        return (months, years, floor);
     }
 
     /// <summary>First day of the earliest month ≥ the business date's month whose period row is not closed (a month without a row is open).</summary>
@@ -111,13 +116,13 @@ public sealed class PeriodGate(TeasDbContext db, TimeProvider clock, IEnumerable
 
     async Task<PlacedDate> ComputeAsync(Guid company, Placement placement, BusinessDate asked, IReadOnlyCollection<string> codes, bool late, SourceKind source, CancellationToken ct)
     {
-        var (closed, years) = await StateAsync(company, ct);
+        var (closed, years, firstRow) = await StateAsync(company, ct);
         if (placement == Placement.YearClose && (source != SourceKind.YearClose || asked.Value.Month != 12 || asked.Value.Day != 31))
             throw new TeasException("ledger.invariant", "the year-close placement belongs to the year close (source year_close, dated Dec 31)");   // the kernel verifies the exemption itself (4.3)
         if (placement != Placement.YearClose && years.Contains(asked.Value.Year)) throw YearClosed(asked);   // the D-10 exemption ends at a closed year (AC6)
         switch (placement)
         {
-            case Placement.Strict when closed.Contains(MonthKey(asked)):
+            case Placement.Strict when closed.Contains(MonthKey(asked)) || (firstRow is not null && string.CompareOrdinal(MonthKey(asked), firstRow) < 0):
                 throw new TeasException("period.closed",
                     $"งวดบัญชี {MonthLabelTh(MonthKey(asked))} ปิดแล้ว ออกเอกสารลงวันที่ในงวดนี้ไม่ได้ ให้เปลี่ยนวันที่เป็น {FirstOpenDate(closed)} เป็นต้นไป หรือขอเปิดงวดอีกครั้ง");
             case Placement.Late:

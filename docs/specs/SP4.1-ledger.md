@@ -327,11 +327,25 @@ has ledger rows until a company exists):
 - A period row = `(company, month 'YYYY-MM')`, `status open|closed`, `closed_at`, `closed_by`, `acknowledged`, `version`.
   A month without a row is open. Rows of a calendar year are created idempotently (`INSERT … ON CONFLICT DO NOTHING`)
   by `EnsureYear(company, y)`: at company creation (the business date's year), by `GET /periods?year=y`, and by
-  close / reopen. Posting never creates rows (mock: a month with no row is open and does not enter the close order).
+  close / reopen (routes 28 / 29, before their checks). Rows stay contiguous: with no rows, `EnsureYear` makes `y`; for
+  `y` above the latest year it makes every missing year latest+1 … `y`, only while `y` ≤ business year + 1; for `y`
+  below the first year it makes first−1 only, only for close / reopen (routes 28 / 29: a POST needing `period.close`,
+  audited; a refused close rolls the rows back), and only while no row is closed; route 26 never makes a year below the
+  first (amended 2026-12-17, L5 review B3: a read made 552 permanent open rows that blocked every close). A year it may
+  not make stays without rows (route 26 answers its empty view; close / reopen of its months 404). It checks these
+  bounds on an unlocked read and takes P only to insert. No entry may be dated before the first row (L5 review G1; task L5b, due before the first
+  SP4.2 / SP4.8 poster): the kernel refuses every placement there (Strict, Late, AtDate, reversals) with 422
+  `period.closed` naming the first month and the exit (close / reopen a month of first−1 while nothing is closed makes
+  that year), except the opening balance (`SourceKind.Opening`) and its reversal, which carry no revenue / expense line
+  (the kernel refuses one that does: `ledger.invariant`). L5 refuses Strict there once any row is closed; L5b does the rest. Route 26 with no `year` asks for the year of the first open row, else latest+1, else the business year
+  (amended 2026-12-17, L5 review B1: a year skipped by the old rule could never be closed). Posting never creates rows (mock: a month with no row is open and does not enter the close order).
 - **Locks** (advisory, transaction-scoped; key = `hashtextextended(company_id::text || '|' || k, 0)`, `k` = `'Y'||year` or
   the month): the kernel takes `pg_advisory_xact_lock_shared` on the entry's year key, then its month key, before
   reading the period state; month close / reopen take the year key SHARED then the month key EXCLUSIVE; year close /
-  reopen take the year key EXCLUSIVE. Always year → month (no lock cycle). The kernel asserts its transaction is READ COMMITTED (or unspecified): the barrier depends on it (amended 2026-12-16, L2 review). A PG deadlock (`40P01`) maps to 409
+  reopen take the year key EXCLUSIVE. Every month / year close / reopen first takes the company chain key `k = 'P'`
+  EXCLUSIVE: close(M+1) ∥ reopen(M) and year close(y+1) ∥ reopen(y) hold different year / month keys and would
+  otherwise break the closed prefix; posters never take it. Order: posting-config (year close only, §4.5) → P → year →
+  month (no lock cycle; amended 2026-12-17, L5 review). The kernel asserts its transaction is READ COMMITTED (or unspecified): the barrier depends on it (amended 2026-12-16, L2 review). A PG deadlock (`40P01`) maps to 409
   `record.version_conflict` (retry).
 - **Close a month**: 404 `period.not_found` (malformed month or no row); 409 `period.already_closed`; 422 `period.order`
   if an earlier row is open (closed months are a prefix of the rows); checklist (§4.7) computed AFTER the lock:
@@ -358,9 +372,14 @@ has ledger rows until a company exists):
   an empty entry, §4.2, so a loss year with no prepaid CIT and no WHT must not wait for one). Its exit: book the CIT
   record (`AtDate` Dec 31 works while the year is open, D-L2), then close. SP4.8 must keep booking possible whenever
   the year is open (its own refusals each name their exit). SP4.1 registers none; a test guard proves the refusal and
-  that nothing is written.
+  that nothing is written. Before it posts, the year close checks every account its entry uses (each swept account,
+  and the first postable current-year and retained-earnings accounts by code, active or not): a missing or inactive one
+  → 422 `period.blocked` naming the account and its exit (เปิดใช้งานบัญชี X ก่อน / add a postable account of that
+  sub-class); `ledger.account_invalid` never reaches route 30 (amended 2026-12-17, L5 review B2).
 - **Reopen a year**: 409 `period.year_not_closed`; 409 `filing.locked` if an `IYearReopenGuard` (SP4.8: ภ.พ.50 filed,
-  TX3a ruling 7) refuses; 422 `period.reason_required`; 422 `period.year_order` if a later year is closed; then
+  TX3a ruling 7) refuses; 422 `period.reason_required`; 422 `period.year_order` if a later year is closed (it names
+  the latest closed later year, the one that can be reopened; the mock names the earliest); a malformed year or one with
+  no close → 409 `period.year_not_closed` (route 31 declares no 404); then
   `Reverse(entry, YearEnd)` and set `reopened_*`. A re-close creates a new row; the old one stays reversed. Audit
   `period.year_reopen`.
 - **Fiscal-year lock for SP3** (`CompanySettings.fiscalYearLocked`, `company.fiscal_year_locked`): `IFiscalYearLock` =
@@ -1021,13 +1040,14 @@ retroactive) — exposed for SP4.2, which calls it before number allocation.
 ### Task L5: Periods, checklist registry, close / reopen, year close / reopen
 
 **Label:** DECISION-FREE.
-**Depends on:** L4. **Blast cap:** 15 files (was 14: `IYearCloseGuard`). **Tier 2:** Opus review (money) + blind
+**Depends on:** L4. **Blast cap:** 18 files (was 16: review round 1 adds `PeriodGate.cs` and the spec counts; 15 + the blind acceptance
+test file before that; 14 before `IYearCloseGuard`). **Tier 2:** Opus review (money) + blind
 acceptance tester (L-I19, L-I27, §7 period rows).
 **Files:** `Teas.App/Ledger/Periods/**` (`EnsureYear`, close, reopen, `ChecklistRegistry`, `YearClose` builder,
 `IYearReopenGuard`, `IYearCloseGuard`, `IFiscalYearLock` registration replacing SP3's interim), endpoints (routes
 26–31), tests.
 **Rules:** §4.6, §4.7; mock `engine/close.ts` texts; locks per §4.6.
-- [ ] **Step 1: Failing tests** — order prefix; blocking refuses with each `href`; warnings must match exactly
+- [x] **Step 1: Failing tests** (17 RED, then green: PeriodOrderTests 10, YearCloseInvariantTests 8) — order prefix; blocking refuses with each `href`; warnings must match exactly
   (appeared / changed / extra → `period.warnings`); acknowledged frozen; reopen only the latest closed of an open year;
   reason required; year close sweep identity incl. a dividend JV on 3200 (L-I19 stated on the entry, not Δ3200);
   empty closing entry allowed; year order both ways; `period.year_already_closed` 409; reopen year reverses on Dec 31 and
@@ -1035,7 +1055,17 @@ acceptance tester (L-I19, L-I27, §7 period rows).
   `period.blocked` with its text and href and nothing written; checklist returns six codes with
   `note` for unregistered providers; `fiscalYearLocked` true after a close; race: close ∥ close of the same month →
   one 200, one 409.
-- [ ] **Steps 2–5**, gates as L3. **Step 6:** `feat(ledger): period close, reopen and the year-end close`.
+- [x] **Steps 2–5**, gates as L3 (build -warnaserror 0/0; Domain 79; Architecture 27; Integration 626 + 1 skipped; OpenAPI no drift; frontend typecheck + contract 181). **Step 6:** `feat(ledger): period close, reopen and the year-end close`.
+- [x] **Review** (2026-12-16/17): blind acceptance tester 22 tests (L-I19, L-I27, §7 period rows) green; opus round 1 REJECT (a skipped year could never be closed; a year close on an inactive 3300 / P&L account refused with no exit), round 2 REJECT (B3: a read made permanent rows below the first year, from the spec amendment), round 3 APPROVE; G1 remainder → L5b. Final integration 674 passed / 1 skipped.
+
+### Task L5b: Nothing dated before the first period row (L5 review G1)
+
+**Label:** DECISION-FREE (Fable 2026-12-17). **Depends on:** L5. **Blast cap:** 4 files. **Tier 2:** Opus review.
+**Files:** `PeriodGate.cs` / `LedgerKernel.cs`, the period tests. **Rules:** §4.6 "No entry may be dated before the first row".
+- [ ] **Step 1: Failing tests** — Strict / Late / AtDate (CIT-style 5600 line) / a reversal dated before the first row
+  are refused `period.closed` with the exit, closed rows or not; the opening balance and its reversal pass; an opening
+  entry with a revenue / expense line → `ledger.invariant`; a pre-first post ∥ the first close cannot strand a line.
+- [ ] **Steps 2–5**, gates as L3.
 
 ### Task L6: Trial balance, general ledger, general journal, CSV
 
