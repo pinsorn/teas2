@@ -193,3 +193,10 @@
 | 2026-12-16 | Review SP4.1 L4 (rules/categories/dimensions/preview; race (f); tests written after code) | opus-reviewer | money + RBAC routes 8-25 |
 | 2026-12-16 | SP4.1 L4 round 1 fixes (posting-config shared advisory lock in Post + race test; control_in_use new-account tests; usage/directory fakes; ORDER BY + 40P01 on value locks; no-company 403; preview catch narrowed; spec S7) | sonnet-implementer (warm) | opus REJECT (f) blocking |
 | 2026-12-16 | L4 round 2 re-review | opus-reviewer (warm) | after B1 race fix |
+| 2026-12-16 | SP4.1 L5 periods, checklist, close / reopen, year close (test-first) | sonnet-implementer (fresh) | money; then blind acceptance tester + opus review per spec |
+| 2026-12-16 | SP4.1 L5 blind acceptance tests (L-I19, L-I27, §7 period rows) | acceptance-tester | spec Tier 2 for L5 (money) |
+| 2026-12-16 | Review SP4.1 L5 periods / close / year close (no DB while the acceptance tester runs) | opus-reviewer | money + concurrency |
+| 2026-12-17 | SP4.1 L5 round 1 fixes (B1 contiguous EnsureYear, B2 year-close account check -> period.blocked, L-I19 tampers, independent oracle, route races, nits) | sonnet-implementer (warm) | opus REJECT 2 blockers |
+| 2026-12-17 | L5 round 2 re-review | opus-reviewer (warm) | after B1/B2 fixes |
+| 2026-12-17 | SP4.1 L5 round 2 fixes (B3 no below-first rows from GET; G1 Strict before first row refused; barrier year close ∥ AtDate; nits) | sonnet-implementer (warm) | opus round 2 REJECT (B3 from Fable's spec amendment) |
+| 2026-12-17 | L5 round 3 re-review (B3/G1/N6-N8/S5/S6) | opus-reviewer (warm) | after round 2 REJECT |
