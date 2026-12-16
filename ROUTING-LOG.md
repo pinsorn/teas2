@@ -209,3 +209,7 @@
 | 2026-12-16 | Review SP4.1 L6 reports + diagnose flaky YearClose ∥ AtDate (period.closed) | opus-reviewer (fresh) | money tie-outs; flaky in L5 code |
 | 2026-12-16 | SP4.1 L6 review fixes (B1 th-TH collection; S1 GJ filter; S2 golden; S4 RBAC paths; S5 TbGlTie + L-I29; S6 GL edges; S7 golden no-write; nits) | sonnet-implementer (warm) | opus L6 REJECT B1 |
 | 2026-12-16 | L6 round 2 re-review | opus-reviewer (warm) | after B1 fixes |
+| 2026-12-16 | SP4.1 L8 company create via API + retire superuser seeds (test-first) | sonnet-implementer (fresh) | spec designed; tenancy/idempotency/deploy -> opus review to follow |
+| 2026-12-16 | Review SP4.1 L8 (tenancy, idempotency, deploy/CI seed removal) | opus-reviewer (fresh) | footgun: tenancy + deploy |
+| 2026-12-16 | SP4.1 L8 review fixes (e2e auth rate-limit budget; runbook company create via BFF fetch; probe order; seed-ledger chained in migrator; validate-before-DB test; AgentHook; nits) | sonnet-implementer (warm) | opus L8 REJECT |
+| 2026-12-16 | L8 round 2 re-review | opus-reviewer (warm) | after e2e/runbook fixes |
