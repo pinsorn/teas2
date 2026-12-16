@@ -1,3 +1,4 @@
+// size-reason: the L4 rule, category and dimension scenarios with their races and the frozen-after-posting checks share one fixture and one set of helpers
 using System.Net;
 using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
