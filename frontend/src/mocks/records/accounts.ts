@@ -1,4 +1,4 @@
-import type { RecordRow } from '@/domain/records';
+import type { AccountRow } from '@/contract/ledger';
 import { ACCOUNT_CLASSES, DBD_LINES, GROUP_OF, PND50_BOXES, SUB_CLASS_GROUP, type AccountClass, type AccountGroup } from '@/records/accounts';
 import { formatMoney } from '@/lib/format';
 import { companyEntries } from '../engine/ledger';
@@ -47,11 +47,11 @@ function claimedBy(st: MockState, companyId: string, code: string): { code: 'acc
 /** The dimension rules as the list shows them (edited in ST2). */
 const rulesText = (a: CompanyAccount): string | undefined => (a.dimensionRules && Object.keys(a.dimensionRules).length ? Object.entries(a.dimensionRules).map(([d, r]) => `${d}: ${RULE_TH[r]}`).join(', ') : undefined);
 
-function toRow(a: CompanyAccount, used: Set<string>): RecordRow {
+function toRow(a: CompanyAccount, used: Set<string>): AccountRow {
   return {
     id: a.code, version: a.version ?? 1, active: a.active !== false, inUse: used.has(a.code), code: a.code, name: a.nameTh, nameTh: a.nameTh,
     ...(a.nameEn ? { nameEn: a.nameEn } : {}), ...(a.parent ? { parent: a.parent } : {}), postable: a.postable, class: a.class, subClass: a.subClass,
-    ...(a.dbdLine ? { dbdLine: a.dbdLine } : {}), ...(a.pnd50Box ? { pnd50Box: a.pnd50Box } : {}), ...(rulesText(a) ? { dimensionRules: rulesText(a) } : {}),
+    ...(a.dbdLine ? { dbdLine: a.dbdLine as AccountRow['dbdLine'] } : {}), ...(a.pnd50Box ? { pnd50Box: a.pnd50Box as AccountRow['pnd50Box'] } : {}), ...(rulesText(a) ? { dimensionRules: rulesText(a) } : {}),
   };
 }
 

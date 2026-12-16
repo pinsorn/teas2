@@ -3,6 +3,8 @@ import type {
   DocType, HomeData, HomeSection, MarkKey, Money, OpenItem, ItemSummary, JournalPreview, Me, Page, PaperModel, PartySummary, Qty, RemainingLine, Revision, SearchHit,
   DepositRow, DocOpening, SettlementDifferenceRole, SettlementKind, SettlementRecord, DpRow, FaSource, IsoDate, ChecklistItem, PeriodsView, CompanySettings, RoleRow, UserRow,
 } from '@/domain/types';
+import type { AccountBody, AccountRow, PostableAccount, UpdateAccountBody } from '@/contract/ledger';
+export type { PostableAccount };
 import type { InviteBody, LinkInfo, RoleBody, SetPasswordBody, UpdateMemberBody, UpdateRoleBody } from '@/contract/platform';
 import type { CitYearPatch, CitYearView, FilingForm, FilingHistoryItem, FilingModel, TaxPaymentLines } from '@/domain/filings';
 import type { RecordKind, RecordRow } from '@/domain/records';
@@ -18,7 +20,6 @@ export interface BankCandidate { docId: string; type: 'RC' | 'PV' | 'TR'; number
 export interface UnregisteredAsset { source: FaSource; docNumber: string; docType: 'PB' | 'PV' | 'OB'; description: string; assetClass: string; cost: Money; date: IsoDate; partyName?: string; accumulated?: Money; lifeMonths?: number }
 /** AC5: a depreciation run as it would be written now; `problem` = the first reason it would be refused. */
 export interface DpPreview { month: string; date: IsoDate; rows: DpRow[]; total: Money; suggested: string; problem?: { status: number; code: string; title: string } }
-export interface PostableAccount { code: string; nameTh: string; class: string }
 export interface Reconciliation { reconciledTo: string | null; counts: Record<BankLine['status'], number> }
 /** FN3: what `/finance/deposits` returns: the unapplied customer deposits / vendor prepayments, the company's tolerance for a difference and the customer / vendor pairs that can be netted. */
 export interface DepositsView { items: DepositRow[]; tolerance?: { rounding: Money; smallWriteOff: Money }; pairs?: { customerId: string; customerName: string; vendorId: string; vendorName: string }[] }
@@ -34,6 +35,10 @@ const qs = (p: Record<string, string | number | undefined>) => {
   return s ? `?${s}` : '';
 };
 const d = (type: DocType, id: string) => `/docs/${type}/${id}`;
+
+/** SP4.1 L0: the record routes are typed per kind as the kinds freeze (master plan 2.7); the other kinds stay `RecordRow` / free-form values. */
+type RecordOf<K extends RecordKind> = K extends 'account' ? AccountRow : RecordRow;
+type RecordValues<K extends RecordKind, Update extends boolean = false> = K extends 'account' ? (Update extends true ? Omit<UpdateAccountBody, 'version'> : AccountBody) : Record<string, unknown>;
 
 export const endpoints = {
   getMe: () => api<Me>('GET', '/me'),
@@ -117,12 +122,12 @@ export const endpoints = {
   listRecords: (kind: RecordKind, p: { q?: string; active?: 'true' | 'false' | 'all'; limit?: number; cursor?: string; [k: string]: string | number | undefined }) =>
     api<Page<RecordRow>>('GET', `/records/${kind}${qs(p)}`),
   getRecord: (kind: RecordKind, id: string) => api<RecordRow>('GET', `/records/${kind}/${encodeURIComponent(id)}`),
-  createRecord: (kind: RecordKind, values: Record<string, unknown>, idempotencyKey: string) =>
-    api<RecordRow>('POST', `/records/${kind}`, values, { idempotencyKey }),
-  updateRecord: (kind: RecordKind, id: string, values: Record<string, unknown>, version: number) =>
-    api<RecordRow>('PUT', `/records/${kind}/${encodeURIComponent(id)}`, { ...values, version }),
-  setRecordActive: (kind: RecordKind, id: string, active: boolean, version: number) =>
-    api<RecordRow>('POST', `/records/${kind}/${encodeURIComponent(id)}/active`, { active, version }),
+  createRecord: <K extends RecordKind>(kind: K, values: RecordValues<K>, idempotencyKey: string) =>
+    api<RecordOf<K>>('POST', `/records/${kind}`, values, { idempotencyKey }),
+  updateRecord: <K extends RecordKind>(kind: K, id: string, values: RecordValues<K, true>, version: number) =>
+    api<RecordOf<K>>('PUT', `/records/${kind}/${encodeURIComponent(id)}`, { ...values, version }),
+  setRecordActive: <K extends RecordKind>(kind: K, id: string, active: boolean, version: number) =>
+    api<RecordOf<K>>('POST', `/records/${kind}/${encodeURIComponent(id)}/active`, { active, version }),
   /** AC4 schedules: "รันตอนนี้" (a plan month for an amortisation, a draft for a recurring one) and "หยุด"; both need ledger.schedule.manage, `version` is the record kit's concurrency check. */
   runSchedule: (id: string, version: number, month?: string) => api<RecordRow>('POST', `/schedules/${encodeURIComponent(id)}/run`, { version, ...(month ? { month } : {}) }),
   stopSchedule: (id: string, version: number, reason?: string) => api<RecordRow>('POST', `/schedules/${encodeURIComponent(id)}/stop`, { version, ...(reason ? { reason } : {}) }),

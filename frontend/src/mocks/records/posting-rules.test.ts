@@ -137,7 +137,8 @@ describe('ST2b ruling 1: a control role is set at the company default only; crea
   const swallow = (f: () => unknown) => { try { f(); } catch { /* refused */ } };
   it('the set is the roles a reader resolves now; the seed has no control rule below the default level', () => {
     expect([...CONTROL_ROLES].sort()).toEqual(['AP', 'AR', 'Cash', 'CustomerDeposit', 'EmployeePayable', 'InputVat', 'InputVatUnclaimed', 'OpeningBalanceEquity', 'OutputVat', 'PayrollDeductionPayable', 'PitPayable',
-      'Pnd36VatPayable', 'RetainedEarnings', 'SalaryPayable', 'SsoPayable', 'VatCarryForward', 'VatPayable', 'VendorPrepayment', 'WhtPayable', 'WhtReceivable'].sort());
+      'Pnd36VatPayable', 'RetainedEarnings', 'SalaryPayable', 'SsoPayable', 'VatCarryForward', 'VatPayable', 'VendorPrepayment', 'WhtPayable', 'WhtReceivable',
+      'PrepaidCit', 'CitPayable', 'CitExpense'].sort()); // SP4.1 R1: 20 + the three CIT roles = 23
     expect(seed().postingRules.filter((r) => CONTROL_ROLES.has(r.role) && r.level !== 'default')).toEqual([]);
   });
   it('create at docType / partyGroup / category / item for a control role: posting.control_level; nothing written (probes P3 P4 P6 Q2)', () => {

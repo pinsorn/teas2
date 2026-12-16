@@ -1545,7 +1545,8 @@
         "FixedAsset": "สินทรัพย์ถาวร", "AccumulatedDepreciation": "ค่าเสื่อมราคาสะสม", "DepreciationExpense": "ค่าเสื่อมราคา", "DisposalGainLoss": "กำไร/ขาดทุนจากการขายสินทรัพย์", "SalaryExpense": "เงินเดือนและค่าจ้าง",
         "PitPayable": "ภาษีเงินได้บุคคลธรรมดาค้างนำส่ง", "SsoPayable": "ประกันสังคมค้างนำส่ง", "SsoExpense": "ประกันสังคม (ส่วนนายจ้าง)", "SalaryPayable": "เงินเดือนค้างจ่าย", "EmployeePayable": "เจ้าหนี้พนักงาน",
         "PayrollDeductionPayable": "เงินหักอื่นค้างจ่าย", "BankFee": "ค่าธรรมเนียมธนาคาร", "RoundingDifference": "ผลต่างจากการปัดเศษ", "SmallWriteOff": "ตัดยอดคงเหลือเล็กน้อย", "RetainedEarnings": "กำไรสะสม",
-        "OpeningBalanceEquity": "ทุนยอดยกมา", "VatPayable": "ภาษีมูลค่าเพิ่มค้างนำส่ง", "VatCarryForward": "ภาษีซื้อยกไป"
+        "OpeningBalanceEquity": "ทุนยอดยกมา", "VatPayable": "ภาษีมูลค่าเพิ่มค้างนำส่ง", "VatCarryForward": "ภาษีซื้อยกไป",
+        "PrepaidCit": "ภาษีเงินได้นิติบุคคลจ่ายล่วงหน้า", "CitPayable": "ภาษีเงินได้นิติบุคคลค้างจ่าย", "CitExpense": "ภาษีเงินได้นิติบุคคล (ค่าใช้จ่าย)", "VatPaymentRounding": "เศษสตางค์การชำระ ภ.พ.30 (รายได้อื่น)", "BonusExpense": "โบนัส"
       },
       "preview": {
         "lead": "เลือกประเภทเอกสาร สินค้า/บริการ หมวดค่าใช้จ่าย หรือคู่ค้า เพื่อดูว่ากฎข้อใดชนะในแต่ละบทบาท และรายการบัญชีที่จะเกิดขึ้น ไม่มีการบันทึกใด ๆ",

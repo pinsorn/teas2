@@ -162,3 +162,11 @@
 | 2026-12-11 | Staging: 2FA setup showed only "no permission" (SP3 10-minute fresh sign-in rule); clear reauth message + sign-out button + hint, 3 vitest | sonnet-implementer (fresh) | normal frontend UI fix, 4-file cap, no backend/contract change; low risk so no Tier-2 beyond the orchestrator diff review |
 | 2026-12-11 | SP3 evidence from Ham's probe run + runbook log-check wording (route template is not a token) | haiku-laborer | docs, exact text given; zero judgment |
 | 2026-12-11 | Next 16.4.1 -> 16.4.6 security patch (advisory gate failed local next build) | sonnet-implementer | dependency patch; build + full unit + smoke e2e |
+| 2026-12-11 | SP4.1 L0 steps 1-5 (contract before the freeze) | sonnet-implementer | DECISION-FREE per the re-synced spec; freeze (step 6) waits for Ham |
+| 2026-12-11 | SP0 charter alignment with ADR 0006-0008 + 0011 (Ham Q8, Q-R1) and Ham's 2026-12-11 answers into HAM-RULINGS §13 | sonnet-implementer | docs; Ham ordered SP0 fix via minion; disjoint files from the L0 worker |
+| 2026-12-11 | SP4.1 L0 steps 1-5 follow-up: mock store version bump | sonnet-implementer (warm) | 1-line scope, warm context |
+| 2026-12-11 | Review SP4.1 L0 steps 1-5 (contract + mock posting: control roles, CIT accounts) | opus-reviewer | money/posting + contract surface before freeze |
+| 2026-12-11 | Review PR #39 Next 16.4.6 patch (lockfile scope, release notes) | sonnet-reviewer | Ham merge rule needs reviewer APPROVE; dependency patch = normal risk |
+| 2026-12-11 | Ham decisions into SP4.2 spec + both decisions-th files (Q-R1, Q-R2 one-click) | sonnet-implementer (warm) | docs, warm context from SP0 task |
+| 2026-12-11 | SP4.1 L0 review fixes (CIT role fit, §5.3 table test, D-L1 tests, route 6 permission) | sonnet-implementer (warm) | opus APPROVE with should-fix; same area, warm context |
+| 2026-12-11 | SP4.1 spec: Ham's D4/D-L1/D-L2 + review rulings (CIT role fit, 5600 sub-class, M-1 inclusive, L0 cap 32) | sonnet-implementer (warm) | docs; disjoint from the code fixes |

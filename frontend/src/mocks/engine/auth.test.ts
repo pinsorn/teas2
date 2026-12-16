@@ -20,9 +20,9 @@ const call = (method: string, path: string, body?: unknown, agent = false) =>
   fetch(`http://localhost/bff/v1${path}`, { method, headers: { 'content-type': 'application/json', ...(agent ? { 'x-teas-actor': 'agent' } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) });
 
 describe('ruling 1: login behaves like the contract', () => {
-  it('state version 63 and the seed holds', () => {
+  it('state version 64 and the seed holds', () => {
     const st = seed();
-    expect(st.version).toBe(63);
+    expect(st.version).toBe(64);
     expect(checkInvariants(st)).toEqual([]);
   });
   it('a wrong password and an unknown email give the SAME refusal, naming no field', () => {

@@ -1545,7 +1545,8 @@
         "FixedAsset": "Fixed assets", "AccumulatedDepreciation": "Accumulated depreciation", "DepreciationExpense": "Depreciation expense", "DisposalGainLoss": "Gain / loss on asset disposal", "SalaryExpense": "Salaries and wages",
         "PitPayable": "Personal income tax payable", "SsoPayable": "Social security payable", "SsoExpense": "Social security (employer)", "SalaryPayable": "Salaries payable", "EmployeePayable": "Payable to employees",
         "PayrollDeductionPayable": "Other deductions payable", "BankFee": "Bank fees", "RoundingDifference": "Rounding difference", "SmallWriteOff": "Small balance write-off", "RetainedEarnings": "Retained earnings",
-        "OpeningBalanceEquity": "Opening balance equity", "VatPayable": "VAT payable", "VatCarryForward": "VAT carried forward"
+        "OpeningBalanceEquity": "Opening balance equity", "VatPayable": "VAT payable", "VatCarryForward": "VAT carried forward",
+        "PrepaidCit": "Corporate income tax prepaid", "CitPayable": "Corporate income tax payable", "CitExpense": "Corporate income tax expense", "VatPaymentRounding": "PP.30 payment rounding (other income)", "BonusExpense": "Bonus expense"
       },
       "preview": {
         "lead": "Pick a document type, item, expense category or party to see which rule wins for each role and the entry it would post. Nothing is saved.",

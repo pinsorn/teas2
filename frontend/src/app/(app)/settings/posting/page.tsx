@@ -14,6 +14,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useCompanyEpoch } from '@/app-shell/useCompanyEpoch';
 import { isForbidden, useMe } from '@/app-shell/useMe';
+import type { AccountingRole } from '@/contract/ledger';
 import { DOC_TYPES } from '@/domain/doc-types';
 import { ApiError } from '@/lib/api/client';
 import { endpoints } from '@/lib/api/endpoints';
@@ -152,7 +153,7 @@ function RuleForm({ view, row, onClose, onDone }: { view: PostingRulesView; row?
   const role = view.roles.find((r) => r.role === v.role);
   const names = new Map(view.accounts.map((a) => [a.code, a.nameTh]));
   const save = useMutation({
-    mutationFn: () => (row ? postingApi.update(row.id, { accountCode: v.accountCode, version: row.version }) : postingApi.create({ level: v.level, key: v.key || undefined, role: v.role, accountCode: v.accountCode })),
+    mutationFn: () => (row ? postingApi.update(row.id, { accountCode: v.accountCode, version: row.version }) : postingApi.create({ level: v.level, key: v.key || undefined, role: v.role as AccountingRole, accountCode: v.accountCode })),
     onSuccess: onDone,
     onError: (e) => { setErrors(fieldErrorsOf(e)); setFailed(titleOf(e, tc('failed'))); },
   });

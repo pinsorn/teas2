@@ -1,3 +1,4 @@
+import { CONTROL_ROLES as CONTRACT_CONTROL_ROLES } from '@/contract/ledger';
 import { DOC_TYPES } from '@/domain/doc-types';
 import type { Actor, DocType } from '@/domain/types';
 import { PARTY_GROUPS } from '@/records/customers';
@@ -16,9 +17,8 @@ import type { MockState } from '../store';
 /** ST2b ruling 1: roles some reader resolves from the rules in force NOW (the aging and statements, the returns, the payroll / bank / closing tie-outs). They are set at the company default only
  *  (`posting.control_level`), a keyed default is created / deleted only while its account holds no postings, and an update is refused while the old or new account holds postings (`posting.control_in_use`).
  *  The free roles (revenue, expense, fixed asset, bank fee, ...) move at any level and apply to the NEXT posting only: no reader re-derives a posted account from today's rules. */
-export const CONTROL_ROLES: ReadonlySet<AccountingRole> = new Set<AccountingRole>(['AR', 'AP', 'CustomerDeposit', 'VendorPrepayment', 'EmployeePayable', 'OutputVat', 'InputVat', 'InputVatUnclaimed', 'WhtReceivable', 'WhtPayable',
-  'Pnd36VatPayable', 'VatPayable', 'VatCarryForward', 'PitPayable', 'SsoPayable', 'SalaryPayable', 'PayrollDeductionPayable', 'Cash', 'OpeningBalanceEquity', 'RetainedEarnings']);
-const inUse = (st: MockState, companyId: string, role: string, code: string) => new MockError(409, 'posting.control_in_use', `เปลี่ยนหรือลบกฎของบทบาท ${role} ไม่ได้ เพราะบัญชี ${code} มีรายการลงบัญชีแล้ว (ทะเบียนลูกหนี้ เจ้าหนี้ และแบบภาษีอ่านยอดจากบัญชีของบทบาทนี้) ทางออก: ย้ายยอดด้วยใบสำคัญทั่วไป แล้วใช้บัญชีใหม่กับรายการถัดไป`);
+export const CONTROL_ROLES: ReadonlySet<AccountingRole> = new Set<AccountingRole>(CONTRACT_CONTROL_ROLES);
+const inUse = (st: MockState, companyId: string, role: string, code: string) => new MockError(409, 'posting.control_in_use', `เปลี่ยนหรือลบกฎของบทบาท ${role} ไม่ได้ เพราะบัญชี ${code} มีรายการลงบัญชีแล้ว (ทะเบียนลูกหนี้ เจ้าหนี้ และแบบภาษีอ่านยอดจากบัญชีของบทบาทนี้) การผูกบทบาทกับบัญชีถาวรเมื่อมีรายการลงบัญชีแล้ว ทางออก: เปลี่ยนชื่อบัญชีหรือแก้การจับคู่รายการตามกฎหมายได้ที่ผังบัญชี`);
 
 export const ruleId = (r: { level: string; key?: string; role: string }): string => `${r.level}|${r.key ?? ''}|${r.role}`;
 const find = (st: MockState, companyId: string, id: string): PostingRule => {
