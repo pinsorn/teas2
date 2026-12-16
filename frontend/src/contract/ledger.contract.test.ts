@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import en from '@/messages/en.json';
 import th from '@/messages/th.json';
 import type { Actor, DocLine } from '@/domain/types';
@@ -13,7 +13,8 @@ import { postingRulesFor } from '@/mocks/fixtures/posting-profiles';
 import { CONTROL_ROLES as MOCK_CONTROL_ROLES } from '@/mocks/records/posting-rules';
 import { controlExit } from '@/mocks/engine/reconcile';
 import { createPostingRule, updatePostingRule } from '@/mocks/records/posting-rules';
-import { buildSeedState } from '@/mocks/store';
+import { setSettings } from '@/mocks/settings';
+import { buildSeedState, resetState } from '@/mocks/store';
 import { testServer } from '@/mocks/test-server';
 import { ACCOUNTING_ROLES, CONTRACT_VERSION, CONTROL_ROLES, LEDGER_ERROR_CODES, ROUTES, type AccountRow } from './ledger';
 import { ERROR_CODES, PERMISSION_CODES } from './platform';
@@ -24,7 +25,7 @@ const CO = 'co-vat';
 const key = (method: string, path: string) => `${method.toUpperCase()} ${path.replace(/^.*\/bff\/v1/, '').replace(/[:{][^/}]+}?/g, '{}')}`;
 /** The paths the ledger owns on the mock (a handler under one of these needs a ROUTES entry). */
 const SCOPE = [/^\/records\/account(\/|$)/, /^\/accounting\/journal-accounts$/, /^\/finance\/postable-accounts$/, /^\/settings\/posting(\/|$)/, /^\/settings\/expense-categories(\/|$)/,
-  /^\/settings\/dimensions(\/|$)/, /^\/periods(\/|$)/, /^\/reports\/(trial-balance|general-ledger|general-journal)(\/|$)/];
+  /^\/settings\/dimensions(\/|$)/, /^\/periods(\/|$)/, /^\/reports\/(trial-balance|general-ledger|general-journal)(\/|$)/, /^\/companies$/];
 const handlerKeys = handlers.flatMap((h) => { const i = (h as unknown as { info: { method: unknown; path: unknown } }).info; return typeof i.method === 'string' && typeof i.path === 'string' ? [{ method: i.method.toUpperCase(), path: String(i.path).replace(/^.*\/bff\/v1/, '') }] : []; });
 /** Does a handler pattern (`:param` = one segment) answer this concrete path? A route's `{param}` is tried as a sample value. */
 const answers = (pattern: string, path: string) => new RegExp(`^${pattern.replace(/:[^/]+/g, '[^/]+')}$`).test(path.replace(/\{[^}]+\}/g, 'x1'));
@@ -33,12 +34,11 @@ beforeAll(() => testServer.listen({ onUnhandledFrame: 'error' }));
 afterEach(() => testServer.resetHandlers());
 afterAll(() => testServer.close());
 
-describe('ROUTES (spec 5.3 rows 1-35; route 35 is three entries; route 36 is L8)', () => {
-  it('is 1.0 with 37 distinct entries', () => {
+describe('ROUTES (spec 5.3 rows 1-36; route 35 is three entries)', () => {
+  it('is 1.0 with 38 distinct entries', () => {
     expect(CONTRACT_VERSION).toBe('1.0');
-    expect(ROUTES).toHaveLength(37);
-    expect(new Set(ROUTES.map((r) => key(r.method, r.path))).size).toBe(37);
-    expect(ROUTES.some((r) => r.path === '/companies')).toBe(false);
+    expect(ROUTES).toHaveLength(38);
+    expect(new Set(ROUTES.map((r) => key(r.method, r.path))).size).toBe(38);
   });
   it('uses only registered error codes and catalog permissions', () => {
     for (const r of ROUTES) {
@@ -71,11 +71,11 @@ describe('ROUTES (spec 5.3 rows 1-35; route 35 is three entries; route 36 is L8)
   });
 });
 
-describe('ROUTES against the spec 5.3 table (rows 1-35)', () => {
+describe('ROUTES against the spec 5.3 table (rows 1-36)', () => {
   const spec = readFileSync(join(process.cwd(), '..', 'docs', 'specs', 'SP4.1-ledger.md'), 'utf8');
   const section = spec.slice(spec.indexOf('### 5.3 Routes'), spec.indexOf('### 5.4 Permissions'));
   const cells = (line: string) => line.split(/(?<!\\)\|/).slice(1, -1).map((c) => c.trim());
-  const rows = section.split('\n').filter((l) => /^\| \d+ \|/.test(l)).map(cells).filter((c) => Number(c[0]) <= 35);
+  const rows = section.split('\n').filter((l) => /^\| \d+ \|/.test(l)).map(cells).filter((c) => Number(c[0]) <= 36);
   const tokens = (cell: string): string[] => {
     const out: string[] = [];
     for (const raw of cell.replace(/\([^)]*\)/g, '').split(',').map((t) => t.trim().replace(/`/g, '')).filter((t) => t && t !== '—')) {
@@ -91,7 +91,7 @@ describe('ROUTES against the spec 5.3 table (rows 1-35)', () => {
     return paths.map((path) => ({ n: Number(c[0]), method: m[1], path, perm: c[3], agent: c[4], ic: c[5], errs: c[7] }));
   });
   it('has one ROUTES entry per spec row, in the spec order', () => {
-    expect(expected).toHaveLength(37);
+    expect(expected).toHaveLength(38);
     expect(ROUTES.map((r) => `${r.method} ${r.path}`)).toEqual(expected.map((e) => `${e.method} ${e.path}`));
   });
   it.each(expected.map((e, i) => [`${e.n} ${e.method} ${e.path}`, e, i] as const))('row %s: permission, agent, idempotency, concurrency, errors', (_n, e, i) => {
@@ -103,7 +103,7 @@ describe('ROUTES against the spec 5.3 table (rows 1-35)', () => {
     } else if (codes.length) {
       expect(typeof r.permission === 'function' ? r.permission({}) : r.permission).toBe(codes[0]);
       if (codes.length > 1) expect(typeof r.permission === 'function' ? r.permission({ for: 'OB' }) : undefined).toBe(codes[1]);
-    } else { expect(r.permission).toBeUndefined(); expect(e.perm).toContain('any member'); expect(r.rule).toBe('any member'); }
+    } else { expect(r.permission).toBeUndefined(); const rule = e.perm.includes('signed-in user') ? 'signed-in user' : 'any member'; expect(e.perm).toContain(rule); expect(r.rule).toBe(rule); }
     expect(r.auth).toBe('session');
     expect(r.agent).toBe(e.agent === 'yes');
     const [idem, conc] = e.ic.split(' / ').map((x) => x.trim().split(' ')[0]);
@@ -207,6 +207,45 @@ describe('posting.control_in_use (spec 7)', () => {
     expect(title).not.toContain('ใบสำคัญทั่วไป');
     expect(title).toContain('ถาวร');
     expect(title).toContain('เปลี่ยนชื่อบัญชี');
+  });
+});
+
+describe('route 36 on the mock (POST /companies)', () => {
+  const body = { legalNameTh: 'บริษัท ทดสอบ จำกัด', taxId: '0105569056784', branchCode: '00000', address: '1 ถ.สุขุมวิท กรุงเทพฯ', vatRegistered: true, fiscalYearStartMonth: 1, template: 'thai-sme' };
+  const K1 = '11111111-1111-4111-8111-111111111111', K2 = '22222222-2222-4222-8222-222222222222', K3 = '33333333-3333-4333-8333-333333333333', K4 = '44444444-4444-4444-8444-444444444444';
+  const post = (b: unknown, key?: string) => fetch('http://localhost/bff/v1/companies', { method: 'POST', headers: { 'content-type': 'application/json', ...(key ? { 'idempotency-key': key } : {}) }, body: JSON.stringify(b) });
+  beforeEach(() => { localStorage.clear(); setSettings({ companyKey: 'vat', role: 'admin', screenState: 'normal' }); resetState(); });
+  it('201 {companyId}; the same key and body replays the first body; another body under the key is 422 key_reused', async () => {
+    const first = await post(body, K1);
+    expect(first.status).toBe(201);
+    const made = (await first.json()) as { companyId: string };
+    expect(made.companyId).toBeTruthy();
+    const again = await post(body, K1);
+    expect(again.status).toBe(201);
+    expect(await again.json()).toEqual(made);
+    const other = await post({ ...body, legalNameTh: 'อื่น' }, K1);
+    expect(other.status).toBe(422);
+    expect(((await other.json()) as { code: string }).code).toBe('idempotency.key_reused');
+  });
+  it('refuses a missing key (400), an agent (403), fiscalYearStartMonth 4 (422) and a bad template (422)', async () => {
+    expect((await post(body)).status).toBe(400);
+    expect((await fetch('http://localhost/bff/v1/companies', { method: 'POST', headers: { 'content-type': 'application/json', 'idempotency-key': K2, 'x-teas-actor': 'agent' }, body: JSON.stringify(body) })).status).toBe(403);
+    const fy = await post({ ...body, fiscalYearStartMonth: 4 }, K3);
+    expect(fy.status).toBe(422);
+    expect(((await fy.json()) as { code: string }).code).toBe('company.fiscal_year_unsupported');
+    const bt = await post({ ...body, template: 'sme-th' }, K4);
+    expect(bt.status).toBe(422);
+    const btj = (await bt.json()) as { code: string; fieldErrors: Record<string, string[]> };
+    expect(btj.code).toBe('record.invalid');
+    expect(btj.fieldErrors).toHaveProperty('template');
+    expect((await post(body, 'not-a-uuid')).status).toBe(400);
+  });
+  it('the session is unchanged after 201 and the caller becomes the new company\'s admin', async () => {
+    const me0 = (await (await fetch('http://localhost/bff/v1/me')).json()) as { activeCompanyId: string };
+    const { companyId } = (await (await post(body, K1)).json()) as { companyId: string };
+    const me = (await (await fetch('http://localhost/bff/v1/me')).json()) as { activeCompanyId: string; memberships: { companyId: string; roleId: string }[] };
+    expect(me.activeCompanyId).toBe(me0.activeCompanyId);
+    expect(me.memberships.find((m) => m.companyId === companyId)?.roleId).toBe('admin');
   });
 });
 

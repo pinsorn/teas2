@@ -119,6 +119,20 @@ export const authHandlers = [
     return HttpResponse.json(r, { status: 201 });
   })),
 
+  // SP4.1 route 36 (L8): the session stays as it was after 201 (4.10a); the mock has one new-company slot (`co-new`), so one key = that company; a replay returns the first body, another body under the key is key_reused
+  http.post('*/bff/v1/companies', async ({ request }) => {
+    const key = request.headers.get('idempotency-key')?.trim();
+    if (!key || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(key) || /^[0-]+$/.test(key)) return problem(400, 'idempotency.key_required', 'ต้องส่ง Idempotency-Key (UUID)'); // as the backend's Idempotency.ParseKey
+    const raw = await request.clone().text();
+    return run(request, true, async (c, a) => {
+      const uid = currentUserId(c.st), slot = `${uid}|POST /companies|${key}`, seen = c.st.idempotency?.[slot];
+      if (seen) { const [hash, body] = JSON.parse(seen) as [string, { companyId: string }]; return hash === raw ? HttpResponse.json(body, { status: 201 }) : problem(422, 'idempotency.key_reused', 'Idempotency-Key นี้ใช้กับข้อมูลอื่นแล้ว'); }
+      const r = onboard(c.st, { ...a, id: uid, name: profileOf(c.st, uid).displayName }, await bodyOf(request), true);
+      (c.st.idempotency ??= {})[slot] = JSON.stringify([raw, { companyId: r.companyId }]);
+      return HttpResponse.json({ companyId: r.companyId }, { status: 201 });
+    });
+  }),
+
   // a public link belongs to one issued document of the ACTIVE company; the right is the document's read right
   http.get('*/bff/v1/docs/:type/:id/public-links', ({ request, params }) => run(request, false, (c) => {
     const perm = `doc.${String(params.type)}.read`;

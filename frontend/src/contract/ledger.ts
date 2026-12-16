@@ -148,7 +148,9 @@ export const CONTROL_ROLES: readonly AccountingRole[] = [
   'VatPayable', 'VatCarryForward', 'PitPayable', 'SsoPayable', 'SalaryPayable', 'PayrollDeductionPayable', 'Cash', 'OpeningBalanceEquity', 'RetainedEarnings',
   'PrepaidCit', 'CitPayable', 'CitExpense',
 ];
-// CreateCompanyBody / CreatedCompany (route 36) are L8's: they join this file there, before the freeze (spec 13 L0 step 6).
+export interface CreateCompanyBody { legalNameTh: string; taxId: string; branchCode: string; address: string;
+  vatRegistered: boolean; fiscalYearStartMonth: number; template: 'thai-sme' } // route 36, spec 4.10a (L8)
+export interface CreatedCompany { companyId: string }
 export type ChecklistCode = ChecklistItem['code'];
 // RecordRow typed for kind 'account' (master plan 2.7). A TYPE ALIAS, not an interface: it must stay assignable to the kit's `RecordRow` index signature.
 export type AccountRow = { id: string; version: number; active: boolean; inUse: boolean; code: string; name: string; nameTh: string;
@@ -191,7 +193,7 @@ export const LEDGER_ERROR_CODES = {
 } as const satisfies Record<string, number>;
 export type LedgerErrorCode = keyof typeof LEDGER_ERROR_CODES;
 
-// ---- 5.3 routes: rows 1-35 of the spec table, in order (row 35 is three entries; row 36, POST /companies, is L8's) ----
+// ---- 5.3 routes: rows 1-36 of the spec table, in order (row 35 is three entries) ----
 const none = { idempotency: 'none', concurrency: 'none' } as const;
 const body = { idempotency: 'none', concurrency: 'version-body' } as const;
 const query = { idempotency: 'none', concurrency: 'version-query' } as const;
@@ -244,4 +246,6 @@ export const ROUTES: RouteSpec[] = [
   { method: 'GET', path: '/reports/trial-balance/export', auth: 'session', permission: 'report.read', agent: true, ...none, request: 'TbQuery', response: 'text/csv; charset=utf-8 (BOM, CRLF, headers in the locale cookie\'s language, formula cells prefixed \', plain negative money kept)', errors: ['report.bad_param'] },
   { method: 'GET', path: '/reports/general-ledger/export', auth: 'session', permission: 'report.read', agent: true, ...none, request: 'GlQuery', response: 'text/csv; charset=utf-8', errors: ['report.bad_param', 'ledger.account_not_found', 'party.not_found'] },
   { method: 'GET', path: '/reports/general-journal/export', auth: 'session', permission: 'ledger.read', agent: true, ...none, request: 'GjQuery', response: 'text/csv; charset=utf-8', errors: ['report.bad_param'] },
+  { method: 'POST', path: '/companies', auth: 'session', rule: 'signed-in user', agent: false, idempotency: 'required', concurrency: 'none', request: 'CreateCompanyBody', response: 'CreatedCompany (201; a replay returns the first body)',
+    errors: [INV, 'company.fiscal_year_unsupported', 'idempotency.key_required', 'idempotency.key_reused'], audit: 'company.create' },
 ];

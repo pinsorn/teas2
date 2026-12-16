@@ -447,6 +447,7 @@ Ham, 2026-12-11 05:57Z (recorded by the coordinator, verbatim):
 - Item 6 (Q-R2 ก) qualifier — **Ham ruling 2026-12-11**. A counterparty whose VAT status is "unknown" blocks tax invoices and input VAT, and the block offers a one-click "not VAT registered" (ไม่จด VAT) choice.
 - Non-tax rulings — **Ham ruling 2026-12-11**:
   - Item 1: the coordinator may merge a PR on its own, as a standing rule, when all CI checks pass, the reviewer says APPROVE, and the spec is not one awaiting Ham's approval.
-  - Item 7: basic auth on staging stays off.
+  - Item 7: web basic auth on staging is ON, set by Ham on purpose. Corrected by Ham 2026-12-11 14:55 Bangkok: "basic auth ผมเปิดเอง ตั้งใจ ให้แก้บันทึกข้อ 7 เป็นเปิดไว้". His "ปิดไว้" in the answer above meant locked (closed to the public), not switched off.
   - Item 9: `/oauth` routing is decided at SP4.10.
+- Addendum — **Ham ruling 2026-12-11 14:50 Bangkok**, two rulings in one message (verbatim): "อนุมัติ spec PR #40 (D9) merge ได้เมื่อ CI ผ่านครบ / ยอดยกมาใต้ D-10 คงไว้ตามที่เสนอ". (1) D9: Ham re-approves the SP4.1 and SP4.2 specs (PR #40), to merge when CI passes. (2) The opening balance's `AtDate` stays under the D-10 exemption, as proposed.
 - Item 8: SP0 is edited at 4 places (§5.8, §11.4 item 2, §5.2 item 5, §5.9) to match ADR-0006, ADR-0007 and ADR-0008, through a minion; §3.1 IV row follows ADR-0011 (Q-R1 ก).
