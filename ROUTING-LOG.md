@@ -189,3 +189,7 @@
 | 2026-12-16 | SP4.1 L3 chart-of-accounts routes and account claims | sonnet-implementer | spec airtight, proven route pattern (SP3); opus review to follow (cap 12) |
 | 2026-12-16 | Review SP4.1 L3 accounts (RBAC/PermissionByQuery, contract parity, deactivate race, tests) | opus-reviewer | money/security-adjacent routes + a kernel race question |
 | 2026-12-16 | SP4.1 L3 round 1 fixes (in-use freeze race: lock then re-read + kernel FOR SHARE on Post; parent FOR SHARE; 40P01; L-F8 test; cursor 500; nits) | sonnet-implementer (warm) | opus REJECT B1 proven on PG; spec amended (§4.5 Concurrency, cap 14) |
+| 2026-12-16 | SP4.1 L4 posting rules, categories, dimensions, account rules, preview | sonnet-implementer | spec section + proven L2/L3 patterns; opus review to follow |
+| 2026-12-16 | Review SP4.1 L4 (rules/categories/dimensions/preview; race (f); tests written after code) | opus-reviewer | money + RBAC routes 8-25 |
+| 2026-12-16 | SP4.1 L4 round 1 fixes (posting-config shared advisory lock in Post + race test; control_in_use new-account tests; usage/directory fakes; ORDER BY + 40P01 on value locks; no-company 403; preview catch narrowed; spec S7) | sonnet-implementer (warm) | opus REJECT (f) blocking |
+| 2026-12-16 | L4 round 2 re-review | opus-reviewer (warm) | after B1 race fix |

@@ -41,6 +41,12 @@ a ~4s run or an unexplained skip spike is a fake green, not a pass.
   correct document. A second agent "confirming" it reproduces the same tool's artifact, not the defect.
   Render → view → then judge (cost a whole work package chasing a non-defect, 2026-08-13).
 - Respect the blast-radius cap (max files / API changes) in the dispatch. Hitting the cap = STOP and report, never silently exceed.
+- Editing a spec or doc: exact, anchored replacements only — never a multi-line
+  regex. Then check `git diff --stat <file>`: the deletions must be the ones you
+  meant (a regex once deleted 59 spec lines unnoticed).
+- Mutation check (break the fix, see RED, restore): after restoring, touch the
+  file and rebuild before the green run. A restore that keeps an old mtime can
+  leave the mutated binary in place, and the green run then proves nothing.
 - Startup/seed/migration scripts run with NO session or tenant context (no user, no
   session GUCs). If a table has RLS or any session-driven filter, a seed's INSERT fails —
   and an `INSERT..SELECT`'s SELECT side gets filtered to zero rows SILENTLY (no error).

@@ -340,3 +340,8 @@ Entry format — terse, greppable by symptom:
 ## Playwright mock suite: `settings-company-users` "state loading / error" x3 screens fail at HEAD (before P10)
 - Symptom (2026-11, stacked P8-P10 branch): 6 failures `data-screen-state="loading|error"` not found for company settings, users and roles (main renders empty); every other test in the spec passes.
 - Status 2026-12-11: NOT reproducible on main f7f7e1e. Clean `NEXT_PUBLIC_API_MOCKING=enabled` build (after `pnpm gen:api`), `playwright test settings-company-users`: 24/24 green, 3 runs in a row. The stale-build theory fits nothing else: a `NEXT_PUBLIC_API_MODE=hybrid` build fails ALL tests of the spec (routes 17-29 go to the API, which is not there), not just loading / error. Most likely the failure belonged to the stacked branch before its merge. Reopen only with a failing run, and first check which build the server on :3100 is (`next build` can end in the SecurityFatalError flake and leave the previous build being served).
+
+## `AgentSurfaceTests` fail with 429 once the internal route table passes ~150 routes
+- Symptom: 6 `AgentSurfaceTests` (S10, whoami, MCP, tool list, kind mismatch, headers) answer `TooManyRequests` when the class runs; each passes alone.
+- Root cause: `S10NoInternalRouteAnswersOnTheMachinePathsEvenWithAValidKey` sends 2 requests per internal route to `/api/v1` and `/mcp`, and the production limiter is 300 / minute per IP shared by both; the L4 routes pushed the count over it.
+- Fix: `AuthHost` sets `TEAS_MACHINE_RATE_LIMIT` to 100000 (the tests that exercise the limiter set their own value).

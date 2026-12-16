@@ -98,6 +98,7 @@ public sealed class AuthHost : IAsyncDisposable
         {
             b.UseEnvironment(environment);
             b.UseSetting("TEAS_AUTH_RATE_LIMIT", rateLimit.ToString());
+            b.UseSetting("TEAS_MACHINE_RATE_LIMIT", "100000");   // L4: S10 walks every internal route twice on the machine paths; the route table outgrew the production 300 / minute
             b.ConfigureLogging(l => l.AddProvider(Logs));
             b.ConfigureTestServices(s =>
             {

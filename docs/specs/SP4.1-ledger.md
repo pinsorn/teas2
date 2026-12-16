@@ -227,6 +227,7 @@ guard on every reversal path: settlement, transfer, fee, undispose, reissue). A 
   holds any posted line; update refused while the old OR the new account holds any posted line; delete of a keyed
   control default refused while its account holds any posted line (all `posting.control_in_use` 409). Free roles move at
   any level and apply to the next posting only.
+- `BindBank` ships with SP4.2 (bank accounts); L4 builds none of it.
 - **Bank binding** (`PostingRules.BindBank(bankAccountId, accountCode)`, called by SP4.2's bank-account create / update in
   the same transaction): runs `RoleProblem(Cash, account)` (closes the 09-settings open gap — the mock let a bank be
   created on 1130), then upserts the `default`-level `Cash` rule keyed by the bank account id. Not a route; no audit row of
@@ -306,7 +307,11 @@ has ledger rows until a company exists):
   (`SELECT 1 … FOR UPDATE`) and only then reads used / balance / claims / parent facts in a NEW statement (READ COMMITTED:
   a locking statement that waited still returns its pre-wait snapshot). A parent named by create / update is read
   `FOR SHARE`. `Post` reads its accounts `FOR SHARE` (`Preview` stays lock-free), so an account write and an in-flight
-  posting serialize both ways. 40P01 → 409 `record.version_conflict` on both sides.
+  posting serialize both ways. 40P01 → 409 `record.version_conflict` on both sides. Posting configuration: `Post` takes
+  `pg_advisory_xact_lock_shared` on the posting-config key (the key rule / category writes take exclusive) in its own
+  statement before it resolves; a rule / category write reads "posted" only after its exclusive lock. The year close (L5)
+  takes it shared BEFORE the year lock. A caller that reverses then posts in one transaction (SP4.2 revise) takes it
+  shared before the reversal. Row locks of one kind are taken `ORDER BY` their key.
 - **Template**: `thai-sme` v1 = mock `fixtures/coa.ts` (8 headers + 61 postable accounts = 69 after L0 adds 1181, 2155,
   5420 — §4.4a; classes, sub-classes, control roles, statutory mapping) + mock `fixtures/posting-profiles.ts` minus the
   bank-keyed Cash rules (54 rules = 37 keyless defaults + 5 keyed + 12 category, after L0 adds the five keyless
@@ -388,6 +393,7 @@ month cannot close before its ภ.พ.30") would add a blocking code — a contr
 | `IPostingPreviewBuilder` | builds the sample intent of a doc type for `/settings/posting/preview` | each type's module; no builder → 422 `posting.preview_type` |
 | `IDimensionUsage` | "in use" for a dimension type / value (documents, schedule templates) | SP4.2, SP4.6 |
 | `ICategoryUsage` | "in use" for an expense category (document lines, items) | SP4.2 (items), SP4.4 |
+| `IWhtTypeDirectory` | whether a category's `defaultWhtType` names a WHT type of the company | SP4.4; until then any non-empty `defaultWhtType` is refused with the mock's field text (ไม่พบประเภทภาษีหัก ณ ที่จ่ายนี้) |
 
 ### 4.9 Database (SP3 §4.2 conventions: `uuid` ids, `numeric(18,2)` money, `timestamptz`, `date`)
 
@@ -999,16 +1005,18 @@ setActive, claims: rules + control role), `Endpoints/Ledger/AccountsEndpoints.cs
 (registry of `IPostingPreviewBuilder`), endpoints (routes 8–25), conformance lines, tests.
 **Rules:** §4.4; mock `mocks/records/{posting-rules,expense-categories,dimensions}.ts` verbatim (category ↔ its
 category-level Expense rule are one fact; a capex category has no Expense rule; dimension delete takes its account rules
-into the audit `before`); `DimensionJudge.Problems(company, intentByLine, before?)` = mock `dimensionProblems` (keyed per
+into the audit `before`); `DimensionJudge.ProblemsAsync(JudgedDocument now, JudgedDocument? before, ct)` (company = the request scope; `JudgedDocument(DocType, headerTags, JudgedLine[] {Id, Content, Tags, Intent}, whole Intent)`; returns `DimensionProblem(Field, Message, Code)`) = mock `dimensionProblems` (keyed per
 document line + content; unknown / inactive tags; required / forbidden; notes exempt from account rules; not
 retroactive) — exposed for SP4.2, which calls it before number allocation.
-- [ ] **Step 1: Failing tests** — every ST2 / ST2b / ST2c rule listed in §4.4 and §7 incl. the keyed control default
+- [x] **Step 1: Failing tests** (done 2026-12-16: PostingRulesTests, ExpenseCategoriesTests, DimensionsTests, DimensionJudgeTests, DimensionTagTests, FrozenAfterPostingTests, AuditCoverageTests; RED shown by mutation) — every ST2 / ST2b / ST2c rule listed in §4.4 and §7 incl. the keyed control default
   create refused while the keyless account holds postings; the new `control_in_use` text; `L-I29` (re-point a rule →
   stored lines and TB / GL unchanged; next posting uses the new account); `DimensionJudge` vectors (stricter rule later
   never blocks an unchanged line; an edited line is judged in full; inactive value refused for new use only);
   preview: no builder → 422 `posting.preview_type`; a test builder → winners carry `level` / `key` from the trace;
   `L-I25`.
-- [ ] **Steps 2–5**, gates as L3. **Step 6:** `feat(ledger): posting rules, categories and dimensions`.
+- [x] **Steps 2–5** (done 2026-12-16: Domain 79, Architecture 27, Integration 594 passed / 1 skipped, vitest contract 181, typecheck, OpenAPI refreshed), gates as L3. **Step 6 (controller):** `feat(ledger): posting rules, categories and dimensions`.
+- [x] **Review** (2026-12-16): opus round 1 REJECT (B1: a control-role re-point could commit past an in-flight first posting — the resolver read rules lock-free; plus test gaps, unordered value locks, 500s on no-company GETs and an over-wide preview catch), round 2 APPROVE; both lock orders pinned by barrier tests RED before the fix; final integration 604 passed / 1 skipped, Domain 79, Architecture 27.
+- **Note (L4 review, Fable 2026-12-16):** expense categories and dimension types / values list by key, not the mock's insertion order (the tables hold no order column; no migration for a display order). Account rules list account codes as numbers, as route 1 does.
 
 ### Task L5: Periods, checklist registry, close / reopen, year close / reopen
 

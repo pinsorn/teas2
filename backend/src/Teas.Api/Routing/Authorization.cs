@@ -29,8 +29,8 @@ public static class RouteDeclaration
         _ => null,
     };
 
-    /// <summary>Non-GET routes that write no audit row by design: a session heartbeat (the frozen contract has no audit command for it) and the MCP JSON-RPC transport (its tools are the audited routes).</summary>
-    public static readonly IReadOnlySet<string> NotAudited = new HashSet<string> { "POST /auth/session/extend", "POST /mcp" };
+    /// <summary>Non-GET routes that write no audit row by design: a session heartbeat (the frozen contract has no audit command for it), the MCP JSON-RPC transport (its tools are the audited routes) and the posting preview (a read-only POST: it writes no row anywhere).</summary>
+    public static readonly IReadOnlySet<string> NotAudited = new HashSet<string> { "POST /auth/session/extend", "POST /mcp", "POST /settings/posting/preview" };
 
     /// <summary>SP3 4.7 coverage: every route with a method other than GET declares the audit command it writes (checked over the registered routes by a test, not at request time).</summary>
     public static string? AuditProblem(RouteSpec spec) =>

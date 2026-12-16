@@ -7,6 +7,7 @@ using Teas.Api.Routing;
 using Teas.App.Platform;
 using Teas.Domain.Platform;
 using Teas.Integration.Tests.Harness;
+using Teas.Integration.Tests.Ledger;
 
 namespace Teas.Integration.Tests;
 
@@ -30,6 +31,7 @@ public sealed class AuditCoverageTests(AuthFixture fx) : IClassFixture<AuthFixtu
         Assert.Empty(routes.Select(RouteDeclaration.AuditProblem).OfType<string>());
         Assert.Equal(1, routes.Count(r => r.Path == "/auth/session/extend"));   // the exemptions exist, so the list cannot rot silently
         Assert.Equal(1, routes.Count(r => r.Path == "/mcp"));
+        Assert.Equal(1, routes.Count(r => r.Path == "/settings/posting/preview" && r.Audit is null));   // route 12: the one read-only POST, on the allow-list (its test: PostingRulesTests, row counts before = after)
         Assert.NotNull(RouteDeclaration.AuditProblem(new RouteSpec("POST", "/x", "session")));   // the check itself bites
         Assert.Null(RouteDeclaration.AuditProblem(new RouteSpec("GET", "/x", "session")));
     }
@@ -214,6 +216,83 @@ public sealed class AuditCoverageTests(AuthFixture fx) : IClassFixture<AuthFixtu
             var key = await K.CreateAsync(H, token);
             return new(["connect.key.revoke"], () => H.Post($"/connect/keys/{key.Id}/revoke", new { version = 1 }, token), () => H.Post($"/connect/keys/{Nobody}/revoke", new { version = 1 }, token));
         },
+        ["POST /settings/posting/rules"] = async () =>
+        {
+            var c = await L4.NewAsync(H);
+            var body = new { level = "docType", key = "IV", role = "Revenue", accountCode = "4100" };
+            return new(["posting.rule.create"], () => L4.Send(H, HttpMethod.Post, "/settings/posting/rules", body, c.Accountant), () => L4.Send(H, HttpMethod.Post, "/settings/posting/rules", new { }, c.Accountant));
+        },
+        ["PUT /settings/posting/rules/{id}"] = async () =>
+        {
+            var c = await L4.NewAsync(H);
+            return new(["posting.rule.update"], () => L4.Send(H, HttpMethod.Put, "/settings/posting/rules/" + L4.Enc("category|rent|Expense"), new { accountCode = "5120", version = 1 }, c.Accountant),
+                () => L4.Send(H, HttpMethod.Put, "/settings/posting/rules/" + L4.Enc("category|nope|Expense"), new { accountCode = "5120", version = 1 }, c.Accountant));
+        },
+        ["DELETE /settings/posting/rules/{id}"] = async () =>
+        {
+            var c = await L4.NewAsync(H);
+            var made = await L4.Send(H, HttpMethod.Post, "/settings/posting/rules", new { level = "docType", key = "IV", role = "Revenue", accountCode = "4100" }, c.Accountant);
+            Assert.Equal(HttpStatusCode.Created, made.Status);
+            return new(["posting.rule.delete"], () => L4.Send(H, HttpMethod.Delete, "/settings/posting/rules/" + L4.Enc("docType|IV|Revenue") + "?version=1", null, c.Accountant),
+                () => L4.Send(H, HttpMethod.Delete, "/settings/posting/rules/" + L4.Enc("category|nope|Expense") + "?version=1", null, c.Accountant));
+        },
+        ["POST /settings/expense-categories"] = async () =>
+        {
+            var c = await L4.NewAsync(H);
+            return new(["category.create"], () => L4.Send(H, HttpMethod.Post, "/settings/expense-categories", new { code = "software", nameTh = "ซอฟต์แวร์", recoverableVat = true, accountCode = "5120" }, c.Accountant),
+                () => L4.Send(H, HttpMethod.Post, "/settings/expense-categories", new { code = "Bad Code", nameTh = "x", recoverableVat = true, accountCode = "5120" }, c.Accountant));
+        },
+        ["PUT /settings/expense-categories/{code}"] = async () =>
+        {
+            var c = await L4.NewAsync(H);
+            return new(["category.update"], () => L4.Send(H, HttpMethod.Put, "/settings/expense-categories/rent", new { nameTh = "ค่าเช่า2", recoverableVat = true, accountCode = "5110", version = 1 }, c.Accountant),
+                () => L4.Send(H, HttpMethod.Put, "/settings/expense-categories/nope", new { nameTh = "x", recoverableVat = true, accountCode = "5110", version = 1 }, c.Accountant));
+        },
+        ["DELETE /settings/expense-categories/{code}"] = async () =>
+        {
+            var c = await L4.NewAsync(H);
+            return new(["category.delete"], () => L4.Send(H, HttpMethod.Delete, "/settings/expense-categories/supplies?version=1", null, c.Accountant),
+                () => L4.Send(H, HttpMethod.Delete, "/settings/expense-categories/nope?version=1", null, c.Accountant));
+        },
+        ["POST /settings/dimensions"] = async () =>
+        {
+            var c = await L4.NewAsync(H);
+            return new(["dimension.type.create"], () => L4.Send(H, HttpMethod.Post, "/settings/dimensions", new { key = "region", nameTh = "ภาค" }, c.Admin), () => L4.Send(H, HttpMethod.Post, "/settings/dimensions", new { key = "Bad", nameTh = "x" }, c.Admin));
+        },
+        ["PUT /settings/dimensions/{key}"] = async () =>
+        {
+            var c = await L4.NewAsync(H);
+            return new(["dimension.type.update"], () => L4.Send(H, HttpMethod.Put, "/settings/dimensions/department", new { nameTh = "ฝ่าย", version = 1 }, c.Admin), () => L4.Send(H, HttpMethod.Put, "/settings/dimensions/nope", new { nameTh = "x", version = 1 }, c.Admin));
+        },
+        ["DELETE /settings/dimensions/{key}"] = async () =>
+        {
+            var c = await L4.NewAsync(H);
+            return new(["dimension.type.delete"], () => L4.Send(H, HttpMethod.Delete, "/settings/dimensions/project?version=1", null, c.Admin), () => L4.Send(H, HttpMethod.Delete, "/settings/dimensions/nope?version=1", null, c.Admin));
+        },
+        ["POST /settings/dimensions/{key}/values"] = async () =>
+        {
+            var c = await L4.NewAsync(H);
+            return new(["dimension.value.create"], () => L4.Send(H, HttpMethod.Post, "/settings/dimensions/department/values", new { code = "D-09", nameTh = "ใหม่" }, c.Admin),
+                () => L4.Send(H, HttpMethod.Post, "/settings/dimensions/nope/values", new { code = "D-09", nameTh = "ใหม่" }, c.Admin));
+        },
+        ["PUT /settings/dimensions/{key}/values/{code}"] = async () =>
+        {
+            var c = await L4.NewAsync(H);
+            return new(["dimension.value.update"], () => L4.Send(H, HttpMethod.Put, "/settings/dimensions/department/values/D-01", new { active = false, version = 1 }, c.Admin),
+                () => L4.Send(H, HttpMethod.Put, "/settings/dimensions/department/values/NOPE", new { active = false, version = 1 }, c.Admin));
+        },
+        ["DELETE /settings/dimensions/{key}/values/{code}"] = async () =>
+        {
+            var c = await L4.NewAsync(H);
+            return new(["dimension.value.delete"], () => L4.Send(H, HttpMethod.Delete, "/settings/dimensions/department/values/D-03?version=1", null, c.Admin),
+                () => L4.Send(H, HttpMethod.Delete, "/settings/dimensions/department/values/NOPE?version=1", null, c.Admin));
+        },
+        ["PUT /settings/dimensions/account-rules/{code}"] = async () =>
+        {
+            var c = await L4.NewAsync(H);
+            return new(["dimension.rules.update"], () => L4.Send(H, HttpMethod.Put, "/settings/dimensions/account-rules/5110", new { rules = new { department = "required" }, version = 1 }, c.Admin),
+                () => L4.Send(H, HttpMethod.Put, "/settings/dimensions/account-rules/9999", new { rules = new { }, version = 1 }, c.Admin));
+        },
     };
 
     /// <summary>A company with one header account (an unused, unclaimed one) and a signed-in accountant (the admin role holds no ledger right).</summary>
@@ -234,6 +313,9 @@ public sealed class AuditCoverageTests(AuthFixture fx) : IClassFixture<AuthFixtu
         "POST /settings/users", "PUT /settings/users/{id}", "POST /settings/users/{id}/active", "POST /settings/users/{id}/reset-link", "POST /settings/users/{id}/totp-reset",
         "POST /settings/roles", "PUT /settings/roles/{id}", "DELETE /settings/roles/{id}", "POST /connect/keys", "POST /connect/keys/{id}/rotate", "POST /connect/keys/{id}/revoke",
         "POST /records/account", "PUT /records/account/{id}", "POST /records/account/{id}/active",
+        "POST /settings/posting/rules", "PUT /settings/posting/rules/{id}", "DELETE /settings/posting/rules/{id}", "POST /settings/expense-categories", "PUT /settings/expense-categories/{code}",
+        "DELETE /settings/expense-categories/{code}", "POST /settings/dimensions", "PUT /settings/dimensions/{key}", "DELETE /settings/dimensions/{key}", "POST /settings/dimensions/{key}/values",
+        "PUT /settings/dimensions/{key}/values/{code}", "DELETE /settings/dimensions/{key}/values/{code}", "PUT /settings/dimensions/account-rules/{code}",
     ];
 
     public static TheoryData<string> Keys() { var d = new TheoryData<string>(); foreach (var k in AllKeys) d.Add(k); return d; }
