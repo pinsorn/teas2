@@ -145,6 +145,29 @@ public static class PlatformTestHost
             await audit.RecordRejectedAsync("test.forbidden", "t:1");
             throw new TeasException("auth.forbidden");
         });
+
+        // SP4.1 L2 test endpoints: one command = Enter(company) -> BEGIN -> kernel -> COMMIT (before the scope is disposed). A throw rolls back (no COMMIT).
+        e.MapRoute(new RouteSpec("POST", "/_t/ledger/post/{company:guid}", "session"), async (Guid company, Teas.Domain.Ledger.PostingIntent body, TenantScope scope, TeasDbContext db, Teas.App.Ledger.ILedgerKernel kernel, CancellationToken ct) =>
+            await InKernelTx(company, scope, db, () => kernel.PostAsync(body, ct)));
+        e.MapRoute(new RouteSpec("POST", "/_t/ledger/preview/{company:guid}", "session"), async (Guid company, Teas.Domain.Ledger.PostingIntent body, TenantScope scope, TeasDbContext db, Teas.App.Ledger.ILedgerKernel kernel, CancellationToken ct) =>
+        {
+            using var _ = scope.Enter(company, User);
+            await using var tx = await db.Database.BeginTransactionAsync(ct);
+            return Results.Json(await kernel.PreviewAsync(body, ct));
+        });
+        e.MapRoute(new RouteSpec("POST", "/_t/ledger/reverse/{company:guid}", "session"), async (Guid company, ReverseBody body, TenantScope scope, TeasDbContext db, Teas.App.Ledger.ILedgerKernel kernel, CancellationToken ct) =>
+            await InKernelTx(company, scope, db, () => kernel.ReverseAsync(body.EntryId, body.When, ct)));
+    }
+
+    sealed record ReverseBody(Guid EntryId, Teas.Domain.Ledger.ReversalWhen When);
+
+    static async Task<IResult> InKernelTx(Guid company, TenantScope scope, TeasDbContext db, Func<Task<Teas.Domain.Ledger.PostedEntry>> work)
+    {
+        using var _ = scope.Enter(company, User);
+        await using var tx = await db.Database.BeginTransactionAsync();
+        var posted = await work();
+        await tx.CommitAsync();
+        return Results.Json(posted, statusCode: 201);
     }
 
     const string Secret = "0123456789abcdef0123456789abcdef";

@@ -58,6 +58,15 @@ public static class ErrorCodes
         ["http.403"] = new(403, "คำขอถูกปฏิเสธ", "The request was refused"),
         ["storage.full"] = new(507, "พื้นที่จัดเก็บเต็ม", "Storage is full"),
         ["http.500"] = new(500, "เกิดข้อผิดพลาดภายในระบบ", "Internal server error"),
+        // SP4.1 ledger codes (frozen in contract/ledger.ts LEDGER_ERROR_CODES; the registry holds those the backend throws so far). Titles from the mock's refusal texts.
+        ["ledger.account_invalid"] = new(422, "บัญชีไม่มีอยู่ ลงรายการไม่ได้ หรือปิดใช้งานแล้ว", "The account does not exist, cannot be posted to, or is inactive"),
+        ["ledger.control_account"] = new(422, "บัญชีนี้มีเจ้าของ ลงรายการด้วยมือไม่ได้", "This account is owned by a document or screen and cannot be posted to by hand"),
+        ["ledger.invariant"] = new(500, "รายการบัญชีไม่ถูกต้องตามหลักการของระบบ (ข้อผิดพลาดภายใน)", "The journal entry breaks a ledger invariant (internal error)"),
+        ["posting.unresolved"] = new(422, "ไม่พบกฎการลงบัญชีสำหรับบทบาทนี้", "No posting rule resolves this role"),
+        ["posting.invalid_rule"] = new(422, "กฎบัญชีชี้ไปยังบัญชีที่ไม่มีหรือลงบัญชีไม่ได้", "The posting rule points at an account that is missing or not postable"),
+        ["posting.class_mismatch"] = new(422, "หมวดของบัญชีไม่ตรงกับบทบาทที่กำหนด", "The account class does not fit the role"),
+        ["period.closed"] = new(422, "งวดบัญชีนี้ปิดแล้ว", "The accounting period is closed"),
+        ["period.year_closed"] = new(422, "ปีบัญชีนี้ปิดแล้ว", "The accounting year is closed"),
         // backend-only (not in the frozen frontend table): thrown by Money.Of
         ["money.out_of_range"] = new(422, "จำนวนเงินเกินช่วงที่รองรับ", "The amount is out of range"),
     };

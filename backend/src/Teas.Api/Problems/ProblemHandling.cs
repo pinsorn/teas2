@@ -48,11 +48,12 @@ public static class ProblemHandling
         // Every BadHttpRequestException (bad JSON, binding, and 415 unsupported content type) is record.invalid / 422: the frozen table has no 400 / 415 code.
         var (code, status, detail, fields) = ex switch
         {
-            TeasException t => (t.Code, t.Status, t.Detail, t.FieldErrors),
+            TeasException t => (t.Code, t.Status, t.Status == 500 ? null : t.Detail, t.FieldErrors),   // a 5xx detail is for the log (ids, internals), never for the client
             BadHttpRequestException or JsonException => ("record.invalid", ErrorCodes.All["record.invalid"].Status, null, null),
             _ => ("http.500", ErrorCodes.All["http.500"].Status, null, null),
         };
         if (code == "http.500") log.LogError(ex, "Unhandled exception");
+        else if (ex is TeasException { Status: 500 } t5) log.LogError(ex, "{Code}: {Detail}", t5.Code, t5.Detail);
         await RenderAsync(ctx, code, status, detail, fields);
     }
 
