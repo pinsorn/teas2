@@ -175,3 +175,5 @@
 | 2026-12-16 | Review SP4.1 L0 step 6 freeze + route 36 contract (company create, D4) | opus-reviewer | frozen surface + auth rule (security) |
 | 2026-12-16 | SP4.1 L0 step 6 review fixes (session unchanged after route 36, UUID keys, admin test, FROZEN files incl scalars/route-spec, spec wording, HAM-RULINGS D9 addendum) | sonnet-implementer (warm) | opus APPROVE with should-fix; same area |
 | 2026-12-16 | Review SP4.1 L1 schema, RLS, append-only journal, template catalog, company initializer | opus-reviewer | schema / RLS / runtime security; money invariant (balance trigger scope) |
+| 2026-12-16 | SP4.1 L1 review round 1 fixes (balance guard: line_count + journal_lines constraint trigger + scope fail-closed; seed year TZ; DI test; year_closes partial reopen; CHECKs) | sonnet-implementer (warm) | opus REJECT on money invariant; Fable amended §4.9 design, worker types it |
+| 2026-12-16 | Re-review SP4.1 L1 round 2 (balance guard probes A-F, round-1 findings) | opus-reviewer (warm) | money invariant re-verify |

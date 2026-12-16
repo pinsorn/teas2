@@ -1,0 +1,1041 @@
+{
+ "code": "thai-sme",
+ "version": 1,
+ "sources": "statutory lines: DBD notice 2566, carried item 70 pending evidence; version-stamped; manual check",
+ "accounts": [
+  {
+   "code": "1000",
+   "nameTh": "สินทรัพย์",
+   "class": "current-asset",
+   "subClass": "header",
+   "postable": false
+  },
+  {
+   "code": "1100",
+   "nameTh": "สินทรัพย์หมุนเวียน",
+   "class": "current-asset",
+   "subClass": "current-asset",
+   "parent": "1000",
+   "postable": false
+  },
+  {
+   "code": "1200",
+   "nameTh": "สินทรัพย์ไม่หมุนเวียน",
+   "class": "non-current-asset",
+   "subClass": "fixed-asset",
+   "parent": "1000",
+   "postable": false
+  },
+  {
+   "code": "2000",
+   "nameTh": "หนี้สิน",
+   "class": "current-liability",
+   "subClass": "header",
+   "postable": false
+  },
+  {
+   "code": "2100",
+   "nameTh": "หนี้สินหมุนเวียน",
+   "class": "current-liability",
+   "subClass": "current-liability",
+   "parent": "2000",
+   "postable": false
+  },
+  {
+   "code": "3000",
+   "nameTh": "ส่วนของเจ้าของ",
+   "class": "equity",
+   "subClass": "header",
+   "postable": false
+  },
+  {
+   "code": "4000",
+   "nameTh": "รายได้",
+   "class": "sales-revenue",
+   "subClass": "header",
+   "postable": false
+  },
+  {
+   "code": "5000",
+   "nameTh": "ค่าใช้จ่าย",
+   "class": "selling-admin-expense",
+   "subClass": "header",
+   "postable": false
+  },
+  {
+   "code": "1110",
+   "nameTh": "เงินสด",
+   "class": "current-asset",
+   "subClass": "cash",
+   "parent": "1100",
+   "postable": true,
+   "dbdLine": "bs-cash-and-equivalents"
+  },
+  {
+   "code": "1120",
+   "nameTh": "เงินฝากธนาคาร",
+   "class": "current-asset",
+   "subClass": "bank",
+   "parent": "1100",
+   "postable": true,
+   "dbdLine": "bs-cash-and-equivalents"
+  },
+  {
+   "code": "1121",
+   "nameTh": "ธ.กสิกรไทย กระแสรายวัน",
+   "class": "current-asset",
+   "subClass": "bank",
+   "parent": "1100",
+   "postable": true,
+   "dbdLine": "bs-cash-and-equivalents"
+  },
+  {
+   "code": "1122",
+   "nameTh": "ธ.ไทยพาณิชย์ ออมทรัพย์",
+   "class": "current-asset",
+   "subClass": "bank",
+   "parent": "1100",
+   "postable": true,
+   "dbdLine": "bs-cash-and-equivalents"
+  },
+  {
+   "code": "1123",
+   "nameTh": "เงินฝากธนาคาร (สำรอง)",
+   "class": "current-asset",
+   "subClass": "bank",
+   "parent": "1100",
+   "postable": true,
+   "dbdLine": "bs-cash-and-equivalents"
+  },
+  {
+   "code": "1130",
+   "nameTh": "ลูกหนี้การค้า",
+   "class": "current-asset",
+   "subClass": "receivable",
+   "parent": "1100",
+   "postable": true,
+   "controlRole": "AR",
+   "dbdLine": "bs-trade-and-other-current-receivables"
+  },
+  {
+   "code": "1140",
+   "nameTh": "เงินจ่ายล่วงหน้าผู้ขาย",
+   "class": "current-asset",
+   "subClass": "prepayment",
+   "parent": "1100",
+   "postable": true,
+   "controlRole": "VendorPrepayment",
+   "dbdLine": "bs-trade-and-other-current-receivables"
+  },
+  {
+   "code": "1150",
+   "nameTh": "ค่าใช้จ่ายจ่ายล่วงหน้า",
+   "class": "current-asset",
+   "subClass": "prepayment",
+   "parent": "1100",
+   "postable": true,
+   "dbdLine": "bs-trade-and-other-current-receivables"
+  },
+  {
+   "code": "1170",
+   "nameTh": "ภาษีซื้อ",
+   "class": "current-asset",
+   "subClass": "tax-asset",
+   "parent": "1100",
+   "postable": true,
+   "controlRole": "InputVat",
+   "dbdLine": "bs-other-current-assets"
+  },
+  {
+   "code": "1171",
+   "nameTh": "ภาษีซื้อยังไม่ถึงกำหนด",
+   "class": "current-asset",
+   "subClass": "tax-asset",
+   "parent": "1100",
+   "postable": true,
+   "dbdLine": "bs-other-current-assets"
+  },
+  {
+   "code": "1172",
+   "nameTh": "ภาษีมูลค่าเพิ่มชำระเกินยกไป",
+   "class": "current-asset",
+   "subClass": "tax-asset",
+   "parent": "1100",
+   "postable": true,
+   "controlRole": "VatCarryForward",
+   "dbdLine": "bs-other-current-assets"
+  },
+  {
+   "code": "1180",
+   "nameTh": "ภาษีถูกหัก ณ ที่จ่าย",
+   "class": "current-asset",
+   "subClass": "tax-asset",
+   "parent": "1100",
+   "postable": true,
+   "controlRole": "WhtReceivable",
+   "dbdLine": "bs-current-tax-asset"
+  },
+  {
+   "code": "1181",
+   "nameTh": "ภาษีเงินได้นิติบุคคลจ่ายล่วงหน้า",
+   "class": "current-asset",
+   "subClass": "tax-asset",
+   "parent": "1100",
+   "postable": true,
+   "controlRole": "PrepaidCit",
+   "dbdLine": "bs-current-tax-asset"
+  },
+  {
+   "code": "1210",
+   "nameTh": "อุปกรณ์สำนักงาน",
+   "class": "non-current-asset",
+   "subClass": "fixed-asset",
+   "parent": "1200",
+   "postable": true,
+   "dbdLine": "bs-ppe"
+  },
+  {
+   "code": "1211",
+   "nameTh": "ค่าเสื่อมราคาสะสม-อุปกรณ์",
+   "class": "non-current-asset",
+   "subClass": "accumulated-depreciation",
+   "parent": "1200",
+   "postable": true,
+   "dbdLine": "bs-ppe"
+  },
+  {
+   "code": "1220",
+   "nameTh": "ยานพาหนะ",
+   "class": "non-current-asset",
+   "subClass": "fixed-asset",
+   "parent": "1200",
+   "postable": true,
+   "dbdLine": "bs-ppe"
+  },
+  {
+   "code": "1221",
+   "nameTh": "ค่าเสื่อมราคาสะสม-ยานพาหนะ",
+   "class": "non-current-asset",
+   "subClass": "accumulated-depreciation",
+   "parent": "1200",
+   "postable": true,
+   "dbdLine": "bs-ppe"
+  },
+  {
+   "code": "2110",
+   "nameTh": "เจ้าหนี้การค้า",
+   "class": "current-liability",
+   "subClass": "payable",
+   "parent": "2100",
+   "postable": true,
+   "controlRole": "AP",
+   "dbdLine": "bs-trade-and-other-current-payables"
+  },
+  {
+   "code": "2120",
+   "nameTh": "ค่าใช้จ่ายค้างจ่าย",
+   "class": "current-liability",
+   "subClass": "accrual",
+   "parent": "2100",
+   "postable": true,
+   "dbdLine": "bs-trade-and-other-current-payables"
+  },
+  {
+   "code": "2131",
+   "nameTh": "ภาษีหัก ณ ที่จ่ายค้างจ่าย ภ.ง.ด.3",
+   "class": "current-liability",
+   "subClass": "tax-liability",
+   "parent": "2100",
+   "postable": true,
+   "dbdLine": "bs-other-current-liabilities"
+  },
+  {
+   "code": "2132",
+   "nameTh": "ภาษีหัก ณ ที่จ่ายค้างจ่าย ภ.ง.ด.53",
+   "class": "current-liability",
+   "subClass": "tax-liability",
+   "parent": "2100",
+   "postable": true,
+   "dbdLine": "bs-other-current-liabilities"
+  },
+  {
+   "code": "2133",
+   "nameTh": "ภาษีหัก ณ ที่จ่ายค้างจ่าย ภ.ง.ด.1",
+   "class": "current-liability",
+   "subClass": "tax-liability",
+   "parent": "2100",
+   "postable": true,
+   "dbdLine": "bs-other-current-liabilities"
+  },
+  {
+   "code": "2134",
+   "nameTh": "ภาษีหัก ณ ที่จ่ายค้างจ่าย ภ.ง.ด.54",
+   "class": "current-liability",
+   "subClass": "tax-liability",
+   "parent": "2100",
+   "postable": true,
+   "dbdLine": "bs-other-current-liabilities"
+  },
+  {
+   "code": "2135",
+   "nameTh": "ภาษีหัก ณ ที่จ่ายค้างจ่าย ภ.ง.ด.2",
+   "class": "current-liability",
+   "subClass": "tax-liability",
+   "parent": "2100",
+   "postable": true,
+   "dbdLine": "bs-other-current-liabilities"
+  },
+  {
+   "code": "2140",
+   "nameTh": "เงินรับล่วงหน้าจากลูกค้า",
+   "class": "current-liability",
+   "subClass": "deposit",
+   "parent": "2100",
+   "postable": true,
+   "controlRole": "CustomerDeposit",
+   "dbdLine": "bs-other-current-liabilities"
+  },
+  {
+   "code": "2151",
+   "nameTh": "ภาษีขาย",
+   "class": "current-liability",
+   "subClass": "tax-liability",
+   "parent": "2100",
+   "postable": true,
+   "controlRole": "OutputVat",
+   "dbdLine": "bs-other-current-liabilities"
+  },
+  {
+   "code": "2152",
+   "nameTh": "ภาษีมูลค่าเพิ่มค้างจ่าย ภ.พ.36",
+   "class": "current-liability",
+   "subClass": "tax-liability",
+   "parent": "2100",
+   "postable": true,
+   "dbdLine": "bs-other-current-liabilities"
+  },
+  {
+   "code": "2153",
+   "nameTh": "ภาษีเงินได้พนักงานค้างจ่าย",
+   "class": "current-liability",
+   "subClass": "tax-liability",
+   "parent": "2100",
+   "postable": true,
+   "dbdLine": "bs-other-current-liabilities"
+  },
+  {
+   "code": "2154",
+   "nameTh": "ภาษีมูลค่าเพิ่มค้างจ่าย ภ.พ.30",
+   "class": "current-liability",
+   "subClass": "tax-liability",
+   "parent": "2100",
+   "postable": true,
+   "controlRole": "VatPayable",
+   "dbdLine": "bs-other-current-liabilities"
+  },
+  {
+   "code": "2155",
+   "nameTh": "ภาษีเงินได้นิติบุคคลค้างจ่าย",
+   "class": "current-liability",
+   "subClass": "tax-liability",
+   "parent": "2100",
+   "postable": true,
+   "controlRole": "CitPayable",
+   "dbdLine": "bs-income-tax-payable"
+  },
+  {
+   "code": "2160",
+   "nameTh": "เงินประกันสังคมค้างจ่าย",
+   "class": "current-liability",
+   "subClass": "payroll-liability",
+   "parent": "2100",
+   "postable": true,
+   "dbdLine": "bs-trade-and-other-current-payables"
+  },
+  {
+   "code": "2170",
+   "nameTh": "เงินเดือนค้างจ่าย",
+   "class": "current-liability",
+   "subClass": "payroll-liability",
+   "parent": "2100",
+   "postable": true,
+   "dbdLine": "bs-trade-and-other-current-payables"
+  },
+  {
+   "code": "2180",
+   "nameTh": "เจ้าหนี้พนักงาน",
+   "class": "current-liability",
+   "subClass": "payable",
+   "parent": "2100",
+   "postable": true,
+   "controlRole": "EmployeePayable",
+   "dbdLine": "bs-trade-and-other-current-payables"
+  },
+  {
+   "code": "2190",
+   "nameTh": "เงินหักจากพนักงานรอนำส่ง",
+   "class": "current-liability",
+   "subClass": "accrual",
+   "parent": "2100",
+   "postable": true,
+   "dbdLine": "bs-trade-and-other-current-payables"
+  },
+  {
+   "code": "3100",
+   "nameTh": "ทุนจดทะเบียน",
+   "class": "equity",
+   "subClass": "capital",
+   "parent": "3000",
+   "postable": true,
+   "dbdLine": "bs-paid-up-capital"
+  },
+  {
+   "code": "3200",
+   "nameTh": "กำไรสะสม",
+   "class": "equity",
+   "subClass": "retained",
+   "parent": "3000",
+   "postable": true,
+   "dbdLine": "bs-unappropriated"
+  },
+  {
+   "code": "3300",
+   "nameTh": "กำไร(ขาดทุน)ปีปัจจุบัน",
+   "class": "equity",
+   "subClass": "current-year",
+   "parent": "3000",
+   "postable": true,
+   "dbdLine": "bs-unappropriated"
+  },
+  {
+   "code": "3900",
+   "nameTh": "ส่วนเกินทุนยอดยกมา",
+   "class": "equity",
+   "subClass": "opening",
+   "parent": "3000",
+   "postable": true,
+   "dbdLine": "bs-other-capital-surplus"
+  },
+  {
+   "code": "4100",
+   "nameTh": "รายได้จากการขายและบริการ",
+   "class": "sales-revenue",
+   "subClass": "sales",
+   "parent": "4000",
+   "postable": true,
+   "dbdLine": "pl-revenue-from-sales-or-services",
+   "pnd50Box": "p50-revenue-direct"
+  },
+  {
+   "code": "4110",
+   "nameTh": "รับคืนสินค้า/ลดหนี้",
+   "class": "sales-revenue",
+   "subClass": "contra-sales",
+   "parent": "4000",
+   "postable": true,
+   "controlRole": "SalesReturn",
+   "dbdLine": "pl-revenue-from-sales-or-services",
+   "pnd50Box": "p50-revenue-direct"
+  },
+  {
+   "code": "4120",
+   "nameTh": "ส่วนลดจ่าย",
+   "class": "sales-revenue",
+   "subClass": "contra-sales",
+   "parent": "4000",
+   "postable": true,
+   "dbdLine": "pl-revenue-from-sales-or-services",
+   "pnd50Box": "p50-revenue-direct"
+  },
+  {
+   "code": "4200",
+   "nameTh": "รายได้อื่น",
+   "class": "other-income",
+   "subClass": "other-income",
+   "parent": "4000",
+   "postable": true,
+   "dbdLine": "pl-other-income",
+   "pnd50Box": "p50-other-income-misc"
+  },
+  {
+   "code": "4210",
+   "nameTh": "กำไรจากการจำหน่ายสินทรัพย์",
+   "class": "other-income",
+   "subClass": "other-income",
+   "parent": "4000",
+   "postable": true,
+   "dbdLine": "pl-other-income",
+   "pnd50Box": "p50-other-income-disposal-gain"
+  },
+  {
+   "code": "5100",
+   "nameTh": "ต้นทุนและค่าใช้จ่าย",
+   "class": "cost-of-sales",
+   "subClass": "expense",
+   "parent": "5000",
+   "postable": true,
+   "dbdLine": "pl-cost-of-sales-or-services",
+   "pnd50Box": "p50-cogs-purchases"
+  },
+  {
+   "code": "5110",
+   "nameTh": "ค่าเช่า",
+   "class": "selling-admin-expense",
+   "subClass": "expense",
+   "parent": "5000",
+   "postable": true,
+   "dbdLine": "pl-administrative-expenses",
+   "pnd50Box": "p50-sga-rent"
+  },
+  {
+   "code": "5120",
+   "nameTh": "ค่าบริการวิชาชีพ",
+   "class": "selling-admin-expense",
+   "subClass": "expense",
+   "parent": "5000",
+   "postable": true,
+   "dbdLine": "pl-administrative-expenses",
+   "pnd50Box": "p50-sga-advisory-fees"
+  },
+  {
+   "code": "5130",
+   "nameTh": "ค่าโฆษณา",
+   "class": "selling-admin-expense",
+   "subClass": "expense",
+   "parent": "5000",
+   "postable": true,
+   "dbdLine": "pl-selling-expenses",
+   "pnd50Box": "p50-sga-commission-advertising"
+  },
+  {
+   "code": "5140",
+   "nameTh": "ค่าขนส่ง",
+   "class": "selling-admin-expense",
+   "subClass": "expense",
+   "parent": "5000",
+   "postable": true,
+   "dbdLine": "pl-selling-expenses",
+   "pnd50Box": "p50-sga-freight"
+  },
+  {
+   "code": "5150",
+   "nameTh": "ค่ารับรอง",
+   "class": "selling-admin-expense",
+   "subClass": "expense",
+   "parent": "5000",
+   "postable": true,
+   "dbdLine": "pl-administrative-expenses",
+   "pnd50Box": "p50-sga-entertainment"
+  },
+  {
+   "code": "5160",
+   "nameTh": "ค่าวัสดุสิ้นเปลือง",
+   "class": "selling-admin-expense",
+   "subClass": "expense",
+   "parent": "5000",
+   "postable": true,
+   "dbdLine": "pl-administrative-expenses",
+   "pnd50Box": "p50-sga-other"
+  },
+  {
+   "code": "5170",
+   "nameTh": "ภาษีซื้อที่ขอคืนไม่ได้",
+   "class": "other-expense",
+   "subClass": "expense",
+   "parent": "5000",
+   "postable": true,
+   "controlRole": "InputVatUnclaimed",
+   "dbdLine": "pl-other-expenses",
+   "pnd50Box": "p50-sga-other-taxes"
+  },
+  {
+   "code": "5180",
+   "nameTh": "ภาษีหัก ณ ที่จ่ายออกแทน",
+   "class": "other-expense",
+   "subClass": "expense",
+   "parent": "5000",
+   "postable": true,
+   "controlRole": "WhtExpense",
+   "dbdLine": "pl-other-expenses",
+   "pnd50Box": "p50-sga-other-taxes"
+  },
+  {
+   "code": "5200",
+   "nameTh": "ค่าธรรมเนียมธนาคาร",
+   "class": "selling-admin-expense",
+   "subClass": "expense",
+   "parent": "5000",
+   "postable": true,
+   "dbdLine": "pl-administrative-expenses",
+   "pnd50Box": "p50-sga-other-fees"
+  },
+  {
+   "code": "5210",
+   "nameTh": "ผลต่างจากการปัดเศษ",
+   "class": "other-expense",
+   "subClass": "expense",
+   "parent": "5000",
+   "postable": true,
+   "dbdLine": "pl-other-expenses",
+   "pnd50Box": "p50-other-expense-misc"
+  },
+  {
+   "code": "5220",
+   "nameTh": "หนี้สูญ/ตัดจำหน่ายเล็กน้อย",
+   "class": "other-expense",
+   "subClass": "expense",
+   "parent": "5000",
+   "postable": true,
+   "dbdLine": "pl-other-expenses",
+   "pnd50Box": "p50-sga-bad-debt"
+  },
+  {
+   "code": "5300",
+   "nameTh": "ค่าเสื่อมราคา",
+   "class": "selling-admin-expense",
+   "subClass": "expense",
+   "parent": "5000",
+   "postable": true,
+   "dbdLine": "pl-administrative-expenses",
+   "pnd50Box": "p50-sga-depreciation"
+  },
+  {
+   "code": "5400",
+   "nameTh": "เงินเดือน",
+   "class": "selling-admin-expense",
+   "subClass": "payroll-expense",
+   "parent": "5000",
+   "postable": true,
+   "dbdLine": "pl-administrative-expenses",
+   "pnd50Box": "p50-sga-employee"
+  },
+  {
+   "code": "5410",
+   "nameTh": "เงินสมทบประกันสังคม",
+   "class": "selling-admin-expense",
+   "subClass": "payroll-expense",
+   "parent": "5000",
+   "postable": true,
+   "dbdLine": "pl-administrative-expenses",
+   "pnd50Box": "p50-sga-employee"
+  },
+  {
+   "code": "5420",
+   "nameTh": "โบนัส",
+   "class": "selling-admin-expense",
+   "subClass": "payroll-expense",
+   "parent": "5000",
+   "postable": true,
+   "dbdLine": "pl-administrative-expenses",
+   "pnd50Box": "p50-sga-employee"
+  },
+  {
+   "code": "5500",
+   "nameTh": "ขาดทุนจากการจำหน่ายสินทรัพย์",
+   "class": "other-expense",
+   "subClass": "expense",
+   "parent": "5000",
+   "postable": true,
+   "dbdLine": "pl-other-expenses",
+   "pnd50Box": "p50-other-expense-disposal-loss"
+  },
+  {
+   "code": "5600",
+   "nameTh": "ภาษีเงินได้นิติบุคคล",
+   "class": "income-tax",
+   "subClass": "expense",
+   "parent": "5000",
+   "postable": true,
+   "dbdLine": "pl-income-tax",
+   "pnd50Box": "p50-income-tax"
+  }
+ ],
+ "postingRules": [
+  {
+   "level": "default",
+   "role": "AR",
+   "accountCode": "1130"
+  },
+  {
+   "level": "default",
+   "role": "AP",
+   "accountCode": "2110"
+  },
+  {
+   "level": "default",
+   "role": "Revenue",
+   "accountCode": "4100"
+  },
+  {
+   "level": "default",
+   "role": "SalesReturn",
+   "accountCode": "4110"
+  },
+  {
+   "level": "default",
+   "role": "SalesDiscount",
+   "accountCode": "4120"
+  },
+  {
+   "level": "default",
+   "role": "OutputVat",
+   "accountCode": "2151"
+  },
+  {
+   "level": "default",
+   "role": "InputVat",
+   "accountCode": "1170"
+  },
+  {
+   "level": "default",
+   "role": "InputVatUnclaimed",
+   "accountCode": "5170"
+  },
+  {
+   "level": "default",
+   "role": "WhtReceivable",
+   "accountCode": "1180"
+  },
+  {
+   "level": "default",
+   "role": "WhtPayable",
+   "accountCode": "2131"
+  },
+  {
+   "level": "default",
+   "role": "WhtExpense",
+   "accountCode": "5180"
+  },
+  {
+   "level": "default",
+   "role": "Pnd36VatPayable",
+   "accountCode": "2152"
+  },
+  {
+   "level": "default",
+   "role": "Cash",
+   "accountCode": "1120"
+  },
+  {
+   "level": "default",
+   "role": "CustomerDeposit",
+   "accountCode": "2140"
+  },
+  {
+   "level": "default",
+   "role": "VendorPrepayment",
+   "accountCode": "1140"
+  },
+  {
+   "level": "default",
+   "role": "Expense",
+   "accountCode": "5100"
+  },
+  {
+   "level": "default",
+   "role": "BankFee",
+   "accountCode": "5200"
+  },
+  {
+   "level": "default",
+   "role": "RoundingDifference",
+   "accountCode": "5210"
+  },
+  {
+   "level": "default",
+   "role": "SmallWriteOff",
+   "accountCode": "5220"
+  },
+  {
+   "level": "default",
+   "role": "DepreciationExpense",
+   "accountCode": "5300"
+  },
+  {
+   "level": "default",
+   "role": "SalaryExpense",
+   "accountCode": "5400"
+  },
+  {
+   "level": "default",
+   "role": "SsoExpense",
+   "accountCode": "5410"
+  },
+  {
+   "level": "default",
+   "role": "PitPayable",
+   "accountCode": "2153"
+  },
+  {
+   "level": "default",
+   "role": "SsoPayable",
+   "accountCode": "2160"
+  },
+  {
+   "level": "default",
+   "role": "SalaryPayable",
+   "accountCode": "2170"
+  },
+  {
+   "level": "default",
+   "role": "EmployeePayable",
+   "accountCode": "2180"
+  },
+  {
+   "level": "default",
+   "role": "PayrollDeductionPayable",
+   "accountCode": "2190"
+  },
+  {
+   "level": "default",
+   "role": "RetainedEarnings",
+   "accountCode": "3200"
+  },
+  {
+   "level": "default",
+   "role": "OpeningBalanceEquity",
+   "accountCode": "3900"
+  },
+  {
+   "level": "default",
+   "role": "DisposalGainLoss",
+   "accountCode": "4210"
+  },
+  {
+   "level": "default",
+   "role": "VatPayable",
+   "accountCode": "2154"
+  },
+  {
+   "level": "default",
+   "role": "VatCarryForward",
+   "accountCode": "1172"
+  },
+  {
+   "level": "default",
+   "role": "PrepaidCit",
+   "accountCode": "1181"
+  },
+  {
+   "level": "default",
+   "role": "CitPayable",
+   "accountCode": "2155"
+  },
+  {
+   "level": "default",
+   "role": "CitExpense",
+   "accountCode": "5600"
+  },
+  {
+   "level": "default",
+   "role": "VatPaymentRounding",
+   "accountCode": "4200"
+  },
+  {
+   "level": "default",
+   "role": "BonusExpense",
+   "accountCode": "5420"
+  },
+  {
+   "level": "default",
+   "key": "PND53",
+   "role": "WhtPayable",
+   "accountCode": "2132"
+  },
+  {
+   "level": "default",
+   "key": "PND1",
+   "role": "WhtPayable",
+   "accountCode": "2133"
+  },
+  {
+   "level": "default",
+   "key": "PND54",
+   "role": "WhtPayable",
+   "accountCode": "2134"
+  },
+  {
+   "level": "default",
+   "key": "PND2",
+   "role": "WhtPayable",
+   "accountCode": "2135"
+  },
+  {
+   "level": "default",
+   "key": "loss",
+   "role": "DisposalGainLoss",
+   "accountCode": "5500"
+  },
+  {
+   "level": "category",
+   "key": "equipment",
+   "role": "FixedAsset",
+   "accountCode": "1210"
+  },
+  {
+   "level": "category",
+   "key": "equipment",
+   "role": "AccumulatedDepreciation",
+   "accountCode": "1211"
+  },
+  {
+   "level": "category",
+   "key": "vehicle",
+   "role": "FixedAsset",
+   "accountCode": "1220"
+  },
+  {
+   "level": "category",
+   "key": "vehicle",
+   "role": "AccumulatedDepreciation",
+   "accountCode": "1221"
+  },
+  {
+   "level": "category",
+   "key": "rent",
+   "role": "Expense",
+   "accountCode": "5110"
+  },
+  {
+   "level": "category",
+   "key": "services",
+   "role": "Expense",
+   "accountCode": "5120"
+  },
+  {
+   "level": "category",
+   "key": "advertising",
+   "role": "Expense",
+   "accountCode": "5130"
+  },
+  {
+   "level": "category",
+   "key": "transport",
+   "role": "Expense",
+   "accountCode": "5140"
+  },
+  {
+   "level": "category",
+   "key": "entertainment",
+   "role": "Expense",
+   "accountCode": "5150"
+  },
+  {
+   "level": "category",
+   "key": "supplies",
+   "role": "Expense",
+   "accountCode": "5160"
+  },
+  {
+   "level": "category",
+   "key": "cost-of-sales",
+   "role": "Expense",
+   "accountCode": "5100"
+  },
+  {
+   "level": "category",
+   "key": "prepaid",
+   "role": "Expense",
+   "accountCode": "1150"
+  }
+ ],
+ "expenseCategories": [
+  {
+   "code": "rent",
+   "nameTh": "ค่าเช่า",
+   "accountCode": "5110",
+   "recoverableVat": true
+  },
+  {
+   "code": "services",
+   "nameTh": "ค่าบริการ",
+   "accountCode": "5120",
+   "recoverableVat": true
+  },
+  {
+   "code": "advertising",
+   "nameTh": "ค่าโฆษณา",
+   "accountCode": "5130",
+   "recoverableVat": true
+  },
+  {
+   "code": "transport",
+   "nameTh": "ค่าขนส่ง",
+   "accountCode": "5140",
+   "recoverableVat": true
+  },
+  {
+   "code": "entertainment",
+   "nameTh": "ค่ารับรอง",
+   "accountCode": "5150",
+   "recoverableVat": false
+  },
+  {
+   "code": "supplies",
+   "nameTh": "ค่าวัสดุสิ้นเปลือง",
+   "accountCode": "5160",
+   "recoverableVat": true
+  },
+  {
+   "code": "capex-equipment",
+   "nameTh": "ซื้อสินทรัพย์ (อุปกรณ์)",
+   "recoverableVat": true,
+   "capex": true,
+   "assetClass": "equipment"
+  },
+  {
+   "code": "cost-of-sales",
+   "nameTh": "ต้นทุนขาย",
+   "accountCode": "5100",
+   "recoverableVat": true
+  },
+  {
+   "code": "prepaid",
+   "nameTh": "ค่าใช้จ่ายจ่ายล่วงหน้า",
+   "accountCode": "1150",
+   "recoverableVat": true
+  }
+ ],
+ "dimensionTypes": [
+  {
+   "key": "department",
+   "nameTh": "แผนก"
+  },
+  {
+   "key": "project",
+   "nameTh": "โปรเจกต์"
+  }
+ ],
+ "dimensionValues": [
+  {
+   "typeKey": "department",
+   "code": "D-01",
+   "nameTh": "ออกแบบ",
+   "active": true
+  },
+  {
+   "typeKey": "department",
+   "code": "D-02",
+   "nameTh": "การตลาด",
+   "active": true
+  },
+  {
+   "typeKey": "department",
+   "code": "D-03",
+   "nameTh": "บริหาร",
+   "active": true
+  },
+  {
+   "typeKey": "project",
+   "code": "P-A",
+   "nameTh": "เว็บไซต์ลูกค้า A",
+   "active": true
+  },
+  {
+   "typeKey": "project",
+   "code": "P-B",
+   "nameTh": "งานบรรจุภัณฑ์ B",
+   "active": true
+  }
+ ]
+}

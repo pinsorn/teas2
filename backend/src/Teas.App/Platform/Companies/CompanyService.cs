@@ -289,7 +289,7 @@ public sealed partial class CompanyService(TeasDbContext db, TenantScope scope, 
 /// A system service for tests and the bootstrap CLI (no route): creates a company and its first administrator in ONE transaction. The company row is inserted
 /// UNDER <c>TenantScope.Enter(newId, admin)</c> because its policy is <c>WITH CHECK (id = teas.current_company())</c>; a factory that inserted first would fail the check.
 /// </summary>
-public sealed class CompanyFactory(TeasDbContext db, TenantScope scope)
+public sealed class CompanyFactory(TeasDbContext db, TenantScope scope, IEnumerable<ICompanyInitializer> initializers)
 {
     public async Task<Guid> CreateAsync(string legalNameTh, Guid adminUserId, string taxId = "", string branchCode = "00000", string address = "", bool vatRegistered = false, CancellationToken ct = default)
     {
@@ -302,6 +302,8 @@ public sealed class CompanyFactory(TeasDbContext db, TenantScope scope)
         if (await Q.ExecAsync(db, "INSERT INTO teas.company_members (company_id, user_id, email, name, role_id) SELECT @i, id, email, display_name, 'admin' FROM teas.users WHERE id = @u", ct,
                 TxSql.P("i", id), TxSql.P("u", adminUserId)) != 1)
             throw new TeasException("record.not_found", "the administrator does not exist");
+        // the module initializers (ledger chart, ...) write their starting rows here: same transaction, same Enter scope (an exception rolls the company back)
+        foreach (var init in initializers.OrderBy(i => i.Order)) await init.InitAsync(id, ct);
         await tx.CommitAsync(ct);
         return id;
     }

@@ -31,6 +31,40 @@ public static class TenantRowFactory
                 INSERT INTO teas.api_keys (company_id, name, kind, prefix, secret_hash, owner_user_id, scopes)
                 SELECT @c, 'Key', 'rest', 'teas_rest_abcd', sha256(convert_to(gen_random_uuid()::text, 'UTF8')), u.id, ARRAY['party.read'] FROM u
                 """),
+            // SP4.1 ledger tables. The rows a later table points at carry the company id as their key, so no lookup is needed (a lookup would insert
+            // nothing, silently, under another company's scope, where S9 expects the 42501). An entry is only valid with its lines (the balance guard checks at
+            // COMMIT), so journal_entries writes entry + 2 lines and journal_lines writes a fresh entry + 2 lines: S9 counts those with >= 1, not exactly 1.
+            ["accounts"] = (c, t, company) => Exec(c, t, company,
+                "INSERT INTO teas.accounts (company_id, id, code, name_th, postable, class, sub_class) VALUES (@c, @c, '1110', 'เงินสด', true, 'current-asset', 'cash')"),
+            ["posting_rules"] = (c, t, company) => Exec(c, t, company,
+                "INSERT INTO teas.posting_rules (company_id, level, role, account_id) VALUES (@c, 'default', 'Cash', @c)"),
+            ["expense_categories"] = (c, t, company) => Exec(c, t, company,
+                "INSERT INTO teas.expense_categories (company_id, code, name_th, recoverable_vat) VALUES (@c, 'rent', 'ค่าเช่า', true)"),
+            ["dimension_types"] = (c, t, company) => Exec(c, t, company,
+                "INSERT INTO teas.dimension_types (company_id, key, name_th) VALUES (@c, 'department', 'แผนก')"),
+            ["dimension_values"] = (c, t, company) => Exec(c, t, company,
+                "INSERT INTO teas.dimension_values (company_id, type_key, code, name_th) VALUES (@c, 'department', 'D-01', 'ออกแบบ')"),
+            ["parties"] = (c, t, company) => Exec(c, t, company,
+                "INSERT INTO teas.parties (company_id, kind, code, name) VALUES (@c, 'customer', 'C-001', 'ลูกค้า')"),
+            ["journal_entries"] = (c, t, company) => Exec(c, t, company, """
+                INSERT INTO teas.journal_entries (company_id, id, source_kind, source_id, seq, kind, date, placement, line_count) VALUES (@c, @c, 'test', gen_random_uuid(), 1, 'original', DATE '2026-01-15', 'strict', 2);
+                INSERT INTO teas.journal_lines (company_id, entry_id, line_no, account_id, account_code, account_name, debit, credit, rule)
+                  VALUES (@c, @c, 1, @c, '1110', 'เงินสด', 100, 0, 'test'), (@c, @c, 2, @c, '1110', 'เงินสด', 0, 100, 'test')
+                """),
+            ["journal_lines"] = (c, t, company) => Exec(c, t, company, """
+                WITH e AS (INSERT INTO teas.journal_entries (company_id, source_kind, source_id, seq, kind, date, placement, line_count)
+                           VALUES (@c, 'test', gen_random_uuid(), 1, 'original', DATE '2026-01-15', 'strict', 2) RETURNING id)
+                INSERT INTO teas.journal_lines (company_id, entry_id, line_no, account_id, account_code, account_name, debit, credit, rule)
+                SELECT @c, e.id, v.n, @c, '1110', 'เงินสด', v.dr, v.cr, 'test' FROM e, (VALUES (1, 100, 0), (2, 0, 100)) AS v(n, dr, cr)
+                """),
+            ["periods"] = (c, t, company) => Exec(c, t, company,
+                "INSERT INTO teas.periods (company_id, month, status) VALUES (@c, '2026-01', 'open') ON CONFLICT DO NOTHING"),   // period_reopens sorts first and makes it too
+            ["period_reopens"] = (c, t, company) => Exec(c, t, company, """
+                WITH p AS (INSERT INTO teas.periods (company_id, month, status) VALUES (@c, '2026-01', 'open') ON CONFLICT DO NOTHING)
+                INSERT INTO teas.period_reopens (company_id, month, reason, by) VALUES (@c, '2026-01', 'test', '{}')
+                """),
+            ["year_closes"] = (c, t, company) => Exec(c, t, company,
+                "INSERT INTO teas.year_closes (company_id, year, date, net, entry_id, closed_by) VALUES (@c, 2026, DATE '2026-12-31', 0, @c, '{}')"),
         };
 
     /// <summary>The column the table's policy keys on.</summary>

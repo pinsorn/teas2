@@ -216,6 +216,9 @@ public sealed class MeAndCompanyTests(AuthFixture fx) : IClassFixture<AuthFixtur
         Assert.True(await H.ScalarAsync<bool>("SELECT vat_registered FROM teas.companies WHERE id = @c", P("c", id)));
         Assert.Equal(1, await H.ScalarAsync<long>(
             "SELECT count(*) FROM teas.company_members WHERE company_id = @c AND user_id = @u AND role_id = 'admin' AND active AND NOT invite_pending AND email = @e", P("c", id), P("u", admin.Id), P("e", admin.Email)));
+        // the DI-resolved factory runs the registered initializers: the ledger's chart and the business year's twelve periods (SP4.1 L1)
+        Assert.Equal(69, await H.ScalarAsync<long>("SELECT count(*) FROM teas.accounts WHERE company_id = @c", P("c", id)));
+        Assert.Equal(12, await H.ScalarAsync<long>("SELECT count(*) FROM teas.periods WHERE company_id = @c AND month LIKE @y", P("c", id), P("y", H.Clock.GetUtcNow().ToOffset(TimeSpan.FromHours(7)).Year + "-%")));
         // and the founder can use it at once
         var token = await H.LoginAsync(admin);
         Assert.Equal(id.ToString(), (await H.Get("/me", token)).Str("activeCompanyId"));
