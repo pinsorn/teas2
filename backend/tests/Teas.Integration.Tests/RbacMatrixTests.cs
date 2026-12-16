@@ -232,9 +232,10 @@ public sealed class RbacMatrixTests : IAsyncLifetime
             .Select(e => (spec: e.Metadata.GetMetadata<RouteSpec>(), path: Regex.Replace(e.RoutePattern.RawText!, @"\{[^}]+\}", Guid.NewGuid().ToString())))
             .Where(r => r.spec?.Permission is not null && !r.spec.Agent && r.path.Contains("/_t/")).ToList();   // the test routes answer 200 / 201 on success; the real routes are in UsersAndRolesTests (real sessions)
         Assert.True(routes.Count >= 5, "routes found: " + routes.Count);
-        // every REAL permission route must be covered by a matrix of its own: /settings/ by UsersAndRolesTests; P9's /connect/keys declare no permission (rules are inside KeyService, matrix in KeyLifecycleTests) so they never reach this check; a new permission route fails here until listed
+        // every REAL permission route must be covered by a matrix of its own: /settings/ by UsersAndRolesTests, the chart of accounts by Ledger/AccountsTests; P9's /connect/keys declare no permission (rules are inside KeyService, matrix in KeyLifecycleTests) so they never reach this check; a new permission route fails here until listed
         var uncovered = f.Services.GetRequiredService<EndpointDataSource>().Endpoints.OfType<RouteEndpoint>()
-            .Where(e => e.Metadata.GetMetadata<RouteSpec>()?.Permission is not null && !e.RoutePattern.RawText!.Contains("/_t/") && e.RoutePattern.RawText != "/outside/perm" && !e.RoutePattern.RawText!.StartsWith("/internal/v1/settings/", StringComparison.Ordinal))
+            .Where(e => e.Metadata.GetMetadata<RouteSpec>()?.Permission is not null && !e.RoutePattern.RawText!.Contains("/_t/") && e.RoutePattern.RawText != "/outside/perm" && !e.RoutePattern.RawText!.StartsWith("/internal/v1/settings/", StringComparison.Ordinal)
+                && !new[] { "/internal/v1/records/account", "/internal/v1/accounting/journal-accounts", "/internal/v1/finance/postable-accounts" }.Any(p => e.RoutePattern.RawText!.StartsWith(p, StringComparison.Ordinal)))   // SP4.1 L3: Ledger/AccountsTests holds their matrix
             .Select(e => e.RoutePattern.RawText).ToList();
         Assert.Empty(uncovered);
 

@@ -2,8 +2,9 @@
 // A mismatch is a `tsc` error in `pnpm typecheck`. One line per route is added by the task that makes the route live, e.g.
 //   type _me = Assert<Same<Me, Gen.paths['/me']['get']['responses'][200]['content']['application/json']>>;
 // (routes.test.ts fails a documented route that has no line here). Not frozen: this file only reads the frozen ones.
+import type { AccountBody, AccountRow, PostableAccount, RecordActiveBody, UpdateAccountBody } from '../ledger';
 import type { ApiKeyBody, ApiKeyCreated, ApiKeyRow, ApiKeysView, ApiProblem, CompanyContactBody, CompanyFiscalBody, CompanyIdentityBody, CompanyImagesBody, CompanyNotesBody, CompanyPayrollBody, CompanySettings, InviteBody, LinkInfo,
-  LoginResult, Me, ProfileView, RoleBody, RoleRow, SessionRow, SessionState, SetPasswordBody, UpdateMemberBody, UpdateRoleBody, UserRow, WhoAmI } from '../platform';
+  LoginResult, Me, Page, ProfileView, RoleBody, RoleRow, SessionRow, SessionState, SetPasswordBody, UpdateMemberBody, UpdateRoleBody, UserRow, WhoAmI } from '../platform';
 import type { DocType } from '@/domain/types';
 import type { Money } from '../scalars';
 import type * as Gen from '../generated/openapi';
@@ -82,3 +83,24 @@ export type _keyRotateReq = Assert<Same<{ version: number }, Req<Gen.paths['/con
 export type _keyRevoke = Assert<Same<ApiKeyRow, Res<Gen.paths['/connect/keys/{id}/revoke']['post']>>>;
 export type _keyRevokeReq = Assert<Same<{ version: number }, Req<Gen.paths['/connect/keys/{id}/revoke']['post']>>>;
 export type _whoami = Assert<Same<WhoAmI, Res<Gen.paths['/api/v1/whoami']['get']>>>;
+
+// ---- SP4.1 L3: routes 1-7 of ledger.ts (chart of accounts). On the wire `class`, `dbdLine` and `pnd50Box` are plain strings (the server checks them against the contract lists and answers
+// the mock's field error, not a binding failure), so the rows and bodies are compared without them and the three are compared as strings.
+type Wire = 'class' | 'dbdLine' | 'pnd50Box';
+type Strip<T> = Omit<T, Wire>;
+type QueryOpt<O> = O extends { parameters: { query?: infer Q } } ? NonNullable<Q> : never;   // every parameter of these reads is optional, so the generator makes `query` optional too
+type GenRow = Gen.components['schemas']['AccountRow'];
+export type _accountWire = Assert<Same<Pick<GenRow, Wire>, { class: string; dbdLine?: string; pnd50Box?: string }>>;
+export type _accountRow = Assert<Same<Strip<AccountRow>, Strip<GenRow>>>;
+export type _accountList = Assert<Same<Page<GenRow>, Res<Gen.paths['/records/account']['get']>>>;
+export type _accountListQuery = Assert<Same<{ q?: string; active?: string; limit?: number; cursor?: string }, QueryOpt<Gen.paths['/records/account']['get']>>>;
+export type _accountGet = Assert<Same<GenRow, Res<Gen.paths['/records/account/{id}']['get']>>>;
+export type _accountCreate = Assert<Same<GenRow, Res201<Gen.paths['/records/account']['post']>>>;
+export type _accountCreateReq = Assert<Same<Strip<AccountBody>, Strip<Req<Gen.paths['/records/account']['post']>>>>;
+export type _accountUpdate = Assert<Same<GenRow, Res<Gen.paths['/records/account/{id}']['put']>>>;
+export type _accountUpdateReq = Assert<Same<Strip<UpdateAccountBody>, Strip<Req<Gen.paths['/records/account/{id}']['put']>>>>;
+export type _accountActive = Assert<Same<GenRow, Res<Gen.paths['/records/account/{id}/active']['post']>>>;
+export type _accountActiveReq = Assert<Same<RecordActiveBody, Req<Gen.paths['/records/account/{id}/active']['post']>>>;
+export type _journalAccounts = Assert<Same<PostableAccount[], Res<Gen.paths['/accounting/journal-accounts']['get']>>>;
+export type _journalAccountsQuery = Assert<Same<{ for?: string }, QueryOpt<Gen.paths['/accounting/journal-accounts']['get']>>>;
+export type _postableAccounts = Assert<Same<PostableAccount[], Res<Gen.paths['/finance/postable-accounts']['get']>>>;

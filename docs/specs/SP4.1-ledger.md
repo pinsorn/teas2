@@ -292,12 +292,21 @@ has ledger rows until a company exists):
 - A controlled account (`ControlExit` in either scope) never changes class / sub-class, used or not (`account.controlled`).
 - Code change while unused is refused while anything claims the code (`IAccountClaim` providers, §4.8): a posting rule
   (`account.mapped`), a bank account (`account.bank_bound`, SP4.2), a control role (`account.mapped`), a live schedule
-  (`account.scheduled`, SP4.6). Sub-accounts follow a header's new code.
+  (`account.scheduled`, SP4.6). Sub-accounts follow a header's new code. On PUT (route 4) the frozen row answers a claimed
+  code with 422 `record.invalid` + `fieldErrors.code` (the mock's text); `account.mapped` / `bank_bound` / `scheduled` are route 5's. SP4.2: the bank claim ships together with `BindBank`
+  (the rules claim drops keyed default `Cash` rules, as the mock does).
 - Parent / postable / group rules: mock `accountImpl.validate` verbatim (a postable account sits under a header; a header
   with children stays a header of its group; no cycle; a used account moves only under a header of its parent's class).
 - **Deactivate** (refusal order, each with its exit, §7): claims → live children (`account.has_children`) → non-zero
   balance (`account.has_balance`, exit = `ControlExit` owner text or "โอนยอดออกด้วยสมุดรายวัน"). Being used alone is never
   a refusal.
+- **Concurrency.** Invariant: under any interleaving, a used account never changes code / class / sub-class / postable,
+  and is never deactivated while it has a non-zero balance (at that moment: a later reversal may still post onto an
+  inactive account by design, §4.2). An account write (routes 4, 5) locks the row in a statement of its own
+  (`SELECT 1 … FOR UPDATE`) and only then reads used / balance / claims / parent facts in a NEW statement (READ COMMITTED:
+  a locking statement that waited still returns its pre-wait snapshot). A parent named by create / update is read
+  `FOR SHARE`. `Post` reads its accounts `FOR SHARE` (`Preview` stays lock-free), so an account write and an in-flight
+  posting serialize both ways. 40P01 → 409 `record.version_conflict` on both sides.
 - **Template**: `thai-sme` v1 = mock `fixtures/coa.ts` (8 headers + 61 postable accounts = 69 after L0 adds 1181, 2155,
   5420 — §4.4a; classes, sub-classes, control roles, statutory mapping) + mock `fixtures/posting-profiles.ts` minus the
   bank-keyed Cash rules (54 rules = 37 keyless defaults + 5 keyed + 12 category, after L0 adds the five keyless
@@ -969,18 +978,20 @@ I8 / I22 / I23 / I26 / I30 from this spec only).
 ### Task L3: Chart of accounts routes and account claims
 
 **Label:** DECISION-FREE.
-**Depends on:** L2. **Blast cap:** 12 files. **Files:** `Teas.App/Ledger/Accounts/**` (validate, create, update,
+**Depends on:** L2. **Blast cap:** 14 files (was 12: review round 1 adds `LedgerKernel.cs` and a race-test file). **Files:** `Teas.App/Ledger/Accounts/**` (validate, create, update,
 setActive, claims: rules + control role), `Endpoints/Ledger/AccountsEndpoints.cs` (routes 1–7), conformance lines, tests.
 **Rules:** §4.5; mock `mocks/records/accounts.ts` refusals and Thai texts verbatim; generic record handler order 404 →
 409 → 422 (SP1c M1); `inUse` = any journal line.
-- [ ] **Step 1: Failing tests** — every AC2 rule with its exit text (in-use freeze incl. parent class; controlled
+- [x] **Step 1: Failing tests** (`tests/Teas.Integration.Tests/Ledger/AccountsTests.cs`, 15 tests: RED = routes unmapped, 14 failed / 1 passed; then green after Steps 2–5; mutation-checked: in-use freeze, controlled, code claim, balance refusal, both pickers each fail a test when removed) — every AC2 rule with its exit text (in-use freeze incl. parent class; controlled
   reclass refused unused; code change refused while a rule / control role claims it; sub-accounts follow a header's
   new code; deactivate order claims → children → balance with the owner text); header 1100 rename keeps the bank GL list
   (L-F8); `journal-accounts?for=JV` excludes every `ControlExit(jv)` account, `for=OB` excludes 3300 / 3900;
   `postable-accounts` excludes every `ControlExit(inline)` account; RBAC rows; agent refused before body.
-- [ ] **Steps 2–5**, gates as L2 + conformance. **Step 6:** `feat(ledger): chart of accounts`.
+- [x] **Review** (2026-12-16): opus round 1 REJECT (in-use freeze race: stale snapshot in the locking statement + unlocked kernel account read, proven on PG), round 2 APPROVE; `AccountRaceTests` 4 barrier tests RED before each fix; final integration 545 passed / 1 skipped.
+- [x] **Steps 2–5**, gates as L2 + conformance (build -warnaserror 0 warnings; Domain 79/79; Architecture 27/27; Integration 538 passed / 1 skipped; OpenAPI rebuild identical to `docs/api/openapi.v1.json`, +7 operations; `pnpm typecheck` clean; `vitest run src/contract` 181/181). **Step 6 (controller):** `feat(ledger): chart of accounts`.
 
 ### Task L4: Posting rules, expense categories, dimensions, account rules, preview engine
+**Note (L3 review):** a rule save validates its account, then inserts: read the account `FOR SHARE` (§4.5 Concurrency).
 
 **Label:** DECISION-FREE.
 **Depends on:** L3. **Blast cap:** 20 files. **Tier 2:** Opus review.

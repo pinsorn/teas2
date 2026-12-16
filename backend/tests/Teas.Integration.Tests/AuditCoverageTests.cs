@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Http.Json;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
@@ -181,6 +182,32 @@ public sealed class AuditCoverageTests(AuthFixture fx) : IClassFixture<AuthFixtu
             var key = await K.CreateAsync(H, token);
             return new(["connect.key.revoke", "connect.key.rotate"], () => H.Post($"/connect/keys/{key.Id}/rotate", new { version = 1 }, token), () => H.Post($"/connect/keys/{Nobody}/rotate", new { version = 1 }, token));   // the old key is revoked too: two rows
         },
+        ["POST /records/account"] = async () =>
+        {
+            var (company, _, _, _) = await P8.AdminAsync(H);
+            var (_, token, _) = await P8.MemberAsync(H, company, "accountant");
+            var header = new { code = "1900", nameTh = "หมวดทดสอบ", @class = "current-asset", subClass = "header", postable = false };
+            async Task<Res> Create(object body)
+            {
+                using var req = new HttpRequestMessage(HttpMethod.Post, "/internal/v1/records/account") { Content = JsonContent.Create(body) };
+                req.Headers.Add("Cookie", $"{AuthHost.CookieName}={token}");
+                req.Headers.Add("Idempotency-Key", Guid.NewGuid().ToString());
+                using var message = await H.Client.SendAsync(req);
+                return new Res(message, await message.Content.ReadAsStringAsync());
+            }
+            return new(["record.account.create"], () => Create(header), () => Create(new { }));
+        },
+        ["PUT /records/account/{id}"] = async () =>
+        {
+            var (_, token, id) = await AccountAsync();
+            return new(["record.account.update"], () => P8.Put(H, $"/records/account/{id}", new { version = 1, code = "1900", nameTh = "ชื่อใหม่", @class = "current-asset", subClass = "header", postable = false }, token),
+                () => P8.Put(H, $"/records/account/{Nobody}", new { version = 1, code = "1900", nameTh = "x", @class = "current-asset", subClass = "header", postable = false }, token));
+        },
+        ["POST /records/account/{id}/active"] = async () =>
+        {
+            var (_, token, id) = await AccountAsync();
+            return new(["record.account.deactivate"], () => H.Post($"/records/account/{id}/active", new { active = false, version = 1 }, token), () => H.Post($"/records/account/{Nobody}/active", new { active = false, version = 1 }, token));
+        },
         ["POST /connect/keys/{id}/revoke"] = async () =>
         {
             var (_, _, token, _) = await P8.AdminAsync(H);
@@ -189,12 +216,24 @@ public sealed class AuditCoverageTests(AuthFixture fx) : IClassFixture<AuthFixtu
         },
     };
 
+    /// <summary>A company with one header account (an unused, unclaimed one) and a signed-in accountant (the admin role holds no ledger right).</summary>
+    async Task<(Guid Company, string Token, Guid Id)> AccountAsync()
+    {
+        var (company, _, _, _) = await P8.AdminAsync(H);
+        var (_, token, _) = await P8.MemberAsync(H, company, "accountant");
+        var id = Guid.NewGuid();
+        await H.ExecAsync("INSERT INTO teas.accounts (company_id, id, code, name_th, postable, class, sub_class) VALUES (@c, @i, '1900', 'หมวดทดสอบ', false, 'current-asset', 'header')", new ScopeState(company, null, false),
+            P8.P("c", company), P8.P("i", id));
+        return (company, token, id);
+    }
+
     static readonly string[] AllKeys =
     [
         "POST /auth/login", "POST /auth/totp", "POST /auth/logout", "POST /auth/relogin", "POST /auth/password", "POST /auth/totp/enrol", "POST /auth/totp/enrol/verify",
         "POST /auth/sessions/{id}/revoke", "POST /auth/links/{token}", "POST /auth/links/{token}#invite", "POST /me/active-company", "PUT /settings/companies/{id}/{section}",
         "POST /settings/users", "PUT /settings/users/{id}", "POST /settings/users/{id}/active", "POST /settings/users/{id}/reset-link", "POST /settings/users/{id}/totp-reset",
         "POST /settings/roles", "PUT /settings/roles/{id}", "DELETE /settings/roles/{id}", "POST /connect/keys", "POST /connect/keys/{id}/rotate", "POST /connect/keys/{id}/revoke",
+        "POST /records/account", "PUT /records/account/{id}", "POST /records/account/{id}/active",
     ];
 
     public static TheoryData<string> Keys() { var d = new TheoryData<string>(); foreach (var k in AllKeys) d.Add(k); return d; }

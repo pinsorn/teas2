@@ -960,10 +960,367 @@
           }
         }
       }
+    },
+    "/records/account": {
+      "get": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "active",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountPage"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountRow"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/records/account/{id}": {
+      "get": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountRow"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAccountBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountRow"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/records/account/{id}/active": {
+      "post": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActiveBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountRow"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/accounting/journal-accounts": {
+      "get": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "parameters": [
+          {
+            "name": "for",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PostableAccount"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/finance/postable-accounts": {
+      "get": {
+        "tags": [
+          "Teas.Api"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PostableAccount"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "AccountBody": {
+        "required": [
+          "code",
+          "nameTh",
+          "class",
+          "subClass"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameTh": {
+            "type": "string"
+          },
+          "class": {
+            "type": "string"
+          },
+          "subClass": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "parent": {
+            "type": "string"
+          },
+          "postable": {
+            "type": "boolean"
+          },
+          "dbdLine": {
+            "type": "string"
+          },
+          "pnd50Box": {
+            "type": "string"
+          }
+        }
+      },
+      "AccountPage": {
+        "required": [
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AccountRow"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nextCursor": {
+            "type": "string"
+          }
+        }
+      },
+      "AccountRow": {
+        "required": [
+          "id",
+          "version",
+          "active",
+          "inUse",
+          "code",
+          "name",
+          "nameTh",
+          "postable",
+          "class",
+          "subClass"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "inUse": {
+            "type": "boolean"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "nameTh": {
+            "type": "string"
+          },
+          "postable": {
+            "type": "boolean"
+          },
+          "class": {
+            "type": "string"
+          },
+          "subClass": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "parent": {
+            "type": "string"
+          },
+          "dbdLine": {
+            "type": "string"
+          },
+          "pnd50Box": {
+            "type": "string"
+          },
+          "dimensionRules": {
+            "type": "string"
+          }
+        }
+      },
       "ActiveBody": {
         "required": [
           "active",
@@ -1805,6 +2162,25 @@
           }
         }
       },
+      "PostableAccount": {
+        "required": [
+          "code",
+          "nameTh",
+          "class"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameTh": {
+            "type": "string"
+          },
+          "class": {
+            "type": "string"
+          }
+        }
+      },
       "ProfileView": {
         "required": [
           "userId",
@@ -2108,6 +2484,49 @@
         "enum": [
           "totp_required"
         ]
+      },
+      "UpdateAccountBody": {
+        "required": [
+          "code",
+          "nameTh",
+          "class",
+          "subClass",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameTh": {
+            "type": "string"
+          },
+          "class": {
+            "type": "string"
+          },
+          "subClass": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "parent": {
+            "type": "string"
+          },
+          "postable": {
+            "type": "boolean"
+          },
+          "dbdLine": {
+            "type": "string"
+          },
+          "pnd50Box": {
+            "type": "string"
+          }
+        }
       },
       "UpdateMemberBody": {
         "required": [
