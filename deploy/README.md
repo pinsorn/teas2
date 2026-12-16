@@ -220,3 +220,17 @@ curl -s -o /dev/null -w '%{http_code}\n' $H/api/v1/internal/v1/me   # 404, not 4
 | `TEAS_PUBLIC_URL` | Required: set it before the first deploy from `main` (the old hard-coded default is gone). `https://<web-host>`, no trailing slash. Nothing validates it, so a wrong value breaks the admin set-password, invite and reset links. |
 | `TEAS_TRUSTED_PROXY_HOPS` | `1` when Traefik is the only proxy; `2` behind a proxied CDN only when Traefik trusts just the CDN's ranges (`forwardedHeaders.trustedIPs`, section 5). It moves the client IP of the web / BFF (`/auth`) limits only; the API's `/api/v1` and `/mcp` limits still key on the CDN edge IP. |
 | `TEAS_VERSION` | Optional, what `/version` reports (default `coolify-test`). |
+| `WEB_BASIC_AUTH_USERS` | Required. `<user>:<bcrypt hash>` for the web's basic auth, with **Literal** on; see "Basic auth on the web" below. Never in this repository or a chat. |
+
+**Basic auth on the web** (`web` only; the `api` routes stay open because machine clients cannot send it). Set both of these on the resource before the deploy:
+
+1. **Configuration → General:** switch **Escape special characters in labels?** OFF. While it is on, Coolify writes every `$` in a label as `$$`, so `${WEB_BASIC_AUTH_USERS}` reaches Traefik as text and no password ever matches.
+2. **Environment variable** `WEB_BASIC_AUTH_USERS`: one line `<user>:<bcrypt hash>`, runtime, with **Literal** (keep `$` as is) on. Paste the hash exactly as the command prints it, with single `$` signs. Until it is set, the deploy stops with "required variable".
+
+Make the line on your own machine, so the password never goes into a file, a chat or shell history. Run `python -m pip install bcrypt` once, then this in PowerShell (it asks for the password without showing it; replace `<user>`):
+
+    python -c "import bcrypt,getpass; print('<user>:' + bcrypt.hashpw(getpass.getpass().encode(), bcrypt.gensalt(8)).decode())"
+
+Cost 8, not the default 12: Traefik checks the hash on every request, and one page load is dozens of requests.
+
+Probe after the deploy, without credentials: `curl -sI $H/sales/invoices` returns 401 with `www-authenticate: Basic`; `$H/health/ready` returns 200; `$H/api/v1/whoami` returns the API's own 401 JSON, with no basic challenge. Then sign in once in a browser. If the right password is refused, check step 1 first: with the escape setting on, the deploy still succeeds but no login can match. Remove any basic-auth label or setting added by hand in Coolify before, or two prompts with different passwords stack.

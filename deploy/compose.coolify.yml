@@ -74,6 +74,13 @@ services:
       TEAS_BFF_SECRET: ${SERVICE_PASSWORD_64_BFFSECRET}
       TEAS_TRUSTED_PROXY_HOPS: ${TEAS_TRUSTED_PROXY_HOPS:-1}   # Traefik; Cloudflare in front: see deploy/README.md section 3 before raising it
     depends_on: [api]
+    labels:
+      # Staging basic auth on the web only (the api routes stay open: machine clients cannot send it). The users line comes from the Coolify
+      # variable WEB_BASIC_AUTH_USERS (<user>:<bcrypt hash>), never from this repository. Coolify adds every middleware defined in these labels to
+      # the routers it generates for this service. It needs "Escape special characters in labels?" OFF on the resource: while that is on, the
+      # variable reference reaches Traefik as text and no password matches (deploy/README.md, "Basic auth on the web").
+      - traefik.http.middlewares.teas2-test-web-auth.basicauth.users=${WEB_BASIC_AUTH_USERS:?}
+      - coolify.traefik.middlewares=teas2-test-web-auth
 
 volumes:
   pg-data:
