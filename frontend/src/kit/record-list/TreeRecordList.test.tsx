@@ -37,6 +37,11 @@ describe('buildTree', () => {
   it('an account whose parent is not in the data is a root', () => {
     expect(buildTree([r('1130', '1100')], { q: '', active: 'all' }).map((n) => n.depth)).toEqual([0]);
   });
+  it('SP4.1 L7: `parent` is the parent\'s CODE, whatever the id is (the API ids are uuids, the mock\'s were the codes)', () => {
+    const live = ROWS.map((x) => ({ ...x, id: `uuid-${x.code}` }));
+    expect(buildTree(live, { q: '', active: 'all' }).map((n) => `${n.depth}:${n.row.code}`)).toEqual(['0:1000', '1:1100', '2:1110', '2:1130', '0:5000', '1:5110', '1:5120']);
+    expect(buildTree(live, { q: '', active: 'all' }).filter((n) => n.hasChildren).map((n) => n.row.code)).toEqual(['1000', '1100', '5000']);
+  });
   it('marks which rows have sub-accounts (to collapse)', () => {
     expect(buildTree(ROWS, { q: '', active: 'all' }).filter((n) => n.hasChildren).map((n) => n.row.code)).toEqual(['1000', '1100', '5000']);
   });

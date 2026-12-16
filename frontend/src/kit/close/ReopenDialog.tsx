@@ -1,7 +1,7 @@
 'use client';
 import { useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
-import { Alert, AlertTitle } from '@/components/ui/alert';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -20,7 +20,7 @@ export function ReopenDialog({ title, body, pending, error, onConfirm, onClose }
         <DialogHeader><DialogTitle>{title}</DialogTitle><DialogDescription>{body}</DialogDescription></DialogHeader>
         <form noValidate className="grid gap-3" onSubmit={(e) => { e.preventDefault(); onConfirm(reason); }}>
           <div className="grid gap-1.5"><Label htmlFor={id}>{t('reason')}</Label><Input id={id} value={reason} onChange={(e) => setReason(e.target.value)} autoFocus /></div>
-          {error ? <Alert variant="destructive" role="alert"><AlertTitle>{error instanceof ApiError ? error.problem.title : tp('default')}</AlertTitle></Alert> : null}
+          {error ? <Alert variant="destructive" role="alert"><AlertTitle>{error instanceof ApiError ? error.problem.title : tp('default')}</AlertTitle>{error instanceof ApiError && error.problem.detail ? <AlertDescription className="text-foreground!">{error.problem.detail}</AlertDescription> : null}</Alert> : null}
           <div className="flex justify-end gap-2">
             <Button type="button" variant="outline" onClick={onClose}>{t('cancel')}</Button>
             <Button type="submit" disabled={pending || !reason.trim()}>{pending ? t('working') : t('confirm')}</Button>

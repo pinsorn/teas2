@@ -94,7 +94,7 @@ Never set `TEAS_TEST_ADMIN_PW` outside a dev box or CI.
 | Name | Value |
 |---|---|
 | `NEXT_PUBLIC_API_MOCKING` | `enabled` (the mock worker answers every route that is not live yet) |
-| `NEXT_PUBLIC_API_MODE` | `hybrid` (live routes 1-33 and 36 go to the API; `mock` is the default of the SP1 preview) |
+| `NEXT_PUBLIC_API_MODE` | `hybrid` (live routes, platform 1-33 and ledger 1-36 except 12 (the posting preview), go to the API; `mock` is the default of the SP1 preview) |
 
 **teas-web** (runtime)
 

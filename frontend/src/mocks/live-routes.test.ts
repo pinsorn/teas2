@@ -29,6 +29,14 @@ describe('withLiveRoutes', () => {
       expect(await call('/auth/links/tok-1', 'POST')).toBe('network');
       expect(await call('/settings/roles/r1', 'DELETE')).toBe('network');
     });
+    it('SP4.1 L7: account / posting / dimension / period / report routes reach the network; the other record kinds and the posting preview stay on the mock', async () => {
+      expect(await call('/records/account')).toBe('network');
+      expect(await call('/settings/dimensions/account-rules')).toBe('network');
+      expect(await call('/periods/2026-07/close', 'POST')).toBe('network');
+      expect(await call('/reports/general-journal/export')).toBe('network');
+      expect(await call('/records/customer')).toBe(200);
+      expect(await call('/settings/posting/preview', 'POST')).not.toBe('network');
+    });
     it('a route that is not live, and a mock-only one, stay on the mock', async () => {
       expect(await call('/connect/apps')).toBe(200);
       expect(await call('/auth/demo')).toBe(200); // F11: mock only, never a live route

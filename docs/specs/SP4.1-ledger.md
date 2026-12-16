@@ -1093,17 +1093,18 @@ before `from`, party by id, filter note; GJ source labels: a document's `number 
 (L2 review note: `ledger.control_account` carries the owner text in the problem's `detail`; `period-close/page.tsx` and
 `settlements/[id]/page.tsx` show only the title today — L7 renders `detail`.)
 
-**Label:** NEEDS D9. **Depends on:** L0 step 6, L6, L8.
+**Label:** NEEDS D9. **Depends on:** L0 step 6, L6, L8. **Blast cap:** 17 files (13 set by Fable 2026-12-16 from the code part, 17 for the review round 1 fixes — the e2e user onto a custom all-rights role, `detail` tests for the close kit, stale deploy text; was: live routes + their tests, `detail` in the two pages and the close kit, the COA tree keyed by code, the e2e step, the CI row checks).
 
-- [ ] `frontend/src/contract/live-routes.ts` += routes 1–35, and 36 if L8 landed (hybrid mode) as LITERAL paths (`/records/account`,
+- [x] `frontend/src/contract/live-routes.ts` += routes 1–35, and 36 if L8 landed (hybrid mode) as LITERAL paths (`/records/account`,
   `/records/account/{id}`, …): the hybrid wrapper passes a request through only on an exact match, because MSW serves
   `/records/:kind` for every kind with one generic handler (customer / vendor / item stay on MSW until SP4.2 D9).
   MSW keeps every other route. Note: routes
   6 and 12 serve real data only for registered types (JV from SP4.2); until then `for=JV` lists accounts (works), preview
   answers 422 for every type — keep route 12 on MSW until SP4.3 (§5.3 "Task" column).
-- [ ] e2e in hybrid on the composed stack (CI): COA add 5190 under 5000; deactivate 1130 refused naming the rule;
+- [x] e2e in hybrid on the composed stack (CI): COA add 5190 under 5000; deactivate 1130 refused naming the rule;
   posting rule re-point + preview (MSW); dimension type / value / rule; close 2026-07 with warnings acknowledged; TB /
-  GL / GJ render and export.
+  GL / GJ render and export. As built: the year comes from `GET /periods` (the business year, not a literal 2026); months 1–6 close through the route and 7 through the screen; no checklist provider is registered before SP4.2, so the acknowledge path is not exercised live until then; TB / GL / GJ render a company with no postings (`includeZero=true`).
+- [x] **Review (code part)** (2026-12-16): opus round 1 REJECT (the e2e ran as the creator, role `admin`, which holds no ledger right — every ledger call 403), round 2 REJECT (own row matched by membership id), fixed by email match; the e2e moves the creator onto a custom role holding every code (0 `/auth` calls). The COA tree keys by code (live ids are uuids). OPEN for Ham: how a company creator gets ledger rights (admin has none by the SP3 catalog).
 - [ ] Consolidated gate (Haiku): §11 table green on CI. Tier 2 escalated review (`tier2-review.js`, lenses: money
   invariants, tenancy / RLS, concurrency, contract conformance) — the ledger is extreme blast radius.
 - [ ] Staging deploy + §12 probe through the public domain. DoD §10 ticked with evidence; demo to Ham.

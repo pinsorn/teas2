@@ -113,7 +113,15 @@ jobs:
           test "$(count "SELECT count(*) FROM teas.audit_log WHERE command = 'connect.key.create'")" -ge 1
           # SP4.1 L8: the companies were made by route 36 (no SQL seed): their audit rows, and each one gets the initializer chart (69 accounts; spec section 12)
           test "$(count "SELECT count(*) FROM teas.audit_log WHERE command = 'company.create' AND result = 'ok'")" -ge 2
-          test "$(count "SELECT count(*) FROM teas.accounts")" = "$(( 69 * $(count "SELECT count(*) FROM teas.companies") ))"
+          test "$(count "SELECT count(*) FROM teas.accounts WHERE code <> '5190'")" = "$(( 69 * $(count "SELECT count(*) FROM teas.companies") ))"   # 5190 is the one account the L7 e2e adds
+          # SP4.1 L7: what the ledger screens wrote through the real API (rows, not the UI's word): the account, the re-pointed rule, the dimension type / value / rule, seven closed months
+          test "$(count "SELECT count(*) FROM teas.accounts WHERE code = '5190'")" = 1
+          test "$(count "SELECT count(*) FROM teas.audit_log WHERE command = 'record.account.create' AND result = 'ok'")" -ge 1
+          test "$(count "SELECT count(*) FROM teas.audit_log WHERE command = 'posting.rule.update' AND result = 'ok'")" -ge 1
+          test "$(count "SELECT count(*) FROM teas.audit_log WHERE command = 'dimension.type.create' AND result = 'ok'")" -ge 1
+          test "$(count "SELECT count(*) FROM teas.audit_log WHERE command = 'dimension.value.create' AND result = 'ok'")" -ge 1
+          test "$(count "SELECT count(*) FROM teas.audit_log WHERE command = 'dimension.rules.update' AND result = 'ok'")" -ge 1
+          test "$(count "SELECT count(*) FROM teas.audit_log WHERE command = 'period.close' AND result = 'ok'")" -ge 7
           test "$(count "SELECT count(*) FROM teas.users WHERE totp_secret_enc IS NOT NULL")" -ge 1
           $COMPOSE exec -T api sh -c 'ls /data/dp-keys | grep -q "^key-"'   # the Data Protection key ring lives on the volume
       - uses: actions/upload-artifact@v4

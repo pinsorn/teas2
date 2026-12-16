@@ -2,6 +2,7 @@ import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ChecklistItem, PeriodMonth, PeriodsView } from '@/domain/types';
+import { ApiError } from '@/lib/api/client';
 import { ChecklistPanel } from './ChecklistPanel';
 import { PeriodGrid } from './PeriodGrid';
 import { ReopenDialog } from './ReopenDialog';
@@ -59,6 +60,11 @@ describe('ChecklistPanel', () => {
     rerender(<ChecklistPanel {...base} isNext={false} items={[]} />);
     expect(screen.queryByRole('button', { name: /^ปิดงวด/ })).toBeNull();
   });
+  it('a refused close shows the problem title and its detail', () => {
+    render(<ChecklistPanel {...base} items={[]} error={new ApiError({ status: 422, code: 'ledger.control_account', title: 'ลงบัญชีคุมไม่ได้', detail: 'บัญชี 1130 เป็นบัญชีคุมของลูกหนี้', traceId: 't' })} />);
+    expect(screen.getByRole('alert')).toHaveTextContent('ลงบัญชีคุมไม่ได้');
+    expect(screen.getByRole('alert')).toHaveTextContent('บัญชี 1130 เป็นบัญชีคุมของลูกหนี้');
+  });
   it('a closed month shows what was accepted at close, frozen', () => {
     render(<ChecklistPanel {...base} isNext={false} items={[]} period={month('2026-07', { status: 'closed', closedAt: '2026-08-10T09:00:00+07:00', closedBy: 'สมศรี', acknowledged: [item('drafts_in_month', 'warning', 3)] })} />);
     expect(screen.getByTestId('count-drafts_in_month').textContent).toBe('3 รายการ');
@@ -75,5 +81,10 @@ describe('ReopenDialog', () => {
     await userEvent.type(screen.getByLabelText('เหตุผลที่เปิดคืน'), 'ผู้สอบบัญชีขอ');
     await userEvent.click(ok);
     expect(onConfirm).toHaveBeenCalledWith('ผู้สอบบัญชีขอ');
+  });
+  it('a refused reopen shows the problem title and its detail', () => {
+    render(<ReopenDialog title="เปิดงวด" body="x" pending={false} error={new ApiError({ status: 422, code: 'ledger.control_account', title: 'ลงบัญชีคุมไม่ได้', detail: 'บัญชี 1130 เป็นบัญชีคุมของลูกหนี้', traceId: 't' })} onConfirm={vi.fn()} onClose={vi.fn()} />);
+    expect(screen.getByRole('alert')).toHaveTextContent('ลงบัญชีคุมไม่ได้');
+    expect(screen.getByRole('alert')).toHaveTextContent('บัญชี 1130 เป็นบัญชีคุมของลูกหนี้');
   });
 });
