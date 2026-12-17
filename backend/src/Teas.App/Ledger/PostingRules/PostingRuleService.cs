@@ -206,6 +206,31 @@ public sealed class PostingRuleService(TeasDbContext db, TenantScope scope, IAud
         catch (PostgresException e) when (e.SqlState == PostgresErrorCodes.DeadlockDetected) { throw PostingConfig.Crossed(); }
     }
 
+    /// <summary>
+    /// SP4.2 D2: a bank / cash account's own Cash rule (default level, keyed by the bank account id). Not a route, no audit row of its own (the record command writes one),
+    /// no transaction (runs inside the caller's). It must pass <c>RoleProblem(Cash)</c> but is NOT the keyed-default re-route of <see cref="CreateAsync"/>: no control-in-use check (a second bank
+    /// may be bound after the keyless Cash account holds postings).
+    /// </summary>
+    public async Task BindBankAsync(Guid bankAccountId, string accountCode, CancellationToken ct)
+    {
+        await PostingConfig.LockAsync(db, Company, ct);   // re-entrant: the bank write already holds it (an advisory transaction lock stacks within one transaction)
+        var account = await PostingConfig.AccountSharedAsync(db, Company, accountCode, ct);
+        if (PostingConfig.RoleProblem(AccountingRole.Cash, accountCode, account) is { } bad) throw bad;
+        await Q.ExecAsync(db, """
+            INSERT INTO teas.posting_rules (company_id, level, key, role, account_id) VALUES (@c, 'default', @k, 'Cash', @a)
+            ON CONFLICT (company_id, level, key, role) DO UPDATE SET account_id = EXCLUDED.account_id, version = teas.posting_rules.version + 1
+            WHERE teas.posting_rules.account_id <> EXCLUDED.account_id
+            """, ct, TxSql.P("c", Company), TxSql.P("k", bankAccountId.ToString()), TxSql.P("a", account!.Id));
+    }
+
+    /// <summary>A bank account's own Cash rule is changed on the bank account (its write re-binds it), never through routes 10 / 11.</summary>
+    async Task RefuseBankRuleAsync(Rule rule, CancellationToken ct)
+    {
+        if (rule is { Level: "default", Role: AccountingRole.Cash } && Guid.TryParse(rule.Key, out var bank)
+            && await Q.ScalarAsync<string>(db, "SELECT name_th FROM teas.bank_accounts WHERE company_id = @c AND id = @i", ct, TxSql.P("c", Company), TxSql.P("i", bank)) is { } name)
+            throw new TeasException("posting.control_in_use", $"กฎบัญชีนี้เป็นของบัญชีธนาคาร {name} — แก้ที่หน้าบัญชีธนาคาร");
+    }
+
     public async Task<PostingRuleRow> UpdateAsync(string id, int version, string? accountCode, CancellationToken ct)
     {
         Invalid.RequireVersion(version);
@@ -215,6 +240,7 @@ public sealed class PostingRuleService(TeasDbContext db, TenantScope scope, IAud
             await PostingConfig.LockAsync(db, Company, ct);
             var rule = await FindAsync(id, ct);
             if (version != rule.Version) throw new TeasException("record.version_conflict", "กฎนี้ถูกแก้ไขโดยผู้อื่นแล้ว โหลดข้อมูลใหม่ก่อนบันทึก");
+            await RefuseBankRuleAsync(rule, ct);
             var code = accountCode ?? "";
             var account = await PostingConfig.AccountSharedAsync(db, Company, code, ct);
             if (PostingConfig.RoleProblem(rule.Role, code, account) is { } bad) throw bad;
@@ -240,6 +266,7 @@ public sealed class PostingRuleService(TeasDbContext db, TenantScope scope, IAud
             await PostingConfig.LockAsync(db, Company, ct);
             var rule = await FindAsync(id, ct);
             if (version != rule.Version) throw new TeasException("record.version_conflict", "กฎนี้ถูกแก้ไขโดยผู้อื่นแล้ว โหลดข้อมูลใหม่ก่อนบันทึก");
+            await RefuseBankRuleAsync(rule, ct);
             if (rule.Level == "default" && rule.Key is null)
                 throw new TeasException("posting.default_required", $"ลบกฎค่าเริ่มต้นของบทบาท {rule.Role} ไม่ได้ ทุกบทบาทต้องมีบัญชีค่าเริ่มต้นของบริษัท ทางออก: แก้บัญชีแทนการลบ");
             if (ControlRoles.Control.Contains(rule.Role) && await PostingConfig.PostedAsync(db, Company, rule.AccountCode, ct)) throw PostingConfig.InUse(rule.Role, rule.AccountCode);   // a keyed default: its postings would fall through to the keyless account

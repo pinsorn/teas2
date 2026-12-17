@@ -21,7 +21,8 @@ public sealed class AuditCoverageTests(AuthFixture fx) : IClassFixture<AuthFixtu
     static List<RouteSpec> ProductionNonGetRoutes(AuthHost h) =>
         [.. h.Factory.Services.GetRequiredService<EndpointDataSource>().Endpoints.OfType<RouteEndpoint>()
             .Select(e => e.Metadata.GetMetadata<RouteSpec>()).OfType<RouteSpec>()
-            .Where(s => s.Method != "GET" && !s.Path.Contains("_t/") && !s.Path.StartsWith("/outside", StringComparison.Ordinal))];
+            .Where(s => s.Method != "GET" && !s.Path.Contains("_t/") && !s.Path.StartsWith("/outside", StringComparison.Ordinal)
+                && !s.Path.StartsWith("/records/{kind}", StringComparison.Ordinal))];   // SP4.2 D2: the {kind} fallbacks only answer 404 record.kind_unknown, they never write
 
     [Fact]
     public void EveryNonGetRouteDeclaresAnAuditCommand()
@@ -41,7 +42,41 @@ public sealed class AuditCoverageTests(AuthFixture fx) : IClassFixture<AuthFixtu
 
     static string Unique(string p) => p + Guid.NewGuid().ToString("N")[..8];
 
-    Dictionary<string, Func<Task<Case>>> Cases() => new()
+    static readonly string[] MasterKinds = ["customer", "vendor", "item", "bank-account"];
+
+    static object MasterBody(string kind) => kind switch
+    {
+        "item" => Masters.MastersHost.Item(),
+        "bank-account" => new Dictionary<string, object?> { ["kind"] = "bank", ["bankName"] = "kbank", ["accountNo"] = "123-4-56789-0", ["accountName"] = "x", ["accountCode"] = "1121" },
+        _ => Masters.MastersHost.Customer(),
+    };
+
+    /// <summary>SP4.2 D2 routes 1-5: three audited writes for each of the four kinds (literal paths).</summary>
+    Dictionary<string, Func<Task<Case>>> Cases()
+    {
+        var d = BaseCases();
+        foreach (var k in MasterKinds)
+        {
+            d[$"POST /records/{k}"] = async () =>
+            {
+                var m = new Masters.MastersHost(H); var c = await m.NewAsync(chart: k == "bank-account");
+                return new([$"record.{k}.create"], () => m.Create(k, MasterBody(k), c.Token), () => m.Create(k, new { }, c.Token));
+            };
+            d[$"PUT /records/{k}/{{id}}"] = async () =>
+            {
+                var m = new Masters.MastersHost(H); var c = await m.NewAsync(chart: k == "bank-account"); var r = await m.Create(k, MasterBody(k), c.Token);
+                return new([$"record.{k}.update"], () => m.Update(k, r.Json, new(), c.Token), () => m.Send(HttpMethod.Put, $"/records/{k}/{Nobody}", new { version = 1 }, c.Token));
+            };
+            d[$"POST /records/{k}/{{id}}/active"] = async () =>
+            {
+                var m = new Masters.MastersHost(H); var c = await m.NewAsync(chart: k == "bank-account"); var r = await m.Create(k, MasterBody(k), c.Token);
+                return new([$"record.{k}.deactivate"], () => m.SetActive(k, r.Json, false, c.Token), () => m.Send(HttpMethod.Post, $"/records/{k}/{Nobody}/active", new { active = false, version = 1 }, c.Token));
+            };
+        }
+        return d;
+    }
+
+    Dictionary<string, Func<Task<Case>>> BaseCases() => new()
     {
         ["POST /auth/login"] = async () =>
         {
@@ -345,7 +380,9 @@ public sealed class AuditCoverageTests(AuthFixture fx) : IClassFixture<AuthFixtu
         return (company, token, id);
     }
 
-    static readonly string[] AllKeys =
+    static string[] AllKeys => [.. BaseKeys, .. MasterKinds.SelectMany(k => new[] { $"POST /records/{k}", $"PUT /records/{k}/{{id}}", $"POST /records/{k}/{{id}}/active" })];
+
+    static readonly string[] BaseKeys =
     [
         "POST /auth/login", "POST /auth/totp", "POST /auth/logout", "POST /auth/relogin", "POST /auth/password", "POST /auth/totp/enrol", "POST /auth/totp/enrol/verify",
         "POST /auth/sessions/{id}/revoke", "POST /auth/links/{token}", "POST /auth/links/{token}#invite", "POST /me/active-company", "PUT /settings/companies/{id}/{section}",

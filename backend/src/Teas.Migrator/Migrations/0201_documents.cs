@@ -17,6 +17,8 @@ public sealed class DocumentsSchema : Migration
 {
     protected override void Up(MigrationBuilder mb)
     {
+        // SP4.2 D2 review: list order is the mock's localeCompare(code, 'en', {numeric: true}): ICU, numeric collation (digits by value, letters case-insensitive)
+        mb.Sql("CREATE COLLATION teas.code_natural (provider = icu, locale = 'en-u-kn-true');");
         // parties: the SP4.1 core plus the master record's own columns. vat_status and branch_code have NO default (S-02-2): a party is saved with a picked status and a typed branch.
         mb.Sql("""
             ALTER TABLE teas.parties

@@ -5,6 +5,7 @@
 import type { CreateCompanyBody, CreatedCompany, ReportModel, ReportRow, TieOut, AccountBody, AccountRow, ChecklistItem, ClosePeriodBody, PeriodMonth, PeriodsView, ReasonBody, AccountRuleRow, JournalLinePreview, DimensionTypeBody, DimensionTypeRow, DimensionValueBody, DimensionValueRow, DimensionsView, ExpenseCategoriesView, ExpenseCategoryBody, ExpenseCategoryItem, PostableAccount, PostingPreviewRequest, PostingPreviewResult, PostingRuleBody, PostingRuleRow, PostingRulesView, RecordActiveBody, UpdateAccountBody, UpdateDimensionTypeBody, UpdateDimensionValueBody, UpdateExpenseCategoryBody, UpdatePostingRuleBody } from '../ledger';
 import type { ApiKeyBody, ApiKeyCreated, ApiKeyRow, ApiKeysView, ApiProblem, CompanyContactBody, CompanyFiscalBody, CompanyIdentityBody, CompanyImagesBody, CompanyNotesBody, CompanyPayrollBody, CompanySettings, InviteBody, LinkInfo,
   LoginResult, Me, Page, ProfileView, RoleBody, RoleRow, SessionRow, SessionState, SetPasswordBody, UpdateMemberBody, UpdateRoleBody, UserRow, WhoAmI } from '../platform';
+import type { BankAccountRow, BankGlAccount, CustomerRow, ItemRow, ItemSummary, PartySummary, SearchHit, VendorRow } from '../documents';
 import type { DocType } from '@/domain/types';
 import type { Money } from '../scalars';
 import type * as Gen from '../generated/openapi';
@@ -181,3 +182,59 @@ export type _generalJournalCsv = Assert<Same<string, Csv<Gen.paths['/reports/gen
 // ---- SP4.1 L8: route 36 (company create). On the wire `template` is a plain string (the server answers 422 on another value).
 export type _companyCreate = Assert<Same<CreatedCompany, Res201<Gen.paths['/companies']['post']>>>;
 export type _companyCreateReq = Assert<Same<Omit<CreateCompanyBody, 'template'> & { template: string }, Req<Gen.paths['/companies']['post']>>>;
+
+// ---- SP4.2 D2: routes 1-9 of documents.ts (masters), the rows typed as documents.ts writes them. On the wire the literal unions (`entityKind`, `vatStatus`, `kind`, `taxCode`, `usage`, `subClass`) are plain strings (the server checks them
+// against the contract lists and answers the mock's field error, not a binding failure); everything else must be equal. Employee-only members of PartySummary (`payroll`, `linkedPartyId`) are not served by D2.
+type PartyWire = 'entityKind' | 'vatStatus';
+type CustomerW = Omit<CustomerRow, PartyWire> & { entityKind: string; vatStatus: string };
+type VendorW = Omit<VendorRow, PartyWire> & { entityKind: string; vatStatus: string };
+type ItemW = Omit<ItemRow, 'kind' | 'taxCode' | 'usage'> & { kind: string; taxCode: string; usage: string };
+type BankW = Omit<BankAccountRow, 'kind'> & { kind: string };
+type PartySummaryW = Omit<PartySummary, 'kind' | 'vatStatus' | 'entityKind' | 'payroll' | 'linkedPartyId'> & { kind: string; vatStatus: string; entityKind: string };
+type ItemSummaryW = Omit<ItemSummary, 'kind' | 'taxCode'> & { kind: string; taxCode: string };
+type SearchHitW = Omit<SearchHit, 'kind'> & { kind: string };
+type BankGlW = Omit<BankGlAccount, 'subClass'> & { subClass: string };
+type Sch = Gen.components['schemas'];
+export type _customerRow = Assert<Same<CustomerW, Sch['CustomerRow']>>;
+export type _vendorRow = Assert<Same<VendorW, Sch['VendorRow']>>;
+export type _itemRow = Assert<Same<ItemW, Sch['ItemRow']>>;
+export type _bankAccountRow = Assert<Same<BankW, Sch['BankAccountRow']>>;
+export type _partySummary = Assert<Same<PartySummaryW, Sch['PartySummary']>>;
+export type _itemSummary = Assert<Same<ItemSummaryW, Sch['ItemSummary']>>;
+export type _searchHit = Assert<Same<SearchHitW, Sch['SearchHit']>>;
+export type _bankGlAccount = Assert<Same<BankGlW, Sch['BankGlAccount']>>;
+export type _customerList = Assert<Same<Page<CustomerW>, Res<Gen.paths['/records/customer']['get']>>>;
+export type _customerListQuery = Assert<Same<{ q?: string; active?: string; limit?: number; cursor?: string }, QueryOpt<Gen.paths['/records/customer']['get']>>>;
+export type _customerGet = Assert<Same<CustomerW, Res<Gen.paths['/records/customer/{id}']['get']>>>;
+export type _customerCreate = Assert<Same<CustomerW, Res201<Gen.paths['/records/customer']['post']>>>;
+export type _customerUpdate = Assert<Same<CustomerW, Res<Gen.paths['/records/customer/{id}']['put']>>>;
+export type _customerActive = Assert<Same<CustomerW, Res<Gen.paths['/records/customer/{id}/active']['post']>>>;
+export type _customerActiveReq = Assert<Same<RecordActiveBody, Req<Gen.paths['/records/customer/{id}/active']['post']>>>;
+export type _vendorList = Assert<Same<Page<VendorW>, Res<Gen.paths['/records/vendor']['get']>>>;
+export type _vendorListQuery = Assert<Same<{ q?: string; active?: string; limit?: number; cursor?: string }, QueryOpt<Gen.paths['/records/vendor']['get']>>>;
+export type _vendorGet = Assert<Same<VendorW, Res<Gen.paths['/records/vendor/{id}']['get']>>>;
+export type _vendorCreate = Assert<Same<VendorW, Res201<Gen.paths['/records/vendor']['post']>>>;
+export type _vendorUpdate = Assert<Same<VendorW, Res<Gen.paths['/records/vendor/{id}']['put']>>>;
+export type _vendorActive = Assert<Same<VendorW, Res<Gen.paths['/records/vendor/{id}/active']['post']>>>;
+export type _vendorActiveReq = Assert<Same<RecordActiveBody, Req<Gen.paths['/records/vendor/{id}/active']['post']>>>;
+export type _itemList = Assert<Same<Page<ItemW>, Res<Gen.paths['/records/item']['get']>>>;
+export type _itemListQuery = Assert<Same<{ q?: string; active?: string; limit?: number; cursor?: string }, QueryOpt<Gen.paths['/records/item']['get']>>>;
+export type _itemGet = Assert<Same<ItemW, Res<Gen.paths['/records/item/{id}']['get']>>>;
+export type _itemCreate = Assert<Same<ItemW, Res201<Gen.paths['/records/item']['post']>>>;
+export type _itemUpdate = Assert<Same<ItemW, Res<Gen.paths['/records/item/{id}']['put']>>>;
+export type _itemActive = Assert<Same<ItemW, Res<Gen.paths['/records/item/{id}/active']['post']>>>;
+export type _itemActiveReq = Assert<Same<RecordActiveBody, Req<Gen.paths['/records/item/{id}/active']['post']>>>;
+export type _bankAccountList = Assert<Same<Page<BankW>, Res<Gen.paths['/records/bank-account']['get']>>>;
+export type _bankAccountListQuery = Assert<Same<{ q?: string; active?: string; limit?: number; cursor?: string }, QueryOpt<Gen.paths['/records/bank-account']['get']>>>;
+export type _bankAccountGet = Assert<Same<BankW, Res<Gen.paths['/records/bank-account/{id}']['get']>>>;
+export type _bankAccountCreate = Assert<Same<BankW, Res201<Gen.paths['/records/bank-account']['post']>>>;
+export type _bankAccountUpdate = Assert<Same<BankW, Res<Gen.paths['/records/bank-account/{id}']['put']>>>;
+export type _bankAccountActive = Assert<Same<BankW, Res<Gen.paths['/records/bank-account/{id}/active']['post']>>>;
+export type _bankAccountActiveReq = Assert<Same<RecordActiveBody, Req<Gen.paths['/records/bank-account/{id}/active']['post']>>>;
+export type _parties = Assert<Same<Page<PartySummaryW>, Res<Gen.paths['/parties']['get']>>>;
+export type _partiesQuery = Assert<Same<{ kind?: string; q?: string; limit?: number }, QueryOpt<Gen.paths['/parties']['get']>>>;
+export type _items = Assert<Same<Page<ItemSummaryW>, Res<Gen.paths['/items']['get']>>>;
+export type _itemsQuery = Assert<Same<{ q?: string; usage?: string; limit?: number }, QueryOpt<Gen.paths['/items']['get']>>>;
+export type _search = Assert<Same<{ items: SearchHitW[] }, Res<Gen.paths['/search']['get']>>>;
+export type _searchQuery = Assert<Same<{ q?: string }, QueryOpt<Gen.paths['/search']['get']>>>;
+export type _bankGl = Assert<Same<BankGlW[], Res<Gen.paths['/finance/bank-gl-accounts']['get']>>>;

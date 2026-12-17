@@ -48,10 +48,13 @@ public class ErrorCodesTests
         // SP4.1: the ledger-owned codes are frozen in contract/ledger.ts; the registry holds the ones the backend throws so far (each with the frozen status)
         var ledger = FrozenBlock(FrozenTs("ledger.ts"), "LEDGER_ERROR_CODES");
         Assert.True(ledger.Count > 40, "parsed the frozen ledger table: " + ledger.Count);
+        // SP4.2: the documents-owned codes are frozen in contract/documents.ts (DOCUMENTS_ERROR_CODES)
+        var documents = FrozenBlock(FrozenTs("documents.ts"), "DOCUMENTS_ERROR_CODES");
+        Assert.True(documents.Count > 80, "parsed the frozen documents table: " + documents.Count);
         foreach (var code in ErrorCodes.All.Keys.Where(k => !expected.ContainsKey(k)))
         {
-            Assert.True(ledger.ContainsKey(code), code + " is neither in platform.ts nor in LEDGER_ERROR_CODES");
-            expected[code] = ledger[code];
+            Assert.True(ledger.ContainsKey(code) || documents.ContainsKey(code), code + " is in none of platform.ts, LEDGER_ERROR_CODES, DOCUMENTS_ERROR_CODES");
+            expected[code] = ledger.TryGetValue(code, out var l) ? l : documents[code];
         }
         Assert.Equal(expected.Keys.Order(), ErrorCodes.All.Keys.Order());
         foreach (var (code, statuses) in expected)

@@ -223,6 +223,13 @@ public sealed class RbacMatrixTests : IAsyncLifetime
 
     static HashSet<string> Held(string who) => who == "custom" ? [.. CustomRights] : [.. FrozenContract.Role(who)];
 
+    /// <summary>SP4.2 D2: the masters' routes 1-9 are covered by Masters/RecordsTests and Masters/BankAndLookupTests; listed path by path, never by prefix.</summary>
+    static readonly HashSet<string> MastersExact =
+    [
+        .. new[] { "customer", "vendor", "item", "bank-account" }.SelectMany(k => new[] { $"/internal/v1/records/{k}", $"/internal/v1/records/{k}/{{id}}", $"/internal/v1/records/{k}/{{id}}/active" }),
+        "/internal/v1/parties", "/internal/v1/items", "/internal/v1/finance/bank-gl-accounts",
+    ];
+
     [Fact]
     public async Task EveryRouteWithAPermissionIs403IffTheRoleLacksIt_AndTheDetailNamesIt()
     {
@@ -235,7 +242,8 @@ public sealed class RbacMatrixTests : IAsyncLifetime
         // every REAL permission route must be covered by a matrix of its own: /settings/ by UsersAndRolesTests, the chart of accounts by Ledger/AccountsTests; P9's /connect/keys declare no permission (rules are inside KeyService, matrix in KeyLifecycleTests) so they never reach this check; a new permission route fails here until listed
         var uncovered = f.Services.GetRequiredService<EndpointDataSource>().Endpoints.OfType<RouteEndpoint>()
             .Where(e => e.Metadata.GetMetadata<RouteSpec>()?.Permission is not null && !e.RoutePattern.RawText!.Contains("/_t/") && e.RoutePattern.RawText != "/outside/perm" && !e.RoutePattern.RawText!.StartsWith("/internal/v1/settings/", StringComparison.Ordinal)
-                && !new[] { "/internal/v1/records/account", "/internal/v1/accounting/journal-accounts", "/internal/v1/finance/postable-accounts", "/internal/v1/periods" }.Any(p => e.RoutePattern.RawText!.StartsWith(p, StringComparison.Ordinal))   // SP4.1 L3 / L5: Ledger/AccountsTests and Ledger/PeriodsTests hold their matrix
+                && !new[] { "/internal/v1/records/account", "/internal/v1/accounting/journal-accounts", "/internal/v1/finance/postable-accounts", "/internal/v1/periods" }.Any(p => e.RoutePattern.RawText!.StartsWith(p, StringComparison.Ordinal))   // SP4.1 L3 / L5: Ledger/AccountsTests and Ledger/PeriodsTests hold their matrix; SP4.2 D2: Masters/RecordsTests the per-kind one
+                && !MastersExact.Contains(e.RoutePattern.RawText)
                 && !new[] { "trial-balance", "general-ledger", "general-journal", "{kind}" }.SelectMany(k => new[] { "/internal/v1/reports/" + k, "/internal/v1/reports/" + k + "/export" }).Contains(e.RoutePattern.RawText))   // SP4.1 L6: exactly its eight routes; Ledger/ReportsTests holds their matrix
             .Select(e => e.RoutePattern.RawText).ToList();
         Assert.Empty(uncovered);

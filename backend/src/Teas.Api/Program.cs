@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.RateLimiting;
 using Npgsql;
 using Teas.Api.Endpoints;
 using Teas.Api.Endpoints.Ledger;
+using Teas.Api.Endpoints.Masters;
 using Teas.Api.Machine;
 using Teas.Api.OpenApi;
 using Teas.Api.Problems;
@@ -64,6 +65,11 @@ if (!string.IsNullOrWhiteSpace(cs))
 {
     builder.Services.AddTeasData(cs);
     builder.Services.AddScoped<Teas.App.Ledger.Accounts.AccountService>();   // SP4.1 L3; SP4.2 / SP4.6 add their IAccountClaim next to these
+    builder.Services.AddScoped<Teas.App.Ledger.Accounts.IAccountClaim, Teas.App.Masters.BankClaim>();   // SP4.2 D2: a bank / cash account holds its GL account (order 20)
+    builder.Services.AddScoped<Teas.App.Ledger.PostingRules.IPostingKeyDirectory, Teas.App.Masters.MasterKeyDirectory>();   // SP4.2 D2: item-level and bank-keyed posting rules
+    builder.Services.AddScoped<Teas.App.Masters.RecordService>();
+    builder.Services.AddScoped<Teas.App.Masters.LookupService>();
+    builder.Services.AddScoped<Teas.App.Masters.BankGlService>();
     builder.Services.AddScoped<Teas.App.Ledger.Accounts.IAccountClaim, Teas.App.Ledger.Accounts.RuleClaim>();
     builder.Services.AddScoped<Teas.App.Ledger.Accounts.IAccountClaim, Teas.App.Ledger.Accounts.ControlRoleClaim>();
     builder.Services.AddScoped<Teas.App.Ledger.PostingRules.PostingRuleService>();   // SP4.1 L4; SP4.2 / SP4.3 / SP4.4 register their IPostingKeyDirectory, IPostingPreviewBuilder, ICategoryUsage, IDimensionUsage, IWhtTypeDirectory
@@ -138,6 +144,7 @@ internalV1.MapRolesRoutes();
 internalV1.MapKeysRoutes();
 internalV1.MapAccountsRoutes();
 internalV1.MapPostingRoutes();
+internalV1.MapMastersRoutes();
 internalV1.MapDimensionRoutes();
 internalV1.MapPeriodRoutes();
 internalV1.MapLedgerReportRoutes();

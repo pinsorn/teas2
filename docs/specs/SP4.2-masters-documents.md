@@ -1054,20 +1054,39 @@ Review rulings 2026-12-17: `doc_links` rows are DELETEd only with their DRAFT `f
 
 ### Task D2: Masters, parties / items lookups, search, bank GL list — DECISION-FREE
 
-**Depends on:** D1. **Blast cap:** 16 files. **Files:** `Teas.App/Masters/**`, `Endpoints/Masters/**` (routes 1–9),
+**Depends on:** D1. **Blast cap:** 18 files (was 16; raised 2026-12-17 for the guard / registry files the routes must touch). **Files:** `Teas.App/Masters/**`, `Endpoints/Masters/**` (routes 1–9),
 `IAccountClaim` (bank-bound) + `IPostingKeyDirectory` (items, bank accounts) registrations for SP4.1, conformance lines,
 tests.
 **Rules:** §4.12 (mock record impls verbatim, the Cash rule through SP4.1 with `RoleProblem`).
-- [ ] **Step 1: Failing tests** — every field rule of M1 / M2 / FN1 with its Thai field error, as changed by D0a
+Rulings 2026-12-17 (D2 start): (1) per-kind rights with no new authorization mechanism — routes 1–5 are registered once
+per kind as literal paths (`/records/customer`, `/records/vendor`, `/records/item`, `/records/bank-account`), each with
+its own static `RouteSpec.Permission` (`party` / `item` / `bank` `.read` / `.manage`); a `{kind}` fallback for each
+route shape answers 404 `record.kind_unknown` (literal segments win in routing, so 404 comes before 403);
+`Authorization.cs` is not changed; `record.not_available` is not thrown (none of the four kinds is VAT-scoped).
+(2) A bank account on a non-cash / bank account (1130) is refused by the mock's sub-class field rule first
+(422 `record.invalid`, `fieldErrors.accountCode`); `PostingRules.BindBank` still runs `RoleProblem(Cash)`, proven at
+service level (`BindBank` on a control account → `posting.control_account`). (3) `is_default` has no setter in SP4.2
+(Q-D5, SP4.11); tests seed it in the test database. (4) Search hrefs: a static backend table type → `basePath` copied
+from `frontend/src/descriptors/*.ts`; a doc hit's href is `routesOf.view` (`{basePath}/{id}`), a page's list href is
+`basePath` only when the type is available to the company (`DOC_TYPES` vat scope); a type with no `basePath` gives
+no href (a page hit without href is dropped, a doc hit without href is returned without one, as the mock). (5) The
+bank list and the WHT income-type list (`defaultWhtTypeCode`, an item's WHT type) are copied from the mock
+(`BANKS`, `fixtures/wht-types.ts`) into Masters until SP4.4's table; SP4.2 does NOT register `IWhtTypeDirectory`
+(SP4.4's). One backend test parses the frontend files and asserts the copied basePath / vat scope / bank / WHT
+lists equal them. (6) A party with a NULL `entity_kind` is not reachable (no code path inserts a party before D2;
+D2 creates parties only through route 2) — no special handling.
+Review rulings 2026-12-17: every bank-account write takes the posting-config lock before it validates; every update re-asserts the bank's keyed Cash rule, and SP4.1 routes 10 / 11 refuse a bank-keyed Cash rule (409 `posting.control_in_use`, fix it on the bank account); rows and responses are typed in the OpenAPI (create 201); no active company → `auth.forbidden`; list order is the mock's numeric `localeCompare` (ICU collation `teas.code_natural`).
+- [x] **Step 1: Failing tests** (done 2026-12-17: `Masters/RecordsTests` + `Masters/BankAndLookupTests`, 21 tests; run before the routes were mapped: RED 19 failed / 2 passed (the service-level `BindBank` and lists-equal tests need no route); GREEN 21/21) — every field rule of M1 / M2 / FN1 with its Thai field error, as changed by D0a
   (`vatStatus` required and three-valued; no branch default — a body without `branchCode` stores no branch; `yes` or
   juristic without one → `branchCode` error; an individual `no` with a taxId and none saves; a payer mode,
   e-WHT flag or treaty rate in a body is not stored, ADR-0010); code locked once used
   (a document naming the party / item — test with an `XN` draft); idempotent create (same key → same row, 201; different
-  body → 422); a bank account on 1130 refused (`posting.control_account`); bank GL rules (sub-class matches kind, one per
+  body → 422); a bank account on 1130 refused by the sub-class field rule (422 `record.invalid`, `fieldErrors.accountCode`) and `BindBank` on a control account refused `posting.control_account` (ruling 2); bank GL rules (sub-class matches kind, one per
   account, claimed, frozen once posted); default bank not deactivatable; `/parties` and `/items` exclude inactive;
   `/items?usage=x` 422; search mixes docs / parties / pages with hrefs from the registry; agent refused on writes;
   item-level and bank-keyed posting rules now validate (SP4.1 `posting.key_invalid` gone for a real item).
-- [ ] **Steps 2–5**, gates as D1 + conformance. **Step 6:** `feat(masters): customers, vendors, items and bank accounts`.
+- [x] **Steps 2–5** (code complete 2026-12-17; gates: Release build `-warnaserror` 0 warn / 0 err; Architecture 27/27; Domain 79/79; Masters 21/21; AuditCoverage + RbacMatrix + AgentSurface + Masters 106/106; full integration 785 passed / 1 skipped (pre-existing `BypassRlsLoginIsRefused`) / 0 failed; frontend `typecheck` clean, `src/contract` vitest 267/267, contract freeze ok; `docs/api/openapi.v1.json` regenerated; 15 files of 18), gates as D1 + conformance. **Step 6:** `feat(masters): customers, vendors, items and bank accounts`. Review: opus REJECT round 1 (bank write validated before the posting-config lock), APPROVE round 2 after fixes (full integration 795 passed / 1 skipped). Step 6 committed 2026-12-17.
+- [ ] **D2 follow-up (owed, do first on resume; from the round-2 APPROVE):** (1) one test deserializes every real route answer into its `MasterRows` record with strict options (`UnmappedMemberHandling.Disallow`, required members enforced), so a renamed Row key fails a gate; (2) `entityKind` is required in the contract but written only when `parties.entity_kind` is not null — make it impossible (CHECK on customer / vendor rows, the D1 ledger-test inserts give one) or write it unconditionally; (3) nits: `ItemOps.FillAsync` still scans every document line per page (ponytail note; GIN index when documents grow); `RecordService` row lock `FOR UPDATE` → `FOR NO KEY UPDATE` before a document table gets an FK to `bank_accounts`.
 
 ### Task D3: Numbering series — DECISION-FREE
 
