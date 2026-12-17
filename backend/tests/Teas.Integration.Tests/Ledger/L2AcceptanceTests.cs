@@ -173,7 +173,7 @@ public sealed partial class L2AcceptanceTests : IAsyncLifetime
     async Task<Guid> NewPartyAsync(Guid co, string name = "ลูกค้า ทดสอบ")
     {
         var code = "P-" + Guid.NewGuid().ToString("N")[..8];
-        return await Scalar<Guid>(co, "INSERT INTO teas.parties (company_id, kind, code, name, vat_status) VALUES (@c, 'customer', @code, @n, 'unknown') RETURNING id", ("code", code), ("n", name));
+        return await Scalar<Guid>(co, "INSERT INTO teas.parties (company_id, kind, code, name, vat_status, entity_kind) VALUES (@c, 'customer', @code, @n, 'unknown', 'individual') RETURNING id", ("code", code), ("n", name));
     }
 
     async Task<List<string>> PeerExpenseCodes(Guid co) =>

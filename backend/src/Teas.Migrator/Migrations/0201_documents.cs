@@ -39,6 +39,8 @@ public sealed class DocumentsSchema : Migration
               ADD COLUMN bank_account_name text NULL,
               ADD COLUMN usual_item_ids uuid[] NOT NULL DEFAULT '{}';
             ALTER TABLE teas.parties ALTER COLUMN vat_status DROP DEFAULT;   -- every new insert names a status
+            -- D2 follow-up: a customer or vendor always has an entity kind (an employee need not); NOT VALID leaves rows that already exist unchecked
+            ALTER TABLE teas.parties ADD CONSTRAINT parties_entity_kind_required CHECK (kind NOT IN ('customer', 'vendor') OR entity_kind IS NOT NULL) NOT VALID;
 
             CREATE TABLE teas.items (
               company_id uuid NOT NULL REFERENCES teas.companies(id),

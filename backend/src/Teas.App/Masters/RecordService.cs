@@ -154,7 +154,7 @@ public sealed class RecordService(TeasDbContext db, TenantScope scope, IAudit au
     /// <summary>The row lock of a write, in a statement of its own (then the facts are read in new statements: READ COMMITTED).</summary>
     async Task<Rec> LockedAsync(KindOps ops, Guid id, int version, CancellationToken ct)
     {
-        if (await Q.ScalarAsync<int>(db, $"SELECT 1 FROM teas.{ops.Table} WHERE company_id = @c AND id = @i FOR UPDATE", ct, TxSql.P("c", Company), TxSql.P("i", id)) != 1) throw new TeasException("record.not_found");
+        if (await Q.ScalarAsync<int>(db, $"SELECT 1 FROM teas.{ops.Table} WHERE company_id = @c AND id = @i FOR NO KEY UPDATE", ct, TxSql.P("c", Company), TxSql.P("i", id)) != 1) throw new TeasException("record.not_found");
         var prev = await ops.ByIdAsync(id, ct) ?? throw new TeasException("record.not_found");
         if (version != prev.Version) throw new TeasException("record.version_conflict");
         return prev;

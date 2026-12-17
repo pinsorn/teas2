@@ -45,7 +45,7 @@ public static class TenantRowFactory
             ["dimension_values"] = (c, t, company) => Exec(c, t, company,
                 "INSERT INTO teas.dimension_values (company_id, type_key, code, name_th) VALUES (@c, 'department', 'D-01', 'ออกแบบ')"),
             ["parties"] = (c, t, company) => Exec(c, t, company,
-                "INSERT INTO teas.parties (company_id, kind, code, name, vat_status) VALUES (@c, 'customer', 'C-001', 'ลูกค้า', 'unknown')"),
+                "INSERT INTO teas.parties (company_id, kind, code, name, vat_status, entity_kind) VALUES (@c, 'customer', 'C-001', 'ลูกค้า', 'unknown', 'individual')"),
             ["journal_entries"] = (c, t, company) => Exec(c, t, company, """
                 INSERT INTO teas.journal_entries (company_id, id, source_kind, source_id, seq, kind, date, placement, line_count) VALUES (@c, @c, 'test', gen_random_uuid(), 1, 'original', DATE '2026-01-15', 'strict', 2);
                 INSERT INTO teas.journal_lines (company_id, entry_id, line_no, account_id, account_code, account_name, debit, credit, rule)

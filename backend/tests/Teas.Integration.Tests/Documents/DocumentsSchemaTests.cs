@@ -488,18 +488,22 @@ public sealed class DocumentsSchemaTests : IAsyncLifetime
     public async Task APartyNeedsOneOfTheThreeVatStatusesAndHasNoDefaultBranch()
     {
         var co = await PlatformTestHost.NewCompanyAsync(_db);
-        const string Insert = "INSERT INTO teas.parties (company_id, kind, code, name, vat_status) VALUES (@c, 'customer', @k, 'ลูกค้า', @v)";
+        const string Insert = "INSERT INTO teas.parties (company_id, kind, code, name, vat_status, entity_kind) VALUES (@c, 'customer', @k, 'ลูกค้า', @v, 'individual')";
         foreach (var v in new[] { "yes", "no", "unknown" })
             Assert.Null(await TryAsync(co, NoArrange, Insert, ("c", co), ("k", "C-" + v), ("v", v)));
         foreach (var v in new[] { "Yes", "maybe", "", "true" })
             Assert.Equal("23514", await TryAsync(co, NoArrange, Insert, ("c", co), ("k", "C-x"), ("v", v)));
         Assert.Equal("23502", await TryAsync(co, NoArrange, Insert, ("c", co), ("k", "C-n"), ("v", null)));
+        // D2 follow-up: a customer or vendor always has its entity kind (an employee need not)
+        Assert.Equal("23514", await TryAsync(co, NoArrange, "INSERT INTO teas.parties (company_id, kind, code, name, vat_status) VALUES (@c, 'customer', 'C-e', 'ลูกค้า', 'no')", ("c", co)));
+        Assert.Equal("23514", await TryAsync(co, NoArrange, "INSERT INTO teas.parties (company_id, kind, code, name, vat_status) VALUES (@c, 'vendor', 'V-e', 'ผู้ขาย', 'no')", ("c", co)));
+        Assert.Null(await TryAsync(co, NoArrange, "INSERT INTO teas.parties (company_id, kind, code, name, vat_status) VALUES (@c, 'employee', 'E-e', 'พนักงาน', 'no')", ("c", co)));
         Assert.Equal("23502", await TryAsync(co, NoArrange, "INSERT INTO teas.parties (company_id, kind, code, name) VALUES (@c, 'customer', 'C-9', 'ลูกค้า')", ("c", co)));   // no default
         Assert.Equal("23514", await TryAsync(co, (c, t) => Sql(c, t, Insert, ("c", co), ("k", "C-u"), ("v", "no")), "UPDATE teas.parties SET vat_status = 'later' WHERE code = 'C-u'"));
         var branch = await _db.AsAppAsync(In(co), async (c, t) =>
         {
             await Sql(c, t, Insert, ("c", co), ("k", "C-b"), ("v", "no"));
-            await using var cmd = new NpgsqlCommand("SELECT branch_code IS NULL AND entity_kind IS NULL AND NOT vat_d_registered AND usual_item_ids = '{}' FROM teas.parties WHERE code = 'C-b'", c, t);
+            await using var cmd = new NpgsqlCommand("SELECT branch_code IS NULL AND entity_kind = 'individual' AND NOT vat_d_registered AND usual_item_ids = '{}' FROM teas.parties WHERE code = 'C-b'", c, t);
             return (bool)(await cmd.ExecuteScalarAsync())!;
         });
         Assert.True(branch);
