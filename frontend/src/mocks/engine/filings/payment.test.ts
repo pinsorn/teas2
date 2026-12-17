@@ -55,7 +55,7 @@ describe('TX4 the payment cap is the net payable box (11), not box 8 (the month 
 
 describe('TX4 the finalize audit records the net', () => {
   it('an overpaid month logs its excess (box 12), not 0', () => {
-    const d = createDraft(st, CO, 'PB', { header: { partyId: st.parties.find((p) => p.companyId === CO && p.kind === 'vendor' && p.vatRegistered)!.id, documentDate: '2026-09-15' }, lines: [{ id: 'a', description: 'x', qty: '1', unit: 'งาน', unitPrice: '300000.00', taxCode: 'S7' }] }, me, 'k-audit');
+    const d = createDraft(st, CO, 'PB', { header: { partyId: st.parties.find((p) => p.companyId === CO && p.kind === 'vendor' && p.vatStatus === 'yes')!.id, documentDate: '2026-09-15' }, lines: [{ id: 'a', description: 'x', qty: '1', unit: 'งาน', unitPrice: '300000.00', taxCode: 'S7' }] }, me, 'k-audit');
     issue(st, d.id, d.version, me);
     const m = pp30Model(st, CO, '2026-09');
     const excess = m.boxes.find((b) => b.code === '12')!.amount;
@@ -193,7 +193,7 @@ describe('pay a ภ.พ.30', () => {
     expect(lineOf(line.id).status).toBe('unmatched');
   });
   it('P4: an overpaid month (box 7 > box 5) has nothing to pay; its excess sits in 1172', () => {
-    const d = createDraft(st, CO, 'PB', { header: { documentDate: '2026-09-15', partyId: st.parties.find((p) => p.companyId === CO && p.kind === 'vendor' && p.vatRegistered)!.id }, lines: [{ id: 'a', description: 'ซื้อ', qty: '1', unit: 'งาน', unitPrice: '300000.00', taxCode: 'S7' }] }, me, 'ov-1');
+    const d = createDraft(st, CO, 'PB', { header: { documentDate: '2026-09-15', partyId: st.parties.find((p) => p.companyId === CO && p.kind === 'vendor' && p.vatStatus === 'yes')!.id }, lines: [{ id: 'a', description: 'ซื้อ', qty: '1', unit: 'งาน', unitPrice: '300000.00', taxCode: 'S7' }] }, me, 'ov-1');
     issue(st, d.id, d.version, me); // 21,000.00 input VAT against 12,873.00 output
     const [line] = statement([['2026-10-13', 'จ่ายภาษี', '-8127.00']]);
     finalizeFiling(st, CO, 'PP30', '2026-09', pp30Model(st, CO, '2026-09').version, me);

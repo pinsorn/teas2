@@ -55,7 +55,7 @@ function sampleDoc(c: ReturnType<typeof ctx>, type: DocType): Doc {
   const slip = { employeeId: 'sample', name: 'พนักงาน ตัวอย่าง', month: today().slice(0, 7), items: {}, salaryPaid: '30000.00', daysInMonth: 30, pit: '0.00', sso: '750.00', otherDeduction: '0.00', gross: '30000.00', net: '29250.00', ssoEmployer: '750.00', ytdIncome: '30000.00', ytdPit: '0.00', ytdSso: '750.00', employee: { nationalId: '1234567890123' } };
   return { id: 'sample', type, status: 'issued', correctionClass: 'T', revision: 0, version: 1, number: `${type}-ตัวอย่าง`, locks: [], createdBy: USER, issuedAt: stamp(),
     header: { documentDate: today(), notes: 'หมายเหตุตัวอย่าง', ...(type === 'WT' ? { whtForm: 'PND53' as const, whtTax: '30.00', whtIncomeType: '40(2)' } : {}) },
-    party: { id: 'sample', kind: 'customer', entityKind: 'juristic', code: '', name: 'ลูกค้าตัวอย่าง จำกัด', address: '99 ถนนตัวอย่าง กรุงเทพมหานคร', taxId: '0105551234567', branchCode: '00000', vatRegistered: true, paymentTermDays: 30 },
+    party: { id: 'sample', kind: 'customer', entityKind: 'juristic', code: '', name: 'ลูกค้าตัวอย่าง จำกัด', address: '99 ถนนตัวอย่าง กรุงเทพมหานคร', taxId: '0105551234567', branchCode: '00000', vatStatus: 'yes', paymentTermDays: 30 },
     lines, totals: { gross: unit, discount: '0.00', net: unit, vat: v, total, ...(type === 'WT' ? { wht: '30.00' } : {}), amountInWords: bahtText(total) },
     ...(type === 'PR' ? { payroll: { month: today().slice(0, 7), slips: [slip] } as never } : {}),
     sellerSnapshot: sellerOf(c.company), issueLook: snapshotLook(c.st, c.company.id, USER) };

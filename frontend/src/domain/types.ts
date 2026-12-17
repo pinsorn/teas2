@@ -19,8 +19,10 @@ export type TaxCode = 'S7' | 'Z0' | 'EX'; // standard 7 %, zero-rated, exempt
 
 export interface CustomRole { id: string; companyId: string; name: string; description?: string; permissions: string[]; version: number }
 
+/** S-02-2: a party's VAT registration is one of three; `unknown` is never silently turned into a default. */
+export type VatStatus = 'yes' | 'no' | 'unknown';
 export interface PartySummary { id: string; kind: 'customer' | 'vendor' | 'employee'; code: string; name: string; taxId?: string;
-  branchCode?: string; vatRegistered: boolean; address?: string; paymentTermDays: number; defaultWhtTypeCode?: string;
+  branchCode?: string; vatStatus: VatStatus; address?: string; paymentTermDays: number; defaultWhtTypeCode?: string;
   usualItemIds?: string[]; entityKind: 'individual' | 'juristic' | 'foreign';
   nameEn?: string; notes?: string; partyGroup?: string; contact?: { phone?: string; email?: string };
   /** Vendor remittance details. */ bankAccount?: { bankName?: string; accountNo?: string; accountName?: string };

@@ -16,7 +16,7 @@ beforeEach(() => { st = seed(); });
 const sat = (m: string) => toSatang(m);
 const get = (id: string) => st.docs.find((d) => d.id === id)!;
 const err = (fn: () => unknown): { code?: string; title?: string } => { try { fn(); } catch (e) { return e as { code?: string; title?: string }; } return {}; };
-const customer = () => st.parties.find((p) => p.companyId === VAT && p.kind === 'customer' && p.vatRegistered && p.taxId)!;
+const customer = () => st.parties.find((p) => p.companyId === VAT && p.kind === 'customer' && p.vatStatus === 'yes' && p.taxId)!;
 const L = (id: string, taxCode: DocLine['taxCode'], unitPrice: string, p: Partial<DocLine> = {}): DocLine => ({ id, description: `รายการ ${id}`, qty: '1', unit: 'งาน', unitPrice, taxCode, ...p });
 
 /** An issued TI of a VAT customer through the engine. */

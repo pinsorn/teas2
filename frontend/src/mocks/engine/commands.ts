@@ -137,7 +137,9 @@ export function missingOf(st: MockState, companyId: string, type: DocType, body:
     if (!p) out.push({ field: 'header.partyId', message: 'ไม่พบคู่ค้า' });
     else if ((type === 'EX') !== (p.kind === 'employee') && (type !== 'PV' || p.kind !== 'employee')) { // employees are their own party kind: an expense claim is owed to one, no other document (but a voucher that pays the claim) is made out to one
       out.push({ field: 'header.partyId', message: type === 'EX' ? 'ใบเบิกค่าใช้จ่ายต้องเลือกพนักงานผู้เบิก' : 'เลือกพนักงานเป็นคู่ค้าของเอกสารนี้ไม่ได้' });
-    } else if (TAX_BUYER.includes(type) && p.vatRegistered && (!p.taxId || !p.branchCode)) {
+    } else if (TAX_BUYER.includes(type) && p.vatStatus === 'unknown') { // Q-R2 ก (interim): not issuable until the status is set; the editor offers the one-click "ไม่จด VAT"
+      out.push({ field: 'header.partyId', message: 'ระบุสถานะจดทะเบียน VAT ของคู่ค้าก่อน', code: 'party.vat_status_unknown' });
+    } else if (TAX_BUYER.includes(type) && p.vatStatus === 'yes' && (!p.taxId || !p.branchCode)) {
       out.push({ field: 'header.partyId', message: 'ผู้ซื้อจดทะเบียน VAT ต้องมีเลขผู้เสียภาษีและสาขา' });
     }
   }
@@ -326,7 +328,7 @@ export function compute(st: MockState, companyId: string, type: DocType, raw: Bo
   const prp = payrollProblem(st, companyId, type, body, opts?.docId); // PY1: a later run, an other deduction above the pay - shown before issue too
   if (prp) missing.push({ field: 'lines', message: prp.title, code: prp.code });
   const pp = purchaseProblem(st, companyId, type, body, own0 && LIVE.includes(own0.status) ? own0 : undefined); // input VAT rules of a vendor's invoice: shown before issue too
-  if (pp) missing.push({ field: ({ 'pb.claim_period_out_of_range': 'header.claimPeriod', 'pcn.claim_period_fixed': 'header.claimPeriod', 'pb.vendor_invoice_after_document': 'header.vendorDocDate' } as Record<string, string>)[pp.code] ?? 'lines', message: pp.title });
+  if (pp) missing.push(pp.code === 'pb.vendor_not_vat_registered' && partyOf(st, companyId, body.header.partyId)?.vatStatus === 'unknown' && body.header.vendorVatRegistered === undefined ? { field: 'header.partyId', message: pp.title, code: 'party.vat_status_unknown' } : { field: ({ 'pb.claim_period_out_of_range': 'header.claimPeriod', 'pcn.claim_period_fixed': 'header.claimPeriod', 'pb.vendor_invoice_after_document': 'header.vendorDocDate' } as Record<string, string>)[pp.code] ?? 'lines', message: pp.title });
   return { lines: c.lines, totals, missing, journal: ledgerFor(st, { ...doc, companyId }), ...settleExtras(st, companyId, type, body), ...(type === 'JV' || type === 'OB' ? { balance: jvBalance(body.lines) } : {}), ...(type === 'OB' ? { opening: buildOb(st, companyId, body).check } : {}), ...(prRun ? { payroll: { slips: prRun.slips.map(slipLine), totals: totalsOfSlips(prRun.slips) } } : {}),
     ...((opts?.docId ? !!own0 && LIVE.includes(own0.status) && reviseNeedsApproval(st, own0, payoutOf(st, companyId, { ...doc, id: opts.docId }), doc.allocations) : approvalRequired(st, companyId, type, payoutOf(st, companyId, doc))) ? { approvalRequired: true } : {}) }; // the editor swaps issue for submit / approve-and-issue (§7.6), and a revise that raises the money above what was approved asks for the approver (C1)
 }

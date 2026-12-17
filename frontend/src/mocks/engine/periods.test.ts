@@ -25,7 +25,7 @@ let customer: string;
 beforeEach(() => {
   st = seed();
   co = 'co-vat';
-  customer = st.parties.find((p) => p.companyId === co && p.kind === 'customer' && p.vatRegistered && p.taxId)!.id;
+  customer = st.parties.find((p) => p.companyId === co && p.kind === 'customer' && p.vatStatus === 'yes' && p.taxId)!.id;
 });
 const draftOn = (date: string, key: string) => createDraft(st, co, 'TI', { header: { partyId: customer, documentDate: date }, lines: [line()] }, me, key);
 
@@ -74,7 +74,7 @@ describe('periods (D-10)', () => {
     const ti = st.docs.find((d) => d.id === fixtureIds(st).tiPeriodLocked)!;
     const revise = buildPlan(st, ti.id, { header: { ...ti.header, notes: 'หมายเหตุใหม่' }, lines: ti.lines }, 'accountant');
     expect(revise.steps.map((s) => s.action)).toEqual(['revise']);
-    const other = st.parties.find((p) => p.companyId === co && p.kind === 'customer' && p.id !== ti.header.partyId && p.vatRegistered && p.taxId)!;
+    const other = st.parties.find((p) => p.companyId === co && p.kind === 'customer' && p.id !== ti.header.partyId && p.vatStatus === 'yes' && p.taxId)!;
     const proposed = { header: { ...ti.header, partyId: other.id }, lines: ti.lines };
     const plan = buildPlan(st, ti.id, proposed, 'accountant');
     expect(plan.steps.map((s) => s.action)).toContain('reissue');
@@ -115,7 +115,7 @@ describe('periods (D-10)', () => {
     const ti = st.docs.find((d) => d.type === 'TI' && d.status === 'settled' && d.header.documentDate < '2026-07-01' && !d.locks.some((l) => l.kind === 'filing')
       && st.links.filter((l) => l.active && l.to === d.id).every((l) => l.kind === 'settles')
       && st.links.some((l) => l.active && l.to === d.id && st.docs.find((x) => x.id === l.from)!.header.documentDate < '2026-07-01'))!; // its receipt is in a closed month too
-    const other = st.parties.find((p) => p.companyId === co && p.kind === 'customer' && p.id !== ti.header.partyId && p.vatRegistered && p.taxId)!;
+    const other = st.parties.find((p) => p.companyId === co && p.kind === 'customer' && p.id !== ti.header.partyId && p.vatStatus === 'yes' && p.taxId)!;
     const rcId = st.links.find((l) => l.active && l.to === ti.id && l.kind === 'settles')!.from;
     const rcDate = st.docs.find((d) => d.id === rcId)!.header.documentDate;
     const before = glUpTo(st, '2026-06-30');

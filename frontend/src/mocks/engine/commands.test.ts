@@ -16,7 +16,7 @@ let vatCustomer: string;
 beforeEach(() => {
   st = seed();
   vatCo = st.companies.find((c) => c.vatRegistered)!.id;
-  vatCustomer = st.parties.find((p) => p.companyId === vatCo && p.kind === 'customer' && p.vatRegistered && p.taxId)!.id;
+  vatCustomer = st.parties.find((p) => p.companyId === vatCo && p.kind === 'customer' && p.vatStatus === 'yes' && p.taxId)!.id;
 });
 
 describe('drafts and issue', () => {
@@ -42,10 +42,21 @@ describe('drafts and issue', () => {
     expect(st.audit.length).toBe(before.aud + 1);
   });
   it('issue is refused while something is missing (VAT buyer without TIN)', () => {
-    const noTin = st.parties.find((p) => p.companyId === vatCo && p.kind === 'customer' && p.vatRegistered && !p.taxId)!.id;
+    const noTin = st.parties.find((p) => p.companyId === vatCo && p.kind === 'customer' && p.vatStatus === 'yes' && !p.taxId)!.id;
     const d = createDraft(st, vatCo, 'TI', { header: { partyId: noTin, documentDate: '2026-10-14' }, lines: [line()] }, me, 'k4');
     expect(compute(st, vatCo, 'TI', { header: d.header, lines: d.lines }).missing.length).toBeGreaterThan(0);
     expect(() => issue(st, d.id, d.version, me)).toThrow(/doc.incomplete/);
+  });
+  it('D0a: a TI to an "unknown" customer is not issuable (party.vat_status_unknown); once the customer is "no" the same draft issues', () => {
+    const party = st.parties.find((p) => p.id === vatCustomer)!;
+    party.vatStatus = 'unknown';
+    const d = createDraft(st, vatCo, 'TI', { header: { partyId: vatCustomer, documentDate: '2026-10-14' }, lines: [line()] }, me, 'k-unk');
+    const m = compute(st, vatCo, 'TI', { header: d.header, lines: d.lines }).missing;
+    expect(m).toContainEqual({ field: 'header.partyId', message: 'ระบุสถานะจดทะเบียน VAT ของคู่ค้าก่อน', code: 'party.vat_status_unknown' });
+    expect(() => issue(st, d.id, d.version, me)).toThrow(/doc.incomplete/);
+    party.vatStatus = 'no';
+    expect(compute(st, vatCo, 'TI', { header: d.header, lines: d.lines }).missing).toEqual([]);
+    expect(issue(st, d.id, d.version, me).status).toBe('issued');
   });
   it('cancel keeps the number and the next issue never reuses it', () => {
     const d = createDraft(st, vatCo, 'TI', { header: { partyId: vatCustomer, documentDate: '2026-10-14' }, lines: [line()] }, me, 'k5');
@@ -132,8 +143,8 @@ describe('fix round 1: outstanding, seed validity, cancel blocks (SP0 7.4 / 7.11
     for (const d of s.docs.filter((x) => x.status !== 'draft' && !x.header.obBatchId)) { // an opening item is made by its batch
       expect({ id: d.id, missing: missingOf(s, d.companyId, d.type, { header: d.header, lines: d.lines, allocations: d.allocations, opening: d.opening }) }).toEqual({ id: d.id, missing: [] });
     }
-    const tinless = (id?: string) => s.parties.some((p) => p.id === id && p.vatRegistered && !p.taxId);
-    expect(s.parties.some((p) => p.vatRegistered && !p.taxId)).toBe(true); // the TIN-less party still exists
+    const tinless = (id?: string) => s.parties.some((p) => p.id === id && p.vatStatus === 'yes' && !p.taxId);
+    expect(s.parties.some((p) => p.vatStatus === 'yes' && !p.taxId)).toBe(true); // the TIN-less party still exists
     expect(s.docs.some((d) => d.status === 'draft' && tinless(d.header.partyId))).toBe(true); // ...as a draft buyer
   });
   it('a TI with an applied receipt cannot be cancelled; a QT with a converted child can', () => {

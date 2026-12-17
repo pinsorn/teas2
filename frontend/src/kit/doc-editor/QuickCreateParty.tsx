@@ -31,7 +31,7 @@ function toParty(kind: Kind, r: RecordRow): PartySummary {
   const phone = s('phone'), email = s('email');
   const bank = { bankName: s('bankName'), accountNo: s('bankAccountNo'), accountName: s('bankAccountName') };
   return {
-    id: r.id, kind, code: s('code')!, name: s('name')!, nameEn: s('nameEn'), taxId: s('taxId'), branchCode: s('branchCode'), vatRegistered: r.vatRegistered === true,
+    id: r.id, kind, code: s('code')!, name: s('name')!, nameEn: s('nameEn'), taxId: s('taxId'), branchCode: s('branchCode'), vatStatus: r.vatStatus as PartySummary['vatStatus'],
     address: s('address'), paymentTermDays: Number(r.paymentTermDays) || 0, defaultWhtTypeCode: s('defaultWhtTypeCode'), entityKind: r.entityKind as PartySummary['entityKind'],
     partyGroup: s('partyGroup'), notes: s('notes'), ...(phone || email ? { contact: { phone, email } } : {}),
     ...(kind === 'vendor' ? { usualItemIds: Array.isArray(r.usualItemIds) ? (r.usualItemIds as string[]) : [], vatDRegistered: r.vatDRegistered === true,

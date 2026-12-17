@@ -1,7 +1,7 @@
 import { inputVatExpired } from '@/domain/claim-window';
 import type { FilingForm } from '@/domain/filings';
 import { isValidTin } from '@/domain/tin';
-import type { Allocation, DocHeader, DocLine, DocType, VendorInvoice } from '@/domain/types';
+import type { Allocation, DocHeader, DocLine, DocType, PartySummary, VendorInvoice } from '@/domain/types';
 import { type ExpenseCategory } from '../fixtures/expense-categories';
 import { categoriesOf } from './posting';
 import type { MockState } from '../store';
@@ -110,12 +110,15 @@ export function withVendorStatus(_st: MockState, _companyId: string, type: DocTy
   return { ...rest, ...(vendorDocDate ? { vendorDocDate } : {}), ...(kept !== undefined ? { vendorVatRegistered: kept } : {}) };
 }
 
+/** The snapshot of a party's VAT status: `yes` -> true, `no` -> false, `unknown` -> none (absent). */
+const statusFlag = (s: PartySummary['vatStatus'] | undefined) => (s === 'yes' ? true : s === 'no' ? false : undefined);
+
 /** R1-M1 / R1-M2: the vendor's VAT status is recorded AT ISSUE (a draft issued later takes it afresh). A PB / PDN reads the party master as it is now; a PCN inherits the bill's (it gives the
  *  bill's VAT back, whatever the vendor is now). */
 export function issueVendorStatus(st: MockState, companyId: string, type: DocType, h: DocHeader): DocHeader {
   if (!isVendorBill(type)) return h;
   const bill = type === 'PCN' ? st.docs.find((d) => d.id === h.refDocId && d.companyId === companyId && d.type === 'PB') : undefined;
-  const status = bill?.header.vendorVatRegistered ?? st.parties.find((p) => p.id === h.partyId && p.companyId === companyId)?.vatRegistered;
+  const status = bill?.header.vendorVatRegistered ?? statusFlag(st.parties.find((p) => p.id === h.partyId && p.companyId === companyId)?.vatStatus);
   const { vendorVatRegistered: _v, ...rest } = h; void _v;
   return status === undefined ? rest : { ...rest, vendorVatRegistered: status };
 }
@@ -130,8 +133,10 @@ export function purchaseProblem(st: MockState, companyId: string, type: DocType,
   if (!isVendorBill(type)) return undefined;
   const h = body.header;
   const vendor = st.parties.find((p) => p.id === h.partyId && p.companyId === companyId);
-  const registered = h.vendorVatRegistered ?? vendor?.vatRegistered;
-  if (vendor && registered === false && body.lines.some((l) => RATE_BP[l.taxCode] > 0n)) {
+  const registered = h.vendorVatRegistered ?? statusFlag(vendor?.vatStatus);
+  const unknown = registered === undefined && vendor?.vatStatus === 'unknown'; // Q-R2 ก (interim): treated like "no" for ม.82/5, with its own message
+  if (vendor && (registered === false || unknown) && body.lines.some((l) => RATE_BP[l.taxCode] > 0n)) {
+    if (unknown) return new MockError(422, 'pb.vendor_not_vat_registered', 'ยังไม่ทราบสถานะ VAT ของผู้ขาย ให้ระบุในข้อมูลผู้ขายก่อน');
     return new MockError(422, 'pb.vendor_not_vat_registered', `ผู้ขาย “${vendor.name}” ไม่ได้จดทะเบียนภาษีมูลค่าเพิ่ม จึงมีภาษีซื้อไม่ได้ (ม.82/5) ให้เลือกรหัสภาษี “ไม่มีภาษี” ในรายการ`);
   }
   for (const l of body.lines) {

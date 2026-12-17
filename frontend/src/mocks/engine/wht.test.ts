@@ -8,7 +8,7 @@ import { computeWht, formFor } from './wht';
 
 const me: Actor = { kind: 'user', id: 'u-1', name: 'สมศรี บัญชีดี' };
 const party = (entityKind: PartySummary['entityKind'], id = 'pv-01'): PartySummary =>
-  ({ id, kind: 'vendor', code: 'V01', name: 'x', vatRegistered: false, paymentTermDays: 30, entityKind });
+  ({ id, kind: 'vendor', code: 'V01', name: 'x', vatStatus: 'no', paymentTermDays: 30, entityKind });
 const st = buildSeedState();
 const DATE = '2026-10-14';
 

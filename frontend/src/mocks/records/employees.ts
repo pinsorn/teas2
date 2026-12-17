@@ -34,7 +34,7 @@ function apply(prev: Party | undefined, base: Pick<Party, 'id' | 'companyId'>, v
     children: Number(v.children ?? 0), otherAllowances: str(v.otherAllowances) ? Number(str(v.otherAllowances)).toFixed(2) : '0.00',
   };
   const next: Party = {
-    ...prev, ...base, kind: 'employee', entityKind: 'individual', vatRegistered: false, paymentTermDays: 0, partyGroup: 'general', code: str(v.code)!, name, taxId: str(v.nationalId)!,
+    ...prev, ...base, kind: 'employee', entityKind: 'individual', vatStatus: 'no', paymentTermDays: 0, partyGroup: 'general', code: str(v.code)!, name, taxId: str(v.nationalId)!,
     bankAccount: bank.bankName || bank.accountNo ? bank : undefined, payroll, version: prev ? (prev.version ?? 1) + 1 : 1,
   };
   return JSON.parse(JSON.stringify(next)) as Party;

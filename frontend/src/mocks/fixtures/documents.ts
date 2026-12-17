@@ -50,10 +50,10 @@ export function buildDocs(parties: SeedParty[], items: SeedItem[]) {
   let k = 0;
   const tiKey = () => `ti-${pad(k + 1)}`;
   // issued documents only use buyers that pass `issue` validation; the TIN-less VAT party stays available for drafts
-  const issuable = customers.filter((p) => !p.vatRegistered || (p.taxId && p.branchCode));
+  const issuable = customers.filter((p) => p.vatStatus !== 'yes' || (p.taxId && p.branchCode));
   const party = (draft = false) => { const pool = draft ? customers : issuable; return pool[(k * 5) % pool.length]; };
   for (let i = 0; i < 6; i++, k++) {
-    const key = tiKey(); const p = i === 2 ? customers.find((c) => c.vatRegistered && !c.taxId) ?? party(true) : party(true); // one draft keeps the TIN-less VAT buyer (validation fixture)
+    const key = tiKey(); const p = i === 2 ? customers.find((c) => c.vatStatus === 'yes' && !c.taxId) ?? party(true) : party(true); // one draft keeps the TIN-less VAT buyer (validation fixture)
     add({ key, type: 'TI', party: p, date: addDays(ANCHOR, -(1 + i * 2)), lines: linesFor(key, p, k), status: 'draft',
       by: i === 1 || i === 3 ? AGENT : USER, term: true });
   }

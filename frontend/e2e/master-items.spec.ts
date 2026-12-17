@@ -49,6 +49,7 @@ test('quick-create: type an unknown customer in the invoice editor, add it, and 
   await expect(dialog.getByLabel('ชื่อ', { exact: true })).toHaveValue(name);
   await expect(dialog.getByLabel('รหัส')).toHaveValue('C14');
   await dialog.getByLabel('เลขประจำตัวผู้เสียภาษี').fill('0105500000003');
+  await dialog.getByLabel('สถานะจดทะเบียน VAT').selectOption('yes');
   await dialog.getByLabel('สาขา').fill('00000');
   await dialog.getByLabel('ที่อยู่ตามทะเบียน').fill('88 ถนนพระราม 4 กรุงเทพมหานคร');
   await axeClean(page);

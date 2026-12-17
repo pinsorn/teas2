@@ -116,7 +116,7 @@ export function payLines(st: MockState, companyId: string, type: DocType, header
   });
 }
 
-const placeholderPayee = (): PartySummary => ({ id: '', kind: 'vendor', code: '', name: '', vatRegistered: false, paymentTermDays: 0, entityKind: 'juristic' });
+const placeholderPayee = (): PartySummary => ({ id: '', kind: 'vendor', code: '', name: '', vatStatus: 'no', paymentTermDays: 0, entityKind: 'juristic' });
 const payeeOf = (st: MockState, companyId: string, partyId?: string): PartySummary =>
   st.parties.find((p) => p.id === partyId && p.companyId === companyId) ?? placeholderPayee();
 

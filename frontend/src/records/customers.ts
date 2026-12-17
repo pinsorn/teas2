@@ -12,10 +12,10 @@ export const partyFields: FieldSpec[] = [
   { key: 'code', kind: 'text', labelKey: f('code'), required: true, readOnlyAfterUse: true },
   { key: 'name', kind: 'text', labelKey: f('name'), required: true },
   { key: 'nameEn', kind: 'text', labelKey: f('nameEn') },
-  { key: 'taxId', kind: 'tin', labelKey: f('taxId'), requiredWhen: [{ key: 'vatRegistered', equals: true }, { key: 'entityKind', equals: 'juristic' }] },
-  { key: 'branchCode', kind: 'branch', labelKey: f('branchCode'), defaultValue: '00000' },
-  { key: 'vatRegistered', kind: 'bool', labelKey: f('vatRegistered') },
-  { key: 'address', kind: 'textarea', labelKey: f('address'), requiredWhen: [{ key: 'vatRegistered', equals: true }] },
+  { key: 'taxId', kind: 'tin', labelKey: f('taxId'), requiredWhen: [{ key: 'vatStatus', equals: 'yes' }, { key: 'entityKind', equals: 'juristic' }] },
+  { key: 'branchCode', kind: 'branch', labelKey: f('branchCode'), requiredWhen: [{ key: 'vatStatus', equals: 'yes' }, { key: 'entityKind', equals: 'juristic' }] },
+  { key: 'vatStatus', kind: 'select', labelKey: f('vatStatus'), required: true, options: opt('vatStatus', ['yes', 'no', 'unknown']) },
+  { key: 'address', kind: 'textarea', labelKey: f('address'), requiredWhen: [{ key: 'vatStatus', equals: 'yes' }] },
   { key: 'phone', kind: 'text', labelKey: f('phone') },
   { key: 'email', kind: 'text', labelKey: f('email') },
   { key: 'paymentTermDays', kind: 'int', labelKey: f('paymentTermDays') },
@@ -25,7 +25,7 @@ export const partyFields: FieldSpec[] = [
 ];
 export const partyColumns: RecordColumn[] = [
   { key: 'code', labelKey: f('code') }, { key: 'name', labelKey: f('name') }, { key: 'taxId', labelKey: f('taxId') },
-  { key: 'branchCode', labelKey: f('branchCode') }, { key: 'vatRegistered', labelKey: f('vatRegistered'), kind: 'bool' },
+  { key: 'branchCode', labelKey: f('branchCode') }, { key: 'vatStatus', labelKey: f('vatStatus'), optionKey: 'vatStatus' },
   { key: 'paymentTermDays', labelKey: f('paymentTermDays'), align: 'end' }, { key: 'active', labelKey: f('active'), kind: 'bool' },
 ];
 

@@ -33,7 +33,7 @@ const PV1 = 'pv-01', PV3 = 'pv-03', PV_FOREIGN = 'pv-12', NV_REG = 'nv-03', NV_U
 
 describe('input VAT rules of a purchase bill (ม.82/5, A.4, I6)', () => {
   it('vendor not VAT-registered + S7 line -> pb.vendor_not_vat_registered; compute says so before issue; an EX line is fine', () => {
-    expect(st.parties.find((p) => p.id === PV_FOREIGN)!.vatRegistered).toBe(false);
+    expect(st.parties.find((p) => p.id === PV_FOREIGN)!.vatStatus).toBe('no');
     const d = draftPb(VAT, PV_FOREIGN, [L('a', 'S7', '1000.00')]);
     expect(err(() => issue(st, d.id, d.version, me)).code).toBe('pb.vendor_not_vat_registered');
     const c = compute(st, VAT, 'PB', { header: d.header, lines: d.lines });
@@ -45,6 +45,20 @@ describe('input VAT rules of a purchase bill (ม.82/5, A.4, I6)', () => {
     expect(err(() => revise(st, ok.id, { header: ok.header, lines: [L('a', 'S7', '1000.00')] }, ok.version, 'x', me)).code).toBe('pb.vendor_not_vat_registered');
     const nd = draftPb(NV, NV_UNREG, [L('a', 'S7', '1000.00')]);
     expect(err(() => issue(st, nd.id, nd.version, me)).code).toBe('pb.vendor_not_vat_registered');
+  });
+
+  it('D0a: an "unknown" vendor is treated like "no" (ม.82/5) with its own message; no-VAT lines issue, with no snapshot stored; "yes" keeps VAT', () => {
+    st.parties.find((p) => p.id === PV3)!.vatStatus = 'unknown';
+    const d = draftPb(VAT, PV3, [L('a', 'S7', '1000.00')]);
+    const e = err(() => issue(st, d.id, d.version, me));
+    expect([e.code, e.title]).toEqual(['pb.vendor_not_vat_registered', 'ยังไม่ทราบสถานะ VAT ของผู้ขาย ให้ระบุในข้อมูลผู้ขายก่อน']);
+    expect(compute(st, VAT, 'PB', { header: d.header, lines: d.lines }).missing).toContainEqual({ field: 'header.partyId', message: e.title, code: 'party.vat_status_unknown' });
+    const ok = pb(VAT, PV3, [L('a', 'EX', '1000.00')]);
+    expect(get(ok.id).header).not.toHaveProperty('vendorVatRegistered');
+    st.parties.find((p) => p.id === PV3)!.vatStatus = 'no'; // the exit: edit the party, the same draft is judged on the new status
+    expect(err(() => issue(st, d.id, d.version, me)).title).toMatch(/ไม่ได้จดทะเบียน/);
+    st.parties.find((p) => p.id === PV3)!.vatStatus = 'yes';
+    expect(get(issue(st, d.id, d.version, me).id).header.vendorVatRegistered).toBe(true);
   });
 
   it('pb-2 style: services + entertainment at a registered vendor - the entertainment VAT posts to 5170, not 1170; the journal balances', () => {
@@ -383,5 +397,16 @@ describe('the purchase invariants have teeth (each one is broken on purpose and 
     expect(err(() => issue(st, d.id, d.version, me)).code).toBe('settle.party_mismatch');
     const b = get('pb-2'); // pdn-1 adjusts it
     expect(err(() => revise(st, b.id, { header: { ...b.header, partyId: PV1 }, lines: b.lines }, b.version, 'x', me)).code).toBe('doc.party_locked');
+  });
+});
+
+describe('D0a: the one-click block follows the "unknown" branch only', () => {
+  it('an issued bill whose snapshot says "no" keeps its refusal without the party.vat_status_unknown code, even when the master is now "unknown"', () => {
+    const ok = pb(VAT, PV_FOREIGN, [L('a', 'EX', '1000.00')]); // snapshot: false
+    expect(get(ok.id).header.vendorVatRegistered).toBe(false);
+    st.parties.find((p) => p.id === PV_FOREIGN)!.vatStatus = 'unknown';
+    const m = compute(st, VAT, 'PB', { header: get(ok.id).header, lines: [L('a', 'S7', '1000.00')] }, { docId: ok.id }).missing;
+    expect(m.some((x) => /ภาษีมูลค่าเพิ่ม/.test(x.message))).toBe(true);
+    expect(m.some((x) => x.code === 'party.vat_status_unknown')).toBe(false);
   });
 });

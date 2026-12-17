@@ -6,7 +6,7 @@ import { buildSeedState } from '../store';
 import { runSeed, type SeedSpec } from './seed-runner';
 
 const line = (p: Partial<DocLine> = {}): DocLine => ({ id: 'l1', description: 'ออกแบบ', qty: '1', unit: 'งาน', unitPrice: '1000.00', taxCode: 'S7', ...p });
-const customer = (st: ReturnType<typeof buildSeedState>) => st.parties.find((p) => p.companyId === 'co-vat' && p.kind === 'customer' && p.vatRegistered && p.taxId)!.id;
+const customer = (st: ReturnType<typeof buildSeedState>) => st.parties.find((p) => p.companyId === 'co-vat' && p.kind === 'customer' && p.vatStatus === 'yes' && p.taxId)!.id;
 const ti = (st: ReturnType<typeof buildSeedState>, id: string, date: string, over: Partial<SeedSpec> = {}): SeedSpec =>
   ({ id, type: 'TI', companyId: 'co-vat', date, partyId: customer(st), lines: [line()], status: 'issued', ...over });
 

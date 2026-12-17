@@ -22,7 +22,7 @@ describe('chain-aware corrections (SP0 §7.11)', () => {
     expect(plan.steps.map((s) => s.action)).toEqual(['revise']);
   });
   it('customer change on a paid TI = cancel RC, reissue TI, reissue RC', () => {
-    const other = st.parties.find((p) => p.kind === 'customer' && p.id !== paidTi.header.partyId && p.vatRegistered && p.taxId)!;
+    const other = st.parties.find((p) => p.kind === 'customer' && p.id !== paidTi.header.partyId && p.vatStatus === 'yes' && p.taxId)!;
     const plan = correctionPlan(st, paidTi.id, { header: { ...paidTi.header, partyId: other.id }, lines: paidTi.lines }, 'accountant');
     expect(plan.steps.map((s) => [s.action, s.docType])).toEqual([['cancel', 'RC'], ['reissue', 'TI'], ['reissue', 'RC']]);
     expect(plan.missingPermissions).toEqual([]);
@@ -33,12 +33,12 @@ describe('chain-aware corrections (SP0 §7.11)', () => {
     expect(plan.steps.map((s) => s.action)).toEqual(['issue_cn']);
   });
   it('an operator sees the missing permissions', () => {
-    const other = st.parties.find((p) => p.kind === 'customer' && p.id !== paidTi.header.partyId && p.vatRegistered && p.taxId)!;
+    const other = st.parties.find((p) => p.kind === 'customer' && p.id !== paidTi.header.partyId && p.vatStatus === 'yes' && p.taxId)!;
     const plan = correctionPlan(st, paidTi.id, { header: { ...paidTi.header, partyId: other.id }, lines: paidTi.lines }, 'operator');
     expect(plan.missingPermissions).toEqual(expect.arrayContaining(['doc.RC.cancel', 'doc.TI.correct']));
   });
   it('executing the plan is all-or-nothing and keeps date and total', () => {
-    const other = st.parties.find((p) => p.kind === 'customer' && p.id !== paidTi.header.partyId && p.vatRegistered && p.taxId)!;
+    const other = st.parties.find((p) => p.kind === 'customer' && p.id !== paidTi.header.partyId && p.vatStatus === 'yes' && p.taxId)!;
     const plan = correctionPlan(st, paidTi.id, { header: { ...paidTi.header, partyId: other.id }, lines: paidTi.lines }, 'accountant');
     const result = executePlan(st, plan.planId, plan.planHash, me);
     const newTi = result.affected.find((a) => a.type === 'TI' && a.status === 'settled')!;
@@ -60,7 +60,7 @@ describe('chain-aware corrections (SP0 §7.11)', () => {
     assertBalanced(st);
   });
   it('a failing step rolls everything back (st unchanged)', () => {
-    const other = st.parties.find((p) => p.kind === 'customer' && p.id !== paidTi.header.partyId && p.vatRegistered && p.taxId)!;
+    const other = st.parties.find((p) => p.kind === 'customer' && p.id !== paidTi.header.partyId && p.vatStatus === 'yes' && p.taxId)!;
     const plan = correctionPlan(st, paidTi.id, { header: { ...paidTi.header, partyId: other.id }, lines: paidTi.lines }, 'accountant');
     delete (st.parties.find((p) => p.id === other.id) as { taxId?: string }).taxId; // reissue of the TI will now fail, after the RC was cancelled
     const snapshot = JSON.stringify(st);
@@ -80,7 +80,7 @@ describe('chain-aware corrections (SP0 §7.11)', () => {
     assertBalanced(st);
   });
   it('party + amount change together: CN for the delta, reissue keeps original date and total (I9)', () => {
-    const other = st.parties.find((p) => p.kind === 'customer' && p.id !== paidTi.header.partyId && p.vatRegistered && p.taxId)!;
+    const other = st.parties.find((p) => p.kind === 'customer' && p.id !== paidTi.header.partyId && p.vatStatus === 'yes' && p.taxId)!;
     const lines = paidTi.lines.map((l, i) => (i === 0 ? { ...l, unitPrice: '1.00' } : l));
     const plan = correctionPlan(st, paidTi.id, { header: { ...paidTi.header, partyId: other.id, documentDate: '2026-01-02' }, lines }, 'accountant');
     expect(plan.steps.map((s) => s.action)).toEqual(['cancel', 'reissue', 'reissue', 'issue_cn']);
@@ -99,7 +99,7 @@ describe('chain-aware corrections (SP0 §7.11)', () => {
     expect(() => reissue(st, ti.id, { header: ti.header, lines: ti.lines.map((l) => ({ ...l, unitPrice: '1.00' })) }, me, 'x')).toThrow(/doc.reissue_total_changed/);
   });
   it('the receipt is replaced (not just cancelled): replaces link, replacesId, chain', () => {
-    const other = st.parties.find((p) => p.kind === 'customer' && p.id !== paidTi.header.partyId && p.vatRegistered && p.taxId)!;
+    const other = st.parties.find((p) => p.kind === 'customer' && p.id !== paidTi.header.partyId && p.vatStatus === 'yes' && p.taxId)!;
     const oldRc = st.docs.find((d) => d.id === st.links.find((l) => l.kind === 'settles' && l.to === paidTi.id)!.from)!;
     const plan = correctionPlan(st, paidTi.id, { header: { ...paidTi.header, partyId: other.id }, lines: paidTi.lines }, 'accountant');
     executePlan(st, plan.planId, plan.planHash, me);
@@ -123,7 +123,7 @@ describe('I1: a CN / DN carries one line per tax code and the plan shows exactly
   const line = (id: string, taxCode: DocLine['taxCode'], unitPrice: string): DocLine => ({ id, description: id, qty: '1', unit: 'งาน', unitPrice, taxCode });
   let n = 0;
   const mkTi = (lines: DocLine[], priceIncludesVat = false) => {
-    const party = st.parties.find((p) => p.kind === 'customer' && p.vatRegistered && p.taxId)!;
+    const party = st.parties.find((p) => p.kind === 'customer' && p.vatStatus === 'yes' && p.taxId)!;
     const d = createDraft(st, 'co-vat', 'TI', { header: { partyId: party.id, documentDate: '2026-10-01', priceIncludesVat }, lines }, me, `i1-${n++}`);
     const id = issue(st, d.id, d.version, me).id;
     return st.docs.find((x) => x.id === id)!;
@@ -316,7 +316,7 @@ describe('I1: a CN / DN carries one line per tax code and the plan shows exactly
 
 describe('I1: ledger never posts a negative amount', () => {
   it('a CN with a negative VAT line posts that side on the opposite column', () => {
-    const party = st.parties.find((p) => p.kind === 'customer' && p.vatRegistered && p.taxId)!;
+    const party = st.parties.find((p) => p.kind === 'customer' && p.vatStatus === 'yes' && p.taxId)!;
     const l = (id: string, taxCode: 'S7' | 'Z0', unitPrice: string) => ({ id, description: id, qty: '1', unit: 'งาน', unitPrice, taxCode });
     const d = createDraft(st, 'co-vat', 'TI', { header: { partyId: party.id, documentDate: '2026-10-01' }, lines: [l('a', 'Z0', '200.00')] }, me, 'neg');
     const ti = issue(st, d.id, d.version, me);

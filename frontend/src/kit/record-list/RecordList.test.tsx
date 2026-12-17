@@ -114,6 +114,7 @@ describe('RecordList', () => {
     await userEvent.click(screen.getByRole('button', { name: 'เพิ่มลูกค้า' }));
     const dialog = await screen.findByRole('dialog', { name: 'เพิ่มลูกค้า' });
     await userEvent.selectOptions(within(dialog).getByLabelText('ประเภทคู่ค้า'), 'individual');
+    await userEvent.selectOptions(within(dialog).getByLabelText('สถานะจดทะเบียน VAT'), 'unknown');
     await userEvent.type(within(dialog).getByLabelText('รหัส'), 'C99');
     await userEvent.type(within(dialog).getByLabelText('ชื่อ', { exact: true }), 'คุณทดสอบ ระบบ');
     await userEvent.click(within(dialog).getByRole('button', { name: 'บันทึก' }));

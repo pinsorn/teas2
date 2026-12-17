@@ -51,7 +51,7 @@ describe('mock store', () => {
     const old = { ...seed(), version: 5, items: [] as unknown[] };
     localStorage.setItem('teas2.mock.state.v5', JSON.stringify(old));
     const s = loadState();
-    expect(s.version).toBe(64);
+    expect(s.version).toBe(65);
     expect(s.items.some((i) => i.id === 'EXP-01')).toBe(true);
     expect(s.parties.some((p) => p.id === 'pv-12')).toBe(true);
   });
@@ -68,7 +68,7 @@ describe('mock store', () => {
     expect([nava.taxId, nava.branchCode, nava.usualItemIds]).toEqual(['0105568024684', '00000', ['SV-01']]);
     expect(vat.find((p) => p.name === 'บริษัท ปิ่นทองการพิมพ์ จำกัด')?.taxId).toBe('0105565077124');
     const noTin = vat.find((p) => p.name === 'ห้างหุ้นส่วนจำกัด สมบูรณ์ค้าไม้')!;
-    expect([noTin.vatRegistered, noTin.taxId]).toEqual([true, undefined]);
+    expect([noTin.vatStatus, noTin.taxId]).toEqual(['yes', undefined]);
     const sv1 = s.items.find((i) => i.id === 'SV-01')!;
     expect([sv1.name, sv1.unitPrice, sv1.taxCode]).toEqual(['ออกแบบอัตลักษณ์องค์กร', '60000.00', 'S7']);
     const kinds = (t: string) => s.docs.filter((d) => d.type === t);

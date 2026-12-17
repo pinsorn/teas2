@@ -12,7 +12,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const ADDR = ['12 ถนนสุขุมวิท กรุงเทพมหานคร 10110', '99/4 ถนนรัชดาภิเษก กรุงเทพมหานคร 10400', '55 ถนนนิมมานเหมินท์ เชียงใหม่ 50200',
   '7/8 ถนนมิตรภาพ ขอนแก่น 40000', '301 ถนนเพชรเกษม หาดใหญ่ สงขลา 90110', '18 ถนนสุขสวัสดิ์ สมุทรปราการ 10130'];
 
-// [name, taxId | undefined, vatRegistered, paymentTermDays]
+// [name, taxId | undefined, VAT registered (true = 'yes', false = 'no': a fixture fact, never 'unknown'), paymentTermDays]
 type Raw = [string, string | undefined, boolean, number];
 
 const VAT_CUSTOMERS: Raw[] = [
@@ -53,10 +53,10 @@ const groupOf = (kind: 'customer' | 'vendor', name: string, i: number): string =
 
 /** Vendors carry remittance details (fictional banks and numbers) for the first `withBank` of them. */
 function build(companyId: string, prefix: string, kind: 'customer' | 'vendor', raws: Raw[], usual?: (i: number) => string[], withBank = 0): SeedParty[] {
-  return raws.map(([name, taxId, vatRegistered, paymentTermDays], i) => ({
+  return raws.map(([name, taxId, registered, paymentTermDays], i) => ({
     companyId, id: `${prefix}-${pad(i + 1)}`, kind, code: `${kind === 'customer' ? 'C' : 'V'}${pad(i + 1)}`, name, taxId,
-    entityKind: entityKindOf(name), ...(taxId ? { branchCode: '00000' } : {}), vatRegistered, address: ADDR[i % ADDR.length], paymentTermDays,
-    ...(kind === 'vendor' && vatRegistered ? { defaultWhtTypeCode: 'SVC' } : {}),
+    entityKind: entityKindOf(name), ...(taxId ? { branchCode: '00000' } : {}), vatStatus: registered ? 'yes' : 'no', address: ADDR[i % ADDR.length], paymentTermDays,
+    ...(kind === 'vendor' && registered ? { defaultWhtTypeCode: 'SVC' } : {}),
     ...(usual ? { usualItemIds: usual(i) } : {}),
     partyGroup: groupOf(kind, name, i),
     contact: { email: `${kind === 'customer' ? 'ar' : 'ap'}${pad(i + 1)}@${companyId === 'co-vat' ? 'example.test' : 'example.invalid'}` },
@@ -67,15 +67,15 @@ function build(companyId: string, prefix: string, kind: 'customer' | 'vendor', r
 
 /** Parties for the master-data screens, appended after the document seed's pools (documents never pick them: inactive, or a vendor). */
 const extras = (): SeedParty[] => [
-  { companyId: 'co-vat', id: 'pc-13', kind: 'customer', code: 'C13', name: 'บริษัท เลิกกิจการ ตัวอย่าง จำกัด', taxId: corpTin(13), branchCode: '00000', vatRegistered: true,
+  { companyId: 'co-vat', id: 'pc-13', kind: 'customer', code: 'C13', name: 'บริษัท เลิกกิจการ ตัวอย่าง จำกัด', taxId: corpTin(13), branchCode: '00000', vatStatus: 'yes',
     address: ADDR[0], paymentTermDays: 30, entityKind: 'juristic', partyGroup: 'general', active: false, version: 1 },
-  { companyId: 'co-nonvat', id: 'nc-09', kind: 'customer', code: 'C09', name: 'ร้านปิดตัวชั่วคราว', vatRegistered: false, address: ADDR[2], paymentTermDays: 7,
+  { companyId: 'co-nonvat', id: 'nc-09', kind: 'customer', code: 'C09', name: 'ร้านปิดตัวชั่วคราว', vatStatus: 'no', address: ADDR[2], paymentTermDays: 7,
     entityKind: 'juristic', partyGroup: 'general', active: false, version: 1 },
-  { companyId: 'co-vat', id: 'pv-12', kind: 'vendor', code: 'V12', name: 'Cloudberry Software Ltd. (ไอร์แลนด์)', vatRegistered: false, vatDRegistered: false,
+  { companyId: 'co-vat', id: 'pv-12', kind: 'vendor', code: 'V12', name: 'Cloudberry Software Ltd. (ไอร์แลนด์)', vatStatus: 'no', vatDRegistered: false,
     address: '1 Grand Canal Quay, Dublin, Ireland', paymentTermDays: 30, entityKind: 'foreign', partyGroup: 'foreign', defaultWhtTypeCode: 'FOR-SVC',
     contact: { email: 'billing@cloudberry.example.test' }, bankAccount: { bankName: 'Example Bank Ireland', accountNo: 'IE00 EXMP 9900 1234 5678 90', accountName: 'Cloudberry Software Ltd.' }, version: 1 },
   // FN3 netting: the printer pc-02 is also our vendor (the same company, linked both ways); AR and AP of the pair can be offset
-  { companyId: 'co-vat', id: 'pv-11', kind: 'vendor', code: 'V11', name: 'บริษัท ปิ่นทองการพิมพ์ จำกัด (ผู้ขาย)', taxId: '0105565077124', branchCode: '00000', vatRegistered: true, address: ADDR[1],
+  { companyId: 'co-vat', id: 'pv-11', kind: 'vendor', code: 'V11', name: 'บริษัท ปิ่นทองการพิมพ์ จำกัด (ผู้ขาย)', taxId: '0105565077124', branchCode: '00000', vatStatus: 'yes', address: ADDR[1],
     paymentTermDays: 30, entityKind: 'juristic', partyGroup: 'general', linkedPartyId: 'pc-02', contact: { email: 'ap11@example.test' }, version: 1 },
 ];
 
@@ -84,7 +84,7 @@ export const PARTY_FIXTURES = { customerVat: 'pc-01', customerIndividual: 'pc-09
 
 /** pv-09 is the S3 payment-voucher payee (D-15): an individual who is not VAT-registered, paid 5,000.00 for a photo shoot with 3 % withheld. */
 const photographer = (p: SeedParty): SeedParty => ({
-  ...p, name: 'คุณอนันต์ ภาพดี (ช่างภาพอิสระ)', taxId: tin('310060011122'), entityKind: 'individual', vatRegistered: false, defaultWhtTypeCode: 'SVC', usualItemIds: ['EXP-05'],
+  ...p, name: 'คุณอนันต์ ภาพดี (ช่างภาพอิสระ)', taxId: tin('310060011122'), entityKind: 'individual', vatStatus: 'no', defaultWhtTypeCode: 'SVC', usualItemIds: ['EXP-05'],
 });
 
 export const vatParties = (): SeedParty[] => [

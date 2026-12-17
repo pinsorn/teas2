@@ -6,7 +6,8 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import { purchaseOrder } from '@/descriptors/purchase-order';
 import { taxInvoice } from '@/descriptors/tax-invoice';
 import { setSettings } from '@/mocks/settings';
-import { resetState } from '@/mocks/store';
+import { loadState, resetState } from '@/mocks/store';
+import { purchaseBill } from '@/descriptors/purchase-bill';
 import { testServer } from '@/mocks/test-server';
 import { vatItems } from '@/mocks/fixtures/items';
 import { endpoints } from '@/lib/api/endpoints';
@@ -43,7 +44,7 @@ describe('DocEditor', () => {
   it('a vendor document (PO) prefills the vendor usual item from PURCHASE items only', async () => {
     const usages: (string | null)[] = [];
     testServer.use(
-      http.get('*/bff/v1/parties', () => HttpResponse.json({ items: [{ id: 'pv-01', kind: 'vendor', code: 'V01', name: 'บริษัท ภูพานกระดาษ จำกัด', vatRegistered: true, taxId: '0105560000000', branchCode: '00000', entityKind: 'juristic', paymentTermDays: 30, address: 'x', usualItemIds: ['EXP-06'] }], total: 1, nextCursor: null })),
+      http.get('*/bff/v1/parties', () => HttpResponse.json({ items: [{ id: 'pv-01', kind: 'vendor', code: 'V01', name: 'บริษัท ภูพานกระดาษ จำกัด', vatStatus: 'yes', taxId: '0105560000000', branchCode: '00000', entityKind: 'juristic', paymentTermDays: 30, address: 'x', usualItemIds: ['EXP-06'] }], total: 1, nextCursor: null })),
       http.get('*/bff/v1/items', ({ request }) => { usages.push(new URL(request.url).searchParams.get('usage')); }),
     );
     render(<QueryClientProvider client={new QueryClient()}><DocEditor descriptor={purchaseOrder} mode="create" onIssued={vi.fn()} /></QueryClientProvider>);
@@ -85,12 +86,74 @@ describe('DocEditor', () => {
     const dialog = await screen.findByRole('dialog', { name: 'เพิ่มลูกค้า' });
     await waitFor(() => expect(within(dialog).getByLabelText('รหัส')).toHaveValue('C14'));
     await userEvent.type(within(dialog).getByLabelText('เลขประจำตัวผู้เสียภาษี'), '0105500000003');
+    await userEvent.selectOptions(within(dialog).getByLabelText('สถานะจดทะเบียน VAT'), 'no');
+    await userEvent.type(within(dialog).getByLabelText('สาขา'), '00000');
     await userEvent.click(within(dialog).getByRole('button', { name: 'บันทึก' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     expect(screen.getByRole('combobox', { name: 'ลูกค้า' })).toHaveValue(name);
     expect(await screen.findByText(/0105500000003/)).toBeVisible();
     await waitFor(() => expect(screen.getByRole('region', { name: 'ยังขาดอะไร' })).not.toHaveTextContent('เลือกลูกค้า'));
     await waitFor(() => expect(calls).toContain('POST /bff/v1/docs/TI/compute'));
+  });
+  it('D0a: an "unknown" VAT customer blocks the TI; the one-click "ไม่จด VAT" sets no (and offers nothing else), then the block clears', async () => {
+    const row = await endpoints.getRecord('customer', 'pc-01');
+    await endpoints.updateRecord('customer', 'pc-01', { ...row, vatStatus: 'unknown' } as never, row.version);
+    ui();
+    await userEvent.type(screen.getByRole('combobox', { name: 'ลูกค้า' }), 'นาวา');
+    await userEvent.keyboard('{Enter}');
+    const region = await screen.findByRole('region', { name: 'ยังขาดอะไร' });
+    expect(await within(region).findByText('ระบุสถานะจดทะเบียน VAT ของคู่ค้าก่อน')).toBeVisible();
+    expect(within(region).getAllByRole('button').map((b) => b.textContent)).toEqual(['ระบุสถานะจดทะเบียน VAT ของคู่ค้าก่อน', 'ไม่จด VAT']); // no "yes" action
+    await userEvent.click(within(region).getByRole('button', { name: 'ไม่จด VAT' }));
+    await waitFor(() => expect(screen.getByRole('region', { name: 'ยังขาดอะไร' })).toHaveTextContent('ครบแล้ว'), { timeout: 8000 }); // a fresh region: it is replaced by "checking" while the draft is judged again
+    expect((await endpoints.getRecord('customer', 'pc-01')).vatStatus).toBe('no');
+  }, 20000);
+  it('D0a: if another session made the party "yes" after the block showed, the click writes nothing, "yes" stays and the block clears', async () => {
+    const row = await endpoints.getRecord('customer', 'pc-01');
+    const unk = await endpoints.updateRecord('customer', 'pc-01', { ...row, vatStatus: 'unknown' } as never, row.version);
+    ui();
+    await userEvent.type(screen.getByRole('combobox', { name: 'ลูกค้า' }), 'นาวา');
+    await userEvent.keyboard('{Enter}');
+    const region = await screen.findByRole('region', { name: 'ยังขาดอะไร' });
+    await within(region).findByText('ระบุสถานะจดทะเบียน VAT ของคู่ค้าก่อน');
+    await endpoints.updateRecord('customer', 'pc-01', { ...unk, vatStatus: 'yes' } as never, unk.version); // the other session
+    const puts = () => calls.filter((c) => c === 'PUT /bff/v1/records/customer/pc-01').length;
+    const before = puts();
+    await userEvent.click(within(region).getByRole('button', { name: 'ไม่จด VAT' }));
+    await waitFor(() => expect(screen.getByRole('region', { name: 'ยังขาดอะไร' })).toHaveTextContent('ครบแล้ว'), { timeout: 8000 });
+    expect(puts()).toBe(before);
+    expect((await endpoints.getRecord('customer', 'pc-01')).vatStatus).toBe('yes');
+  }, 20000);
+  it('D0a: the one-click on a purchase bill block sets the VENDOR to no (audited record.vendor.update)', async () => {
+    const row = await endpoints.getRecord('vendor', 'pv-01');
+    await endpoints.updateRecord('vendor', 'pv-01', { ...row, vatStatus: 'unknown' } as never, row.version);
+    render(<QueryClientProvider client={new QueryClient()}><DocEditor descriptor={purchaseBill} mode="create" onIssued={vi.fn()} /></QueryClientProvider>);
+    await userEvent.type(screen.getByRole('combobox', { name: 'ผู้ขาย' }), 'ภูพาน');
+    await userEvent.click(await screen.findByRole('option', { name: /ภูพานกระดาษ/ }));
+    await userEvent.type(screen.getByRole('combobox', { name: 'รายการ 1' }), 'กระดาษ');
+    await screen.findByRole('listbox');
+    await userEvent.keyboard('{Enter}');
+    const region = await screen.findByRole('region', { name: 'ยังขาดอะไร' });
+    expect(await within(region).findByText('ยังไม่ทราบสถานะ VAT ของผู้ขาย ให้ระบุในข้อมูลผู้ขายก่อน', {}, { timeout: 8000 })).toBeVisible();
+    const n = loadState().audit.length;
+    await userEvent.click(within(region).getByRole('button', { name: 'ไม่จด VAT' }));
+    await waitFor(() => expect(screen.getByRole('region', { name: 'ยังขาดอะไร' })).not.toHaveTextContent('ยังไม่ทราบสถานะ VAT'), { timeout: 8000 });
+    expect((await endpoints.getRecord('vendor', 'pv-01')).vatStatus).toBe('no');
+    expect(loadState().audit.slice(n).some((a) => a.command === 'record.vendor.update' && a.target === 'pv-01')).toBe(true);
+  }, 20000);
+  it('D0a: without party.manage the unknown-VAT block has no one-click action (the server would refuse it 403)', async () => {
+    const row = await endpoints.getRecord('customer', 'pc-01');
+    await endpoints.updateRecord('customer', 'pc-01', { ...row, vatStatus: 'unknown' } as never, row.version);
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(<QueryClientProvider client={qc}><DocEditor descriptor={taxInvoice} mode="create" onIssued={vi.fn()} /></QueryClientProvider>);
+    await waitFor(() => expect(qc.getQueryData(qk.me())).toBeTruthy());
+    const me = qc.getQueryData<Me>(qk.me())!;
+    act(() => { qc.setQueryData(qk.me(), { ...me, permissions: me.permissions.filter((p) => p !== 'party.manage') }); });
+    await userEvent.type(screen.getByRole('combobox', { name: 'ลูกค้า' }), 'นาวา');
+    await userEvent.keyboard('{Enter}');
+    const region = await screen.findByRole('region', { name: 'ยังขาดอะไร' });
+    expect(await within(region).findByText('ระบุสถานะจดทะเบียน VAT ของคู่ค้าก่อน')).toBeVisible();
+    expect(within(region).queryByRole('button', { name: 'ไม่จด VAT' })).toBeNull();
   });
   it('quick-create needs party.manage: without it the option is gone and the hint names the permission', async () => {
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });

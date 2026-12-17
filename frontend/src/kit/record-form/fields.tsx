@@ -29,7 +29,6 @@ export function validateShape(fields: FieldSpec[], v: Values, msg: { required: s
     const x = v[f.key];
     if (f.kind !== 'bool' && isEmpty(x)) {
       if (isRequired(f, v)) errors[f.key] = msg.required;
-      else if (f.kind === 'branch' && !isEmpty(v.taxId)) errors[f.key] = msg.branch; // a branch goes with a TIN
       continue;
     }
     if (f.kind === 'tin' && !isValidTin(String(x))) errors[f.key] = msg.tin;

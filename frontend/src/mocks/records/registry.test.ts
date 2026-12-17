@@ -15,7 +15,7 @@ beforeEach(() => { localStorage.clear(); resetState(); setSettings({ companyKey:
 const TIN = `010550000000${tinCheckDigit('010550000000')}`;
 const BAD_TIN = `010550000000${(tinCheckDigit('010550000000') + 1) % 10}`;
 const BAD_TIN_MSG = 'เลขประจำตัวผู้เสียภาษีไม่ถูกต้อง (ตรวจสอบหลักสุดท้าย)';
-const valid = { entityKind: 'juristic', code: 'C99', name: 'บริษัท ทดสอบระบบ จำกัด', taxId: TIN, branchCode: '00000', vatRegistered: false, paymentTermDays: 30 };
+const valid = { entityKind: 'juristic', code: 'C99', name: 'บริษัท ทดสอบระบบ จำกัด', taxId: TIN, branchCode: '00000', vatStatus: 'no', paymentTermDays: 30 };
 const customer = RECORD_IMPLS.customer!;
 const vendor = RECORD_IMPLS.vendor!;
 const call = (method: string, path: string, body?: unknown, headers: Record<string, string> = {}) =>
@@ -31,15 +31,35 @@ describe('party record impls (mock validation, Thai)', () => {
   });
   it('customer: VAT-registered without address → fieldErrors.address (I3)', () => {
     const st = loadState();
-    expect(customer.validate({ ...valid, vatRegistered: true }, st, 'co-vat').address).toEqual(['ผู้ซื้อที่จดทะเบียน VAT ต้องมีที่อยู่ตามทะเบียน']);
-    expect(customer.validate({ ...valid, vatRegistered: true, address: '12 ถนนสุขุมวิท กรุงเทพมหานคร' }, st, 'co-vat')).toEqual({});
-    expect(customer.validate({ ...valid, vatRegistered: true, address: '   ' }, st, 'co-vat').address).toHaveLength(1); // blank is not an address
+    expect(customer.validate({ ...valid, vatStatus: 'yes' }, st, 'co-vat').address).toEqual(['ผู้ซื้อที่จดทะเบียน VAT ต้องมีที่อยู่ตามทะเบียน']);
+    expect(customer.validate({ ...valid, vatStatus: 'yes', address: '12 ถนนสุขุมวิท กรุงเทพมหานคร' }, st, 'co-vat')).toEqual({});
+    expect(customer.validate({ ...valid, vatStatus: 'yes', address: '   ' }, st, 'co-vat').address).toHaveLength(1); // blank is not an address
   });
   it('customer: a TIN needs a 5-digit branch; a juristic or VAT customer needs a TIN', () => {
     const st = loadState();
     expect(customer.validate({ ...valid, branchCode: '0' }, st, 'co-vat').branchCode).toEqual(['ต้องระบุสาขา 5 หลัก']);
     expect(customer.validate({ ...valid, taxId: undefined }, st, 'co-vat').taxId).toHaveLength(1); // juristic
     expect(customer.validate({ ...valid, entityKind: 'individual', taxId: undefined, branchCode: undefined }, st, 'co-vat')).toEqual({});
+  });
+  it('D0a: vatStatus is required (yes / no / unknown), never defaulted; the branch is never defaulted either', () => {
+    const st = loadState();
+    const { vatStatus: _s, ...none } = valid; void _s;
+    expect(customer.validate(none, st, 'co-vat').vatStatus).toEqual(['ต้องระบุสถานะจดทะเบียน VAT']);
+    expect(customer.validate({ ...valid, vatStatus: 'maybe' }, st, 'co-vat').vatStatus).toHaveLength(1);
+    for (const s of ['yes', 'no', 'unknown']) expect(customer.validate({ ...valid, vatStatus: s, address: 'x' }, st, 'co-vat')).not.toHaveProperty('vatStatus');
+    const made = customer.create(st, 'co-vat', { ...valid, vatStatus: 'unknown', entityKind: 'individual', branchCode: undefined });
+    expect(made).toMatchObject({ vatStatus: 'unknown' });
+    expect(made.branchCode).toBeUndefined();
+  });
+  it('D0a: yes or juristic needs a TIN, an address (yes) and a 5-digit branch; an individual "no" with a TIN and no branch saves (golden C-002)', () => {
+    const st = loadState();
+    const ind = { ...valid, entityKind: 'individual', vatStatus: 'no', branchCode: undefined };
+    expect(customer.validate(ind, st, 'co-vat')).toEqual({});
+    expect(customer.validate({ ...ind, branchCode: '0000' }, st, 'co-vat').branchCode).toEqual(['ต้องระบุสาขา 5 หลัก']); // a branch given is 5 digits
+    expect(customer.validate({ ...ind, vatStatus: 'yes', address: 'x' }, st, 'co-vat').branchCode).toEqual(['ต้องระบุสาขา 5 หลัก']);
+    expect(customer.validate({ ...valid, branchCode: undefined }, st, 'co-vat').branchCode).toHaveLength(1); // juristic
+    expect(customer.validate({ ...ind, vatStatus: 'unknown' }, st, 'co-vat')).toEqual({});
+    expect(customer.create(st, 'co-vat', ind)).toMatchObject({ taxId: TIN, vatStatus: 'no' });
   });
   it('customer: code is unique per kind within a company; the same code is allowed in the other company and for a vendor', () => {
     const st = loadState();
@@ -64,7 +84,7 @@ describe('party record impls (mock validation, Thai)', () => {
   });
   it('vendor foreign: vatDRegistered allowed; taxId optional', () => {
     const st = loadState();
-    const foreign = { entityKind: 'foreign', code: 'V99', name: 'Acme Cloud Ltd.', vatRegistered: false, vatDRegistered: true, paymentTermDays: 30 };
+    const foreign = { entityKind: 'foreign', code: 'V99', name: 'Acme Cloud Ltd.', vatStatus: 'no', vatDRegistered: true, paymentTermDays: 30 };
     expect(vendor.validate(foreign, st, 'co-vat')).toEqual({});
     expect(vendor.rows(st, 'co-vat').find((r) => r.id === PARTY_FIXTURES.vendorForeign)).toMatchObject({ entityKind: 'foreign', vatDRegistered: false });
     expect(vendor.rows(st, 'co-vat').find((r) => r.id === 'pv-01')).not.toHaveProperty('vatDRegistered', true);
@@ -111,6 +131,20 @@ describe('/records handlers', () => {
     expect(audit[1].after).toMatchObject({ name: 'ชื่อแก้ไข' });
     expect([(audit[2].before as RecordRow).active, (audit[2].after as RecordRow).active]).toEqual([true, false]);
     expect(audit.every((a) => a.actor.kind === 'user' && a.companyId === 'co-vat')).toBe(true);
+  });
+  it('D0a one-click "ไม่จด VAT": a PUT of the party with vatStatus no is audited as an update; without party.manage it is 403', async () => {
+    const unk = (await (await call('POST', '/records/customer', { ...valid, vatStatus: 'unknown' })).json()) as RecordRow;
+    expect(unk.vatStatus).toBe('unknown');
+    setSettings({ role: 'admin' });
+    const denied = await call('PUT', `/records/customer/${unk.id}`, { ...unk, vatStatus: 'no', version: unk.version });
+    expect(denied.status).toBe(403);
+    expect((await row(unk.id)).vatStatus).toBe('unknown');
+    setSettings({ role: 'accountant' });
+    const n = loadState().audit.length;
+    const ok = await call('PUT', `/records/customer/${unk.id}`, { ...unk, vatStatus: 'no', version: unk.version });
+    expect(ok.status).toBe(200);
+    expect(((await ok.json()) as RecordRow).vatStatus).toBe('no');
+    expect(loadState().audit.slice(n).map((a) => [a.command, a.target, a.result])).toEqual([['record.customer.update', unk.id, 'ok']]);
   });
   it('writes on the other company id are 404 and change nothing', async () => {
     setSettings({ companyKey: 'nonvat' });
@@ -229,5 +263,16 @@ describe('GET /docs/by-party/:partyId', () => {
     expect((await call('GET', '/docs/by-party/nope')).status).toBe(404);
     setSettings({ companyKey: 'nonvat' });
     expect((await call('GET', '/docs/by-party/pc-01')).status).toBe(404); // another company's party
+  });
+});
+
+describe('D0a: an employee party is never VAT registered', () => {
+  it('the seed employees are "no", and so is one the employee master creates (whatever the body says)', () => {
+    const st = loadState();
+    const emps = st.parties.filter((p) => p.kind === 'employee');
+    expect(emps.length).toBeGreaterThan(0);
+    expect(emps.every((p) => p.vatStatus === 'no')).toBe(true);
+    const made = RECORD_IMPLS.employee!.create(st, 'co-vat', { code: 'E77', firstName: 'ทดสอบ', lastName: 'ระบบ', nationalId: TIN, startDate: '2026-01-01', salary: '20000.00', vatStatus: 'yes' });
+    expect(st.parties.find((p) => p.id === made.id)).toMatchObject({ kind: 'employee', vatStatus: 'no' });
   });
 });

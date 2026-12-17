@@ -128,7 +128,7 @@ describe('M2 - the vendor\'s VAT status is a snapshot taken at issue (round 2: R
   it('editing only the notes of an old bill still works after the vendor deregisters; a new bill is judged on the vendor as it is', () => {
     const b = pb(VAT, 'pv-03', [L('a', 'S7', '1000.00', { expenseCategory: 'services' })]);
     expect(get(b.id).header.vendorVatRegistered).toBe(true);
-    st.parties.find((p) => p.id === 'pv-03' && p.companyId === VAT)!.vatRegistered = false;
+    st.parties.find((p) => p.id === 'pv-03' && p.companyId === VAT)!.vatStatus = 'no';
     const r = revise(st, b.id, { header: { ...get(b.id).header, notes: 'หมายเหตุ' }, lines: get(b.id).lines }, get(b.id).version, 'x', me);
     expect(r.header.notes).toBe('หมายเหตุ');
     expect(get(b.id).header.vendorVatRegistered).toBe(true); // an API caller cannot rewrite it

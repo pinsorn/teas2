@@ -287,7 +287,7 @@ describe('correction plan on a receipt: cancel + reissue keeps each target\'s se
     const bankCode = st.bankAccounts.find((b) => b.id === get(rcId).header.bankAccountId)!.accountCode;
     const key = `${bankCode}|${month}`;
     expect(before[key]).toBeGreaterThanOrEqual(rcAmount); // the receipt is in that account's month
-    const other = st.parties.find((p) => p.kind === 'customer' && p.companyId === VAT && p.id !== ti.header.partyId && p.vatRegistered && p.taxId)!;
+    const other = st.parties.find((p) => p.kind === 'customer' && p.companyId === VAT && p.id !== ti.header.partyId && p.vatStatus === 'yes' && p.taxId)!;
     const plan = correctionPlan(st, 'ti-011', { header: { ...ti.header, partyId: other.id }, lines: ti.lines }, 'accountant');
     executePlan(st, plan.planId, plan.planHash, me);
     expect(diff(before, bankMonths(VAT))).toEqual({}); // 1121 September stays; nothing moves to another account
@@ -349,7 +349,7 @@ describe('fix round 1 (Opus S4 review): party on an RC correction, in-place whit
   it('I1 guard: a customer change on a settled invoice still carries amounts, certificate and bank into the reissued receipt (receipt party unchanged)', () => {
     const rc = receipt(VAT, 'pc-01', [alloc('spike-1', '1000.00', { wht: '30.00', whtTypeCode: 'SVC', certNumber: 'C-1' }), alloc('spike-25', '500.00')], { bankAccountId: 'ba-scb' });
     const ti = get('spike-1');
-    const other = st.parties.find((p) => p.kind === 'customer' && p.companyId === VAT && p.id !== 'pc-01' && p.vatRegistered && p.taxId)!;
+    const other = st.parties.find((p) => p.kind === 'customer' && p.companyId === VAT && p.id !== 'pc-01' && p.vatStatus === 'yes' && p.taxId)!;
     const plan = correctionPlan(st, ti.id, { header: { ...ti.header, partyId: other.id }, lines: ti.lines }, 'accountant');
     expect(plan.steps.map((s) => [s.action, s.docType])).toEqual([['cancel', 'RC'], ['reissue', 'TI'], ['reissue', 'RC']]);
     executePlan(st, plan.planId, plan.planHash, me);

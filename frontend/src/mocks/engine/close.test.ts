@@ -373,10 +373,10 @@ const fromS = (s: number) => (s / 100).toFixed(2);
 
 // ---------------------------------------------------------------- AC6 fix round 1 (Opus Tier-2 REJECT): the probes P1 / P2 / P3 / P7 / P9 as tests
 describe('fix1', () => {
-  const cust = () => st.parties.find((p) => p.companyId === CO && p.kind === 'customer' && p.vatRegistered && p.taxId)!.id;
+  const cust = () => st.parties.find((p) => p.companyId === CO && p.kind === 'customer' && p.vatStatus === 'yes' && p.taxId)!.id;
   const tiLine = (): DocLine => ({ id: 'l1', description: 'x', qty: '1', unit: 'u', unitPrice: '1000.00', taxCode: 'S7' });
   const ti2025 = (date: string, key: string) => in2025(() => { const d = createDraft(st, CO, 'TI', { header: { partyId: cust(), documentDate: date }, lines: [tiLine()] }, ME, key); return issue(st, d.id, d.version, ME); });
-  const other = (partyId?: string) => st.parties.find((p) => p.companyId === CO && p.kind === 'customer' && p.id !== partyId && p.vatRegistered && p.taxId)!;
+  const other = (partyId?: string) => st.parties.find((p) => p.companyId === CO && p.kind === 'customer' && p.id !== partyId && p.vatStatus === 'yes' && p.taxId)!;
   const entriesOf = (id: string) => st.journals.find((j) => j.docId === id)!.preview.entries;
 
   describe('F1: a correction plan never reaches a closed-year document', () => {

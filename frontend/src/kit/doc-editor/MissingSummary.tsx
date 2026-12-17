@@ -1,15 +1,20 @@
 'use client';
 import { CircleCheckIcon, CircleAlertIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import type { Ref } from 'react';
+import { useState, type Ref } from 'react';
+import { Button } from '@/components/ui/button';
 import type { MissingItem } from '@/domain/types';
 import { cn } from '@/lib/utils';
 
 /** "What is still missing": the server's `missing[]`, or "all set". Each gap jumps to its field. */
-export function MissingSummary({ missing, pending, partyLabel, partyChosen, onJump, ref }: {
-  missing?: MissingItem[]; pending: boolean; partyLabel?: string; partyChosen: boolean; onJump: (field: string) => void; ref?: Ref<HTMLElement>;
+export function MissingSummary({ missing, pending, partyLabel, partyChosen, onJump, onNoVat, ref }: {
+  missing?: MissingItem[]; pending: boolean; partyLabel?: string; partyChosen: boolean; onJump: (field: string) => void;
+  /** Q-R2: the one-click "ไม่จด VAT" on the unknown-VAT block (absent without `party.manage`); it can set `no` only. */ onNoVat?: () => Promise<void>; ref?: Ref<HTMLElement>;
 }) {
   const t = useTranslations('docEditor.missing');
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const noVat = async () => { setSaving(true); setFailed(false); try { await onNoVat?.(); } catch { setFailed(true); } finally { setSaving(false); } };
   // The server's generic "pick a party" is shown with the document's own word (customer / vendor).
   const text = (m: MissingItem) => (m.field === 'header.partyId' && !partyChosen && partyLabel ? t('pickParty', { party: partyLabel }) : m.message);
   // No answer from the server yet: a plain note, not the region (the region always holds a real answer).
@@ -23,15 +28,19 @@ export function MissingSummary({ missing, pending, partyLabel, partyChosen, onJu
       ) : (
         <ul className="grid gap-1">
           {missing.map((m) => (
-            <li key={`${m.field}:${m.message}`}>
+            <li key={`${m.field}:${m.message}`} className="flex flex-wrap items-start gap-x-3 gap-y-1">
               <button type="button" onClick={() => onJump(m.field)}
                 className="flex items-start gap-2 rounded-md text-left text-body underline-offset-4 hover:underline">
                 <CircleAlertIcon aria-hidden className="mt-1 size-4 shrink-0 text-(--color-status-pending-fg)" />{text(m)}
               </button>
+              {m.code === 'party.vat_status_unknown' && onNoVat ? (
+                <Button type="button" size="sm" variant="outline" disabled={saving} onClick={() => void noVat()}>{t('noVat')}</Button>
+              ) : null}
             </li>
           ))}
         </ul>
       )}
+      {failed ? <p role="alert" className="text-small text-destructive">{t('noVatFailed')}</p> : null}
     </section>
   );
 }

@@ -204,7 +204,7 @@ describe('foreign vendor and individual payees (pv-12 / pv-09)', () => {
   });
   it('pv-09 is the individual photographer with EXP-05 as the usual item and SVC as default type', () => {
     const p = st.parties.find((x) => x.id === 'pv-09')!;
-    expect(p).toMatchObject({ entityKind: 'individual', vatRegistered: false, usualItemIds: ['EXP-05'], defaultWhtTypeCode: 'SVC' });
+    expect(p).toMatchObject({ entityKind: 'individual', vatStatus: 'no', usualItemIds: ['EXP-05'], defaultWhtTypeCode: 'SVC' });
     expect(p.name).toContain('อนันต์');
   });
 });

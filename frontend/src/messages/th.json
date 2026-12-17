@@ -814,6 +814,8 @@
       "title": "ยังขาดอะไร",
       "done": "ครบแล้ว",
       "pickParty": "เลือก{party}",
+      "noVat": "ไม่จด VAT",
+      "noVatFailed": "บันทึกสถานะไม่สำเร็จ ลองใหม่หรือแก้ในข้อมูลคู่ค้า",
       "checking": "กำลังตรวจสอบ…"
     },
     "totals": {
@@ -1225,7 +1227,7 @@
     "account": { "title": "ผังบัญชี", "search": "ค้นหารหัสหรือชื่อบัญชี", "empty": "ยังไม่มีบัญชีในผังบัญชี", "collapse": "ย่อ {code}", "expand": "ขยาย {code}", "actions": "ดำเนินการ" },
     "fields": {
       "entityKind": "ประเภทคู่ค้า", "code": "รหัส", "name": "ชื่อ", "nameEn": "ชื่อ (อังกฤษ)", "taxId": "เลขประจำตัวผู้เสียภาษี",
-      "branchCode": "สาขา", "vatRegistered": "จดทะเบียนภาษีมูลค่าเพิ่ม (VAT)", "address": "ที่อยู่ตามทะเบียน", "phone": "โทรศัพท์",
+      "branchCode": "สาขา", "vatStatus": "สถานะจดทะเบียน VAT", "address": "ที่อยู่ตามทะเบียน", "phone": "โทรศัพท์",
       "email": "อีเมล", "paymentTermDays": "เครดิต (วัน)", "partyGroup": "กลุ่ม", "defaultWhtTypeCode": "อัตราหัก ณ ที่จ่ายเริ่มต้น",
       "notes": "หมายเหตุ", "vatDRegistered": "จดทะเบียน VAT-D (ภ.พ.36 ไม่ต้องนำส่ง)", "bankName": "ธนาคาร", "bankAccountNo": "เลขที่บัญชี",
       "bankAccountName": "ชื่อบัญชี", "usualItemIds": "สินค้าและบริการที่ซื้อบ่อย", "active": "สถานะ",
@@ -1239,6 +1241,7 @@
     },
     "options": {
       "maritalStatus": { "single": "โสด", "married": "สมรส" },
+      "vatStatus": { "yes": "จดทะเบียน", "no": "ไม่จดทะเบียน", "unknown": "ไม่ทราบ" },
       "entityKind": { "individual": "บุคคลธรรมดา", "juristic": "นิติบุคคล", "foreign": "ต่างประเทศ" },
       "partyGroup": { "general": "ทั่วไป", "major": "ลูกค้ารายใหญ่", "government": "หน่วยงานรัฐ", "foreign": "ต่างประเทศ" },
       "itemKind": { "good": "สินค้า", "service": "บริการ" },

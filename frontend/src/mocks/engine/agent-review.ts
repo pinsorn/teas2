@@ -38,7 +38,8 @@ function checksOf(st: MockState, d: Stored, trace: { role: string; r: Resolved }
   // errors: block posting
   try { dateGuards(st, d.companyId, date); } catch (e) { if (e instanceof MockError) add(e.code === 'doc.future_date' ? 'date_future' : 'period_closed', 'error', e.title); else throw e; } // the guards issue() uses: future date, closed year, closed period
   if (co?.vatRegistered && d.totals.vat !== '0.00' && isFiledPeriod(st, d.companyId, date.slice(0, 7), 'PP30')) add('filing_locked', 'error', `ภ.พ.30 ของ ${date.slice(0, 7)} ยื่นแล้ว ลงเอกสารที่มีภาษีวันที่ ${date} ไม่ได้`);
-  if (T_BUYER.includes(d.type) && co?.vatRegistered && d.party?.vatRegistered && (!d.party.taxId || !d.party.branchCode)) add('buyer_tin_missing', 'error', 'ผู้ซื้อที่จดทะเบียน VAT ต้องมีเลขประจำตัวผู้เสียภาษีและสาขา');
+  if (T_BUYER.includes(d.type) && co?.vatRegistered && d.party?.vatStatus === 'yes' && (!d.party.taxId || !d.party.branchCode)) add('buyer_tin_missing', 'error', 'ผู้ซื้อที่จดทะเบียน VAT ต้องมีเลขประจำตัวผู้เสียภาษีและสาขา');
+  else if (T_BUYER.includes(d.type) && co?.vatRegistered && d.party?.vatStatus === 'unknown') add('buyer_tin_missing', 'error', 'ระบุสถานะจดทะเบียน VAT ของคู่ค้าก่อน'); // Q-R2 ก: the same finding, the §4.12 message
   if (postingFailed) add('posting_failed', 'error', 'หาบัญชีที่จะลงรายการไม่ได้ ตรวจสอบกฎการลงบัญชี');
   if (policy.mode === 'off') add('policy_off', 'error', 'นโยบายของบริษัทปิดการใช้ agent สำหรับเอกสารประเภทนี้');
   // warnings: route to a human

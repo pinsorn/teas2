@@ -20,7 +20,7 @@ function PartyPick({ value, kind, onChange }: { value: string; kind: 'customer' 
   const companyId = me?.activeCompanyId ?? '';
   const known = useQuery({ queryKey: [companyId, 'report-party', kind, value], enabled: !!companyId && !!value, retry: false, queryFn: () => endpoints.getRecord(kind, value) });
   if (value && known.isLoading) return null; // the name of the id in the URL is on its way: the box is filled once, when it appears
-  const shown = value ? ({ id: value, kind, code: String(known.data?.code ?? ''), name: String(known.data?.name ?? value), vatRegistered: false, paymentTermDays: 0, entityKind: 'juristic' } as PartySummary) : undefined;
+  const shown = value ? ({ id: value, kind, code: String(known.data?.code ?? ''), name: String(known.data?.name ?? value), vatStatus: 'unknown', paymentTermDays: 0, entityKind: 'juristic' } as PartySummary) : undefined;
   return <PartyField kind={kind} value={shown} search={(q) => endpoints.searchParties({ kind, q, limit: 20 }).then((p) => p.items)} onPick={(p) => onChange(p.id)} onClear={() => onChange('')} />;
 }
 

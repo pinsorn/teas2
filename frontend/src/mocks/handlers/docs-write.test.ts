@@ -12,7 +12,7 @@ beforeEach(() => { localStorage.clear(); resetState(); setSettings({ companyKey:
 
 const call = (method: string, p: string, body?: unknown, headers: Record<string, string> = {}) =>
   fetch(`http://localhost/bff/v1${p}`, { method, body: body ? JSON.stringify(body) : undefined, headers: { 'content-type': 'application/json', ...headers } });
-const partyId = () => loadState().parties.find((p) => p.companyId === 'co-vat' && p.kind === 'customer' && p.vatRegistered && p.taxId)!.id;
+const partyId = () => loadState().parties.find((p) => p.companyId === 'co-vat' && p.kind === 'customer' && p.vatStatus === 'yes' && p.taxId)!.id;
 const body = () => ({ header: { partyId: partyId(), documentDate: '2026-10-14' },
   lines: [{ id: 'l1', description: 'ออกแบบ', qty: '1', unit: 'งาน', unitPrice: '1000.00', taxCode: 'S7' }] });
 

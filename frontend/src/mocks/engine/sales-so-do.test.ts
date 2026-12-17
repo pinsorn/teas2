@@ -16,7 +16,7 @@ let n = 0;
 beforeEach(() => {
   st = seed();
   co = st.companies.find((c) => c.vatRegistered)!.id;
-  cust = st.parties.find((p) => p.companyId === co && p.kind === 'customer' && p.vatRegistered && p.taxId)!.id;
+  cust = st.parties.find((p) => p.companyId === co && p.kind === 'customer' && p.vatStatus === 'yes' && p.taxId)!.id;
 });
 const make = (type: DocType) => {
   const d = createDraft(st, co, type, { header: { partyId: cust, documentDate: '2026-10-14' }, lines: [line('l1', '20'), line('l2', '10')] }, me, `k-${++n}`);

@@ -109,7 +109,7 @@ describe('R1-I1 - the claim period is D .. V+6 (D = document month, V = vendor i
 });
 
 describe('R1-M1 / M2 - the vendor VAT status is taken at ISSUE; a PDN reads the current status, a PCN inherits the bill\'s', () => {
-  const deregister = () => { st.parties.find((p) => p.id === 'pv-03' && p.companyId === VAT)!.vatRegistered = false; };
+  const deregister = () => { st.parties.find((p) => p.id === 'pv-03' && p.companyId === VAT)!.vatStatus = 'no'; };
   it('a PDN after the vendor deregistered is refused; a PCN of the old bill still works', () => {
     const b = pb({}, [L('a', 'S7', '1000.00', { expenseCategory: 'services' })], 'pv-03');
     deregister();

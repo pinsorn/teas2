@@ -49,8 +49,11 @@ describe('quick-create a party from the document editor', () => {
     expect(within(dialog).getByLabelText('ชื่อ', { exact: true })).toHaveValue(NAME);
     expect(within(dialog).getByLabelText('ประเภทคู่ค้า')).toHaveValue('juristic');
     await waitFor(() => expect(within(dialog).getByLabelText('รหัส')).toHaveValue('V13')); // the next free vendor code
-    expect(within(dialog).getByLabelText('สาขา')).toHaveValue('00000');
+    expect(within(dialog).getByLabelText('สาขา')).toHaveValue(''); // never prefilled (D-F18)
+    expect(within(dialog).getByLabelText('สถานะจดทะเบียน VAT')).toHaveValue('');
     await userEvent.type(within(dialog).getByLabelText('เลขประจำตัวผู้เสียภาษี'), TIN);
+    await userEvent.selectOptions(within(dialog).getByLabelText('สถานะจดทะเบียน VAT'), 'yes');
+    await userEvent.type(within(dialog).getByLabelText('สาขา'), '00000');
     await userEvent.type(within(dialog).getByLabelText('ที่อยู่ตามทะเบียน'), '99 ถนนสีลม กรุงเทพมหานคร');
     await userEvent.click(within(dialog).getByRole('button', { name: 'บันทึก' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
@@ -70,6 +73,7 @@ describe('quick-create a party from the document editor', () => {
     const dialog = await screen.findByRole('dialog', { name: 'เพิ่มลูกค้า' });
     await waitFor(() => expect(within(dialog).getByLabelText('รหัส')).toHaveValue('C14'));
     await userEvent.selectOptions(within(dialog).getByLabelText('ประเภทคู่ค้า'), 'individual');
+    await userEvent.selectOptions(within(dialog).getByLabelText('สถานะจดทะเบียน VAT'), 'unknown');
     await userEvent.click(within(dialog).getByRole('button', { name: 'บันทึก' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     expect(loadState().parties.find((p) => p.name === 'ลูกค้ารายใหม่')).toMatchObject({ kind: 'customer', code: 'C14' });
@@ -128,6 +132,8 @@ describe('quick-create a party from the document editor', () => {
     const dialog = await screen.findByRole('dialog', { name: 'เพิ่มผู้ขาย' });
     await waitFor(() => expect(within(dialog).getByLabelText('รหัส')).toHaveValue('V13'));
     await userEvent.type(within(dialog).getByLabelText('เลขประจำตัวผู้เสียภาษี'), TIN);
+    await userEvent.selectOptions(within(dialog).getByLabelText('สถานะจดทะเบียน VAT'), 'no');
+    await userEvent.type(within(dialog).getByLabelText('สาขา'), '00000');
     await userEvent.click(within(dialog).getByRole('button', { name: 'บันทึก' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     expect(screen.getByLabelText('picked')).toHaveTextContent(loadState().parties.find((p) => p.name === NAME)!.id);

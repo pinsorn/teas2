@@ -37,6 +37,8 @@ async function fillMinimal(u: ReturnType<typeof userEvent.setup>, o: { code?: st
   await u.type(label('รหัส'), o.code ?? 'C99');
   await u.type(label('ชื่อ'), 'บริษัท ทดสอบระบบ จำกัด');
   await u.type(label('เลขประจำตัวผู้เสียภาษี'), o.taxId ?? TIN);
+  await u.selectOptions(label('สถานะจดทะเบียน VAT'), 'no');
+  await u.type(label('สาขา'), '00000'); // never prefilled: the user types it
 }
 
 describe('RecordForm', () => {
@@ -69,7 +71,7 @@ describe('RecordForm', () => {
     await u.type(label('เลขประจำตัวผู้เสียภาษี'), TIN);
     await u.click(screen.getByRole('button', { name: 'บันทึก' }));
     await waitFor(() => expect(onSaved).toHaveBeenCalledWith(saved));
-    expect(posted).toHaveBeenCalledWith(expect.objectContaining({ entityKind: 'juristic', code: 'C99', taxId: TIN, branchCode: '00000', vatRegistered: false }));
+    expect(posted).toHaveBeenCalledWith(expect.objectContaining({ entityKind: 'juristic', code: 'C99', taxId: TIN, branchCode: '00000', vatStatus: 'no' }));
   });
 
   it('required fields are marked and reported before any request', async () => {
@@ -78,13 +80,35 @@ describe('RecordForm', () => {
     const u = userEvent.setup();
     mount(<RecordForm descriptor={customer} onSaved={vi.fn()} onCancel={vi.fn()} />);
     await u.click(screen.getByRole('button', { name: 'บันทึก' }));
-    expect(await screen.findAllByText('ต้องระบุ')).toHaveLength(3); // entityKind, code, name; the TIN is not required for an unset kind
+    expect(await screen.findAllByText('ต้องระบุ')).toHaveLength(4); // entityKind, code, name, vatStatus; the TIN is not required for an unset kind
     expect(label('รหัส')).toHaveAttribute('aria-required', 'true');
     expect(posted).not.toHaveBeenCalled();
     await u.selectOptions(label('ประเภทคู่ค้า'), 'juristic'); // a juristic person needs a TIN
     await u.click(screen.getByRole('button', { name: 'บันทึก' }));
-    await waitFor(() => expect(screen.getAllByText('ต้องระบุ')).toHaveLength(3));
+    await waitFor(() => expect(screen.getAllByText('ต้องระบุ')).toHaveLength(5)); // code, name, vatStatus, TIN, branch
     expect(label('เลขประจำตัวผู้เสียภาษี')).toHaveAccessibleDescription('ต้องระบุ');
+  });
+
+  it('D0a: no branch and no VAT status is preselected; an individual "no" with a TIN and no branch is sent as it is (golden C-002)', async () => {
+    const posted = vi.fn();
+    testServer.use(http.post('*/bff/v1/records/customer', async ({ request }) => { posted(await request.json()); return HttpResponse.json(saved, { status: 201 }); }));
+    const u = userEvent.setup();
+    mount(<RecordForm descriptor={customer} onSaved={vi.fn()} onCancel={vi.fn()} />);
+    expect(label('สาขา')).toHaveValue('');
+    expect(label('สถานะจดทะเบียน VAT')).toHaveValue('');
+    expect(within(label('สถานะจดทะเบียน VAT')).getAllByRole('option').map((o) => o.textContent)).toEqual(['— เลือก —', 'จดทะเบียน', 'ไม่จดทะเบียน', 'ไม่ทราบ']);
+    await u.selectOptions(label('ประเภทคู่ค้า'), 'individual');
+    await u.type(label('รหัส'), 'C98');
+    await u.type(label('ชื่อ'), 'คุณทดสอบ');
+    await u.type(label('เลขประจำตัวผู้เสียภาษี'), TIN);
+    await u.selectOptions(label('สถานะจดทะเบียน VAT'), 'no');
+    await u.click(screen.getByRole('button', { name: 'บันทึก' }));
+    await waitFor(() => expect(posted).toHaveBeenCalledTimes(1));
+    expect(posted.mock.calls[0][0]).toMatchObject({ entityKind: 'individual', taxId: TIN, vatStatus: 'no' });
+    expect(posted.mock.calls[0][0]).not.toHaveProperty('branchCode');
+    await u.selectOptions(label('สถานะจดทะเบียน VAT'), 'yes'); // registered: the branch becomes required
+    await u.click(screen.getByRole('button', { name: 'บันทึก' }));
+    expect(label('สาขา')).toHaveAccessibleDescription('ต้องระบุ');
   });
 
   it('the vendor usual-items picker offers only purchase items (sales-only items are not offered)', async () => {
@@ -111,6 +135,8 @@ describe('RecordForm', () => {
     await u.type(label('รหัส'), 'V99');
     await u.type(label('ชื่อ'), 'ผู้ขายทดสอบ');
     await u.type(label('เลขประจำตัวผู้เสียภาษี'), TIN);
+    await u.selectOptions(label('สถานะจดทะเบียน VAT'), 'no');
+    await u.type(label('สาขา'), '00000');
     await u.click(screen.getByRole('button', { name: 'บันทึก' }));
     await waitFor(() => expect(posted).toHaveBeenCalledTimes(1));
     const body = posted.mock.calls[0][0] as Record<string, unknown>;
@@ -120,7 +146,7 @@ describe('RecordForm', () => {
 
   it('a 409 conflict shows the reload hint and keeps the typed values', async () => {
     testServer.use(http.put('*/bff/v1/records/customer/pc-01', () => problem(409, 'record.version_conflict', 'ข้อมูลนี้ถูกแก้ไขโดยผู้อื่นแล้ว')));
-    const row: RecordRow = { id: 'pc-01', version: 1, active: true, entityKind: 'juristic', code: 'C01', name: 'บริษัท นาวาพาณิชย์ จำกัด', taxId: '0105568024684', branchCode: '00000', inUse: true };
+    const row: RecordRow = { id: 'pc-01', version: 1, active: true, entityKind: 'juristic', code: 'C01', name: 'บริษัท นาวาพาณิชย์ จำกัด', taxId: '0105568024684', branchCode: '00000', vatStatus: 'no', inUse: true };
     const u = userEvent.setup();
     mount(<RecordForm descriptor={customer} row={row} onSaved={vi.fn()} onCancel={vi.fn()} />);
     expect(label('รหัส')).toHaveAttribute('readonly'); // used on a document: the code is locked
@@ -145,7 +171,7 @@ describe('RecordForm', () => {
     setSettings({ companyKey: 'nonvat' });
     act(() => { qc.setQueryData(qk.me(), { ...me, activeCompanyId: 'co-nonvat', vatRegistered: false }); });
     await waitFor(() => expect(label('ชื่อ')).toHaveValue(''));
-    expect(label('สาขา')).toHaveValue('00000'); // back to the form's own defaults
+    expect(label('สาขา')).toHaveValue(''); // back to the form's own defaults: no branch, no VAT status
     await u.click(screen.getByRole('button', { name: 'บันทึก' }));
     expect(await screen.findAllByText('ต้องระบุ')).not.toHaveLength(0);
     expect(posted).not.toHaveBeenCalled();

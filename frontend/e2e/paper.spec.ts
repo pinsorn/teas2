@@ -24,7 +24,7 @@ test('a long invoice paginates on the real measured path', async ({ page }) => {
   const id = await page.evaluate(async () => {
     const j = (m: string, p: string, b?: unknown, h: Record<string, string> = {}) =>
       fetch(p, { method: m, headers: { 'content-type': 'application/json', ...h }, body: b ? JSON.stringify(b) : undefined }).then((r) => r.json());
-    const party = (await j('GET', '/bff/v1/parties?kind=customer&limit=20')).items.find((p: { taxId?: string; vatRegistered: boolean }) => p.taxId && p.vatRegistered);
+    const party = (await j('GET', '/bff/v1/parties?kind=customer&limit=20')).items.find((p: { taxId?: string; vatStatus: string }) => p.taxId && p.vatStatus === 'yes');
     const lines = Array.from({ length: 45 }, (_, i) => ({ id: 'l' + i, description: 'งานออกแบบ ' + (i + 1), qty: '1', unit: 'งาน', unitPrice: '1000.00', taxCode: 'S7' }));
     const d = await j('POST', '/bff/v1/docs/TI', { header: { partyId: party.id, documentDate: '2026-10-14' }, lines }, { 'Idempotency-Key': 'e2e-long' });
     return (await j('POST', `/bff/v1/docs/TI/${d.id}/issue`, { version: d.version })).id as string;

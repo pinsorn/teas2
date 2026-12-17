@@ -216,6 +216,17 @@ function DocEditorInner({ descriptor: d, mode, initial, onIssued, onRevisionRequ
     const sel = field.startsWith('header.partyId') ? '[data-field="party"]' : field === 'allocations' ? '[role="checkbox"]' : accountEditor ? '[data-cell="0:account"]' : payrollEditor ? '[data-cell="0:employee"], [data-cell="0:salary"]' : '[data-cell="0:description"]';
     root.current?.querySelector<HTMLElement>(sel)?.focus();
   };
+  // Q-R2: the one-click "ไม่จด VAT" is a PUT of the party with `no` (route 4: `party.manage`, audited `record.<kind>.update`); it never sets `yes`. The server judges the draft again afterwards.
+  const setNoVat = async () => {
+    if (!party || !me) return;
+    const kind = party.kind === 'vendor' ? 'vendor' : 'customer';
+    const row = await endpoints.getRecord(kind, party.id);
+    if (row.vatStatus === 'unknown') await endpoints.updateRecord(kind, party.id, { ...row, vatStatus: 'no' }, row.version); // another session may have set it since the block showed: never downgrade a `yes`
+    setParty({ ...party, vatStatus: row.vatStatus === 'unknown' ? 'no' : row.vatStatus as PartySummary['vatStatus'] });
+    void qc.invalidateQueries({ queryKey: [me.activeCompanyId, 'records', kind] });
+    void qc.invalidateQueries({ queryKey: [me.activeCompanyId, 'record', kind] });
+    compute.retry();
+  };
 
   const primary = () => {
     if (mode === 'template') {
@@ -380,7 +391,7 @@ function DocEditorInner({ descriptor: d, mode, initial, onIssued, onRevisionRequ
 
           <div className="grid gap-6 lg:grid-cols-2">
             <MissingSummary ref={missingRef} missing={compute.last?.missing} pending={compute.pending || !!compute.error} partyChosen={!!header.partyId}
-              partyLabel={partyKind ? t(`party.${partyKind}`) : undefined} onJump={jump} />
+              partyLabel={partyKind ? t(`party.${partyKind}`) : undefined} onJump={jump} onNoVat={party && me?.permissions.includes('party.manage') ? setNoVat : undefined} />
             {noPreview ? null : <TotalsPanel totals={compute.data?.totals} whtLines={compute.data?.whtLines} pending={compute.pending} error={compute.error} onRetry={compute.retry} />}
           </div>
           {me && mode !== 'template' ? <AttachmentsPanel type={d.type} docId={draftId} ensureDocId={async () => draftId ?? (await autosave.flush())?.id}

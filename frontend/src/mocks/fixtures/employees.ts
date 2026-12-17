@@ -8,7 +8,7 @@ type Pay = NonNullable<SeedParty['payroll']>;
 /** Employees are parties of their own kind (expense claims are owed to them, §7.6 / D-18): never offered as a customer or a vendor. `emp-01` is the mock user.
  *  PY1: the payroll master sits on the party (`payroll`; the national ID is `taxId`). A name is "first last" (a title, when there is one, goes in front). */
 const emp = (companyId: string, id: string, code: string, first: string, last: string, bank: string, no: string, n: number, pay: Partial<Pay> & Pick<Pay, 'salary' | 'startDate'>): SeedParty => ({
-  companyId, id, kind: 'employee', code, name: `${first} ${last}`, entityKind: 'individual', vatRegistered: false, paymentTermDays: 0, partyGroup: 'general', taxId: nid(n),
+  companyId, id, kind: 'employee', code, name: `${first} ${last}`, entityKind: 'individual', vatStatus: 'no', paymentTermDays: 0, partyGroup: 'general', taxId: nid(n),
   bankAccount: { bankName: bank, accountNo: no, accountName: `${first} ${last}` },
   payroll: { firstName: first, lastName: last, ssoRegistered: true, maritalStatus: 'single', spouseHasIncome: false, children: 0, otherAllowances: '0.00', ...pay },
 });

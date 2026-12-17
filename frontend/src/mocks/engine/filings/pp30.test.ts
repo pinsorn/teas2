@@ -21,8 +21,8 @@ const box = (m: { boxes: { code: string; amount: string }[] }, code: string) => 
 const sat = (m: string) => toSatang(m);
 const err = (fn: () => unknown): { code?: string; title?: string; status?: number } => { try { fn(); } catch (e) { return e as { code?: string }; } return {}; };
 const L = (id: string, taxCode: DocLine['taxCode'], unitPrice: string, p: Partial<DocLine> = {}): DocLine => ({ id, description: `รายการ ${id}`, qty: '1', unit: 'งาน', unitPrice, taxCode, ...p });
-const customer = () => st.parties.find((p) => p.companyId === CO && p.kind === 'customer' && p.vatRegistered && p.taxId && p.branchCode)!;
-const vendor = () => st.parties.find((p) => p.companyId === CO && p.kind === 'vendor' && p.vatRegistered)!;
+const customer = () => st.parties.find((p) => p.companyId === CO && p.kind === 'customer' && p.vatStatus === 'yes' && p.taxId && p.branchCode)!;
+const vendor = () => st.parties.find((p) => p.companyId === CO && p.kind === 'vendor' && p.vatStatus === 'yes')!;
 const mk = (type: 'TI' | 'CN' | 'PB', lines: DocLine[], header: Partial<Doc['header']>): Doc => {
   const d = createDraft(st, CO, type, { header: { documentDate: '2026-09-15', ...(type === 'PB' ? { partyId: vendor().id } : { partyId: customer().id }), ...header }, lines }, me, `fx-${++n}`);
   return issue(st, d.id, d.version, me);
@@ -276,7 +276,7 @@ describe('filing lock: revise (ruling 2, M5 + R2-M1)', () => {
     ['vendor invoice date, inside the window', (d: Doc) => body(d, { vendorDocDate: '2026-09-05' })],
     ['vendor invoice date, flipping the forfeit', (d: Doc) => body(d, { vendorDocDate: '2025-12-01' })],
     ['document date', (d: Doc) => body(d, { documentDate: '2026-09-21' })],
-    ['vendor (TIN)', (d: Doc) => body(d, { partyId: st.parties.find((p) => p.companyId === CO && p.kind === 'vendor' && p.vatRegistered && p.id !== d.header.partyId && p.taxId !== d.party?.taxId)!.id })],
+    ['vendor (TIN)', (d: Doc) => body(d, { partyId: st.parties.find((p) => p.companyId === CO && p.kind === 'vendor' && p.vatStatus === 'yes' && p.id !== d.header.partyId && p.taxId !== d.party?.taxId)!.id })],
   ])('a filed bill: a change of %s is refused', (_n, make) => {
     const { pb } = filedSep();
     const b = make(pb);
@@ -296,7 +296,7 @@ describe('filing lock: revise (ruling 2, M5 + R2-M1)', () => {
     expect(r.header.notes).toBe('x');
     expect(get(pb.id).party?.taxId).toBe(filedTin);
     expect(checkInvariants(st)).toEqual([]);
-    const other = st.parties.find((p) => p.companyId === CO && p.kind === 'vendor' && p.vatRegistered && p.id !== pb.header.partyId && p.taxId === filedTin);
+    const other = st.parties.find((p) => p.companyId === CO && p.kind === 'vendor' && p.vatStatus === 'yes' && p.id !== pb.header.partyId && p.taxId === filedTin);
     const clone = other ?? (st.parties.push({ ...st.parties.find((p) => p.id === pb.header.partyId)!, id: 'v-same-tin', code: 'V-ST', taxId: filedTin }), st.parties.at(-1)!); // same TIN and branch, other party
     expect(err(() => revise(st, pb.id, body(get(pb.id), { partyId: clone.id }), get(pb.id).version, 'x', me)).code).toBe('filing.locked');
   });
@@ -342,7 +342,7 @@ describe('filing lock: a correction plan is refused before it is shown (F4)', ()
   });
   it('a filed TI: a party change is the full credit note only', () => {
     const { ti } = filedSep();
-    const other = st.parties.find((p) => p.companyId === CO && p.kind === 'customer' && p.vatRegistered && p.taxId && p.branchCode && p.id !== ti.header.partyId)!;
+    const other = st.parties.find((p) => p.companyId === CO && p.kind === 'customer' && p.vatStatus === 'yes' && p.taxId && p.branchCode && p.id !== ti.header.partyId)!;
     expect(correctionPlan(st, ti.id, body(ti, { partyId: other.id }), 'accountant').steps.map((s) => s.action)).toEqual(['issue_cn']);
   });
   it('a filed credit note: a fiscal correction is refused (it would cancel and reissue a filed document)', () => {

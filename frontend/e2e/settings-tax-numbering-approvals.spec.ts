@@ -176,7 +176,7 @@ test('an issued tax invoice keeps its logo, stamp and signature after a new uplo
   const me = (await call<{ items: { id: string; name: string; version: number }[] }>('GET', '/settings/users')).items.find((u) => u.name === 'สมศรี บัญชีดี')!;
   await call('PUT', `/settings/users/${me.id}`, { signatureDataUrl: SIG_A, version: me.version });
   const issueTi = async (key: string) => {
-    const party = (await call<{ items: { id: string; taxId?: string; vatRegistered: boolean }[] }>('GET', '/parties?kind=customer&limit=20')).items.find((p) => p.taxId && p.vatRegistered)!;
+    const party = (await call<{ items: { id: string; taxId?: string; vatStatus: string }[] }>('GET', '/parties?kind=customer&limit=20')).items.find((p) => p.taxId && p.vatStatus === 'yes')!;
     const d = await call<{ id: string; version: number }>('POST', '/docs/TI', { header: { partyId: party.id, documentDate: '2026-10-14' }, lines: [{ id: 'l1', description: `งานทดสอบ ${key}`, qty: '1', unit: 'งาน', unitPrice: '1000.00', taxCode: 'S7' }] });
     const r = await call<{ id: string }>('POST', `/docs/TI/${d.id}/issue`, { version: d.version })
     return r.id;

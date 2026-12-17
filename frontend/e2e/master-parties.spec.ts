@@ -32,6 +32,8 @@ test('create a customer with a bad TIN shows the checksum error; fix it and save
   await page.getByRole('button', { name: 'เพิ่มลูกค้า' }).click();
   const dialog = page.getByRole('dialog', { name: 'เพิ่มลูกค้า' });
   await dialog.getByLabel('ประเภท').selectOption('juristic');
+  await dialog.getByLabel('สถานะจดทะเบียน VAT').selectOption('no');
+  await dialog.getByLabel('สาขา').fill('00000'); // never prefilled
   await dialog.getByLabel('รหัส').fill('C99');
   await dialog.getByLabel('ชื่อ', { exact: true }).fill('บริษัท ทดสอบระบบ จำกัด');
   await dialog.getByLabel('เลขประจำตัวผู้เสียภาษี').fill(BAD_TIN);
@@ -48,6 +50,7 @@ test('the server rejects a duplicate code on the field itself', async ({ page })
   await page.getByRole('button', { name: 'เพิ่มลูกค้า' }).click();
   const dialog = page.getByRole('dialog', { name: 'เพิ่มลูกค้า' });
   await dialog.getByLabel('ประเภท').selectOption('individual');
+  await dialog.getByLabel('สถานะจดทะเบียน VAT').selectOption('unknown');
   await dialog.getByLabel('รหัส').fill('C01'); // pc-01 already has it
   await dialog.getByLabel('ชื่อ', { exact: true }).fill('คุณทดสอบ ซ้ำรหัส');
   await dialog.getByRole('button', { name: 'บันทึก' }).click();

@@ -41,7 +41,7 @@ const byId = (id: string, ok: (d: D, st: MockState) => boolean = () => true) => 
 export const FIXTURE_PREDICATES: Record<DocFixtureKey, (d: D, st: MockState) => boolean> = {
   tiDraft: (d) => isTi(d) && d.status === 'draft' && d.createdBy.kind === 'user',
   tiAgentDraft: (d) => isTi(d) && d.status === 'draft' && d.createdBy.kind === 'agent',
-  tiDraftNoTin: (d) => isTi(d) && d.status === 'draft' && !!d.party?.vatRegistered && !d.party.taxId,
+  tiDraftNoTin: (d) => isTi(d) && d.status === 'draft' && d.party?.vatStatus === 'yes' && !d.party.taxId,
   tiIssuedUnpaid: (d, st) => isTi(d) && d.status === 'issued' && derivedLocks(st, d).length === 0
     && d.outstanding === d.totals.total && d.header.documentDate >= '2026-10-01',
   tiPartly: (d) => isTi(d) && d.status === 'partly_settled',

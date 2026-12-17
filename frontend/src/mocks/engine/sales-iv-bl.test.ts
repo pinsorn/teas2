@@ -317,7 +317,7 @@ describe('S3 fix round 1 (Opus review)', () => {
   it('R2: the cancel step of a correction plan reverses on the receipt own date: September bank nets once', () => {
     const ti = st.docs.find((x) => x.type === 'TI' && x.status === 'settled' && !x.locks.some((l) => l.kind === 'filing') && x.header.documentDate.startsWith('2026-09'))!;
     const rcLink = st.links.find((l) => l.kind === 'settles' && l.to === ti.id && l.active)!;
-    const other = st.parties.find((q) => q.companyId === VAT && q.kind === 'customer' && q.id !== ti.header.partyId && q.vatRegistered && q.taxId)!;
+    const other = st.parties.find((q) => q.companyId === VAT && q.kind === 'customer' && q.id !== ti.header.partyId && q.vatStatus === 'yes' && q.taxId)!;
     const plan = correctionPlan(st, ti.id, { header: { ...ti.header, partyId: other.id }, lines: ti.lines }, 'accountant');
     executePlan(st, plan.planId, plan.planHash, me, 'accountant');
     const oldRc0 = get(rcLink.from), m = oldRc0.header.documentDate.slice(0, 7);

@@ -934,10 +934,10 @@ SP4.2 task: Q-R1 ก is SP4.3's change (D-F23); Q-R2 ก is built here as the in
 
 ### Task D0a: Party VAT status yes / no / unknown, no branch default (frontend, before the freeze) — DECISION-FREE
 
-**Depends on:** nothing decided; not at the same time as SP4.1 L0 (both edit `domain/types.ts`). **Blast cap:** 48 files
+**Depends on:** nothing decided; not at the same time as SP4.1 L0 (both edit `domain/types.ts`). **Blast cap:** 59 files (48 planned; raised by Fable 2026-12-17 to 57, then 59 for the opus review round 1 fixes — `e2e/master-items.spec.ts` picks a VAT status on quick-create, + 1 spare for a test file; earlier raises: +1 `e2e/master-parties.spec.ts` (the VAT status pick on create), +8 the mock store version bump 64 → 65 (`mocks/store.ts`, the seed `mocks/fixtures/index.ts` and the six unit tests that pin the version) so a browser holding old mock state drops parties with no status; the one-click UI added `DocEditor.tsx`, `MissingSummary.tsx`, `kit/record-form/fields.tsx`)
 (20 source / message / e2e files listed below + at most 27 unit-test files: the greps of 2026-12-11 at main f7f7e1e
-found 26 test files building a party with the flag, plus `QuickCreateParty.test.tsx` expecting the `00000` prefill; a
-49th file = stop and re-spec); API changes: the party shapes only (D-F17), nothing else.
+found 26 test files building a party with the flag, plus `QuickCreateParty.test.tsx` expecting the `00000` prefill; the cap
+above is the live one, a file past it = stop and re-spec); API changes: the party shapes only (D-F17), nothing else.
 **Why:** S-02-2 (settled, R-02): store the buyer's VAT registration as yes / no / unknown; unknown never silently
 defaults to branch 00000. D0 then moves the shapes verbatim.
 **Files (the consumer sweep — every reader of the PARTY flag, each with its disposition):**
@@ -968,16 +968,17 @@ defaults to branch 00000. D0 then moves the shapes verbatim.
 **Gate (D-F17):** after D0a, `vatRegistered` under `frontend/src` and `frontend/e2e` (outside `contract/generated/`) hits
 only the COMPANY skip row's files / lines — a party hit anywhere else is a missed string-key reader. The compiler is not
 the gate.
-- [ ] **Step 1: Failing tests** — a customer without a status → `record.invalid` `vatStatus`; `yes` without taxId /
+- [x] **Step 1: Failing tests** (RED 2026-12-17: 44 failed across registry / commands / purchase-vat / RecordForm / QuickCreateParty / DocEditor before the source change; green after, full vitest 193 files, 3038 passed) — a customer without a status → `record.invalid` `vatStatus`; `yes` without taxId /
   address → their errors; `yes` or juristic without a branch → `branchCode` error; an individual `no` with a taxId and
   no branch saves (golden C-002); a branch of 4 digits → error; the form and quick-create show no branch value; TI to an `unknown` customer → missing `party.vat_status_unknown`, then the customer edited to `no` →
   the same draft issues; the one-click "ไม่จด VAT" on that block sets `no` (audited `record.customer.update`), is refused
   403 without `party.manage`, and never offers `yes`; PB with a VAT line from an `unknown` vendor → 422 `pb.vendor_not_vat_registered` with the
   §4.12 message, and with only no-VAT lines it issues; `yes` keeps the old TIN + branch rule; an employee party is `no`.
-- [ ] **Steps 2–5**, gates: the D-F17 grep above, `typecheck`, `lint`, focused `test`, e2e `master`, `paper`,
+- [x] **Steps 2–5** (typecheck, lint 0 errors, build, vitest 3038 passed, D-F17 grep company-flag hits only, e2e 382 + master-parties 30 passed --workers=1; store version bump 64 to 65 done by Fable, with the six tests pinning it), gates: the D-F17 grep above, `typecheck`, `lint`, focused `test`, e2e `master`, `paper`,
   `settings-tax-numbering-approvals` + the sales and purchase specs that create a party, `--workers=1`. Controller runs
   the full unit suite.
-- [ ] **Step 6: Controller commits** `feat(masters): party VAT status yes / no / unknown, no branch default`.
+- [x] **Review** (2026-12-17): opus round 1 REJECT (e2e `master-items` quick-create saved without a status; the one-click could turn a party another session had just set to `yes` into `no`), round 2 APPROVE (the one-click writes only a still-`unknown` row, its PUT is version-checked and a 409 shows `noVatFailed`; PB re-code only on the `unknown` branch). Notes carried: D1 — a party with no status must be impossible in the schema (NOT NULL), the gates treat a missing status as allowed; SP4.4 — a PB issued to an `unknown` vendor stores no snapshot, later revises judge from the master; a TI revise re-snapshots the party, and the agent review reads the draft snapshot until the next save (safe side).
+- [x] **Step 6: Controller commits** `feat(masters): party VAT status yes / no / unknown, no branch default`.
 
 ### Task D0: Freeze the documents contract (frontend; master plan C3) — DECISION-FREE
 

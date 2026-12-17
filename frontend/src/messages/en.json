@@ -814,6 +814,8 @@
       "title": "What is still missing",
       "done": "All set",
       "pickParty": "Pick a {party}",
+      "noVat": "Not VAT registered",
+      "noVatFailed": "Could not save the status. Try again or edit the party.",
       "checking": "Checking…"
     },
     "totals": {
@@ -1225,7 +1227,7 @@
     "account": { "title": "Chart of accounts", "search": "Search account code or name", "empty": "No accounts in the chart yet", "collapse": "Collapse {code}", "expand": "Expand {code}", "actions": "Actions" },
     "fields": {
       "entityKind": "Party type", "code": "Code", "name": "Name", "nameEn": "Name (English)", "taxId": "Tax ID",
-      "branchCode": "Branch", "vatRegistered": "VAT registered", "address": "Registered address", "phone": "Phone",
+      "branchCode": "Branch", "vatStatus": "VAT registration", "address": "Registered address", "phone": "Phone",
       "email": "Email", "paymentTermDays": "Credit (days)", "partyGroup": "Group", "defaultWhtTypeCode": "Default withholding rate",
       "notes": "Notes", "vatDRegistered": "VAT-D registered (no PP.36 filing)", "bankName": "Bank", "bankAccountNo": "Account number",
       "bankAccountName": "Account name", "usualItemIds": "Items usually bought", "active": "Status",
@@ -1239,6 +1241,7 @@
     },
     "options": {
       "maritalStatus": { "single": "Single", "married": "Married" },
+      "vatStatus": { "yes": "Registered", "no": "Not registered", "unknown": "Unknown" },
       "entityKind": { "individual": "Individual", "juristic": "Company", "foreign": "Foreign" },
       "partyGroup": { "general": "General", "major": "Key account", "government": "Government", "foreign": "Foreign" },
       "itemKind": { "good": "Goods", "service": "Service" },
