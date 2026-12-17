@@ -52,7 +52,7 @@ static class L6
     }
 
     public static Task PartyAsync(AuthHost h, Guid company, Guid id, string kind, string code, string name) =>
-        h.ExecAsync("INSERT INTO teas.parties (company_id, id, kind, code, name) VALUES (@c, @i, @k, @d, @n)", new ScopeState(company, null, false),
+        h.ExecAsync("INSERT INTO teas.parties (company_id, id, kind, code, name, vat_status) VALUES (@c, @i, @k, @d, @n, 'unknown')", new ScopeState(company, null, false),
             P8.P("c", company), P8.P("i", id), P8.P("k", kind), P8.P("d", code), P8.P("n", name));
 
     public static Task<Res> Get(AuthHost h, string token, string path) => L4.Send(h, HttpMethod.Get, path, null, token);

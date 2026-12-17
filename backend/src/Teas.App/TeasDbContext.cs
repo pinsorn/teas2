@@ -8,7 +8,7 @@ namespace Teas.App;
 public sealed class TeasDbContext(DbContextOptions<TeasDbContext> options) : DbContext(options)
 {
     /// <summary>The migration id this build expects (a test asserts it equals the migrator's last migration).</summary>
-    public const string ExpectedSchema = "0101_ledger_core";
+    public const string ExpectedSchema = "0201_documents";
 
     protected override void OnModelCreating(ModelBuilder b) => b.HasDefaultSchema("teas");
 
@@ -40,7 +40,8 @@ public static class TeasDataExtensions
         services.AddScoped<Platform.Companies.CompanyService>();
         services.AddScoped<Platform.Companies.CompanyFactory>();
         services.AddScoped<Platform.Companies.CompanyCreate>();   // SP4.1 L8, route 36
-        services.AddScoped<Platform.Companies.ICompanyInitializer, Ledger.LedgerCompanyInitializer>();   // SP4.1 (Order 100); SP4.2's joins here at Order 200
+        services.AddScoped<Platform.Companies.ICompanyInitializer, Ledger.LedgerCompanyInitializer>();   // SP4.1 (Order 100)
+        services.AddScoped<Platform.Companies.ICompanyInitializer, Documents.DocumentsCompanyInitializer>();   // SP4.2 D1 (Order 200)
         services.AddScoped<Ledger.PostingResolver>();   // SP4.1 L2: only LedgerKernel calls it
         services.AddScoped<Ledger.PeriodGate>();
         services.AddScoped<Platform.Companies.IFiscalYearLock, Ledger.Periods.LedgerFiscalYearLock>();   // SP4.1 L5 (replaces SP3's interim "never locked")

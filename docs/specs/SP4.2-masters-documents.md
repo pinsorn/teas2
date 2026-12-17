@@ -1040,15 +1040,17 @@ receipt is linked after its issue — mock `markReplaced`), `approval`, `policy`
 issued): draft → pending | approved | issued; pending → draft | approved | issued; approved → draft | issued; issued ↔
 partly_settled ↔ settled (any order among the three); issued | partly_settled | settled → cancelled | replaced;
 cancelled → replaced (a receipt cancelled by a plan step, then replaced by its reissue).
-- [ ] **Step 1: Failing tests** — generated RLS test covers every new tenant table; `number` set once, never changed;
+Rulings 2026-12-17: `documents` BEFORE DELETE allows a draft only (23001); `parties.vat_status` is added NOT NULL with a one-off default `unknown` for existing rows, then the default is dropped.
+Review rulings 2026-12-17: `doc_links` rows are DELETEd only with their DRAFT `from` document (guard); `documents.id` / `company_id` never change; on a live T-class row `due_date` may change only when the type's allow-list has `dueDate` and it equals `header.dueDate`; the T-class freeze covers issued, partly_settled, settled, cancelled and replaced; a document row with a `number` is never deleted; TRUNCATE is refused on `documents`, `doc_attachments`, `doc_links`; every company gets all 16 approval rows (D5's read filters to the types it can use); a `doc_links` DELETE is a `converted_from` link of a draft only; on a live T-class row `due_date` and `header.dueDate` always change together.
+- [x] **Step 1: Failing tests** — generated RLS test covers every new tenant table; `number` set once, never changed;
   illegal status transitions raise (draft → cancelled, issued → draft, cancelled → issued); `XT` live: lines / totals /
   party / seller / look / date changes raise, notes / reference / dueDate pass; `doc_links` UPDATE other than
   active → inactive raises; append-only tables refuse UPDATE / DELETE / TRUNCATE as both roles; `XT` live: `confirmations`
   and the `byTaxCode` / `lineAmounts` inside `totals` changes raise; `doc_attachments`: DELETE of an issued document's
   row raises, of a draft's passes, UPDATE other than `removed_at` / `removed_by` NULL → value raises; `parties.vat_status`
   outside the three values raises; `CompanyFactory.Create` → the initializer's rows with tolerance 1.00 / 100.00 (P-09);
-  `seed-documents --all-missing` idempotent.
-- [ ] **Steps 2–5**, gates: build, architecture, integration (focused). **Step 6:** `feat(documents): schema, triggers and row-level security`.
+  `seed-documents --all-missing` idempotent. (RED: 36 of 37 new tests failed `42P01 relation does not exist` before `0201_documents`; GREEN: 37/37 — `Documents/DocumentsSchemaTests.cs`, `Documents/DocumentsCompanyInitializerTests.cs`, S9 via `TenantRowFactory`.)
+- [x] **Steps 2–5**, gates: build, architecture, integration (focused). **Step 6:** `feat(documents): schema, triggers and row-level security`. (Steps 2–5 done: build Release `-warnaserror` 0 warnings / 0 errors; Architecture 27/27; integration full 752 passed, 0 failed, 1 skipped (after review round 1) (`BypassRlsLoginIsRefused`, needs a BYPASSRLS role, pre-existing). Remaining: Step 6, the commit, and the Opus review.) Review: opus REJECT round 1 (doc_links DELETE, id freeze, due_date), APPROVE round 2; should-fixes landed (converted_from-only link delete, due_date both ways). Step 6 committed 2026-12-17.
 
 ### Task D2: Masters, parties / items lookups, search, bank GL list — DECISION-FREE
 
@@ -1112,6 +1114,7 @@ pending / approved documents dated in the month; warning; href = the first such 
 **Depends on:** D4. **Blast cap:** 10 files. **Tier 2:** Opus review. **Files:** `Teas.App/Documents/Approval/**`,
 `Endpoints/Settings/ApprovalsEndpoints.cs` (routes 14–17), routes 28–31, tests.
 **Rules:** §4.6 (mock `engine/approval.ts` verbatim incl. P-06 and C1; tolerance setting).
+Ruling 2026-12-17 (D1 review): every company stores all 16 approval rows; the approvals read (route 14) and the policy check list only the types the company can use now (`isTypeAvailable`), so a later VAT-registration change needs no new rows.
 - [ ] **Step 1: Failing tests** — every §4.6 rule; snapshot frozen at submit (raise the threshold after → still needs
   approval); self-approval off blocks creator / money editor / submitter, not a notes-only editor; approve-and-issue
   allocates one number; send back drops approval + policy; editing an approved draft returns it to draft; revise above

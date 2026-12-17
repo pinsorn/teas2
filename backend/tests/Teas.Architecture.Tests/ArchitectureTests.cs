@@ -120,13 +120,13 @@ public class ArchitectureTests
         Assert.Empty(bad);
     }
 
-    // SP3 4.3: system scope bypasses the company filter, so it is entered only in Platform/Auth, Platform/Jobs, Platform/Keys and the migrator.
+    // SP3 4.3: system scope bypasses the company filter, so it is entered only in Platform/Auth, Platform/Jobs, Platform/Keys, Documents/PublicLinks and the migrator.
     [Fact]
     public void SystemScopeMachineryIsUsedOnlyFromTheAllowedPlaces()
     {
         var src = Path.Combine(Backend, "src");
         var definition = Path.Combine(src, "Teas.App", "Platform", "TenantScope.cs");
-        string[] allowed = ["/Platform/Auth/", "/Platform/Jobs/", "/Platform/Keys/", "/Teas.Migrator/", "/Teas.Api/Startup/StartupGuards.cs"];
+        string[] allowed = ["/Platform/Auth/", "/Platform/Jobs/", "/Platform/Keys/", "/Documents/PublicLinks/", "/Teas.Migrator/", "/Teas.Api/Startup/StartupGuards.cs"];
         var bad = Directory.EnumerateFiles(src, "*.cs", SearchOption.AllDirectories)
             .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}") && f != definition)
             .Where(f => Regex.IsMatch(File.ReadAllText(f), @"\b(EnterSystem|ScopeState|ApplyAsync|ForEachCompanyAsync|SelfTestAsync|Attach)\s*\("))

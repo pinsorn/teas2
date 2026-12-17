@@ -99,7 +99,7 @@ public sealed class LedgerHost : IAsyncDisposable
     public async Task<Guid> NewPartyAsync(string name = "ลูกค้า ก")
     {
         var id = Guid.NewGuid();
-        await ExecAsync("INSERT INTO teas.parties (company_id, id, kind, code, name) VALUES (@c, @i, 'customer', @k, @n)", ("i", id), ("k", "C-" + id.ToString("N")[..8]), ("n", name));
+        await ExecAsync("INSERT INTO teas.parties (company_id, id, kind, code, name, vat_status) VALUES (@c, @i, 'customer', @k, @n, 'unknown')", ("i", id), ("k", "C-" + id.ToString("N")[..8]), ("n", name));
         return id;
     }
 

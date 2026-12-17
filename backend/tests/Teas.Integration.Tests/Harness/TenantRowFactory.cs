@@ -45,7 +45,7 @@ public static class TenantRowFactory
             ["dimension_values"] = (c, t, company) => Exec(c, t, company,
                 "INSERT INTO teas.dimension_values (company_id, type_key, code, name_th) VALUES (@c, 'department', 'D-01', 'ออกแบบ')"),
             ["parties"] = (c, t, company) => Exec(c, t, company,
-                "INSERT INTO teas.parties (company_id, kind, code, name) VALUES (@c, 'customer', 'C-001', 'ลูกค้า')"),
+                "INSERT INTO teas.parties (company_id, kind, code, name, vat_status) VALUES (@c, 'customer', 'C-001', 'ลูกค้า', 'unknown')"),
             ["journal_entries"] = (c, t, company) => Exec(c, t, company, """
                 INSERT INTO teas.journal_entries (company_id, id, source_kind, source_id, seq, kind, date, placement, line_count) VALUES (@c, @c, 'test', gen_random_uuid(), 1, 'original', DATE '2026-01-15', 'strict', 2);
                 INSERT INTO teas.journal_lines (company_id, entry_id, line_no, account_id, account_code, account_name, debit, credit, rule)
@@ -65,7 +65,44 @@ public static class TenantRowFactory
                 """),
             ["year_closes"] = (c, t, company) => Exec(c, t, company,
                 "INSERT INTO teas.year_closes (company_id, year, date, net, entry_id, closed_by) VALUES (@c, 2026, DATE '2026-12-31', 0, @c, '{}')"),
+            // SP4.2 D1. Rows a later table points at carry the company id as their key (as above). S9 walks the tables by name, and doc_links sorts BEFORE documents
+            // and doc_attachments BEFORE files, so those two make the parent row themselves (ON CONFLICT DO NOTHING: whichever comes first wins).
+            ["items"] = (c, t, company) => Exec(c, t, company,
+                "INSERT INTO teas.items (company_id, code, kind, name, unit, usage_sales, usage_purchase) VALUES (@c, 'I-001', 'good', 'สินค้า', 'ชิ้น', true, false)"),
+            ["bank_accounts"] = (c, t, company) => Exec(c, t, company,
+                "INSERT INTO teas.bank_accounts (company_id, kind, name_th, account_id) VALUES (@c, 'bank', 'ธนาคาร', @c)"),   // accounts sorts first: its row has id = company id
+            ["numbering_configs"] = (c, t, company) => Exec(c, t, company,
+                "INSERT INTO teas.numbering_configs (company_id, doc_type, prefix, scope, format) VALUES (@c, 'JV', 'JV', 'monthly', '{prefix}-{yyyy}{mm}-{seq:4}')"),
+            ["series_counters"] = (c, t, company) => Exec(c, t, company,
+                "INSERT INTO teas.series_counters (company_id, doc_type, branch_code, period, counter, template) VALUES (@c, 'JV', '00000', '2026-01', 1, '{prefix}-{yyyy}{mm}-{seq:4}')"),
+            ["approval_rules"] = (c, t, company) => Exec(c, t, company,
+                "INSERT INTO teas.approval_rules (company_id, doc_type, enabled, self_approval) VALUES (@c, 'JV', false, true)"),
+            ["settlement_tolerance"] = (c, t, company) => Exec(c, t, company,
+                "INSERT INTO teas.settlement_tolerance (company_id, rounding, small_write_off) VALUES (@c, 1.00, 100.00)"),
+            ["print_templates"] = (c, t, company) => Exec(c, t, company,
+                "INSERT INTO teas.print_templates (company_id, doc_type, show_logo, show_stamp, show_signature) VALUES (@c, 'JV', true, true, true)"),
+            ["documents"] = (c, t, company) => Exec(c, t, company, DocumentSql),
+            ["doc_links"] = (c, t, company) => Exec(c, t, company,
+                $"WITH d AS ({DocumentSql}) INSERT INTO teas.doc_links (company_id, from_id, to_id, kind) VALUES (@c, gen_random_uuid(), @c, 'converted')"),
+            ["doc_revisions"] = (c, t, company) => Exec(c, t, company,
+                "INSERT INTO teas.doc_revisions (company_id, doc_id, revision, actor, snapshot) VALUES (@c, @c, 0, '{}', '{}')"),
+            ["doc_activity"] = (c, t, company) => Exec(c, t, company,
+                "INSERT INTO teas.doc_activity (company_id, doc_id, actor, action) VALUES (@c, @c, '{}', 'test')"),
+            ["doc_prints"] = (c, t, company) => Exec(c, t, company,
+                "INSERT INTO teas.doc_prints (company_id, doc_id, by, copy) VALUES (@c, @c, '{}', false)"),
+            ["doc_attachments"] = (c, t, company) => Exec(c, t, company, """
+                WITH f AS (INSERT INTO teas.files (company_id, id, sha256, mime, size_bytes, name) VALUES (@c, @c, 'ab', 'image/png', 1, 'f.png') ON CONFLICT DO NOTHING)
+                INSERT INTO teas.doc_attachments (company_id, doc_id, file_id, category, name, size_bytes, mime, by) VALUES (@c, @c, @c, 'receipt', 'f.png', 1, 'image/png', '{}')
+                """),
+            ["correction_plans"] = (c, t, company) => Exec(c, t, company,
+                "INSERT INTO teas.correction_plans (company_id, doc_id, proposed, rights, plan, created_by) VALUES (@c, @c, '{}', ARRAY[]::text[], '{}', '{}')"),
+            ["public_links"] = (c, t, company) => Exec(c, t, company,
+                "INSERT INTO teas.public_links (company_id, doc_id, token_hash, created_by) VALUES (@c, @c, sha256(convert_to(gen_random_uuid()::text, 'UTF8')), '{}')"),
         };
+
+    /// <summary>A draft N-class document with id = company id; a no-op when it exists.</summary>
+    const string DocumentSql =
+        "INSERT INTO teas.documents (company_id, id, type, status, correction_class, document_date, created_by, created_by_kind) VALUES (@c, @c, 'XN', 'draft', 'N', DATE '2026-01-15', '{}', 'user') ON CONFLICT DO NOTHING";
 
     /// <summary>The column the table's policy keys on.</summary>
     public static string KeyColumn(string table) => table == "companies" ? "id" : "company_id";

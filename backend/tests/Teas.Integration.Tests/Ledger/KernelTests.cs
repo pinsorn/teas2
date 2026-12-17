@@ -184,7 +184,7 @@ public sealed class KernelTests : LedgerTestBase
         var foreign = Guid.NewGuid();
         await H.SqlAsync(async (c, t) =>
         {
-            await using var cmd = new NpgsqlCommand("INSERT INTO teas.parties (company_id, id, kind, code, name) VALUES (@c, @i, 'customer', 'X', 'ต่างบริษัท')", c, t);
+            await using var cmd = new NpgsqlCommand("INSERT INTO teas.parties (company_id, id, kind, code, name, vat_status) VALUES (@c, @i, 'customer', 'X', 'ต่างบริษัท', 'unknown')", c, t);
             cmd.Parameters.AddWithValue("c", other);
             cmd.Parameters.AddWithValue("i", foreign);
             return await cmd.ExecuteNonQueryAsync();

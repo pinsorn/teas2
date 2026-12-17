@@ -7,7 +7,7 @@ using Teas.Migrator;
 using Teas.App.Platform.Auth;
 using Teas.Domain.Platform;
 
-// Verbs: migrate (P2; P5 also syncs the permission catalog; SP4.1 the ledger template) | seed-ledger --company <id> | --all-missing (SP4.1) | export-permissions <file> (P5, run by the build) | bootstrap-admin | reset-mfa | reset-password (P7). Connects as teas_migrator.
+// Verbs: migrate (P2; P5 also syncs the permission catalog; SP4.1 the ledger template) | seed-ledger --company <id> | --all-missing (SP4.1) | seed-documents --company <id> | --all-missing (SP4.2) | export-permissions <file> (P5, run by the build) | bootstrap-admin | reset-mfa | reset-password (P7). Connects as teas_migrator.
 var verb = args.FirstOrDefault();
 if (verb == "migrate")
 {
@@ -36,7 +36,13 @@ if (verb == "seed-ledger")
     if (string.IsNullOrWhiteSpace(cs)) { Console.Error.WriteLine("teas-migrator: set TEAS_MIGRATOR_CS"); return 2; }
     return await LedgerCatalog.SeedAsync(args, cs, Console.Out, Console.Error);
 }
-Console.Error.WriteLine("teas-migrator: unknown verb '" + verb + "' (migrate, export-permissions <file>, seed-ledger --company <id>|--all-missing, bootstrap-admin --email <e> --name <n>, reset-mfa --email <e>, reset-password --email <e>)");
+if (verb == "seed-documents")
+{
+    var cs = Environment.GetEnvironmentVariable("TEAS_MIGRATOR_CS");
+    if (string.IsNullOrWhiteSpace(cs)) { Console.Error.WriteLine("teas-migrator: set TEAS_MIGRATOR_CS"); return 2; }
+    return await DocumentsCatalog.SeedAsync(args, cs, Console.Out, Console.Error);
+}
+Console.Error.WriteLine("teas-migrator: unknown verb '" + verb + "' (migrate, export-permissions <file>, seed-ledger --company <id>|--all-missing, seed-documents --company <id>|--all-missing, bootstrap-admin --email <e> --name <n>, reset-mfa --email <e>, reset-password --email <e>)");
 return 2;
 
 /// <summary>Also called by the integration-test harness to build the template database.</summary>
