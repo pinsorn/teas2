@@ -550,6 +550,11 @@ using (scope.Enter(id, user))                                 // replaces the se
   steps map: identity / VAT / fiscal year / template → route 36; first bank account → SP4.2 `POST /records/bank-account`
   (SP4.2 task D2) after the switch; opening-balance cut-off → SP4.11; WHT types → SP4.4's initializer; settlement tolerance →
   SP4.2 task D1's initializer (see the conflict in §14 note).
+- **Creator's rights (Ham ruling 2026-12-17, ก):** route 36 makes the creator `admin`, which holds no ledger right in
+  the SP3 catalog; admin ≠ accountant is kept and the role model, the catalog and the frozen contracts do not change.
+  Until SP4.11 the creator gets ledger rights by making a custom role that holds every right on the roles screen and
+  moving onto it (`deploy/README.md` §6; the L7 e2e does the same through the API). SP4.11: before the pilot company
+  goes live, the onboarding wizard creates this role for the creator and assigns it automatically.
 - **Rate:** none today — SP3's limiter (`backend/src/Teas.Api/Program.cs:42–51`) covers only `/internal/v1/auth` and
   the machine routes. D4 ก sets no cap; if a cap is ever ruled, L8 adds it as a count of the caller's admin memberships
   checked in the same transaction (422 `company.limit`, a new code), not as a rate limit.
@@ -1104,7 +1109,7 @@ before `from`, party by id, filter note; GJ source labels: a document's `number 
 - [x] e2e in hybrid on the composed stack (CI): COA add 5190 under 5000; deactivate 1130 refused naming the rule;
   posting rule re-point + preview (MSW); dimension type / value / rule; close 2026-07 with warnings acknowledged; TB /
   GL / GJ render and export. As built: the year comes from `GET /periods` (the business year, not a literal 2026); months 1–6 close through the route and 7 through the screen; no checklist provider is registered before SP4.2, so the acknowledge path is not exercised live until then; TB / GL / GJ render a company with no postings (`includeZero=true`).
-- [x] **Review (code part)** (2026-12-16): opus round 1 REJECT (the e2e ran as the creator, role `admin`, which holds no ledger right — every ledger call 403), round 2 REJECT (own row matched by membership id), fixed by email match; the e2e moves the creator onto a custom role holding every code (0 `/auth` calls). The COA tree keys by code (live ids are uuids). OPEN for Ham: how a company creator gets ledger rights (admin has none by the SP3 catalog).
+- [x] **Review (code part)** (2026-12-16): opus round 1 REJECT (the e2e ran as the creator, role `admin`, which holds no ledger right — every ledger call 403), round 2 REJECT (own row matched by membership id), fixed by email match; the e2e moves the creator onto a custom role holding every code (0 `/auth` calls). The COA tree keys by code (live ids are uuids). How a creator gets ledger rights: Ham ruling 2026-12-17 ก (custom all-rights role, see L8 "Creator's rights").
 - [ ] Consolidated gate (Haiku): §11 table green on CI. Tier 2 escalated review (`tier2-review.js`, lenses: money
   invariants, tenancy / RLS, concurrency, contract conformance) — the ledger is extreme blast radius.
 - [ ] Staging deploy + §12 probe through the public domain. DoD §10 ticked with evidence; demo to Ham.

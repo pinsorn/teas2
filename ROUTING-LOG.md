@@ -213,3 +213,7 @@
 | 2026-12-16 | Review SP4.1 L8 (tenancy, idempotency, deploy/CI seed removal) | opus-reviewer (fresh) | footgun: tenancy + deploy |
 | 2026-12-16 | SP4.1 L8 review fixes (e2e auth rate-limit budget; runbook company create via BFF fetch; probe order; seed-ledger chained in migrator; validate-before-DB test; AgentHook; nits) | sonnet-implementer (warm) | opus L8 REJECT |
 | 2026-12-16 | L8 round 2 re-review | opus-reviewer (warm) | after e2e/runbook fixes |
+| 2026-12-16 | SP4.1 L7 code part (live routes 1-35 except 12, detail rendering, hybrid e2e, live-screen fixes) | sonnet-implementer (fresh) | frontend; e2e CI-only |
+| 2026-12-16 | Review SP4.1 L7 code part (live route set, screens vs live shapes, tree fix, e2e, CI checks) | opus-reviewer (fresh) | release-critical live switch; escalated tier-2 awaits Ham opt-in |
+| 2026-12-16 | SP4.1 L7 review fixes (e2e user onto a custom all-rights role, 200 asserts, CI checks split, nits) | sonnet-implementer (warm) | opus L7 REJECT |
+| 2026-12-16 | L7 round 2 re-review | opus-reviewer (warm) | after e2e role fix |
