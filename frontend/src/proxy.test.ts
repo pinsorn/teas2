@@ -4,6 +4,7 @@ import { join, relative, sep } from 'node:path';
 import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LIVE_ROUTES, isLiveRoute } from './contract/live-routes';
+import { ROUTES as LEDGER_ROUTES } from './contract/ledger';
 import { ERROR_CODES, ROUTES } from './contract/platform';
 import { clientIp, forwardHeaders, isUnknownAppPath, proxy } from './proxy';
 
@@ -28,10 +29,24 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllEnvs());
 
 describe('live routes', () => {
-  it('are routes 1-33 (every contract route that is not a machine (key) route) and route 36, company create (SP4.1 L8)', () => {
-    expect(LIVE_ROUTES).toHaveLength(34);
-    expect(LIVE_ROUTES).toEqual([...ROUTES.filter((r) => r.auth !== 'key').map(({ method, path }) => ({ method, path })), { method: 'POST', path: '/companies' }]);
+  it('are platform routes 1-33 (every non-machine route) and the ledger routes 1-36 but the posting preview (route 12, on the mock until SP4.3)', () => {
+    const preview = (r: { method: string; path: string }) => r.method === 'POST' && r.path === '/settings/posting/preview';
+    expect(LEDGER_ROUTES).toHaveLength(38); // 36 rows, route 35 is three entries
+    expect(LIVE_ROUTES).toHaveLength(33 + 37);
+    expect(LIVE_ROUTES).toEqual([...ROUTES.filter((r) => r.auth !== 'key'), ...LEDGER_ROUTES.filter((r) => !preview(r))].map(({ method, path }) => ({ method, path })));
+    expect(new Set(LIVE_ROUTES.map((r) => `${r.method} ${r.path}`)).size).toBe(LIVE_ROUTES.length); // route 36 once
     expect(isLiveRoute('POST', '/companies')).toBe(true);
+  });
+  it('the ledger routes are literal: account is live, the other record kinds and the preview stay on the mock', () => {
+    expect(isLiveRoute('GET', '/records/account')).toBe(true);
+    expect(isLiveRoute('POST', '/records/account/a1/active')).toBe(true);
+    expect(isLiveRoute('GET', '/records/customer')).toBe(false);
+    expect(isLiveRoute('PUT', '/records/item/i1')).toBe(false);
+    expect(isLiveRoute('POST', '/settings/posting/preview')).toBe(false);
+    expect(isLiveRoute('POST', '/settings/posting/rules')).toBe(true);
+    expect(isLiveRoute('GET', '/periods/checklist')).toBe(true);
+    expect(isLiveRoute('POST', '/periods/year/2026/close')).toBe(true);
+    expect(isLiveRoute('GET', '/reports/trial-balance/export')).toBe(true);
   });
   it('match by method and path template; a parameter is one segment', () => {
     expect(isLiveRoute('POST', '/auth/links/abc')).toBe(true);

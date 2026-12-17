@@ -94,7 +94,7 @@ Never set `TEAS_TEST_ADMIN_PW` outside a dev box or CI.
 | Name | Value |
 |---|---|
 | `NEXT_PUBLIC_API_MOCKING` | `enabled` (the mock worker answers every route that is not live yet) |
-| `NEXT_PUBLIC_API_MODE` | `hybrid` (live routes 1-33 and 36 go to the API; `mock` is the default of the SP1 preview) |
+| `NEXT_PUBLIC_API_MODE` | `hybrid` (live routes, platform 1-33 and ledger 1-36 except 12 (the posting preview), go to the API; `mock` is the default of the SP1 preview) |
 
 **teas-web** (runtime)
 
@@ -154,6 +154,16 @@ await (await fetch('/bff/v1/companies', { method: 'POST', credentials: 'same-ori
 ```
 
 Then switch to it: `await fetch('/bff/v1/me/active-company', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ companyId: '<companyId>' }) })`, and reload.
+
+**Ledger rights for the creator (Ham ruling 2026-12-17 ก).** The creator is `admin`, which holds no ledger right (admin ≠ accountant), so the chart of accounts, posting rules, period close and
+the general journal answer 403 until the creator moves onto a role that holds them. Once per company, signed in as the creator:
+
+1. ตั้งค่า → บทบาทและสิทธิ์ (`/settings/roles`) → เพิ่มบทบาท. Name it `เจ้าของ`, tick ให้สิทธิ์ทั้งหมด in every group (the role must keep `users.manage`, or the next step is
+   refused with `user.last_admin`), save.
+2. ตั้งค่า → ผู้ใช้และสิทธิ์ (`/settings/users`) → แก้ไข on your own row → บทบาท `เจ้าของ` → save.
+3. Reload the page: the menu now shows the ledger screens (no new sign-in; the rights follow the member's role at once).
+
+SP4.11's onboarding wizard will do this for the creator automatically.
 The migrator's `seed-ledger --all-missing` runs after every migrate (compose command): a company made before SP4.1 (on the first staging, the two the old superuser seed made) gets its chart on that deploy;
 it prints each company it filled, skips every company that has accounts, and exits 0 when nothing is missing (safe to repeat).
 The migrator's verbs run from the image Coolify built for `teas-migrator`, on the Coolify host:

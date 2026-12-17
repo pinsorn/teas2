@@ -550,6 +550,11 @@ using (scope.Enter(id, user))                                 // replaces the se
   steps map: identity / VAT / fiscal year / template → route 36; first bank account → SP4.2 `POST /records/bank-account`
   (SP4.2 task D2) after the switch; opening-balance cut-off → SP4.11; WHT types → SP4.4's initializer; settlement tolerance →
   SP4.2 task D1's initializer (see the conflict in §14 note).
+- **Creator's rights (Ham ruling 2026-12-17, ก):** route 36 makes the creator `admin`, which holds no ledger right in
+  the SP3 catalog; admin ≠ accountant is kept and the role model, the catalog and the frozen contracts do not change.
+  Until SP4.11 the creator gets ledger rights by making a custom role that holds every right on the roles screen and
+  moving onto it (`deploy/README.md` §6; the L7 e2e does the same through the API). SP4.11: before the pilot company
+  goes live, the onboarding wizard creates this role for the creator and assigns it automatically.
 - **Rate:** none today — SP3's limiter (`backend/src/Teas.Api/Program.cs:42–51`) covers only `/internal/v1/auth` and
   the machine routes. D4 ก sets no cap; if a cap is ever ruled, L8 adds it as a count of the caller's admin memberships
   checked in the same transaction (422 `company.limit`, a new code), not as a rate limit.
@@ -1093,17 +1098,18 @@ before `from`, party by id, filter note; GJ source labels: a document's `number 
 (L2 review note: `ledger.control_account` carries the owner text in the problem's `detail`; `period-close/page.tsx` and
 `settlements/[id]/page.tsx` show only the title today — L7 renders `detail`.)
 
-**Label:** NEEDS D9. **Depends on:** L0 step 6, L6, L8.
+**Label:** NEEDS D9. **Depends on:** L0 step 6, L6, L8. **Blast cap:** 17 files (13 set by Fable 2026-12-16 from the code part, 17 for the review round 1 fixes — the e2e user onto a custom all-rights role, `detail` tests for the close kit, stale deploy text; was: live routes + their tests, `detail` in the two pages and the close kit, the COA tree keyed by code, the e2e step, the CI row checks).
 
-- [ ] `frontend/src/contract/live-routes.ts` += routes 1–35, and 36 if L8 landed (hybrid mode) as LITERAL paths (`/records/account`,
+- [x] `frontend/src/contract/live-routes.ts` += routes 1–35, and 36 if L8 landed (hybrid mode) as LITERAL paths (`/records/account`,
   `/records/account/{id}`, …): the hybrid wrapper passes a request through only on an exact match, because MSW serves
   `/records/:kind` for every kind with one generic handler (customer / vendor / item stay on MSW until SP4.2 D9).
   MSW keeps every other route. Note: routes
   6 and 12 serve real data only for registered types (JV from SP4.2); until then `for=JV` lists accounts (works), preview
   answers 422 for every type — keep route 12 on MSW until SP4.3 (§5.3 "Task" column).
-- [ ] e2e in hybrid on the composed stack (CI): COA add 5190 under 5000; deactivate 1130 refused naming the rule;
+- [x] e2e in hybrid on the composed stack (CI): COA add 5190 under 5000; deactivate 1130 refused naming the rule;
   posting rule re-point + preview (MSW); dimension type / value / rule; close 2026-07 with warnings acknowledged; TB /
-  GL / GJ render and export.
+  GL / GJ render and export. As built: the year comes from `GET /periods` (the business year, not a literal 2026); months 1–6 close through the route and 7 through the screen; no checklist provider is registered before SP4.2, so the acknowledge path is not exercised live until then; TB / GL / GJ render a company with no postings (`includeZero=true`).
+- [x] **Review (code part)** (2026-12-16): opus round 1 REJECT (the e2e ran as the creator, role `admin`, which holds no ledger right — every ledger call 403), round 2 REJECT (own row matched by membership id), fixed by email match; the e2e moves the creator onto a custom role holding every code (0 `/auth` calls). The COA tree keys by code (live ids are uuids). How a creator gets ledger rights: Ham ruling 2026-12-17 ก (custom all-rights role, see L8 "Creator's rights").
 - [ ] Consolidated gate (Haiku): §11 table green on CI. Tier 2 escalated review (`tier2-review.js`, lenses: money
   invariants, tenancy / RLS, concurrency, contract conformance) — the ledger is extreme blast radius.
 - [ ] Staging deploy + §12 probe through the public domain. DoD §10 ticked with evidence; demo to Ham.

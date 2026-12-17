@@ -2,7 +2,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { Alert, AlertTitle } from '@/components/ui/alert';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useCompanyEpoch } from '@/app-shell/useCompanyEpoch';
@@ -92,7 +92,7 @@ function Loaded({ view, perms, companyId, onYear }: { view: PeriodsView; perms: 
         ) : (
           <>
             <p className="text-muted-foreground">{view.next.closeYear ? t('yearReady') : t('yearNotReady')}</p>
-            {closeYear.error ? <Alert variant="destructive" role="alert"><AlertTitle>{closeYear.error instanceof ApiError ? closeYear.error.problem.title : ''}</AlertTitle></Alert> : null}
+            {closeYear.error ? <Alert variant="destructive" role="alert"><AlertTitle>{closeYear.error instanceof ApiError ? closeYear.error.problem.title : ''}</AlertTitle>{closeYear.error instanceof ApiError && closeYear.error.problem.detail ? <AlertDescription className="text-foreground!">{closeYear.error.problem.detail}</AlertDescription> : null}</Alert> : null}
             <div><Button disabled={!view.next.closeYear || !perms.includes(CLOSE) || closeYear.isPending} onClick={() => closeYear.mutate()}>{closeYear.isPending ? t('closingYear') : t('closeYear', { year: view.year + 543 })}</Button></div>
           </>
         )}

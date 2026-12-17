@@ -59,7 +59,7 @@ services:
       dockerfile: deploy/frontend/Dockerfile
       args:
         NEXT_PUBLIC_API_MOCKING: enabled   # the mock worker answers every route that is not live yet
-        NEXT_PUBLIC_API_MODE: hybrid       # live routes 1-33 and 36 go to the API through the BFF
+        NEXT_PUBLIC_API_MODE: hybrid       # live routes (platform 1-33, ledger 1-36 except 12, the posting preview) go to the API through the BFF
     environment:
       TEAS_API_INTERNAL_URL: http://api:8080
       TEAS_BFF_SECRET: ${SERVICE_PASSWORD_64_BFFSECRET}

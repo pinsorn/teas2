@@ -140,7 +140,7 @@ function Loaded({ s, canManage, companyId }: { s: SettlementRecord; canManage: b
               <Input id={reasonId} value={reason} onChange={(e) => setReason(e.target.value)} />
             </div>
             {reverse.error ? (
-              <Alert variant="destructive" role="alert"><AlertTitle>{reverse.error instanceof ApiError ? reverse.error.problem.title : td('failed')}</AlertTitle></Alert>
+              <Alert variant="destructive" role="alert"><AlertTitle>{reverse.error instanceof ApiError ? reverse.error.problem.title : td('failed')}</AlertTitle>{reverse.error instanceof ApiError && reverse.error.problem.detail ? <AlertDescription className="text-foreground!">{reverse.error.problem.detail}</AlertDescription> : null}</Alert>
             ) : null}
             <AlertDialogFooter>
               <AlertDialogCancel>{td('cancel')}</AlertDialogCancel>

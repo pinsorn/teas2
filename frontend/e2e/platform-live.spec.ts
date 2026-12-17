@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 // SP3 P10: the hybrid build (NEXT_PUBLIC_API_MODE=hybrid) against the composed stack: Postgres + migrator + API + web, run by the CI `compose` job
 // (deploy/compose.ci.yml, .github/workflows/backend.yml). Routes 1-33 are answered by the real API through proxy.ts; the rest of the app is still
-// the mock worker (and route 36, company create, which SP4.1 L8 makes live). Needs: TEAS_E2E_BASE_URL (playwright.config.ts then runs only this file),
+// the mock worker, except the ledger routes (SP4.1 L7: chart of accounts, posting rules, dimensions, period close, TB / GL / GJ, and route 36, company create); customer / vendor / item records and the posting preview stay on the mock. Needs: TEAS_E2E_BASE_URL (playwright.config.ts then runs only this file),
 // TEAS_E2E_ADMIN_EMAIL, TEAS_E2E_ADMIN_LINK (the one-time link `bootstrap-admin` printed; the user starts with NO company: the spec creates two through route 36).
 const BASE = process.env.TEAS_E2E_BASE_URL ?? 'http://localhost:3000';
 const EMAIL = process.env.TEAS_E2E_ADMIN_EMAIL ?? '';
@@ -12,6 +12,7 @@ const LINK = process.env.TEAS_E2E_ADMIN_LINK ?? '';
 // Counted from the page code, this one flow makes 16 explicit limited calls from one IP: admin link GET x3, link POST x1, login x2, password x2, TOTP enrol x3 (start, 2 verifies),
 // logout x1, TOTP login x1, invitee link GET x1 + POST x1 + login x1; the profile page's own reads come on top (GET /auth/profile x2, GET /auth/sessions x2): 20 inside ~11 s in a CI run. NO headroom:
 // a new step must stay off /auth/* (route 36, /me and /me/active-company are not limited): never add a login or a logout.
+// SP4.1 L7 adds ONE step (the ledger screens) inside the signed-in session of this same test: it makes 0 calls to /auth/* (the ledger routes, /me and GET /auth/session, which is exempt, are all it touches), so the count above is unchanged.
 const FIRST = 'Ci-First#Pass2026', SECOND = 'Ci-Second#Pass2026', INVITEE_PW = 'Ci-Invitee#Pass2026';
 
 type Reply<T = Record<string, unknown>> = { status: number; json: T };
@@ -54,7 +55,7 @@ async function signIn(page: Page, email: string, password: string) {
 test.skip(!EMAIL || !LINK, 'needs the composed stack (TEAS_E2E_ADMIN_EMAIL, TEAS_E2E_ADMIN_LINK)');
 
 test('hybrid: the platform routes are live, the rest of the app is still the mock', async ({ page, browser }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(420_000);
   const linkPath = new URL(LINK, BASE).pathname; // the link was minted for TEAS_PUBLIC_URL; the page is served at BASE
 
   await test.step('the bootstrap link sets the first password (route 13 + 14), once', async () => {
@@ -189,6 +190,117 @@ test('hybrid: the platform routes are live, the rest of the app is still the moc
     await page.getByRole('button', { name: 'เพิกถอนคีย์ คีย์ทดสอบ CI' }).click();
     await page.getByRole('alertdialog').getByRole('button', { name: 'เพิกถอนคีย์' }).click();
     await expect(table.getByRole('row', { name: /คีย์ทดสอบ CI/ }).filter({ hasText: 'เพิกถอนแล้ว' })).toHaveCount(2);
+  });
+
+  await test.step('SP4.1 L7: the ledger screens on the real API (0 /auth calls): COA, posting rules, dimensions, period close, TB / GL / GJ (the posting preview stays the mock\u2019s)', async () => {
+    // The company creator is `admin`, which holds no ledger.* permission (SP3 catalog). Inside today's role model, with no /auth call: a custom role with EVERY permission of the
+    // live catalog (the union of the roles the API lists), the creator moved onto it (PUT /settings/users/{self}: another admin remains, KeepAnAdmin), then /me re-read.
+    const roles = (await call<{ items: { id: string; permissions: string[] }[] }>(page, 'GET', '/settings/roles')).json;
+    const all = [...new Set(roles.items.flatMap((r) => r.permissions))].sort();
+    expect(all).toEqual(expect.arrayContaining(['users.manage', 'ledger.read', 'ledger.coa.manage', 'ledger.posting.manage', 'ledger.period.close', 'settings.manage', 'report.read']));
+    const role = await call<{ id: string }>(page, 'POST', '/settings/roles', { name: 'ซีไอ ทุกสิทธิ์', permissions: all });
+    expect(role.status).toBe(201);
+    const staff = (await call<{ items: { id: string; email: string; version: number }[] }>(page, 'GET', '/settings/users')).json.items.find((u) => u.email.toLowerCase() === EMAIL.toLowerCase())!; // UserRow.id is the membership id, not /me.userId
+    expect((await call(page, 'PUT', `/settings/users/${staff.id}`, { version: staff.version, roleId: role.json.id })).status).toBe(200);
+    await expect.poll(async () => (await call<MeReply>(page, 'GET', '/me')).json.permissions, { timeout: 15_000 }).toContain('ledger.coa.manage');
+    // every API call of this step must succeed: a 403 (a role without the ledger permissions) fails here, not three lines later
+    const ok = async <T = Record<string, unknown>>(_p: Page, method: string, path: string, body?: unknown) => {
+      const r = await call<T>(page, method, path, body);
+      expect(r.status, `${method} ${path}`).toBeLessThan(300);
+      return r;
+    };
+    const csv = async (path: string, name: string) => {
+      await page.goto(path);
+      const [download] = await Promise.all([page.waitForEvent('download', { timeout: 30_000 }), page.getByRole('button', { name: 'ส่งออก CSV' }).click()]);
+      expect(download.suggestedFilename()).toBe(name);
+      const bytes = await (await import('node:fs/promises')).readFile((await download.path())!);
+      expect([...bytes.subarray(0, 3)]).toEqual([0xef, 0xbb, 0xbf]); // BOM
+      expect(bytes.toString('utf8')).toContain('\r\n');
+      return bytes.toString('utf8');
+    };
+    const row = (code: string) => page.getByRole('row', { name: new RegExp(`(^| )${code} `) });
+    const year = (await ok<{ year: number }>(page, 'GET', '/periods')).json.year; // the business year: the initializer made its 12 periods, all open
+
+    // route 1-5: the chart is a tree by CODE (the API's ids are uuids); add 5190 under 5000; 1130 (the receivable) cannot be switched off, and the refusal names the rule
+    await page.goto('/accounting/chart-of-accounts');
+    await expect(page.getByRole('heading', { level: 1, name: 'ผังบัญชี' })).toBeVisible();
+    await expect(row('1130')).toBeVisible();
+    await page.getByRole('button', { name: 'ย่อ 1100' }).click();
+    await expect(row('1130')).toHaveCount(0);
+    await page.getByRole('button', { name: 'ขยาย 1100' }).click();
+    await expect(row('1130')).toBeVisible();
+    await page.getByRole('button', { name: 'เพิ่มผังบัญชี' }).first().click();
+    const dlg = page.getByRole('dialog', { name: 'เพิ่มผังบัญชี' });
+    await dlg.getByLabel('รหัส').fill('5190');
+    await dlg.getByLabel('ชื่อบัญชี (ไทย)').fill('ค่าใช้จ่ายเบ็ดเตล็ด');
+    await expect(dlg.getByRole('option', { name: /^5000 · / })).toBeAttached();
+    await dlg.getByLabel('บัญชีหมวดที่อยู่ภายใต้').selectOption('5000');
+    await dlg.getByLabel('หมวดบัญชี').selectOption('selling-admin-expense');
+    await dlg.getByLabel('ประเภทย่อย').selectOption('expense');
+    await dlg.getByRole('button', { name: 'บันทึก' }).click();
+    await expect(row('5190')).toContainText('ค่าใช้จ่ายเบ็ดเตล็ด');
+    const created = (await ok<{ items: { code: string; id: string; parent?: string; version: number }[] }>(page, 'GET', '/records/account?active=all&limit=100')).json.items.find((r) => r.code === '5190');
+    expect(created).toMatchObject({ parent: '5000', version: 1 });
+    expect(created!.id).not.toBe('5190'); // a uuid: the tree must not rely on id = code (the mock's)
+    await row('1130').getByRole('button', { name: 'ปิดใช้งาน' }).click();
+    await page.getByRole('alertdialog').getByRole('button', { name: 'ปิดใช้งาน' }).click();
+    const refusal = page.getByRole('alert').filter({ hasText: 'แก้ที่ ตั้งค่า → การลงบัญชี' });
+    await expect(refusal).toContainText('“AR”');
+    await expect(row('1130').getByRole('button', { name: 'ปิดใช้งาน' })).toBeVisible(); // still active: the button still offers to switch it off
+
+    // route 8-11: re-point the company default of the Expense role to 5190 (an expense account it accepts), then the test tab (the mock answers: the live preview is SP4.3)
+    const rules = (await ok<{ items: { id: string; level: string; role: string; key?: string; accountCode: string }[]; roles: { role: string; accountCodes: string[] }[] }>(page, 'GET', '/settings/posting/rules')).json;
+    expect(rules.roles.find((r) => r.role === 'Expense')!.accountCodes).toContain('5190');
+    await page.goto('/settings/posting');
+    await expect(page.getByRole('heading', { level: 1, name: 'การลงบัญชี' })).toBeVisible();
+    await page.getByRole('button', { name: 'แก้ไขกฎ ค่าใช้จ่าย ระดับ ค่าเริ่มต้นบริษัท', exact: true }).click();
+    const edit = page.getByRole('dialog', { name: 'แก้บัญชีของกฎ' });
+    await edit.getByLabel('บัญชี', { exact: true }).selectOption({ value: '5190' });
+    await edit.getByRole('button', { name: 'บันทึก' }).click();
+    await expect(edit).toHaveCount(0);
+    const after = (await ok<{ items: { level: string; role: string; key?: string; accountCode: string; version: number }[] }>(page, 'GET', '/settings/posting/rules')).json.items;
+    expect(after.find((r) => r.level === 'default' && r.role === 'Expense' && !r.key)).toMatchObject({ accountCode: '5190', version: 2 });
+    await page.getByRole('tab', { name: 'ทดสอบการลงบัญชี' }).click();
+    await page.getByLabel('ประเภทเอกสาร').selectOption('TI');
+    await page.getByRole('button', { name: 'ทดสอบ' }).click();
+    await expect(page.getByTestId('preview-result')).toBeVisible();
+    expect((await ok(page, 'POST', '/settings/posting/preview', { docType: 'TI' })).status).toBe(200); // the mock: the real route answers 422 posting.preview_type until SP4.3
+
+    // route 17-24: a dimension type, a value and an account rule
+    await page.goto('/settings/dimensions');
+    await expect(page.getByRole('heading', { level: 1, name: 'มิติ' })).toBeVisible();
+    await page.getByRole('button', { name: 'เพิ่มมิติ' }).click();
+    const typeDlg = page.getByRole('dialog', { name: 'เพิ่มประเภทมิติ' });
+    await typeDlg.getByLabel('ชื่อมิติ').fill('ภูมิภาคซีไอ');
+    await typeDlg.getByLabel('รหัสมิติ').fill('ci_region');
+    await typeDlg.getByRole('button', { name: 'บันทึก' }).click();
+    const group = page.getByRole('group', { name: 'ภูมิภาคซีไอ' });
+    await expect(group).toBeVisible();
+    await page.getByLabel('รหัสค่าของภูมิภาคซีไอ').fill('R-1');
+    await page.getByLabel('ชื่อค่าของภูมิภาคซีไอ').fill('ภาคกลาง');
+    await page.getByRole('button', { name: 'เพิ่มค่าของภูมิภาคซีไอ' }).click();
+    await expect(group).toContainText('R-1');
+    await page.getByLabel('ค้นหาบัญชี').fill('5190');
+    await page.getByLabel(/^5190 .* มิติภูมิภาคซีไอ$/).selectOption({ label: 'ต้องระบุ' });
+    await expect.poll(async () => (await ok<{ items: { code: string; rules: Record<string, string> }[] }>(page, 'GET', '/settings/dimensions/account-rules')).json.items.find((a) => a.code === '5190')?.rules).toEqual({ ci_region: 'required' });
+
+    // route 26-29: months close in order. The business year's months 1-6 through the route, the 7th through the screen. The checklist providers are the later specs',
+    // so no warning is open on a new company and the acknowledge tick is not offered; that path is the integration tests' (PeriodCloseTests) until a provider is registered.
+    for (let m = 1; m <= 6; m++) expect((await ok(page, 'POST', `/periods/${year}-${String(m).padStart(2, '0')}/close`, { acknowledge: [] })).status).toBe(200);
+    await page.goto('/accounting/period-close');
+    await expect(page.getByRole('heading', { level: 1, name: 'ปิดงวดและปิดปี' })).toBeVisible();
+    await expect(page.getByTestId(`status-${year}-06`)).toHaveText('ปิดแล้ว');
+    await expect(page.getByTestId(`status-${year}-07`)).toHaveText('เปิดอยู่');
+    await page.getByRole('button', { name: /^ปิดงวด ก\.ค\./ }).click();
+    await expect(page.getByTestId(`status-${year}-07`)).toHaveText('ปิดแล้ว');
+    await expect(page.getByTestId(`status-${year}-08`)).toHaveText('เปิดอยู่');
+
+    // route 30-35: TB (zero lines included: a new company has no journal), GL of 1130 and GJ render, and each exports a BOM + CRLF CSV
+    const tb = await csv(`/reports/financial-statements?tab=tb&asOf=${year}-12-31&includeZero=true`, 'trial-balance.csv');
+    expect(tb).toContain('5190');
+    expect(JSON.stringify((await ok(page, 'GET', `/reports/trial-balance?asOf=${year}-12-31&includeZero=true`)).json)).toContain('5190');
+    await csv(`/reports/financial-statements?tab=gl&account=1130&from=${year}-01-01&to=${year}-12-31`, 'general-ledger.csv');
+    await csv('/accounting/journals', 'general-journal.csv');
   });
 
   await test.step('the rest of the app is still the mock worker (hybrid), the mock-only routes are not live', async () => {

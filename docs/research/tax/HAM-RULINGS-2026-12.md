@@ -451,3 +451,16 @@ Ham, 2026-12-11 05:57Z (recorded by the coordinator, verbatim):
   - Item 9: `/oauth` routing is decided at SP4.10.
 - Addendum — **Ham ruling 2026-12-11 14:50 Bangkok**, two rulings in one message (verbatim): "อนุมัติ spec PR #40 (D9) merge ได้เมื่อ CI ผ่านครบ / ยอดยกมาใต้ D-10 คงไว้ตามที่เสนอ". (1) D9: Ham re-approves the SP4.1 and SP4.2 specs (PR #40), to merge when CI passes. (2) The opening balance's `AtDate` stays under the D-10 exemption, as proposed.
 - Item 8: SP0 is edited at 4 places (§5.8, §11.4 item 2, §5.2 item 5, §5.9) to match ADR-0006, ADR-0007 and ADR-0008, through a minion; §3.1 IV row follows ADR-0011 (Q-R1 ก).
+
+## 14. 2026-12-17 (company creator's ledger rights)
+
+Ham, 2026-12-17 09:11 Bangkok, on a decision card (the server's copy, verbatim): Chose "ก สร้าง role เจ้าของเอง" on the
+decision card asking "ให้คนที่สร้างบริษัทได้สิทธิ์บัญชี (ledger) ด้วยวิธีไหน". Beside it, the card said: "admin คงเดิม
+เจ้าของสร้าง role ทุกสิทธิ์จากหน้าตั้งค่าแล้วย้ายตัวเองไป ไม่แก้ contract มีขั้นตอนใน runbook แล้วค่อยทําให้อัตโนมัติตอน onboarding".
+
+- **Ham ruling 2026-12-17 (ก).** Route 36 keeps making the creator `admin` (no ledger right); admin ≠ accountant is kept;
+  no change to the role model, the permission catalog or the frozen contracts. The creator gets ledger rights by making
+  a custom `เจ้าของ` role holding every right on the roles screen and moving onto it (`deploy/README.md` §6). The SP4.1
+  L7 e2e follows the same path through the API.
+- Follow-up for SP4.11: before the pilot company goes live, the onboarding wizard creates this role for the creator and
+  assigns it automatically (recorded in `docs/specs/SP4.1-ledger.md`, L8 "Creator's rights").

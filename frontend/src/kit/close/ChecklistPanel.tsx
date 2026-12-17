@@ -44,7 +44,7 @@ export function ChecklistPanel({ month, period, items, canClose, isNext, acknowl
           ) : null}
           {error ? (
             <Alert variant="destructive" role="alert"><AlertTitle>{error instanceof ApiError ? error.problem.title : tp('default')}</AlertTitle>
-              <AlertDescription className="text-foreground!">{t('exitsAbove')}</AlertDescription></Alert>
+              <AlertDescription className="text-foreground!">{error instanceof ApiError && error.problem.detail ? `${error.problem.detail} ` : ''}{t('exitsAbove')}</AlertDescription></Alert>
           ) : null}
           <div><Button disabled={!canClose || pending} onClick={onClose}>{pending ? t('closing') : t('close', { month: monthBE(month) })}</Button>{canClose ? null : <span className="ms-2 text-small text-muted-foreground">{t('needClose')}</span>}</div>
         </div>

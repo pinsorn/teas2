@@ -24,23 +24,23 @@ import { useRecordListParams, type ActiveFilter } from './useRecordListParams';
 export interface TreeNode { row: RecordRow; depth: number; hasChildren: boolean }
 
 const text = (r: RecordRow, k: string) => (typeof r[k] === 'string' ? (r[k] as string).toLowerCase() : '');
-/** The rows to show, depth-first (children by code under their parent). A row stays when it matches the search / active filter or has a descendant that does; a row whose parent is not in the data is a root. */
+/** The rows to show (a row is linked to its parent by CODE: `parent` is the parent's code, the id is the API's uuid), depth-first (children by code under their parent). A row stays when it matches the search / active filter or has a descendant that does; a row whose parent is not in the data is a root. */
 export function buildTree(rows: RecordRow[], f: { q: string; active: ActiveFilter }): TreeNode[] {
-  const q = f.q.trim().toLowerCase(), byId = new Map(rows.map((r) => [String(r.id), r]));
-  const parentOf = (r: RecordRow) => (typeof r.parent === 'string' && byId.has(r.parent) ? r.parent : undefined);
+  const q = f.q.trim().toLowerCase(), byCode = new Map(rows.map((r) => [String(r.code), r]));
+  const parentOf = (r: RecordRow) => (typeof r.parent === 'string' && byCode.has(r.parent) ? r.parent : undefined);
   const keep = new Set<string>();
   for (const r of rows) {
     if (f.active !== 'all' && r.active !== (f.active === 'true')) continue;
     if (q && !['code', 'name', 'nameEn'].some((k) => text(r, k).includes(q))) continue;
-    for (let c: RecordRow | undefined = r, n = 0; c && !keep.has(String(c.id)) && n < 50; n++) { keep.add(String(c.id)); c = byId.get(parentOf(c) ?? ''); }
+    for (let c: RecordRow | undefined = r, n = 0; c && !keep.has(String(c.code)) && n < 50; n++) { keep.add(String(c.code)); c = byCode.get(parentOf(c) ?? ''); }
   }
   const kids = new Map<string | undefined, RecordRow[]>();
-  for (const r of rows) if (keep.has(String(r.id))) kids.set(parentOf(r), [...(kids.get(parentOf(r)) ?? []), r]);
+  for (const r of rows) if (keep.has(String(r.code))) kids.set(parentOf(r), [...(kids.get(parentOf(r)) ?? []), r]);
   const out: TreeNode[] = [];
   const walk = (parent: string | undefined, depth: number) => {
     for (const r of (kids.get(parent) ?? []).sort((a, b) => String(a.code).localeCompare(String(b.code), 'en', { numeric: true }))) {
-      out.push({ row: r, depth, hasChildren: kids.has(String(r.id)) });
-      walk(String(r.id), depth + 1);
+      out.push({ row: r, depth, hasChildren: kids.has(String(r.code)) });
+      walk(String(r.code), depth + 1);
     }
   };
   walk(undefined, 0);
@@ -108,7 +108,7 @@ function TreeInner({ descriptor: d }: { descriptor: RecordDescriptor }) {
   const hidden = new Set<string>();
   const shown = params.q ? nodes : nodes.filter((n) => {
     const p = typeof n.row.parent === 'string' ? n.row.parent : '';
-    if (collapsed.has(p) || hidden.has(p)) { hidden.add(String(n.row.id)); return false; }
+    if (collapsed.has(p) || hidden.has(p)) { hidden.add(String(n.row.code)); return false; }
     return true;
   });
   const hasFilters = !!params.q || params.active !== 'true';
@@ -174,9 +174,9 @@ function TreeInner({ descriptor: d }: { descriptor: RecordDescriptor }) {
                         {i === 0 ? (
                           <span className="flex items-center gap-1" style={{ paddingInlineStart: `${depth * 1.25}rem` }}>
                             {hasChildren
-                              ? <Button type="button" variant="ghost" size="icon-xs" aria-expanded={!collapsed.has(String(r.id)) || !!params.q}
-                                  aria-label={t(collapsed.has(String(r.id)) ? 'records.account.expand' : 'records.account.collapse', { code: String(r.code) })} onClick={() => flip(String(r.id))}>
-                                  {collapsed.has(String(r.id)) ? <ChevronRightIcon aria-hidden /> : <ChevronDownIcon aria-hidden />}
+                              ? <Button type="button" variant="ghost" size="icon-xs" aria-expanded={!collapsed.has(String(r.code)) || !!params.q}
+                                  aria-label={t(collapsed.has(String(r.code)) ? 'records.account.expand' : 'records.account.collapse', { code: String(r.code) })} onClick={() => flip(String(r.code))}>
+                                  {collapsed.has(String(r.code)) ? <ChevronRightIcon aria-hidden /> : <ChevronDownIcon aria-hidden />}
                                 </Button>
                               : <span aria-hidden className="inline-block size-6" />}
                             {canManage
