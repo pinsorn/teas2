@@ -10,6 +10,11 @@
     <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
   </ItemGroup>
   <ItemGroup>
+    <!-- SP4.1 L9: the golden fixtures, and the company identities scenarios.json points at, beside the test assembly -->
+    <Content Include="..\..\..\fixtures\golden\**" Link="fixtures\golden\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\..\frontend\src\mocks\fixtures\companies.json" Link="frontend\src\mocks\fixtures\companies.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>
   <ItemGroup>

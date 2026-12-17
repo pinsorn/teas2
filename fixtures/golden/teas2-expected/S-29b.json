@@ -15,7 +15,7 @@
           {
             "lineNo": 1,
             "role": "VendorPrepayment",
-            "accountCode": null,
+            "accountCode": "1140",
             "accountNameTh": null,
             "businessUnitId": null,
             "debit": 4000.0,
@@ -100,18 +100,22 @@
       "value": [],
       "formula": "no WHT on a refundable deposit, so no WT is issued",
       "source": "ADR-0012 decision 2; R-06"
+    },
+    {
+      "path": "outputs.journal[0].lines[0].accountCode",
+      "value": "1140",
+      "formula": "1140 เงินจ่ายล่วงหน้าผู้ขาย, the account of role VendorPrepayment in the SP4.1 chart",
+      "source": "SP4.1 spec 4.4a (re-sync 2026-12-11 R2, D9)"
     }
   ],
   "held": [
-    {
-      "path": "outputs.journal[0].lines[0].accountCode",
-      "item": "SP4.1 chart spec",
-      "note": "code of the CustomerDeposit / VendorPrepayment role is not fixed by SP0 §5.5 or any ADR"
-    },
     {
       "path": "outputs.journal[0].reference",
       "item": "SP4.5 spec",
       "note": "the document type and number of the refundable-deposit payment are not ruled; reference left null"
     }
+  ],
+  "notes": [
+    "SP4.1 re-sync 2026-12-11 R2: account codes from the SP4.1 chart (spec 4.4a)."
   ]
 }

@@ -15,7 +15,7 @@
           {
             "lineNo": 1,
             "role": "VendorPrepayment",
-            "accountCode": null,
+            "accountCode": "1140",
             "accountNameTh": null,
             "businessUnitId": null,
             "debit": 4000,
@@ -102,7 +102,7 @@
           {
             "lineNo": 2,
             "role": "VendorPrepayment",
-            "accountCode": null,
+            "accountCode": "1140",
             "accountNameTh": null,
             "businessUnitId": null,
             "debit": 0,
@@ -607,21 +607,22 @@
       "value": "{PV}#2",
       "formula": "the final payment is the second PV: {PV}#2; its WT {WT}#2 follows it",
       "source": "SP0 §3.1 (a WT follows its PV); §5.11"
-    }
-  ],
-  "held": [
+    },
     {
       "path": "outputs.journal[0].lines[0].accountCode",
-      "item": "SP4.1 chart spec",
-      "note": "code of the CustomerDeposit / VendorPrepayment role is not fixed by SP0 §5.5 or any ADR"
+      "value": "1140",
+      "formula": "1140 เงินจ่ายล่วงหน้าผู้ขาย, the account of role VendorPrepayment in the SP4.1 chart",
+      "source": "SP4.1 spec 4.4a (re-sync 2026-12-11 R2, D9)"
     },
     {
       "path": "outputs.journal[2].lines[1].accountCode",
-      "item": "SP4.1 chart spec",
-      "note": "code of the CustomerDeposit / VendorPrepayment role is not fixed by SP0 §5.5 or any ADR"
+      "value": "1140",
+      "formula": "1140 เงินจ่ายล่วงหน้าผู้ขาย, the account of role VendorPrepayment in the SP4.1 chart",
+      "source": "SP4.1 spec 4.4a (re-sync 2026-12-11 R2, D9)"
     }
   ],
-  "notes": "Whether the VI posting and the advance application are one or two journal entries is the SP4.5 spec's (ADR-0012 lists them together); shown as two, amounts asserted: Dr 2110 4,000.00 / Cr VendorPrepayment 4,000.00 (ADR-0012 consequences).",
+  "held": [],
+  "notes": "Whether the VI posting and the advance application are one or two journal entries is the SP4.5 spec's (ADR-0012 lists them together); shown as two, amounts asserted: Dr 2110 4,000.00 / Cr VendorPrepayment 4,000.00 (ADR-0012 consequences). SP4.1 re-sync 2026-12-11 R2: account codes from the SP4.1 chart (spec 4.4a).",
   "layoutInterim": [
     "outputs.journal"
   ],

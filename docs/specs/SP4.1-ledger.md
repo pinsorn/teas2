@@ -1200,12 +1200,12 @@ to end; that is expected, not a failure (see §14 note on the roadmap's P1 exit)
 S-29 / S-29b `VendorPrepayment` with `1140`, in S-25 / S-25b `BonusExpense` with `5420`, in S-31 / S-31b `PrepaidCit`
 with `1181` and `CitPayable` with `2155`; drop the matching `held` account-code paths; each file's `notes` cites "SP4.1
 re-sync 2026-12-11 R2". `Bank` stays a role label. S-31's three `docDate`s were held until D-L1 / D-L2 were ruled (ก, 2026-12-11); they are the ภ.ง.ด.51 payment date of its step, Dec 31 of the tax year, and the ภ.ง.ด.50 payment date of its step.
-- [ ] **Step 1: Failing tests** — comparator self-tests: each README rule above passes on an equal pair and fails on a
+- [x] **Step 1: Failing tests** (RED 2026-12-17: stub comparator, 13 of 14 comparator tests failed on the tampered values, the equal pair passed) — comparator self-tests: each README rule above passes on an equal pair and fails on a
   single tampered value (a held path tampered still passes; a free-text change passes; a `layoutGross` account with
   equal net but different gross fails; an actual-only zero-net account passes); `GoldenScenarioTests.All` writes
   `golden-report.json` (scenario → pass | fail + diff | skipped + op + owner) and asserts: 0 fail; every skip names an op
   whose owner is not in `GoldenOps.LiveModules`; a scenario whose ops are all live must pass; the report lists all 43.
-- [ ] **Steps 2–5**, gates: build, integration (`FullyQualifiedName~Golden`). **Step 6:** controller commits
+- [x] **Steps 2–5** (evidence 2026-12-17: build -warnaserror 0 warnings; `Golden` 19 passed; golden-report 0 pass / 43 skipped / 0 fail; full integration 727 passed, 1 skipped; architecture 27 passed; GoldenOps + GoldenClient live in `GoldenScenarioTests.cs` to stay at the 12-file cap; as built: the comparator ignores extra keys in actual objects, arrays are length-checked and `layoutInterim` catches extra accounts and dates, an unmapped role label fails by name; the `journal` capture is unfiltered until `scenarios.json` carries `sources` (SP4.3)), gates: build, integration (`FullyQualifiedName~Golden`). **Step 6:** controller commits
   `test(golden): run the golden scenarios through the API`.
 - [ ] **Each later module's live-switch task** adds its ops to `GoldenOps.Live` and its owner to `LiveModules`; its gate
   requires its scenarios to pass.

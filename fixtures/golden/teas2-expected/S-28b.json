@@ -25,7 +25,7 @@
           {
             "lineNo": 2,
             "role": "CustomerDeposit",
-            "accountCode": null,
+            "accountCode": "2140",
             "accountNameTh": null,
             "businessUnitId": null,
             "debit": 0.0,
@@ -117,18 +117,22 @@
       "value": 0.0,
       "formula": "100.00 × 0% = 0.00 (returnable-container deposit)",
       "source": "ADR-0012 decision 1 exception; R-09"
+    },
+    {
+      "path": "outputs.journal[0].lines[1].accountCode",
+      "value": "2140",
+      "formula": "2140 เงินรับล่วงหน้าจากลูกค้า, the account of role CustomerDeposit in the SP4.1 chart",
+      "source": "SP4.1 spec 4.4a (re-sync 2026-12-11 R2, D9)"
     }
   ],
   "held": [
-    {
-      "path": "outputs.journal[0].lines[1].accountCode",
-      "item": "SP4.1 chart spec",
-      "note": "code of the CustomerDeposit / VendorPrepayment role is not fixed by SP0 §5.5 or any ADR"
-    },
     {
       "path": "outputs.journal[0].reference",
       "item": "SP4.3 / SP4.5 spec",
       "note": "the deposit document type and number are not ruled"
     }
+  ],
+  "notes": [
+    "SP4.1 re-sync 2026-12-11 R2: account codes from the SP4.1 chart (spec 4.4a)."
   ]
 }

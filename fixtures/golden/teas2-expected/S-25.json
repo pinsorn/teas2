@@ -105,7 +105,7 @@
         "docNo": "{JV}#3",
         "lines": [
           {
-            "accountCode": null,
+            "accountCode": "5420",
             "accountNameTh": "เงินเดือนและค่าจ้าง",
             "businessUnitId": null,
             "credit": 0,
@@ -688,7 +688,7 @@
     {
       "path": "outputs.journal[2].lines[0].accountCode",
       "value": null,
-      "formula": "the bonus expense is a role with no account code yet (the chart of accounts spec, SP4.1, does not name it): accountCode null, role BonusExpense",
+      "formula": "the bonus expense is role BonusExpense, account 5420 (SP4.1 re-sync 2026-12-11 R2); the line keeps its role label as well",
       "source": "fixtures/golden/README.md (More shape changes: a line whose account is a role with no code yet); Ham 2026-12-10 (HQ-T10-3: the bonus is paid, its account is a chart-spec point)"
     },
     {
@@ -1008,6 +1008,12 @@
       "value": "BonusExpense",
       "formula": "bonus pay expense, separate from salary expense 5400",
       "source": "fixtures/golden/README.md (More shape changes); SP4.1 chart spec; Ham 2026-12-10"
+    },
+    {
+      "path": "outputs.journal[2].lines[0].accountCode",
+      "value": "5420",
+      "formula": "5420 โบนัส, the account of role BonusExpense in the SP4.1 chart",
+      "source": "SP4.1 spec 4.4a (re-sync 2026-12-11 R2, D9)"
     }
   ],
   "held": [
@@ -1120,9 +1126,10 @@
   "notes": [
     "Fresh payroll company (vat key), no SSO relief area. January 2026 run, dated its last day 2026-01-31 (README payroll run month rule); E-001 hired day 1 of January and E-005 hired 2025-03-01, so both are full-year by the annual estimate: 12 periods, no year-to-date, no year-end adjustment (HQ-T10-3). The bonus amount 45,000.00 is paid to each listed employee.",
     "PIT uses the personal allowance 60,000, the 50% expense deduction capped at 100,000 and the employee's SSO contributions, 875 × 12 = 10,500 each (ม.47(1)(ฌ); Ham 2026-12-10, HAM-RULINGS §11; HQ-T10-3; the rest of the allowance set stays out, item 54 open): salary PIT E-001 1,204.17, E-005 2,910.42; bonus PIT (incremental, item 57) E-001 4,500.00, E-005 6,750.00 in either issue order.",
-    "SSO: 875 each side per employee for the month (item 58, ceiling 17,500 item 56). Held: the per-run pnd1 payslip fields (SP4.7 spec), the sso wage shown (HQ-T10-2: the wage shown depends on it, the contributions do not) and the bonus account (SP4.1 chart spec).",
+    "SSO: 875 each side per employee for the month (item 58, ceiling 17,500 item 56). Held: the per-run pnd1 payslip fields (SP4.7 spec), the sso wage shown (HQ-T10-2: the wage shown depends on it, the contributions do not) (the bonus account is 5420, SP4.1 re-sync 2026-12-11 R2).",
     "The journal is compared by layoutInterim: net per account over both runs is independent of the SSO allocation: 5400 Dr 105,000.00; BonusExpense (role) Dr 90,000.00; 5410 Dr 1,750.00; 2160 Cr 3,500.00; 2153 Cr 15,364.59; 2170 Cr 177,885.41 then Dr 177,885.41 (net 0); 1110 Cr 177,885.41.",
-    "sso output: สปส.1-10 for Jan 2026 (item 60), two lines; baseDueDate is an added key, as in S-24."
+    "sso output: สปส.1-10 for Jan 2026 (item 60), two lines; baseDueDate is an added key, as in S-24.",
+    "SP4.1 re-sync 2026-12-11 R2: account codes from the SP4.1 chart (spec 4.4a)."
   ],
   "layoutInterim": [
     "outputs.journal"

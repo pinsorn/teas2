@@ -27,14 +27,14 @@
     "journal": [
       {
         "description": "ภ.ง.ด.51 paid",
-        "docDate": null,
+        "docDate": "D+0",
         "reference": "{PND51}#1",
         "status": "Posted",
         "lines": [
           {
             "lineNo": 1,
             "role": "PrepaidCit",
-            "accountCode": null,
+            "accountCode": "1181",
             "debit": 105000.0,
             "credit": 0.0,
             "description": "ภ.ง.ด.51 half-year CIT"
@@ -53,7 +53,7 @@
       },
       {
         "description": "CIT for the year",
-        "docDate": null,
+        "docDate": "2026-12-31",
         "reference": "{CIT}#1",
         "status": "Posted",
         "lines": [
@@ -68,7 +68,7 @@
           {
             "lineNo": 2,
             "role": "PrepaidCit",
-            "accountCode": null,
+            "accountCode": "1181",
             "debit": 0.0,
             "credit": 105000.0,
             "description": "ภ.ง.ด.51 applied"
@@ -84,7 +84,7 @@
           {
             "lineNo": 4,
             "role": "CitPayable",
-            "accountCode": null,
+            "accountCode": "2155",
             "debit": 0.0,
             "credit": 270000.0,
             "description": "CIT payable"
@@ -95,14 +95,14 @@
       },
       {
         "description": "ภ.ง.ด.50 paid",
-        "docDate": null,
+        "docDate": "D+0",
         "reference": "{PND50}#1",
         "status": "Posted",
         "lines": [
           {
             "lineNo": 1,
             "role": "CitPayable",
-            "accountCode": null,
+            "accountCode": "2155",
             "debit": 270000.0,
             "credit": 0.0,
             "description": "clear CIT payable"
@@ -324,59 +324,67 @@
       "value": true,
       "formula": "a non-deductible expense booked in the year is added back to net profit on ภ.ง.ด.50",
       "source": "ประมวลรัษฎากร ม.65 ตรี (6) (text of rd.go.th/5939.html opened 2026-12-10)"
+    },
+    {
+      "path": "outputs.journal[0].lines[0].accountCode",
+      "value": "1181",
+      "formula": "1181 ภาษีเงินได้นิติบุคคลจ่ายล่วงหน้า, the account of role PrepaidCit in the SP4.1 chart",
+      "source": "SP4.1 spec 4.4a (re-sync 2026-12-11 R2, D9)"
+    },
+    {
+      "path": "outputs.journal[1].lines[1].accountCode",
+      "value": "1181",
+      "formula": "1181 ภาษีเงินได้นิติบุคคลจ่ายล่วงหน้า, the account of role PrepaidCit in the SP4.1 chart",
+      "source": "SP4.1 spec 4.4a (re-sync 2026-12-11 R2, D9)"
+    },
+    {
+      "path": "outputs.journal[1].lines[3].accountCode",
+      "value": "2155",
+      "formula": "2155 ภาษีเงินได้นิติบุคคลค้างจ่าย, the account of role CitPayable in the SP4.1 chart",
+      "source": "SP4.1 spec 4.4a (re-sync 2026-12-11 R2, D9)"
+    },
+    {
+      "path": "outputs.journal[2].lines[0].accountCode",
+      "value": "2155",
+      "formula": "2155 ภาษีเงินได้นิติบุคคลค้างจ่าย, the account of role CitPayable in the SP4.1 chart",
+      "source": "SP4.1 spec 4.4a (re-sync 2026-12-11 R2, D9)"
+    },
+    {
+      "path": "outputs.journal[0].docDate",
+      "value": "D+0",
+      "formula": "ภ.ง.ด.51 payment date (run day, no date in the step)",
+      "source": "D-L1 ก, D-L2 ก (Ham 2026-12-11); ADR-0013; SP4.1 L9"
+    },
+    {
+      "path": "outputs.journal[1].docDate",
+      "value": "2026-12-31",
+      "formula": "Dec 31 of the tax year (ADR-0013; D-L2 ก)",
+      "source": "D-L1 ก, D-L2 ก (Ham 2026-12-11); ADR-0013; SP4.1 L9"
+    },
+    {
+      "path": "outputs.journal[2].docDate",
+      "value": "D+0",
+      "formula": "ภ.ง.ด.50 payment date (run day, no date in the step)",
+      "source": "D-L1 ก, D-L2 ก (Ham 2026-12-11); ADR-0013; SP4.1 L9"
     }
   ],
   "held": [
-    {
-      "path": "outputs.journal[0].lines[0].accountCode",
-      "item": "SP4.1 / SP4.8 spec",
-      "note": "account code of prepaid CIT: ADR-0013 decision 4 leaves codes to the spec"
-    },
     {
       "path": "outputs.journal[0].lines[1].accountCode",
       "item": "SP4.1 / SP4.8 spec",
       "note": "account code of bank: ADR-0013 decision 4 leaves codes to the spec"
     },
     {
-      "path": "outputs.journal[1].lines[1].accountCode",
-      "item": "SP4.1 / SP4.8 spec",
-      "note": "account code of prepaid CIT: ADR-0013 decision 4 leaves codes to the spec"
-    },
-    {
-      "path": "outputs.journal[1].lines[3].accountCode",
-      "item": "SP4.1 / SP4.8 spec",
-      "note": "account code of CIT payable: ADR-0013 decision 4 leaves codes to the spec"
-    },
-    {
-      "path": "outputs.journal[2].lines[0].accountCode",
-      "item": "SP4.1 / SP4.8 spec",
-      "note": "account code of CIT payable: ADR-0013 decision 4 leaves codes to the spec"
-    },
-    {
       "path": "outputs.journal[2].lines[1].accountCode",
       "item": "SP4.1 / SP4.8 spec",
       "note": "account code of bank: ADR-0013 decision 4 leaves codes to the spec"
-    },
-    {
-      "path": "outputs.journal[0].docDate",
-      "item": "SP4.1 / SP4.8 spec",
-      "note": "posting timing and who posts the entry are the spec's (ADR-0013)"
-    },
-    {
-      "path": "outputs.journal[1].docDate",
-      "item": "SP4.1 / SP4.8 spec",
-      "note": "posting timing and who posts the entry are the spec's (ADR-0013)"
-    },
-    {
-      "path": "outputs.journal[2].docDate",
-      "item": "SP4.1 / SP4.8 spec",
-      "note": "posting timing and who posts the entry are the spec's (ADR-0013)"
     }
   ],
   "notes": [
     "the scenario input pays=cit-payable on the pnd50-pay step means no payment of the 15,000.00 happens inside S-31b, so the ภ.ง.ด.50 payment entry carries 270,000.00 only; the surcharge posting and payment stay with SP4.8",
     "open (SP4.8 spec): how and when the surcharge is posted and paid, and its own expense account, are SP4.8's (expected treatment, not a Ham ruling); this scenario pays only the CIT payable (scenario input pays=cit-payable); no key is emitted for them",
-    "missing scenario input: no prior-period return, so the safe harbours of ป.50/2537 ข้อ 1(1)-(2) cannot be tested; none assumed (reasonableCause false)"
+    "missing scenario input: no prior-period return, so the safe harbours of ป.50/2537 ข้อ 1(1)-(2) cannot be tested; none assumed (reasonableCause false)",
+    "SP4.1 re-sync 2026-12-11 R2: account codes from the SP4.1 chart (spec 4.4a)."
   ],
   "layoutInterim": [
     "outputs.journal"
