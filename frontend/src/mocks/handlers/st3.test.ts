@@ -145,7 +145,7 @@ describe('ST3a M1: a year keeps one scope; a number parses to exactly one key', 
     const before = JSON.stringify([st.series, st.seriesFormats]);
     let e: unknown;
     try { allocateNumber(st, CO, 'QT', '2026-09-12'); } catch (x) { e = x; }
-    expect(e).toMatchObject({ status: 409, code: 'numbering.ambiguous' });
+    expect(e).toMatchObject({ status: 409, code: 'numbering.allocation_ambiguous' }); // D-F12: the allocate-time refusal has its own code
     expect((e as Error).message).toContain('แก้รูปแบบเลขที่ในหน้าตั้งค่า');
     expect(JSON.stringify([st.series, st.seriesFormats])).toBe(before);
   });
@@ -342,7 +342,10 @@ describe('ST3 wire', () => {
     for (const [m, p, b] of w) { const r = await call(m, p, b, { 'x-teas-actor': 'agent' }); expect([p, r.status, (await json(r)).code]).toEqual([p, 403, 'agent.forbidden_setting']); }
     expect(JSON.stringify(loadState())).toBe(before);
     expect((await call('PUT', '/settings/numbering/ZZ', fmt())).status).toBe(404);
-    expect((await json(await call('GET', '/settings/approvals'))).items.map((r: { docType: string }) => r.docType)).toEqual(['EX', 'PV']);
+    const rows = (await json(await call('GET', '/settings/approvals'))).items as { docType: string; enabled: boolean }[]; // Q-D2: a row per approvable type the company can use; the demo rules are EX / PV
+    expect(rows.filter((r) => r.enabled).map((r) => r.docType)).toEqual(['EX', 'PV']);
+    expect(rows.map((r) => r.docType)).toEqual(expect.arrayContaining(['TI', 'JV', 'EX', 'PV']));
+    expect(rows.map((r) => r.docType)).not.toContain('IV'); // non-VAT only
     setSettings({ companyKey: 'nonvat' });
     expect((await json(await call('GET', '/settings/approvals'))).items.every((r: { enabled: boolean }) => !r.enabled)).toBe(true);
   });
@@ -393,7 +396,7 @@ describe('ST3b: R2-B1 (in use = what was frozen) and R2-m1 (a new key never orph
     expect(qt(st, '2026-09-10').number).toBe('QT2026090001');
     updateNumbering(st, me, CO, 'QT', { prefix: 'QT', scope: 'yearly', format: '{PREFIX}{YY}{####}', version: 2 } as never);
     const before = JSON.stringify([st.series, st.seriesFormats]);
-    expect(code(() => qt(st, '2020-06-10'))).toBe('numbering.ambiguous');
+    expect(code(() => qt(st, '2020-06-10'))).toBe('numbering.allocation_ambiguous');
     expect(JSON.stringify([st.series, st.seriesFormats])).toBe(before);
     expect(checkInvariants(st)).toEqual([]);
   });

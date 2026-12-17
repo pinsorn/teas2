@@ -1,4 +1,4 @@
-import type { RecordRow } from '@/domain/records';
+import type { CustomerRow, VendorRow } from '@/contract/documents';
 import type { PartySummary, VatStatus } from '@/domain/types';
 import { isValidTin } from '@/domain/tin';
 import { MockError } from '../engine/log';
@@ -19,7 +19,7 @@ const used = (st: MockState, p: Party) => st.docs.some((d) => d.companyId === p.
 const mine = (st: MockState, companyId: string, kind: PartySummary['kind']) => st.parties.filter((p) => p.companyId === companyId && p.kind === kind);
 
 /** The flat record a form edits; the party keeps phone / email / bank details nested. */
-function toRow(st: MockState, p: Party): RecordRow {
+function toRow(st: MockState, p: Party): CustomerRow | VendorRow {
   return {
     id: p.id, version: p.version ?? 1, active: p.active !== false, inUse: used(st, p),
     entityKind: p.entityKind, code: p.code, name: p.name, nameEn: p.nameEn, taxId: p.taxId, branchCode: p.branchCode,

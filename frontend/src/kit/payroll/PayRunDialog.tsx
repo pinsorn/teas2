@@ -46,7 +46,7 @@ export function PayRunDialog({ doc, onClose }: { doc: Doc; onClose: () => void }
           <FormRow label={t('account')} htmlFor={`${id}-account`} error={fieldError(go.error, 'accountId')}>
             <select id={`${id}-account`} className={selectCls} value={accountId} disabled={accounts.isPending} onChange={(e) => setPicked(e.target.value)}>
               <option value="">{accounts.isPending ? t('loading') : items.length ? t('choose') : t('noAccounts')}</option>
-              {items.map((a) => <option key={a.id} value={a.id}>{String(a.accountCode)} {String(a.accountName ?? a.nameTh ?? a.id)}</option>)}
+              {items.map((a) => <option key={a.id} value={a.id}>{String(a.accountCode)} {a.accountName}</option>)}
             </select>
           </FormRow>
           <FormRow label={t('date')} htmlFor={`${id}-date`} error={fieldError(go.error, 'date')}>

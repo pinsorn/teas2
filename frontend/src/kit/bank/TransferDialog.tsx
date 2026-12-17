@@ -39,7 +39,7 @@ export function TransferDialog({ line, accountId, onClose }: { line: BankLine; a
           <Label htmlFor={`${id}-to`}>{t('transfer.account')}</Label>
           <select id={`${id}-to`} className={selectCls} value={to} onChange={(e) => setTo(e.target.value)}>
             <option value="">{t('transfer.choose')}</option>
-            {options.map((a) => <option key={a.id} value={a.id}>{String(a.accountCode)} {String(a.accountName ?? a.nameTh ?? a.id)}</option>)}
+            {options.map((a) => <option key={a.id} value={a.id}>{String(a.accountCode)} {a.accountName}</option>)}
           </select>
           <p className="text-small text-muted-foreground">{t('transfer.hint')}</p>
         </div>

@@ -36,7 +36,8 @@ describe('attachments', () => {
     await call('POST', `/docs/TI/${d.id}/issue`, { version: d.version });
     const list = await (await call('GET', `/docs/TI/${d.id}/attachments`)).json();
     expect(list).toHaveLength(1);
-    expect(list[0].dataUrl).toBe(att().dataUrl);
+    expect(list[0]).not.toHaveProperty('dataUrl'); // Q-D1: no bytes in a list
+    expect(list[0].contentUrl).toBe(`/docs/TI/${d.id}/attachments/${a.id}/content`);
   });
   it('refuses a file over 1 MB (422 attachment.too_large) and stores nothing; exactly 1 MB is accepted', async () => {
     const d = await draft();
@@ -96,7 +97,7 @@ describe('attachments', () => {
     const i = await issued();
     const a2 = await (await call('POST', `/docs/TI/${i.id}/attachments`, att({ name: 'สลิป.pdf', category: 'transfer_slip' }))).json();
     expect((await call('DELETE', `/docs/TI/${i.id}/attachments/${a2.id}`)).status).toBe(204);
-    expect(attKeys()).toEqual([]);
+    expect(attKeys()).toEqual([`teas2.mock.att.${a2.id}`]); // D-04-1: unlinked, the bytes are kept
     expect(loadState().audit.filter((x) => x.command === 'attachment.remove')).toHaveLength(1);
     const acts = (await (await call('GET', `/docs/TI/${i.id}/activity`)).json()) as { action: string; detail?: string }[];
     expect(acts.some((x) => x.action === 'ลบไฟล์แนบ' && x.detail === 'สลิป.pdf')).toBe(true);

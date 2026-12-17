@@ -177,7 +177,7 @@ export function createRecurring(st: MockState, companyId: string, input: Recurri
 function checkTemplate(st: MockState, companyId: string, t: Template, name: string, atRun: boolean): void {
   const co = st.companies.find((c) => c.id === companyId);
   if (!RECURRING_TYPES.includes(t.type)) throw fail(422, 'schedule.invalid', `ตั้งรายการซ้ำจากเอกสารประเภท ${t.type} ไม่ได้`);
-  if (!isTypeAvailable(t.type, !!co?.vatRegistered)) throw fail(422, 'doc.type_not_available', t.type === 'TI' ? 'บริษัทนี้ไม่ได้จดทะเบียนภาษีมูลค่าเพิ่ม' : 'บริษัทที่จดทะเบียน VAT ใช้ใบกำกับภาษีแทนใบแจ้งหนี้');
+  if (!isTypeAvailable(t.type, !!co?.vatRegistered)) throw fail(422, 'schedule.invalid', t.type === 'TI' ? 'บริษัทนี้ไม่ได้จดทะเบียนภาษีมูลค่าเพิ่ม' : 'บริษัทที่จดทะเบียน VAT ใช้ใบกำกับภาษีแทนใบแจ้งหนี้');
   if (t.type === 'JV') {
     const m = jvMissing(t.lines);
     if (m.length) throw fail(422, 'doc.incomplete', m.map((x) => x.message).join('; '));

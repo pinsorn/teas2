@@ -316,7 +316,7 @@ describe('recurring (ruling 4)', () => {
     expect(err(() => runSchedule(st, CO, s.id, ME)).code).toBe('ledger.account_invalid');
   });
   it('a template of a type the company cannot use is refused (TI in a non-VAT company)', () => {
-    expect(err(() => createRecurring(st, 'co-nonvat', { name: 'x', frequency: 'monthly', nextRun: '2026-11-01', template: tpl }, ME)).code).toBe('doc.type_not_available');
+    expect(err(() => createRecurring(st, 'co-nonvat', { name: 'x', frequency: 'monthly', nextRun: '2026-11-01', template: tpl }, ME)).code).toBe('schedule.invalid');
   });
   it('the template is a frozen copy: editing the source document later changes nothing; edit keeps the version rule', () => {
     const src = st.docs.find((d) => d.type === 'TI' && d.status === 'issued' && d.companyId === CO)!;

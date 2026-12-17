@@ -1,5 +1,7 @@
 import type { VatScope } from './doc-types';
 
+// SP4.2 D0: the kinds the contract routes carry live in the contract; re-exported so no import in the app changes.
+export type { WireRecordKind } from '@/contract/documents';
 export type RecordKind = 'customer' | 'vendor' | 'item' | 'bank-account' | 'employee' | 'account' | 'dimension'
   | 'wht-type' | 'expense-category' | 'posting-rule' | 'numbering-series' | 'approval-rule' | 'user' | 'role'
   | 'api-key' | 'oauth-app' | 'agent-policy' | 'settlement' | 'schedule';

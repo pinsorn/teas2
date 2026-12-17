@@ -1,7 +1,8 @@
 import { DOC_TYPES, isTypeAvailable } from '@/domain/doc-types';
 import { HttpResponse, http } from 'msw';
-import type { Actor, AttachmentCategory, DocHeader, DocType, MarkKey, Qty } from '@/domain/types';
-import { addAttachment, discardAttachment, listAttachments, markPrinted, removeAttachment } from '../engine/attachments';
+import type { AttachmentBody, ExecuteCorrectionBody, IssueBody } from '@/contract/documents';
+import type { Actor, DocHeader, DocType, MarkKey, Qty } from '@/domain/types';
+import { addAttachment, attachmentContent, discardAttachment, listAttachments, markPrinted, removeAttachment } from '../engine/attachments';
 import { PAPER_BUILDERS, PAPER_RAW } from '../engine/paper';
 import { buildChain } from '../engine/chain';
 import { approve, sendBack } from '../engine/approval';
@@ -128,7 +129,7 @@ export const docsWriteHandlers = [
 
   http.post('*/bff/v1/docs/:type/:id/issue', ({ request, params }) => generic(String(params.type), P('issue'), async (c, t) => {
     own(c, t, params.id);
-    const body = (await request.json().catch(() => ({}))) as { version?: number };
+    const body = (await request.json().catch(() => ({}))) as Partial<IssueBody>; // `confirm` is accepted and ignored: the mock raises no warnings (§4.3.2)
     const doc = issue(c.st, String(params.id), versionOf(request, body), by(request));
     done(c);
     return HttpResponse.json(doc);
@@ -152,7 +153,7 @@ export const docsWriteHandlers = [
   http.post('*/bff/v1/docs/:type/:id/approve-and-issue', ({ request, params }) => generic(String(params.type), P('approve'), async (c, t) => {
     own(c, t, params.id);
     if (!c.perms.includes(`doc.${t}.issue`)) return forbidden(`doc.${t}.issue`); // one action only for a person who holds BOTH rights
-    const body = (await request.json().catch(() => ({}))) as { version?: number };
+    const body = (await request.json().catch(() => ({}))) as Partial<IssueBody>;
     const doc = approveAndIssue(c.st, String(params.id), versionOf(request, body), by(request));
     done(c);
     return HttpResponse.json(doc);
@@ -238,7 +239,7 @@ export const docsWriteHandlers = [
     if (gate) return gate;
     try {
       const c = ctx();
-      const { planId, planHash } = (await request.json()) as { planId: string; planHash: string };
+      const { planId, planHash } = (await request.json()) as ExecuteCorrectionBody; // `confirm` is accepted and ignored (§4.3.2)
       const stored = c.st.plans?.[planId];
       const target = stored && c.st.docs.find((d) => d.id === stored.docId && d.companyId === c.company.id);
       if (!stored || !target) throw new MockError(404, 'correction.plan_not_found', 'ไม่พบแผนการแก้ไข');
@@ -306,11 +307,17 @@ export const docsWriteHandlers = [
   })),
   http.get('*/bff/v1/docs/:type/:id/attachments', ({ params }) => guarded(String(params.type), P('read'), (c, t) => {
     own(c, t, params.id);
-    return HttpResponse.json(listAttachments(c.st, String(params.id)));
+    return HttpResponse.json(listAttachments(c.st, String(params.id), t));
+  })),
+  // Q-D1: the file itself, with the MIME it was stored under (the list carries only this link)
+  http.get('*/bff/v1/docs/:type/:id/attachments/:attId/content', ({ params }) => guarded(String(params.type), P('read'), (c, t) => {
+    own(c, t, params.id);
+    const f = attachmentContent(c.st, String(params.id), String(params.attId));
+    return new HttpResponse(f.bytes, { headers: { 'Content-Type': f.mime } });
   })),
   http.post('*/bff/v1/docs/:type/:id/attachments', ({ request, params }) => guarded(String(params.type), P('create'), async (c, t) => {
     const d = own(c, t, params.id);
-    const a = addAttachment(c.st, d, (await request.json()) as { category: AttachmentCategory; name: string; mime: string; dataUrl: string }, by(request));
+    const a = addAttachment(c.st, d, (await request.json()) as AttachmentBody, by(request));
     if (!saveState(c.st)) { // the bytes went in but the record of them did not: undo, never claim a file the next read would not find
       discardAttachment(c.st, a.id);
       return problem(507, 'attachment.storage_full', 'พื้นที่เก็บไฟล์ตัวอย่างเต็ม — ลบไฟล์แนบเก่าหรือรีเซ็ตข้อมูลตัวอย่าง');

@@ -22,6 +22,13 @@ const CATEGORIES: AttachmentCategory[] = ['customer_po', 'purchase_order', 'deli
   'contract', 'photo', 'wht_certificate', 'government', 'other'];
 const readAsDataUrl = (f: File) => new Promise<string>((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = () => no(r.error); r.readAsDataURL(f); });
 
+/** Fetch the file with the session, then save it: a plain click on the link was cancelled in mock mode (the mock layer does not serve navigations), and this is the same call the real API gets. A refusal throws like any other call. */
+async function saveFile(contentUrl: string, name: string) {
+  const href = URL.createObjectURL(await endpoints.attachmentContent(contentUrl));
+  Object.assign(document.createElement('a'), { href, download: name }).click();
+  setTimeout(() => URL.revokeObjectURL(href), 1000);
+}
+
 /** Files attached to a document (D-30 categories). The server owns the limits (1 MB, pdf / png / jpeg / webp); its refusal is shown in place.
  *  `ensureDocId` lets a not-yet-saved editor create its draft first; without a document id and without it, nothing can be attached. */
 export function AttachmentsPanel({ type, docId, ensureDocId, canEdit, issued }: {
@@ -103,7 +110,7 @@ export function AttachmentsPanel({ type, docId, ensureDocId, canEdit, issued }: 
           <ul className="grid gap-2">
             {q.data.map((a) => (
               <li key={a.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border pb-2 last:border-0">
-                <a className="font-medium text-primary hover:underline" href={a.dataUrl} download={a.name} target="_blank" rel="noreferrer">{a.name}</a>
+                <a className="font-medium text-primary hover:underline" href={`/bff/v1${a.contentUrl}`} download={a.name} onClick={(e) => { e.preventDefault(); setError(undefined); saveFile(a.contentUrl, a.name).catch(setError); }}>{a.name}</a>
                 <span className="rounded-md bg-muted px-2 text-small text-muted-foreground">{t(`categories.${a.category}`)}</span>
                 <span className="text-small tabular-nums text-muted-foreground">{t('kb', { size: Math.max(1, Math.round(a.size / 1024)) })}</span>
                 <span className="text-small text-muted-foreground">{t('by', { name: a.by })} · <time dateTime={a.at} className="tabular-nums">{formatDateBE(a.at.slice(0, 10))}</time></span>

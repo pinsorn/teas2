@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { http, HttpResponse } from 'msw';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { quotation } from '@/descriptors/quotation';
 import { taxInvoice } from '@/descriptors/tax-invoice';
@@ -116,6 +117,14 @@ describe('AttachmentsPanel', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'ลบไฟล์ a.png' }));
     await waitFor(() => expect(screen.queryByRole('link', { name: 'a.png' })).toBeNull());
     expect(screen.queryByRole('alertdialog')).toBeNull();
+  });
+  it('a download the server refuses shows its answer in the alert (never a silent no-op)', async () => {
+    const d = loadState().docs.find((x) => x.type === 'TI' && x.status === 'draft')!;
+    await endpoints.addAttachment('TI', d.id, { category: 'other', name: 'a.png', mime: 'image/png', dataUrl: 'data:image/png;base64,AAAA' });
+    testServer.use(http.get('*/bff/v1/docs/TI/:id/attachments/:attId/content', () => HttpResponse.json({ status: 404, code: 'attachment.not_found', title: 'ไม่พบไฟล์แนบ' }, { status: 404 })));
+    panel(d.id, false);
+    await userEvent.click(await screen.findByRole('link', { name: 'a.png' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('ไม่พบไฟล์แนบ');
   });
   it('without edit rights the list is read-only', async () => {
     const d = loadState().docs.find((x) => x.type === 'TI' && x.status === 'draft')!;

@@ -1,4 +1,5 @@
 import { DOC_TYPES, LIVE } from '@/domain/doc-types';
+import { approvalRulesFor } from '../fixtures/approval-policy';
 import type { Actor, Company, Role } from '@/domain/types';
 import type { MockState } from '../store';
 import { chartOfAccounts } from '../fixtures/coa';
@@ -262,6 +263,7 @@ export function onboard(st: MockState, actor: Actor, v: Body, route36 = false): 
     st.postingRules.push(...postingRulesFor(id, {}));
     st.whtTypes.push(...whtTypesFor(id));
     st.settlementTolerance.push({ companyId: id, rounding: '1.00', smallWriteOff: '100.00' });
+    st.approvalPolicies.push(...approvalRulesFor(id, co.vatRegistered)); // Q-D2: a rule row per approvable type, all off
     updateCompany(st, actor, id, 'identity', { legalNameTh: v.legalNameTh, taxId: v.taxId, branchCode: v.branchCode, address: v.address, confirm: true });
     updateCompany(st, actor, id, 'fiscal', { fiscalYearStartMonth: v.fiscalYearStartMonth });
     let cutoff = '';

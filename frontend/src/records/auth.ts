@@ -1,5 +1,6 @@
-import type { DocType, IsoDate, PaperModel } from '@/domain/types';
+import type { DocType, IsoDate } from '@/domain/types';
 import { api } from '@/lib/api/client';
+import type { PublicLinkCreated, PublicLinksRevoked, PublicPaper } from '@/contract/documents';
 import type { LoginResult, ProfileView, SessionRow, SessionState } from '@/contract/platform';
 export type { LoginResult, ProfileView, SessionRow, SessionState };
 
@@ -32,9 +33,9 @@ export const authApi = {
   revokeSession: (id: string) => api<{ signedOut: boolean }>('POST', `/auth/sessions/${encodeURIComponent(id)}/revoke`),
   onboard: (body: OnboardBody) => api<{ companyId: string; cutoff: IsoDate }>('POST', '/onboarding', body),
   /** a new public link for an issued document; the token is returned once */
-  createLink: (type: DocType, id: string) => api<{ token: string }>('POST', `/docs/${type}/${encodeURIComponent(id)}/public-links`, {}),
-  revokeLinks: (type: DocType, id: string) => api<{ revoked: number }>('DELETE', `/docs/${type}/${encodeURIComponent(id)}/public-links`),
-  publicPaper: (token: string) => api<{ type: DocType; paper: PaperModel }>('GET', `/public/p/${encodeURIComponent(token)}`),
+  createLink: (type: DocType, id: string) => api<PublicLinkCreated>('POST', `/docs/${type}/${encodeURIComponent(id)}/public-links`, {}),
+  revokeLinks: (type: DocType, id: string) => api<PublicLinksRevoked>('DELETE', `/docs/${type}/${encodeURIComponent(id)}/public-links`),
+  publicPaper: (token: string) => api<PublicPaper>('GET', `/public/p/${encodeURIComponent(token)}`),
 };
 
 /** The language preference lives in the `locale` cookie the server reads (i18n/request.ts). */

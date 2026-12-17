@@ -1,4 +1,4 @@
-import type { Actor, Attachment, AttachmentCategory, Doc, PaperModel } from '@/domain/types';
+import type { Actor, Attachment, AttachmentCategory, Doc, DocType, PaperModel } from '@/domain/types';
 import type { MockState } from '../store';
 import { MockError, logActivity, logAudit, stamp } from './log';
 
@@ -29,11 +29,20 @@ function parse(dataUrl: unknown): { mime: string; bytes: number } | undefined {
 }
 
 type Meta = MockState['attachments'][number];
-const publicMeta = ({ companyId, ...a }: Meta): Omit<Attachment, 'dataUrl'> => { void companyId; return a; };
+/** Q-D1: no bytes in a response; `contentUrl` streams the file (route "attachments/{attId}/content"). */
+const publicMeta = ({ companyId, removedAt, ...a }: Meta, type: DocType): Attachment => { void companyId; void removedAt; return { ...a, contentUrl: `/docs/${type}/${a.docId}/attachments/${a.id}/content` }; };
 
-export function listAttachments(st: MockState, docId: string): Attachment[] {
-  return st.attachments.filter((a) => a.docId === docId).sort((a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id))
-    .map((a) => ({ ...publicMeta(a), dataUrl: readBlob(a.id) }));
+/** A file unlinked from an issued document (`removedAt`) is kept but never listed. */
+export function listAttachments(st: MockState, docId: string, type: DocType): Attachment[] {
+  return st.attachments.filter((a) => a.docId === docId && !a.removedAt).sort((a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id)).map((a) => publicMeta(a, type));
+}
+
+/** The stored bytes of a listed attachment of the document, with the MIME it was stored under (the content route). */
+export function attachmentContent(st: MockState, docId: string, attId: string): { mime: string; bytes: Uint8Array } {
+  const a = st.attachments.find((x) => x.id === attId && x.docId === docId); // a file unlinked from an issued document is still served (D-04-1)
+  const m = a && /^data:[^;,]+;base64,(.*)$/.exec(readBlob(a.id));
+  if (!a || !m) throw new MockError(404, 'attachment.not_found', 'ไม่พบไฟล์แนบ');
+  return { mime: a.mime, bytes: Uint8Array.from(atob(m[1]), (ch) => ch.charCodeAt(0)) };
 }
 
 /** Validates, writes the bytes to their own key FIRST (a refused write is a 507, never silently lost), then records the metadata. */
@@ -52,7 +61,7 @@ export function addAttachment(st: MockState, doc: Doc & { companyId: string }, i
   const meta: Meta = { companyId: doc.companyId, id, docId: doc.id, category: input.category, name: input.name.trim(), size: info.bytes, mime: info.mime, at: stamp(), by: actor.name };
   st.attachments.push(meta);
   if (doc.status !== 'draft') logActivity(st, doc.id, actor, 'แนบไฟล์', meta.name);
-  return { ...publicMeta(meta), dataUrl: input.dataUrl };
+  return publicMeta(meta, doc.type);
 }
 
 /** Seed data only: a file already attached to a document, under a fixed id (the bytes are a best-effort write: with no storage the list shows the metadata and an empty link). */
@@ -79,12 +88,11 @@ export function discardAttachment(st: MockState, id: string): void {
   dropBlob(id);
 }
 
-/** A draft's file just goes; on an issued document the removal is audited and shows on the timeline. */
+/** A draft's file just goes; on an issued document the file is unlinked and kept (D-04-1), the removal audited and shown on the timeline. */
 export function removeAttachment(st: MockState, doc: Doc & { companyId: string }, attId: string, actor: Actor): void {
-  const a = st.attachments.find((x) => x.id === attId && x.docId === doc.id);
+  const a = st.attachments.find((x) => x.id === attId && x.docId === doc.id && !x.removedAt);
   if (!a) throw new MockError(404, 'attachment.not_found', 'ไม่พบไฟล์แนบ');
-  st.attachments = st.attachments.filter((x) => x.id !== attId);
-  dropBlob(attId);
+  if (doc.status === 'draft') { st.attachments = st.attachments.filter((x) => x.id !== attId); dropBlob(attId); } else a.removedAt = stamp();
   if (doc.status !== 'draft') {
     logAudit(st, actor, doc.companyId, 'attachment.remove', doc.id, { name: a.name, category: a.category });
     logActivity(st, doc.id, actor, 'ลบไฟล์แนบ', a.name);

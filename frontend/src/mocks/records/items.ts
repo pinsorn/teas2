@@ -1,4 +1,4 @@
-import type { RecordRow } from '@/domain/records';
+import type { ItemRow } from '@/contract/documents';
 import type { ItemSummary } from '@/domain/types';
 import { MockError } from '../engine/log';
 import { categoriesOf } from '../engine/posting';
@@ -22,7 +22,7 @@ const price = (v: unknown): string | undefined => {
 };
 
 /** The flat record a form edits; `usage` is the derived key the list column labels. */
-function toRow(st: MockState, i: Item): RecordRow {
+function toRow(st: MockState, i: Item): ItemRow {
   const { sales, purchase } = i.usage;
   return {
     id: i.id, version: i.version ?? 1, active: i.active !== false, inUse: used(st, i),

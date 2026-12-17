@@ -1,4 +1,4 @@
-import type { RecordRow } from '@/domain/records';
+import type { BankAccountRow } from '@/contract/documents';
 import { BANKS } from '@/records/bank-accounts';
 import { MockError } from '../engine/log';
 import type { BankAccount } from '../fixtures/bank-accounts';
@@ -48,7 +48,7 @@ export function refuseInactiveBank(st: MockState, companyId: string, bankAccount
   if (b && b.active === false) throw new MockError(422, 'pay.inactive_bank_account', `บัญชี ${b.nameTh} ปิดใช้งานแล้ว เลือกใช้กับเอกสารใหม่ไม่ได้ เปิดใช้งานอีกครั้งได้ที่หน้าบัญชีธนาคารและเงินสด`);
 }
 
-function toRow(st: MockState, b: BankAccount): RecordRow {
+function toRow(st: MockState, b: BankAccount): BankAccountRow {
   return {
     id: b.id, version: b.version ?? 1, active: b.active !== false, inUse: glUsed(st, b.companyId, b.accountCode),
     code: b.accountCode, name: b.nameTh, kind: b.kind, accountName: b.nameTh, accountCode: b.accountCode, default: b.default === true,

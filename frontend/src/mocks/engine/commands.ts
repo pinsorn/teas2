@@ -831,7 +831,7 @@ export function convert(st: MockState, id: string, targetType: DocType, lines: {
   if (SETTLES[targetType]) throw new MockError(422, 'doc.conversion_not_allowed', `แปลง ${src.type} เป็น ${targetType} ด้วยวิธีนี้ไม่ได้ (เอกสารรับ/จ่ายชำระต้องจัดสรรกับเอกสารที่ค้างชำระ)`);
   if (!CONVERSIONS[src.type]?.includes(targetType)) throw new MockError(422, 'doc.conversion_not_allowed', `แปลง ${src.type} เป็น ${targetType} ไม่ได้`);
   if (!isTypeAvailable(targetType, !!st.companies.find((c) => c.id === src.companyId)?.vatRegistered)) {
-    throw new MockError(422, 'doc.type_not_available', unavailableTh(targetType));
+    throw new MockError(422, 'doc.conversion_not_allowed', unavailableTh(targetType)); // a type named in a body is 422 (`doc.type_not_available` is the path `{type}` only: 404)
   }
   if (GROUPS[targetType]) { // a billing statement groups the whole document: no quantities, no converted_from link (the `groups` link is made at issue)
     const d = insertDraft(st, src.companyId, targetType, {

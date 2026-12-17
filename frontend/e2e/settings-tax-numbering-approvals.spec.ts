@@ -103,11 +103,11 @@ test('approvals: a rule, the company-wide self-approval switch and the settlemen
   expect(view.items.find((r) => r.docType === 'PV')?.minAmount).toBe('80000.00');
 
   await page.getByLabel('ผู้จัดทำอนุมัติเอกสารของตัวเองได้').uncheck();
-  await page.getByRole('button', { name: 'บันทึก' }).nth(2).click();
+  await page.getByRole('button', { name: 'บันทึก', exact: true }).first().click(); // Q-D2: the rule rows are named "บันทึก <type>", so the bare ones are the self-approval switch then the tolerance
   await expect.poll(async () => (await api<{ selfApproval: boolean }>(page, '/settings/approvals')).selfApproval).toBe(false);
 
   await page.getByLabel('ตัดส่วนต่างเล็กน้อย (บาท)').fill('20.00');
-  await page.getByRole('button', { name: 'บันทึก' }).last().click();
+  await page.getByRole('button', { name: 'บันทึก', exact: true }).last().click();
   await expect.poll(async () => (await api<{ tolerance: { smallWriteOff: string } }>(page, '/settings/approvals')).tolerance.smallWriteOff).toBe('20.00');
   view = await api(page, '/settings/approvals');
   expect(view.selfApproval).toBe(false);

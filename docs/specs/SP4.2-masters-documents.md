@@ -318,8 +318,9 @@ confirmations of step 4 on the document (`confirmations`, part of revision 0's s
 ### 4.7 Conversions, chain, marks, locks (§7.7, §7.11)
 
 - `convert(source, target, lines[])`: source live; QT rejected → 409 `qt.rejected` (SP4.3's mark, engine check);
-  closed remainder → 409 `doc.closed`; pair not in `CONVERSIONS` / a settle-type target (RC, PV) / unavailable type →
-  422 `doc.conversion_not_allowed` / `doc.type_not_available`; needs `doc.<target>.create`; per source line qty > 0
+  closed remainder → 409 `doc.closed`; pair not in `CONVERSIONS` / a settle-type target (RC, PV) / unavailable target
+  type → 422 `doc.conversion_not_allowed` (ruling 2026-12-17: one status per code — `doc.type_not_available` is 404 and
+  only for a `{type}` in the path); needs `doc.<target>.create`; per source line qty > 0
   (`doc.invalid_qty`) and ≤ remaining (`doc.over_conversion`, naming the line and what is left). Creates the target
   DRAFT (lines copied with `sourceLineId`, party, price basis, reference = source number, date = business date) and
   ONE active `converted_from` link (`qty` = Σ). A QT converted gets its `accepted` mark (activity `accept`, audit
@@ -553,7 +554,9 @@ live inside it (no new column), so the T-class guard above already covers them.
 Imported from `platform.ts`: `Money`, `IsoDate`, `Actor`, `Page`, `ApiProblem` (and `Qty` if SP3 P0 placed it there —
 else D0 defines `Qty` here). Imported from `ledger.ts`: `JournalPreview`, `RecordActiveBody`.
 
-Moved verbatim (the old modules re-export): `DocType`, `CorrectionClass`, `DocStatus`, `TaxCode`, `Lock`, `MarkKey`,
+`DocType` stays in `domain/types.ts` (ruling 2026-12-17: the platform and ledger freeze entries already reference
+`../domain/types.ts#DocType`; moving it would change their hashes) — the documents FROZEN entry lists it the same way.
+Moved verbatim (the old modules re-export): `CorrectionClass`, `DocStatus`, `TaxCode`, `Lock`, `MarkKey`,
 `DocMarks`, `RemainingLine`, `LinkKind`, `ChainNode`, `ChainEdge`, `ChainGraph`, `ActivityEntry`, `FieldChange`,
 `Revision`, `AttachmentCategory`, `DocSummary`, `PartySummary` (with `vatStatus: VatStatus` in place of `vatRegistered`
 — renamed by D0a before the move), `ItemSummary`, `SearchHit`, `PaperParty`, `PrintTemplate`, `ApprovalPolicy`,
@@ -600,7 +603,9 @@ export interface Doc { id: string; type: DocType; number?: string; status: DocSt
   confirmations?: StoredConfirmation[] /** DELTA, server-owned, @frozen issue (an N / L revise step appends new codes, §4.3.2) */; /* + extension fields, §5.2 */ }
 /** ST4 (I3), DELTA: `logo` / `stamp` / `signature` are opaque SP3 file ids (the mock keeps its image hashes) */
 export interface IssueLook { logo?: string; stamp?: string; signature?: string; issuerName?: string; issuerPosition?: string }
-/** DELTA (master plan §2.7): no bytes in responses; `contentUrl` streams the file */
+/** DELTA (master plan §2.7): no bytes in responses; `contentUrl` streams the file. Format (ruling 2026-12-17): the
+ *  content route's path relative to the API version root, `/docs/{type}/{id}/attachments/{attId}/content` — no host,
+ *  no version prefix; a client prefixes its own base (the browser `/bff/v1`) and opens it with its session. */
 export interface Attachment { id: string; docId: string; category: AttachmentCategory; name: string; size: number; mime: string; contentUrl: string; at: string; by: string }
 export interface AttachmentBody { category: AttachmentCategory; name: string; mime: string; dataUrl: string }   // ≤ 1 MB decoded
 export interface ComputeResult { lines: LineAmount[] /** = totals.lineAmounts when present */; totals: DocTotals; missing: MissingItem[];
@@ -983,7 +988,7 @@ the gate.
 ### Task D0: Freeze the documents contract (frontend; master plan C3) — DECISION-FREE
 
 **Depends on:** SP4.1 L0; D0a; Ham re-approves this spec (incl. Q-D1 attachments, Q-D2 approval rows — the Q-D2
-approvals-page screenshot to Ham before the freeze, ruled 2026-10-27). **Blast cap:** 34 files; API changes: §5.1
+approvals-page screenshot to Ham before the freeze, ruled 2026-10-27). **Blast cap:** 38 files (34 → 38 on 2026-12-17: review remediation — the re-export modules, the templates page, two mock throw sites and the download e2e); API changes: §5.1
 deltas only.
 **Files:** Create `frontend/src/contract/documents.ts`, `documents.contract.test.ts`. Modify (re-export / conform):
 `domain/types.ts`, `domain/doc-types.ts`, `domain/descriptors.ts`, `domain/records.ts` (re-export only; `WireRecordKind` lives in the contract),
@@ -1002,16 +1007,19 @@ aliases. Re-sync deltas (2026-12-11): add `TaxCodeTotal`, `LineAmount`, `DocTota
 English titles); the mock accepts the new bodies and ignores `confirm` (no mock type warns yet) and does NOT fill
 `byTaxCode` / `lineAmounts` (SP4.3 moves the mock VAT engine to ADR-0014); `DOC_TYPES` moves unchanged (IV stays
 `non-vat-only`, D-F23); mock `removeAttachment` unlinks on a non-draft document (keeps the record with `removedAt`,
-the list omits it — D-04-1) instead of deleting. No other behaviour change.
-- [ ] **Step 1: Failing tests** — every `ROUTES` entry has an MSW handler and every MSW handler under `/records/{customer,
+the list omits it — D-04-1) instead of deleting. No other behaviour change. Review rulings 2026-12-17: an unavailable
+type named in a body is 422 — a convert target `doc.conversion_not_allowed`, a schedule template `schedule.invalid`
+(two mock throw sites change code, not status; `doc.type_not_available` stays 404, path `{type}` only); `contentUrl` is
+API-relative (see the `Attachment` comment); `DocType` stays in `domain/types.ts` (see the moved list).
+- [x] **Step 1: Failing tests** — every `ROUTES` entry has an MSW handler and every MSW handler under `/records/{customer,
   vendor,item,bank-account}`, `/parties`, `/items`, `/search`, `/finance/bank-gl-accounts`, `/docs`, `/corrections`,
   `/settings/{numbering,approvals,templates}`, `/public` has a `ROUTES` entry (generic `{type}` rows count once); an
   attachment list item has `contentUrl` and no `dataUrl`; the content route returns the uploaded bytes; allocate-time
   numbering refusals carry the new codes; descriptors ⇔ `DOC_TYPES` unchanged (IV `non-vat-only`); issue and
   approve-and-issue accept `IssueBody` with and without `confirm`; removing an attachment from an issued document
-  keeps it out of the list while its content route still answers.
-- [ ] **Steps 2–5**, gates: `typecheck`, `lint`, focused `test`, e2e `master settings-numbering settings-approvals
-  settings-templates accounting-jv public-link --workers=1`. Controller runs the full unit suite.
+  keeps it out of the list while its content route still answers. (RED 2026-12-17: `documents.contract.test.ts` failed first on the missing `./documents` module, then 5 behavioural failures (contentUrl, content route, removedAt, allocation codes, approval rows). Round 1: with the two throw sites reverted, the convert / schedule-code tests and the drift test failed; the attachment download click was cancelled in mock mode (navigation not served), so the panel fetches then saves. 87 tests green.)
+- [x] **Steps 2–5**, gates: `typecheck`, `lint`, focused `test`, e2e `master settings-numbering settings-approvals
+  settings-templates accounting-jv public-link --workers=1`. Controller runs the full unit suite. (typecheck + lint 0 errors; full vitest 194 files / 3128 passed; build green; freeze check ok; e2e `--workers=1` settings-tax-numbering-approvals, sales-common, purchases-ex, platform, master-items, master-parties, accounting-jv 157 passed; 34 files of 38 (incl. the spec); Q-D2 screenshot qd2-approvals.png.)
 - [ ] **Step 6: Controller commits** `feat(contract): freeze the documents contract v1.0`, then the `FROZEN.json` entry —
   only after Ham re-approves this spec (the re-sync of 2026-12-11).
 

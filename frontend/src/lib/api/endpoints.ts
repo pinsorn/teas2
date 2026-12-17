@@ -1,19 +1,22 @@
 import type {
-  ActivityEntry, Allocation, Attachment, AttachmentCategory, BankImport, BankLine, ChainGraph, ComputeResult, CorrectionPlan, CorrectionResult, Doc, DocHeader, DocLine, DocSummary,
+  ActivityEntry, Attachment, BankImport, BankLine, ChainGraph, ComputeResult, CorrectionPlan, CorrectionResult, Doc, DocSummary,
   DocType, HomeData, HomeSection, MarkKey, Money, OpenItem, ItemSummary, JournalPreview, Me, Page, PaperModel, PartySummary, Qty, RemainingLine, Revision, SearchHit,
-  DepositRow, DocOpening, SettlementDifferenceRole, SettlementKind, SettlementRecord, DpRow, FaSource, IsoDate, ChecklistItem, PeriodsView, CompanySettings, RoleRow, UserRow,
+  DepositRow, SettlementDifferenceRole, SettlementKind, SettlementRecord, DpRow, FaSource, IsoDate, ChecklistItem, PeriodsView, CompanySettings, RoleRow, UserRow,
 } from '@/domain/types';
-import type { AccountBody, AccountRow, PostableAccount, UpdateAccountBody } from '@/contract/ledger';
+import type { AccountBody, AccountRow, PostableAccount } from '@/contract/ledger';
 export type { PostableAccount };
 import type { InviteBody, LinkInfo, RoleBody, SetPasswordBody, UpdateMemberBody, UpdateRoleBody } from '@/contract/platform';
 import type { CitYearPatch, CitYearView, FilingForm, FilingHistoryItem, FilingModel, TaxPaymentLines } from '@/domain/filings';
 import type { RecordKind, RecordRow } from '@/domain/records';
 import type { FormCatalogue, ReportKind, ReportModel, VatThresholdWatch } from '@/domain/reports';
 import { api, ApiError, normalizeProblem } from './client';
+import type {
+  AttachmentBody, BankAccountBody, BankAccountRow, BankGlAccount, CustomerBody, CustomerRow, DocInput, ExecuteCorrectionBody, IssueBody, ItemBody, ItemRow, ListDocsParams,
+  VendorBody, VendorRow, WireRecordKind,
+} from '@/contract/documents';
+// SP4.2 D0: these live in the contract (contract/documents.ts); re-exported so no import in the app changes.
+export type { BankGlAccount, DocInput, ListDocsParams };
 
-export type DocInput = { header: DocHeader; lines: DocLine[]; allocations?: Allocation[]; /** OB (AC3): the steps behind the trial balance */ opening?: DocOpening };
-/** A postable current-asset account a bank / cash account can be bound to; `taken` = another bank account of the company already owns it. */
-export interface BankGlAccount { code: string; nameTh: string; subClass: 'cash' | 'bank'; taken: boolean }
 /** FN2: a receipt / voucher the line could match (`exact` = the suggestion: same cash, within 7 days). */
 export interface BankCandidate { docId: string; type: 'RC' | 'PV' | 'TR'; number: string; documentDate: string; partyName: string; cash: Money; remaining: Money; exact: boolean }
 /** AC5: a capex line (or opening-balance asset row) no live asset has been registered from; `accumulated` / `lifeMonths` only for an opening row. */
@@ -25,7 +28,6 @@ export interface Reconciliation { reconciledTo: string | null; counts: Record<Ba
 export interface DepositsView { items: DepositRow[]; tolerance?: { rounding: Money; smallWriteOff: Money }; pairs?: { customerId: string; customerName: string; vendorId: string; vendorName: string }[] }
 export interface SettleInput { kind: SettlementKind; date: string; partyId: string; sources?: { docId: string; amount: Money }[]; targets: { docId: string; amount: Money }[]; difference?: { role: SettlementDifferenceRole; amount: Money }; reason?: string }
 export interface WhtTypeRef { code: string; nameTh: string; rate: string; incomeType: string }
-export interface ListDocsParams { status?: string; from?: string; to?: string; q?: string; outstanding?: 'positive'; overdue?: '1'; agent?: '1'; /** WT: the return (`PND3` ...) */ form?: string; limit?: number; cursor?: string }
 
 /** Query string without undefined / empty values. */
 const qs = (p: Record<string, string | number | undefined>) => {
@@ -37,8 +39,12 @@ const qs = (p: Record<string, string | number | undefined>) => {
 const d = (type: DocType, id: string) => `/docs/${type}/${id}`;
 
 /** SP4.1 L0: the record routes are typed per kind as the kinds freeze (master plan 2.7); the other kinds stay `RecordRow` / free-form values. */
-type RecordOf<K extends RecordKind> = K extends 'account' ? AccountRow : RecordRow;
-type RecordValues<K extends RecordKind, Update extends boolean = false> = K extends 'account' ? (Update extends true ? Omit<UpdateAccountBody, 'version'> : AccountBody) : Record<string, unknown>;
+type RecordOf<K extends RecordKind> = K extends 'account' ? AccountRow : K extends 'customer' ? CustomerRow : K extends 'vendor' ? VendorRow : K extends 'item' ? ItemRow : K extends 'bank-account' ? BankAccountRow : RecordRow;
+type BodyOf<K extends RecordKind> = K extends 'account' ? AccountBody : K extends 'customer' ? CustomerBody : K extends 'vendor' ? VendorBody : K extends 'item' ? ItemBody : K extends 'bank-account' ? BankAccountBody : Record<string, unknown>;
+// an update (PUT) sends the whole row, the record kit and DocEditor's one-click VAT alike; `version` rides separately
+type RecordValues<K extends RecordKind, Update extends boolean = false> = Update extends true ? Omit<BodyOf<K>, 'version'> : BodyOf<K>;
+/** The kinds the contract routes carry (`WireRecordKind`) have a typed row and body; the rest stay free-form until they freeze. */
+export type { WireRecordKind };
 
 export const endpoints = {
   getMe: () => api<Me>('GET', '/me'),
@@ -58,21 +64,21 @@ export const endpoints = {
   updateDoc: (type: DocType, id: string, body: DocInput, version: number) =>
     api<Doc>('PUT', d(type, id), { ...body, version }),
   deleteDoc: (type: DocType, id: string, version: number) => api<void>('DELETE', `${d(type, id)}?version=${version}`),
-  issueDoc: (type: DocType, id: string, version: number) => api<Doc>('POST', `${d(type, id)}/issue`, { version }),
+  issueDoc: (type: DocType, id: string, version: number, confirm?: IssueBody['confirm']) => api<Doc>('POST', `${d(type, id)}/issue`, { version, ...(confirm ? { confirm } : {}) } satisfies IssueBody),
   /** PY2 / PY3 m6: pay a payroll run (the whole net, from an account on a date) and unpay it with a reason. */
   payRun: (id: string, body: { accountId: string; date: string; version: number }) => api<Doc>('POST', `${d('PR', id)}/pay`, body),
   unpayRun: (id: string, body: { reason: string; version: number }) => api<Doc>('POST', `${d('PR', id)}/unpay`, body),
   /** §7.6 approval: submit (draft -> pending), approve (pending -> approved), approve-and-issue (both rights, one command), send back (reason required). */
   submitDoc: (type: DocType, id: string, version: number) => api<Doc>('POST', `${d(type, id)}/submit`, { version }),
   approveDoc: (type: DocType, id: string, version: number) => api<Doc>('POST', `${d(type, id)}/approve`, { version }),
-  approveAndIssueDoc: (type: DocType, id: string, version: number) => api<Doc>('POST', `${d(type, id)}/approve-and-issue`, { version }),
+  approveAndIssueDoc: (type: DocType, id: string, version: number, confirm?: IssueBody['confirm']) => api<Doc>('POST', `${d(type, id)}/approve-and-issue`, { version, ...(confirm ? { confirm } : {}) } satisfies IssueBody),
   sendBackDoc: (type: DocType, id: string, version: number, reason: string) => api<Doc>('POST', `${d(type, id)}/send-back`, { version, reason }),
   cancelDoc: (type: DocType, id: string, version: number, reasonCode: string, reasonText: string) =>
     api<Doc>('POST', `${d(type, id)}/cancel`, { version, reasonCode, reasonText }),
   getCorrectionPlan: (type: DocType, id: string, proposed: DocInput) =>
     api<CorrectionPlan>('POST', `${d(type, id)}/correction-plan`, proposed),
-  executeCorrection: (planId: string, planHash: string) =>
-    api<CorrectionResult>('POST', '/corrections', { planId, planHash }),
+  executeCorrection: (planId: string, planHash: string, confirm?: ExecuteCorrectionBody['confirm']) =>
+    api<CorrectionResult>('POST', '/corrections', { planId, planHash, ...(confirm ? { confirm } : {}) } satisfies ExecuteCorrectionBody),
   convertDoc: (type: DocType, id: string, targetType: DocType, lines: { sourceLineId: string; qty: Qty }[]) =>
     api<Doc>('POST', `${d(type, id)}/convert`, { targetType, lines }),
   setMark: (type: DocType, id: string, mark: MarkKey, version: number, reason?: string) => api<Doc>('POST', `${d(type, id)}/marks`, { mark, version, reason }),
@@ -119,9 +125,9 @@ export const endpoints = {
   whtTypes: () => api<WhtTypeRef[]>('GET', '/wht-types'),
   /** Every document of one party, across the types the role can read. */
   docsByParty: (partyId: string) => api<Page<DocSummary>>('GET', `/docs/by-party/${encodeURIComponent(partyId)}`),
-  listRecords: (kind: RecordKind, p: { q?: string; active?: 'true' | 'false' | 'all'; limit?: number; cursor?: string; [k: string]: string | number | undefined }) =>
-    api<Page<RecordRow>>('GET', `/records/${kind}${qs(p)}`),
-  getRecord: (kind: RecordKind, id: string) => api<RecordRow>('GET', `/records/${kind}/${encodeURIComponent(id)}`),
+  listRecords: <K extends RecordKind>(kind: K, p: { q?: string; active?: 'true' | 'false' | 'all'; limit?: number; cursor?: string; [k: string]: string | number | undefined }) =>
+    api<Page<RecordOf<K>>>('GET', `/records/${kind}${qs(p)}`),
+  getRecord: <K extends RecordKind>(kind: K, id: string) => api<RecordOf<K>>('GET', `/records/${kind}/${encodeURIComponent(id)}`),
   createRecord: <K extends RecordKind>(kind: K, values: RecordValues<K>, idempotencyKey: string) =>
     api<RecordOf<K>>('POST', `/records/${kind}`, values, { idempotencyKey }),
   updateRecord: <K extends RecordKind>(kind: K, id: string, values: RecordValues<K, true>, version: number) =>
@@ -179,8 +185,14 @@ export const endpoints = {
     if (!res.ok) throw new ApiError(normalizeProblem(res.status, await res.json().catch(() => undefined)));
     return res.blob();
   },
+  /** The file of an attachment (`contentUrl` is API-relative, spec 5.1); a refusal throws like every other call. */
+  attachmentContent: async (contentUrl: string): Promise<Blob> => {
+    const res = await fetch(new URL(`/bff/v1${contentUrl}`, window.location.origin));
+    if (!res.ok) throw new ApiError(normalizeProblem(res.status, await res.json().catch(() => undefined)));
+    return res.blob();
+  },
   listAttachments: (type: DocType, id: string) => api<Attachment[]>('GET', `${d(type, id)}/attachments`),
-  addAttachment: (type: DocType, id: string, a: { category: AttachmentCategory; name: string; mime: string; dataUrl: string }) => api<Attachment>('POST', `${d(type, id)}/attachments`, a),
+  addAttachment: (type: DocType, id: string, a: AttachmentBody) => api<Attachment>('POST', `${d(type, id)}/attachments`, a),
   removeAttachment: (type: DocType, id: string, attId: string) => api<void>('DELETE', `${d(type, id)}/attachments/${attId}`),
   /** The print action was used. The server decides ต้นฉบับ / สำเนา; the answer says which it recorded. */
   markPrinted: (type: DocType, id: string, copy: boolean, employee?: string) => api<{ copy: boolean; printCount: number }>('POST', `${d(type, id)}/printed`, { copy, ...(employee ? { employee } : {}) }),

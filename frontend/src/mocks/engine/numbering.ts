@@ -104,8 +104,8 @@ export function allocateNumber(st: MockState, companyId: string, type: DocType, 
   const cfg = numberingOf(st, companyId, type), scope = scopeForDate(st, companyId, type, date, cfg.scope), key = seriesKeyOf(companyId, type, date, scope), have = st.series[key] ?? 0;
   const stored = st.seriesFormats?.[key], tpl = stored ?? (have ? legacyTemplate(type) : templateForNew(st, cfg, key, scope));
   const number = formatByTemplate(tpl, periodOfKey(key), have + 1);
-  if (!parsesToOwnKey(st, companyId, type, key, tpl, have + 1)) throw new MockError(409, 'numbering.ambiguous', `เลขที่ ${number} อ่านกลับเป็นชุดเลขอื่นได้ ออกเลขนี้ไม่ได้ ${EXIT}`);
-  if (st.docs.some((d) => d.companyId === companyId && d.type === type && d.number === number)) throw new MockError(409, 'numbering.collision', `เลขที่ ${number} มีเอกสารใช้แล้ว ออกเลขซ้ำไม่ได้ ทางออก: แก้รูปแบบเลขที่ในหน้าตั้งค่าเลขที่เอกสาร`);
+  if (!parsesToOwnKey(st, companyId, type, key, tpl, have + 1)) throw new MockError(409, 'numbering.allocation_ambiguous', `เลขที่ ${number} อ่านกลับเป็นชุดเลขอื่นได้ ออกเลขนี้ไม่ได้ ${EXIT}`);
+  if (st.docs.some((d) => d.companyId === companyId && d.type === type && d.number === number)) throw new MockError(409, 'numbering.allocation_collision', `เลขที่ ${number} มีเอกสารใช้แล้ว ออกเลขซ้ำไม่ได้ ทางออก: แก้รูปแบบเลขที่ในหน้าตั้งค่าเลขที่เอกสาร`);
   if (!stored) (st.seriesFormats ??= {})[key] = tpl;
   st.series[key] = have + 1;
   return number;

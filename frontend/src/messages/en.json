@@ -112,6 +112,7 @@
     "dueOn": "Due {date}"
   },
   "errorCodes": {
+    "doc_confirmation_required": "This document has warnings that must be acknowledged before it is issued. Confirm each one (some need a reason) and try again",
     "auth_link_invalid": "This link no longer works or has expired. Ask an administrator for a new one",
     "connect_key_kind_mismatch": "This kind of key cannot be used on this channel (a REST key for REST, an MCP key for MCP)",
     "idempotency_key_required": "This request needs an idempotency key (Idempotency-Key)",

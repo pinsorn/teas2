@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import { axeClean } from './helpers/axe';
 import { fixtureId } from './helpers/fixtures';
@@ -26,6 +27,8 @@ test('a new quotation starts with the default note; a file attached while creati
   const id = page.url().split('/').pop()!;
   await page.getByRole('tab', { name: 'ไฟล์แนบ' }).click();
   await expect(page.getByRole('link', { name: 'po.pdf' })).toBeVisible(); // kept on issue
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'po.pdf' }).click()]); // Q-D1: the link is `/bff/v1` + `contentUrl`; the click gets the uploaded bytes
+  expect((await readFile((await dl.path())!)).equals(pdf().buffer)).toBe(true);
   await page.getByRole('button', { name: 'ลบไฟล์ po.pdf' }).click();
   await expect(page.getByRole('alertdialog')).toContainText('บันทึกในประวัติ');
   await page.getByRole('alertdialog').getByRole('button', { name: 'ลบไฟล์' }).click();

@@ -1,4 +1,7 @@
 import { api } from '@/lib/api/client';
+import type { ApprovalRuleBody, ApprovalRuleRow, ApprovalsView, NumberingBody, NumberingPreview, NumberingRow, NumberingScope, SelfApprovalBody, ToleranceBody } from '@/contract/documents';
+// SP4.2 D0: these wire types live in the contract (contract/documents.ts); re-exported so no import in the app changes.
+export type { ApprovalRuleRow, ApprovalsView, NumberingBody, NumberingPreview, NumberingRow, NumberingScope };
 
 // SP1c ST3: the wire of /settings/tax, /settings/numbering and /settings/approvals (custom pages; the mock engine is mocks/engine/{wht,numbering,approval}.ts).
 
@@ -18,10 +21,6 @@ export const taxApi = {
   requestVat: (body: { register: boolean; effectiveFrom: string }) => api<VatRequestRow>('POST', `${T}/vat-request`, body),
 };
 
-export type NumberingScope = 'monthly' | 'yearly';
-export interface NumberingRow { docType: string; prefix: string; scope: NumberingScope; branch?: string; format: string; version: number; /** the number the next document dated today gets, formatted by the server */ next: string; /** set on a save: the config applies from a later period */ notice?: { code: string; title: string } }
-export interface NumberingBody { prefix: string; scope: NumberingScope; branch?: string; format: string }
-export interface NumberingPreview { next: string; period: string; inUse: boolean }
 const N = '/settings/numbering';
 export const numberingApi = {
   list: () => api<{ items: NumberingRow[] }>('GET', N),
@@ -29,12 +28,10 @@ export const numberingApi = {
   save: (docType: string, body: NumberingBody & { version: number }) => api<NumberingRow>('PUT', `${N}/${docType}`, body),
 };
 
-export interface ApprovalRuleRow { docType: string; enabled: boolean; minAmount?: string; version: number }
-export interface ApprovalsView { items: ApprovalRuleRow[]; selfApproval: boolean; selfApprovalVersion: number; tolerance: { rounding: string; smallWriteOff: string; version: number } }
 const A = '/settings/approvals';
 export const approvalApi = {
   get: () => api<ApprovalsView>('GET', A),
-  saveRule: (docType: string, body: { enabled: boolean; minAmount?: string; version: number }) => api<ApprovalRuleRow>('PUT', `${A}/${docType}`, body),
-  saveSelf: (body: { selfApproval: boolean; version: number }) => api<ApprovalsView>('PUT', `${A}/self-approval`, body),
-  saveTolerance: (body: { rounding: string; smallWriteOff: string; version: number }) => api<ApprovalsView['tolerance']>('PUT', `${A}/tolerance`, body),
+  saveRule: (docType: string, body: ApprovalRuleBody) => api<ApprovalRuleRow>('PUT', `${A}/${docType}`, body),
+  saveSelf: (body: SelfApprovalBody) => api<ApprovalsView>('PUT', `${A}/self-approval`, body),
+  saveTolerance: (body: ToleranceBody) => api<ApprovalsView['tolerance']>('PUT', `${A}/tolerance`, body),
 };

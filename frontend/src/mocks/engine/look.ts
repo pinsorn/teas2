@@ -4,6 +4,7 @@ import type { MockState } from '../store';
 import { MockError, logAudit } from './log';
 
 // ST4: what an issued paper shows of the company and of the person who issued it, frozen at issue (I3) - and the print options of each document type.
+// SP4.2 D0: an `IssueLook` reference is opaque to the client (an SP3 file id on the server; here the hash into `MockState.images`): nothing but the mock interprets it.
 // This module is a leaf (log.ts imports it for `stampIssue`): it takes nothing from the engine at load time.
 
 type Stored = MockState['docs'][number];

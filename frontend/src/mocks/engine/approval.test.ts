@@ -189,7 +189,7 @@ describe('editing and sending back', () => {
 describe('a reissue is an issue path too', () => {
   it('a tax invoice cannot be reissued while the policy wants TI approved: refused with its exit, nothing replaced', () => {
     const st = buildSeedState();
-    st.approvalPolicies.push({ companyId: 'co-vat', docType: 'TI', enabled: true, selfApproval: true });
+    st.approvalPolicies.find((p) => p.companyId === 'co-vat' && p.docType === 'TI')!.enabled = true; // Q-D2: the row exists, off
     const ti = st.docs.find((d) => d.id === fixtureIds(st).tiIssuedUnpaid)!;
     expect(code(() => reissue(st, ti.id, { header: ti.header, lines: ti.lines }, me, 'x'))).toBe('approval.required');
     expect(get(st, ti.id).status).toBe('issued');

@@ -12,12 +12,11 @@ import type { DocType, PaperModel } from '@/domain/types';
 import { ApiError, api } from '@/lib/api/client';
 import { ErrorState } from '@/kit/states/ErrorState';
 import { ForbiddenState } from '@/kit/states/ForbiddenState';
+import type { TemplateRow, TemplatesView } from '@/contract/documents';
 import { LoadingState } from '@/kit/states/LoadingState';
 import { PAPERS } from '@/kit/paper/registry';
 
 // SP1c ST4: the print options of each printable type. A toggle here is a display option read at print time (it hides an image or a line); it never changes a frozen figure or what an issued document snapshotted.
-interface TemplateRow { type: DocType; showLogo: boolean; showStamp: boolean; showSignature: boolean; signatureLabels: string[]; issuerLine?: string; version: number }
-interface TemplatesView { items: TemplateRow[]; labels: string[] }
 const T = '/settings/templates';
 
 /** ST4: the type's REAL paper (the print route's component) built by the server from a sample document - no second renderer. Re-fetched after every save (the key carries the version). */

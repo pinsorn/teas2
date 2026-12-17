@@ -107,7 +107,7 @@ describe('fixed assets over the wire (AC5)', () => {
 
   it('N2: a sale that needs approval is refused for an actor without doc.TI.approve; nothing is written', async () => {
     const st = loadState();
-    st.approvalPolicies.push({ companyId: 'co-vat', docType: 'TI', enabled: true, selfApproval: true });
+    st.approvalPolicies.find((p) => p.companyId === 'co-vat' && p.docType === 'TI')!.enabled = true; // Q-D2: the row exists, off
     saveState(st);
     const before = JSON.stringify(loadState().docs.filter((d) => d.id === 'fa-scan'));
     const r = await call('POST', '/docs/FA/fa-scan/dispose', { date: '2026-09-10', kind: 'sale', proceeds: '5000.00', buyerId: 'pc-01' });

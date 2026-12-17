@@ -222,7 +222,7 @@ function DocEditorInner({ descriptor: d, mode, initial, onIssued, onRevisionRequ
     const kind = party.kind === 'vendor' ? 'vendor' : 'customer';
     const row = await endpoints.getRecord(kind, party.id);
     if (row.vatStatus === 'unknown') await endpoints.updateRecord(kind, party.id, { ...row, vatStatus: 'no' }, row.version); // another session may have set it since the block showed: never downgrade a `yes`
-    setParty({ ...party, vatStatus: row.vatStatus === 'unknown' ? 'no' : row.vatStatus as PartySummary['vatStatus'] });
+    setParty({ ...party, vatStatus: row.vatStatus === 'unknown' ? 'no' : row.vatStatus });
     void qc.invalidateQueries({ queryKey: [me.activeCompanyId, 'records', kind] });
     void qc.invalidateQueries({ queryKey: [me.activeCompanyId, 'record', kind] });
     compute.retry();

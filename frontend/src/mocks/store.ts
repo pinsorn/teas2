@@ -88,7 +88,7 @@ export interface MockState {
   auth?: AuthState; publicLinks?: PublicLink[];
   audit: AuditEntry[];
   /** Attachment METADATA only. The bytes live under their own localStorage key `teas2.mock.att.<id>` (engine/attachments.ts): they must never be part of this blob, whose save swallows quota errors. */
-  attachments: (Omit<Attachment, 'dataUrl'> & { companyId: string })[];
+  attachments: (Omit<Attachment, 'contentUrl'> & { companyId: string; /** unlinked from an issued document: the file is kept, never listed (D-04-1) */ removedAt?: string })[];
   /** Print log of issued documents; `printCount` on a read is derived from it. `copy` = printed as สำเนา. */
   prints: { docId: string; at: string; by: string; copy: boolean; /** WT only: the paper as printed the first time (I7); every later print shows this. */ paper?: PaperModel }[];
   /** Approval rules per company and document type (§7.6, fixtures/approval-policy.ts; ST3 edits them). */
