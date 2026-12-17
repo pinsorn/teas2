@@ -3,20 +3,27 @@ import { expect, test, type Page } from '@playwright/test';
 
 // SP3 P10: the hybrid build (NEXT_PUBLIC_API_MODE=hybrid) against the composed stack: Postgres + migrator + API + web, run by the CI `compose` job
 // (deploy/compose.ci.yml, .github/workflows/backend.yml). Routes 1-33 are answered by the real API through proxy.ts; the rest of the app is still
-// the mock worker. Needs: TEAS_E2E_BASE_URL (playwright.config.ts then runs only this file), TEAS_E2E_ADMIN_EMAIL, TEAS_E2E_ADMIN_LINK (the
-// one-time link `bootstrap-admin` printed; the stack was seeded with that user as admin of two companies by deploy/db/seed-ci.sql).
+// the mock worker (and route 36, company create, which SP4.1 L8 makes live). Needs: TEAS_E2E_BASE_URL (playwright.config.ts then runs only this file),
+// TEAS_E2E_ADMIN_EMAIL, TEAS_E2E_ADMIN_LINK (the one-time link `bootstrap-admin` printed; the user starts with NO company: the spec creates two through route 36).
 const BASE = process.env.TEAS_E2E_BASE_URL ?? 'http://localhost:3000';
 const EMAIL = process.env.TEAS_E2E_ADMIN_EMAIL ?? '';
 const LINK = process.env.TEAS_E2E_ADMIN_LINK ?? '';
+// RATE LIMIT: the API allows 20 requests per minute per IP on /internal/v1/auth/* (GET /auth/session is exempt; Program.cs, TEAS_AUTH_RATE_LIMIT is NOT raised for CI).
+// Counted from the page code, this one flow makes 16 explicit limited calls from one IP: admin link GET x3, link POST x1, login x2, password x2, TOTP enrol x3 (start, 2 verifies),
+// logout x1, TOTP login x1, invitee link GET x1 + POST x1 + login x1; the profile page's own reads come on top (GET /auth/profile x2, GET /auth/sessions x2): 20 inside ~11 s in a CI run. NO headroom:
+// a new step must stay off /auth/* (route 36, /me and /me/active-company are not limited): never add a login or a logout.
 const FIRST = 'Ci-First#Pass2026', SECOND = 'Ci-Second#Pass2026', INVITEE_PW = 'Ci-Invitee#Pass2026';
 
 type Reply<T = Record<string, unknown>> = { status: number; json: T };
-const call = <T = Record<string, unknown>>(page: Page, method: string, path: string, body?: unknown) =>
-  page.evaluate(async ([m, p, b]) => {
-    const r = await fetch(`/bff/v1${p}`, { method: m as string, headers: { 'content-type': 'application/json' }, body: b ? JSON.stringify(b) : undefined });
+const call = <T = Record<string, unknown>>(page: Page, method: string, path: string, body?: unknown, headers: Record<string, string> = {}) =>
+  page.evaluate(async ([m, p, b, h]) => {
+    const r = await fetch(`/bff/v1${p}`, { method: m as string, headers: { 'content-type': 'application/json', ...(h as Record<string, string>) }, body: b ? JSON.stringify(b) : undefined });
     return { status: r.status, json: await r.json().catch(() => undefined) };
-  }, [method, path, body] as const) as Promise<Reply<T>>;
+  }, [method, path, body, headers] as const) as Promise<Reply<T>>;
 type MeReply = { userId: string; activeCompanyId: string | null; memberships: { companyId: string; companyName: string; roleId: string }[]; permissions: string[] };
+
+/** A valid 13-digit taxpayer id from its first 12 digits (check digit = (11 - sum(d[i] * (13 - i)) mod 11) mod 10). */
+const tin = (d: string) => d + String((11 - ([...d].reduce((s, c, i) => s + Number(c) * (13 - i), 0) % 11)) % 10);
 
 /** RFC 6238, SHA-1, 6 digits, 30 s: what an authenticator app computes from the secret shown at enrolment. */
 function totp(secret: string, at = Date.now()): string {
@@ -59,12 +66,25 @@ test('hybrid: the platform routes are live, the rest of the app is still the moc
     await expect(page.getByTestId('link-invalid')).toBeVisible(); // spent
   });
 
-  await test.step('sign in (route 1): the session is the API\'s, with two memberships (15)', async () => {
+  const KEYS = ['0a1b2c3d-0000-4000-8000-000000000001', '0a1b2c3d-0000-4000-8000-000000000002'];
+  await test.step('sign in (route 1) as a user with no company; two are created through route 36 with fixed keys, a replay makes no third; then the session is the API\'s with two memberships (15)', async () => {
     await signIn(page, EMAIL, FIRST);
+    // a user with no company may be sent to the mock-only /onboarding: do not wait for '/', wait for the session (GET /me is not rate limited)
+    await expect.poll(async () => { try { return (await call(page, 'GET', '/me')).status; } catch { return 0; } }, { timeout: 30_000 }).toBe(200);
+    expect((await call<MeReply>(page, 'GET', '/me')).json.memberships).toHaveLength(0);
+    const body = (name: string, id12: string) => ({ legalNameTh: name, taxId: tin(id12), branchCode: '00000', address: '1 ถ.ทดสอบ กรุงเทพฯ', vatRegistered: true, fiscalYearStartMonth: 1, template: 'thai-sme' });
+    const first = await call<{ companyId: string }>(page, 'POST', '/companies', body('บริษัท ซีไอ หนึ่ง จำกัด', '010556905678'), { 'idempotency-key': KEYS[0] });
+    expect(first.status).toBe(201);
+    const second = await call<{ companyId: string }>(page, 'POST', '/companies', body('บริษัท ซีไอ สอง จำกัด', '010556905679'), { 'idempotency-key': KEYS[1] });
+    expect(second.status).toBe(201);
+    expect(second.json.companyId).not.toBe(first.json.companyId);
+    expect(await call(page, 'POST', '/companies', body('บริษัท ซีไอ หนึ่ง จำกัด', '010556905678'), { 'idempotency-key': KEYS[0] })).toEqual(first);
+    expect((await call(page, 'POST', '/me/active-company', { companyId: first.json.companyId })).status).toBe(200); // the session is unchanged by route 36
+    await page.goto('/');
     await expect(page).toHaveURL(/\/$/);
     const me = (await call<MeReply>(page, 'GET', '/me')).json;
-    expect(me.memberships).toHaveLength(2);
-    expect(me.activeCompanyId).toBeTruthy();
+    expect(me.memberships.map((m) => m.roleId)).toEqual(['admin', 'admin']);
+    expect(me.activeCompanyId).toBe(first.json.companyId);
     expect(me.permissions).toContain('users.manage');
     expect((await page.context().cookies()).some((c) => c.name === '__Host-teas_session' && c.httpOnly)).toBe(true); // Set-Cookie passed through the BFF
   });

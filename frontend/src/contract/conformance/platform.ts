@@ -2,7 +2,7 @@
 // A mismatch is a `tsc` error in `pnpm typecheck`. One line per route is added by the task that makes the route live, e.g.
 //   type _me = Assert<Same<Me, Gen.paths['/me']['get']['responses'][200]['content']['application/json']>>;
 // (routes.test.ts fails a documented route that has no line here). Not frozen: this file only reads the frozen ones.
-import type { ReportModel, ReportRow, TieOut, AccountBody, AccountRow, ChecklistItem, ClosePeriodBody, PeriodMonth, PeriodsView, ReasonBody, AccountRuleRow, JournalLinePreview, DimensionTypeBody, DimensionTypeRow, DimensionValueBody, DimensionValueRow, DimensionsView, ExpenseCategoriesView, ExpenseCategoryBody, ExpenseCategoryItem, PostableAccount, PostingPreviewRequest, PostingPreviewResult, PostingRuleBody, PostingRuleRow, PostingRulesView, RecordActiveBody, UpdateAccountBody, UpdateDimensionTypeBody, UpdateDimensionValueBody, UpdateExpenseCategoryBody, UpdatePostingRuleBody } from '../ledger';
+import type { CreateCompanyBody, CreatedCompany, ReportModel, ReportRow, TieOut, AccountBody, AccountRow, ChecklistItem, ClosePeriodBody, PeriodMonth, PeriodsView, ReasonBody, AccountRuleRow, JournalLinePreview, DimensionTypeBody, DimensionTypeRow, DimensionValueBody, DimensionValueRow, DimensionsView, ExpenseCategoriesView, ExpenseCategoryBody, ExpenseCategoryItem, PostableAccount, PostingPreviewRequest, PostingPreviewResult, PostingRuleBody, PostingRuleRow, PostingRulesView, RecordActiveBody, UpdateAccountBody, UpdateDimensionTypeBody, UpdateDimensionValueBody, UpdateExpenseCategoryBody, UpdatePostingRuleBody } from '../ledger';
 import type { ApiKeyBody, ApiKeyCreated, ApiKeyRow, ApiKeysView, ApiProblem, CompanyContactBody, CompanyFiscalBody, CompanyIdentityBody, CompanyImagesBody, CompanyNotesBody, CompanyPayrollBody, CompanySettings, InviteBody, LinkInfo,
   LoginResult, Me, Page, ProfileView, RoleBody, RoleRow, SessionRow, SessionState, SetPasswordBody, UpdateMemberBody, UpdateRoleBody, UserRow, WhoAmI } from '../platform';
 import type { DocType } from '@/domain/types';
@@ -177,3 +177,7 @@ export type _generalJournal = Assert<Same<ReportModelW, Res<Gen.paths['/reports/
 export type _trialBalanceCsv = Assert<Same<string, Csv<Gen.paths['/reports/trial-balance/export']['get']>>>;
 export type _generalLedgerCsv = Assert<Same<string, Csv<Gen.paths['/reports/general-ledger/export']['get']>>>;
 export type _generalJournalCsv = Assert<Same<string, Csv<Gen.paths['/reports/general-journal/export']['get']>>>;
+
+// ---- SP4.1 L8: route 36 (company create). On the wire `template` is a plain string (the server answers 422 on another value).
+export type _companyCreate = Assert<Same<CreatedCompany, Res201<Gen.paths['/companies']['post']>>>;
+export type _companyCreateReq = Assert<Same<Omit<CreateCompanyBody, 'template'> & { template: string }, Req<Gen.paths['/companies']['post']>>>;

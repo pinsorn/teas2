@@ -199,6 +199,19 @@ public sealed class AuditCoverageTests(AuthFixture fx) : IClassFixture<AuthFixtu
             }
             return new(["record.account.create"], () => Create(header), () => Create(new { }));
         },
+        ["POST /companies"] = async () =>   // SP4.1 L8: a user with no company; the row is written in the NEW company
+        {
+            var token = await H.LoginAsync(await H.CreateUserAsync());
+            async Task<Res> Create(object body)
+            {
+                using var req = new HttpRequestMessage(HttpMethod.Post, "/internal/v1/companies") { Content = JsonContent.Create(body) };
+                req.Headers.Add("Cookie", $"{AuthHost.CookieName}={token}");
+                req.Headers.Add("Idempotency-Key", Guid.NewGuid().ToString());
+                using var message = await H.Client.SendAsync(req);
+                return new Res(message, await message.Content.ReadAsStringAsync());
+            }
+            return new(["company.create"], () => Create(new { legalNameTh = "บริษัท ทดสอบ จำกัด", taxId = P8.Tin("010556905678"), branchCode = "00000", address = "กรุงเทพฯ", vatRegistered = true, fiscalYearStartMonth = 1, template = "thai-sme" }), () => Create(new { }));
+        },
         ["PUT /records/account/{id}"] = async () =>
         {
             var (_, token, id) = await AccountAsync();
@@ -338,7 +351,7 @@ public sealed class AuditCoverageTests(AuthFixture fx) : IClassFixture<AuthFixtu
         "POST /auth/sessions/{id}/revoke", "POST /auth/links/{token}", "POST /auth/links/{token}#invite", "POST /me/active-company", "PUT /settings/companies/{id}/{section}",
         "POST /settings/users", "PUT /settings/users/{id}", "POST /settings/users/{id}/active", "POST /settings/users/{id}/reset-link", "POST /settings/users/{id}/totp-reset",
         "POST /settings/roles", "PUT /settings/roles/{id}", "DELETE /settings/roles/{id}", "POST /connect/keys", "POST /connect/keys/{id}/rotate", "POST /connect/keys/{id}/revoke",
-        "POST /records/account", "PUT /records/account/{id}", "POST /records/account/{id}/active",
+        "POST /records/account", "PUT /records/account/{id}", "POST /records/account/{id}/active", "POST /companies",
         "POST /settings/posting/rules", "PUT /settings/posting/rules/{id}", "DELETE /settings/posting/rules/{id}", "POST /settings/expense-categories", "PUT /settings/expense-categories/{code}",
         "DELETE /settings/expense-categories/{code}", "POST /settings/dimensions", "PUT /settings/dimensions/{key}", "DELETE /settings/dimensions/{key}", "POST /settings/dimensions/{key}/values",
         "PUT /settings/dimensions/{key}/values/{code}", "DELETE /settings/dimensions/{key}/values/{code}", "PUT /settings/dimensions/account-rules/{code}",
