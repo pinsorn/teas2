@@ -1020,8 +1020,8 @@ API-relative (see the `Attachment` comment); `DocType` stays in `domain/types.ts
   keeps it out of the list while its content route still answers. (RED 2026-12-17: `documents.contract.test.ts` failed first on the missing `./documents` module, then 5 behavioural failures (contentUrl, content route, removedAt, allocation codes, approval rows). Round 1: with the two throw sites reverted, the convert / schedule-code tests and the drift test failed; the attachment download click was cancelled in mock mode (navigation not served), so the panel fetches then saves. 87 tests green.)
 - [x] **Steps 2–5**, gates: `typecheck`, `lint`, focused `test`, e2e `master settings-numbering settings-approvals
   settings-templates accounting-jv public-link --workers=1`. Controller runs the full unit suite. (typecheck + lint 0 errors; full vitest 194 files / 3128 passed; build green; freeze check ok; e2e `--workers=1` settings-tax-numbering-approvals, sales-common, purchases-ex, platform, master-items, master-parties, accounting-jv 157 passed; 34 files of 38 (incl. the spec); Q-D2 screenshot qd2-approvals.png.)
-- [ ] **Step 6: Controller commits** `feat(contract): freeze the documents contract v1.0`, then the `FROZEN.json` entry —
-  only after Ham re-approves this spec (the re-sync of 2026-12-11).
+- [x] **Step 6: Controller commits** `feat(contract): freeze the documents contract v1.0`, then the `FROZEN.json` entry —
+  only after Ham re-approves this spec (the re-sync of 2026-12-11). Done 2026-12-17: Ham "Q-D2 โอเค" (approvals page, 15 rows); contract committed in 5706a45, FROZEN.json `documents` v1.0 sha256 ce66ab86…, `check-contract-freeze` ok.
 
 ### Task D1: Schema, triggers, RLS, company initializer — DECISION-FREE
 

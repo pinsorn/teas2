@@ -12,5 +12,12 @@
     "files": ["ledger.ts", "scalars.ts", "route-spec.ts", "../domain/types.ts#DocType"],
     "approved": "2026-12-11",
     "adrs": []
+  },
+  "documents": {
+    "version": "1.0",
+    "sha256": "ce66ab8610be00c5c45245208f6c5ad416dfe6788ad714c44da45a2197c28c3f",
+    "files": ["documents.ts", "scalars.ts", "route-spec.ts", "../domain/types.ts#DocType"],
+    "approved": "2026-12-17",
+    "adrs": []
   }
 }
